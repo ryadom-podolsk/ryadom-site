@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d4bd1">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>РЯДОМ — Подольск</title>
+<style>
+:root{--purple:#6d4bd1;--ink:#211d2d;--muted:#777184;--bg:#f6f4fb;--line:#e9e5f1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.app{max-width:520px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:82px}
+header{background:linear-gradient(135deg,#6d4bd1,#8b6be7);color:white;padding:22px 18px 24px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;font-size:25px;letter-spacing:.5px}.city{font-size:13px;background:#ffffff25;padding:7px 11px;border-radius:20px}
+h1{font-size:25px;line-height:1.15;margin:24px 0 7px}header p{margin:0 0 17px;color:#eee8ff}
+.search{display:flex;background:white;border-radius:14px;padding:5px;gap:6px}.search input{border:0;outline:0;min-width:0;flex:1;padding:10px;color:var(--ink);font-size:15px}.search button{border:0;border-radius:10px;background:var(--purple);color:white;padding:0 15px;font-weight:700}
+main{padding:19px 16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}.section-head h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.category{border:1px solid var(--line);background:white;border-radius:16px;padding:15px;text-align:left;cursor:pointer;min-height:100px}.emoji{font-size:25px;display:block;margin-bottom:7px}.category b{display:block;font-size:14px}.category small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:19px}.panel h2{font-size:18px;margin:0 0 5px}.panel p{color:var(--muted);font-size:13px;margin:0 0 13px}
+.primary{border:0;background:var(--purple);color:white;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer}.secondary{border:1px solid var(--line);background:white;color:var(--purple);border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}
+.listing{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;display:flex;gap:12px}.thumb{width:58px;height:58px;flex:none;border-radius:13px;background:#f0ebff;display:grid;place-items:center;font-size:26px}.listing h3{font-size:15px;margin:0 0 3px}.listing p{font-size:12px;color:var(--muted);margin:0}.price{font-weight:800;color:var(--purple);font-size:13px;margin-top:5px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px max(9px,env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;cursor:pointer}nav button span{font-size:20px}nav button.active{color:var(--purple);font-weight:800}
+.view{display:none}.view.active{display:block}
+form{display:grid;gap:10px}label{font-size:13px;font-weight:700}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;background:white}textarea{min-height:82px;resize:vertical}.note{font-size:12px;color:var(--muted)}
+.empty{padding:20px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}
+footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
+@media(min-width:521px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 8px 40px #33234a18}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div class="logo">📍 РЯДОМ</div><div class="city">Подольск ▾</div></div>
+ <h1>Всё нужное<br>в твоём городе</h1>
+ <p>Найди мастера, услугу или нужную вещь рядом.</p>
+ <div class="search"><input id="search" placeholder="Например, сантехник"><button onclick="searchItems()">Найти</button></div>
+</header>
+<main>
+ <section id="home" class="view active">
+  <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
+  <div class="grid">
+   <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
+   <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
+   <button class="category" onclick="showCategory('Недвижимость')"><span class="emoji">🏠</span><b>Недвижимость</b><small>Аренда и жильё</small></button>
+   <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
+  </div>
+  <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
+  <div class="section-head" style="margin-top:22px"><h2>Примеры объявлений</h2><span class="hint">Демонстрация</span></div>
+  <div id="homeListings"></div>
+ </section>
+ <section id="catalog" class="view">
+  <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
+  <div id="catalogListings"></div>
+  <button class="secondary" onclick="openAdd()">＋ Добавить объявление</button>
+ </section>
+ <section id="add" class="view">
+  <h2>Добавить объявление</h2><p class="hint">Заполни данные. Заявка сохранится в общей базе и попадёт на модерацию. После одобрения объявление появится в каталоге.</p>
+  <form id="addForm">
+   <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
+   <label>Заголовок<input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
+   <label>Описание<textarea id="description" required maxlength="400" placeholder="Коротко расскажи, что предлагаешь или ищешь"></textarea></label>
+   <label>Цена<input id="price" placeholder="Например, от 1 000 ₽ или бесплатно"></label>
+   <label>Телефон или мессенджер<input id="contact" required placeholder="+7 ..."></label>
+   <button class="primary" type="submit">Отправить на модерацию</button>
+  </form>
+  <p class="note">Контактные данные сохраняются для связи с автором и не выводятся в публичный каталог.</p>
+ </section>
+ <section id="profile" class="view">
+  <h2>Мой профиль</h2><div class="panel"><div style="font-size:30px">👤</div><b>Гость</b><p>В демонстрационной версии регистрация ещё не подключена.</p><p class="note">В рабочей версии здесь будут ваши объявления, избранное и настройки.</p></div>
+  <div class="panel"><h2>О проекте</h2><p>РЯДОМ — концепция городского сервиса для жителей Подольска.</p><p class="note">Сейчас это интерактивный прототип, а не запущенная публичная площадка.</p></div>
+ </section>
+ <footer>РЯДОМ · Концепция городского сервиса</footer>
+</main>
+<nav>
+ <button class="active" data-view="home" onclick="navigate('home',this)"><span>⌂</span>Главная</button>
+ <button data-view="catalog" onclick="navigate('catalog',this)"><span>⌕</span>Поиск</button>
+ <button data-view="add" onclick="navigate('add',this)"><span>＋</span>Добавить</button>
+ <button data-view="profile" onclick="navigate('profile',this)"><span>☺</span>Профиль</button>
+</nav>
+</div>
+<script>
+// Перед публикацией вставьте Project URL и Publishable key из Supabase → Project Settings / API.
+// Используйте только publishable key (sb_publishable_...). Никогда не вставляйте secret/service_role key.
+const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
+const TABLE_URL = () => `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/ads`;
+const configured = () => SUPABASE_URL.startsWith('https://') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+const samples=[
+ {cat:'Услуги и мастера',icon:'🔧',title:'Сантехнические работы',desc:'Пример карточки местного мастера. Уточняйте условия напрямую.',price:'Цена по договорённости',contact:''},
+ {cat:'Объявления',icon:'🪑',title:'Мебель для дома',desc:'Пример объявления. Здесь будут фотографии и описание товара.',price:'Договорная',contact:''},
+ {cat:'Недвижимость',icon:'🏠',title:'Квартира в аренду',desc:'Демонстрационная карточка объекта недвижимости.',price:'Цена по запросу',contact:''}
+];
+let liveItems=[];
+function allItems(){return [...samples,...liveItems]}
+function card(x){return `<article class="listing"><div class="thumb">${x.icon||'📌'}</div><div><h3>${esc(x.title)}</h3><p>${esc(x.desc||x.description)}</p><div class="price">${esc(x.price||'Цена не указана')}</div></div></article>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('homeListings').innerHTML=allItems().slice(0,3).map(card).join('');}
+function setView(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function navigate(id,btn){setView(id,btn);if(id==='catalog')showCategory('Все объявления')}
+function showCategory(cat){setView('catalog',document.querySelector('[data-view="catalog"]'));document.getElementById('catalogTitle').textContent=cat;let items=allItems().filter(x=>cat==='Все объявления'||(x.cat||x.category)===cat);document.getElementById('catalogListings').innerHTML=items.length?items.map(card).join(''):'<div class="empty">Пока здесь нет опубликованных объявлений. Добавь первое!</div>'}
+function searchItems(){let q=document.getElementById('search').value.trim().toLowerCase();setView('catalog',document.querySelector('[data-view="catalog"]'));document.getElementById('catalogTitle').textContent='Результаты поиска';let items=allItems().filter(x=>(x.title+' '+(x.desc||x.description||'')+' '+(x.cat||x.category||'')).toLowerCase().includes(q));document.getElementById('catalogListings').innerHTML=items.length?items.map(card).join(''):'<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>'}
+function openAdd(cat){setView('add',document.querySelector('[data-view="add"]'));if(cat)document.getElementById('category').value=cat}
+async function loadAds(){
+ if(!configured()) return;
+ try{
+  const r=await fetch(`${TABLE_URL()}?select=id,title,description,category,city,price,created_at&is_active=eq.true&order=created_at.desc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}});
+  if(!r.ok) throw new Error(`HTTP ${r.status}`);
+  const rows=await r.json();
+  liveItems=rows.map(x=>({cat:x.category,category:x.category,title:x.title,desc:x.description,price:x.price||'Цена не указана',icon:'📌'}));
+  render();
+ }catch(err){console.warn('Не удалось загрузить объявления из базы:',err)}
+}
+document.getElementById('addForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!configured()){alert('Подключение базы ещё не настроено: нужно добавить Project URL и Publishable key.');return;}
+ const payload={category:document.getElementById('category').value,title:document.getElementById('title').value.trim(),description:document.getElementById('description').value.trim(),price:document.getElementById('price').value.trim()||'Не указана',contact:document.getElementById('contact').value.trim(),city:'Подольск',is_active:false};
+ try{
+  const r=await fetch(TABLE_URL(),{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});
+  if(!r.ok){const msg=await r.text();throw new Error(msg||`HTTP ${r.status}`)}
+  e.target.reset();
+  alert('Заявка отправлена на модерацию. После проверки объявление появится в каталоге.');
+  navigate('home',document.querySelector('[data-view="home"]'));
+ }catch(err){console.error(err);alert('Не удалось отправить объявление в базу. Ошибка: '+(err.message||'неизвестная ошибка'))}
+});
+render();loadAds();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA:',err)));}
+</script>
+</body>
+</html>
