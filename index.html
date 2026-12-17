@@ -88,6 +88,7 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
       <label>Заголовок<input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
       <label>Описание<textarea id="description" required maxlength="400" placeholder="Коротко расскажи, что предлагаешь или ищешь"></textarea></label>
       <label>Цена<input id="price" placeholder="Например, от 1 000 ₽ или бесплатно"></label>
+      <label>Адрес или место<input id="address" placeholder="Например, Подольск, улица Кирова, 10"></label>
       <label>Телефон или мессенджер<input id="contact" required placeholder="+7 ..."></label>
       <button class="primary" id="submitButton" type="submit">Отправить на модерацию</button>
     </form>
@@ -195,7 +196,10 @@ document.getElementById('addForm').addEventListener('submit', async event => {
     title:document.getElementById('title').value.trim(),
     description:document.getElementById('description').value.trim(),
     price:document.getElementById('price').value.trim() || 'Не указана',
-    contact:document.getElementById('contact').value.trim(),
+
+address:document.getElementById('address').value.trim(),
+contact:document.getElementById('contact').value.trim(),
+    
     city:'Подольск',
     is_active:false
   };
