@@ -313,6 +313,7 @@ loadAds();
   }
 
   window.ryadomMap=L.map('mapBox').setView([55.431,37.545],13);
+    window.ryadomMap.attributionControl.setPrefix(false);
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     attribution:'© OpenStreetMap'
