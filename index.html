@@ -256,7 +256,11 @@ let longitude = null;
 
 if (address) {
   try {
-    const query = encodeURIComponent(`${city}, ${address}, Россия`);
+    const query = encodeURIComponent(
+  address.includes(city)
+    ? `${address}, Россия`
+    : `${address}, ${city}, Россия`
+);
     const response = await fetch(
       `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ru&q=${query}`
     );
