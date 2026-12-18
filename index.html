@@ -284,10 +284,33 @@ if (address) {
 
         const results = await response.json();
 
-        const exactResult = results.find(item =>
-            String(item.address?.house_number || '')
-                .toLowerCase() === houseNumber
-        );
+     const normalizeStreet = value =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/^(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)\s*/i, '')
+    .replace(/[.,]/g, '')
+    .trim();
+
+const streetQuery = normalizeStreet(
+  address
+    .replace(houseMatch[0], '')
+    .replace(new RegExp(city, 'i'), '')
+);
+
+const exactResult = results.find(item => {
+  const foundHouse = String(
+    item.address?.house_number || ''
+  ).toLowerCase();
+
+  const foundStreet = normalizeStreet(
+    item.address?.road ||
+    item.address?.pedestrian ||
+    item.address?.residential
+  );
+
+  return foundHouse === houseNumber &&
+         foundStreet === streetQuery;
+});
 
         if (!exactResult) {
             throw new Error('Точный адрес дома не найден');
