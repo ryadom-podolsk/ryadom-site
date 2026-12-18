@@ -163,8 +163,12 @@ function navigate(id, btn){
   const activeButton = btn || document.querySelector(`[data-view="${id}"]`);
   if(activeButton) activeButton.classList.add('active');
   if(id === 'catalog') renderCatalog();
+if(id === 'map') {
+  initMap();
+  setTimeout(() => window.ryadomMap?.invalidateSize(), 300);
 }
-function showCategory(cat){
+}
+  function showCategory(cat){
   currentCategory = cat;
   document.getElementById('search').value = '';
   document.getElementById('catalogTitle').textContent = cat;
