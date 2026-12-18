@@ -79,6 +79,12 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
   <section id="catalog" class="view">
     <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
     <div id="catalogListings"></div>
+    <div class="panel">
+  <h2>Организации Подольска</h2>
+  <div id="placesListings">
+    <div class="empty">Загрузка организаций...</div>
+  </div>
+</div>
     <button class="secondary" onclick="openAdd(currentCategoru)">＋ Добавить объявление</button>
   </section>
   <section id="add" class="view">
@@ -120,6 +126,7 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
 const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
+  const PLACES_URL = `${SUPABASE_URL}/rest/v1/places`;
 const samples = [
   {cat:'Услуги и мастера',title:'Сантехнические работы',desc:'Демонстрационный пример местного мастера.',price:'Цена по договорённости',icon:'🔧'},
   {cat:'Объявления',title:'Мебель для дома',desc:'Пример объявления о продаже вещи.',price:'Договорная',icon:'🪑'},
@@ -193,7 +200,48 @@ async function loadAds(){
     }
   }
 }
-document.getElementById('addForm').addEventListener('submit', async event => {
+async function loadPlaces(){
+  const list = document.getElementById('placesListings');
+  if(!list) return;
+
+  list.innerHTML = '<div class="empty">Загрузка организаций...</div>';
+
+  try{
+    const response = await fetch(
+      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website&is_active=eq.true&order=created_at.desc`,
+      {
+        headers:{
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          'Accept-Profile':'public'
+        }
+      }
+    );
+
+    if(!response.ok) throw new Error(await response.text());
+
+    const places = await response.json();
+
+    if(!places.length){
+      list.innerHTML = '<div class="empty">Пока нет опубликованных организаций.</div>';
+      return;
+    }
+
+    list.innerHTML = places.map(p => `
+      <div class="card">
+        <h3>${esc(p.name || '')}</h3>
+        <p>${esc(p.category || '')} · ${esc(p.city || '')}</p>
+        <p>${esc(p.address || '')}</p>
+        <p>${esc(p.description || '')}</p>
+        ${p.phone ? `<p>Телефон: ${esc(p.phone)}</p>` : ''}
+        ${p.website ? `<p><a href="${esc(p.website)}" target="_blank" rel="noopener">Сайт организации</a></p>` : ''}
+      </div>
+    `).join('');
+  }catch(error){
+    console.error('Ошибка загрузки организаций:', error);
+    list.innerHTML = '<div class="empty">Не удалось загрузить организации.</div>';
+  }
+}
+  document.getElementById('addForm').addEventListener('submit', async event => {
   event.preventDefault();
   const button = document.getElementById('submitButton');
   button.disabled = true;
