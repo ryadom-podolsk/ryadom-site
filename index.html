@@ -100,6 +100,11 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
     <div class="panel"><div style="font-size:30px">👤</div><b>Гость</b><p>В демонстрационной версии регистрация ещё не подключена.</p><p class="note">В рабочей версии здесь будут ваши объявления, избранное и настройки.</p></div>
     <div class="panel"><h2>О проекте</h2><p>РЯДОМ — городской сервис для жителей Подольска.</p></div>
   </section>
+ <section id="map" class="view">
+  <h2>Карта Подольска</h2>
+  <div id="mapBox" style="height:420px;border-radius:16px;overflow:hidden"></div>
+  <p>Объявления на карте города</p>
+</section>
   <footer>РЯДОМ · Городской сервис</footer>
 </main>
 <nav>
@@ -233,6 +238,31 @@ contact:document.getElementById('contact').value.trim(),
 });
 renderHome();
 loadAds();
+  function initMap(){
+  if(window.ryadomMap) {
+    window.ryadomMap.invalidateSize();
+    return;
+  }
+
+  if(!window.L){
+    const css=document.createElement('link');
+    css.rel='stylesheet';
+    css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+
+    const js=document.createElement('script');
+    js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.onload=initMap;
+    document.head.appendChild(js);
+    return;
+  }
+
+  window.ryadomMap=L.map('mapBox').setView([55.431,37.545],13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'© OpenStreetMap'
+  }).addTo(window.ryadomMap);
+}
 </script>
 </body>
 </html>
