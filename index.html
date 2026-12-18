@@ -3,6 +3,7 @@
 
   
 <head>
+  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6d4bd1">
@@ -347,7 +348,7 @@ loadAds();
 })
 .then(response => response.json())
 .then(ads => {
-  ads.forEach(ad => {
+  (Array.isArray(ads) ? ads : []).forEach(ad => {
     L.marker([ad.latitude, ad.longitude])
       .addTo(window.ryadomMap)
       .bindPopup(`<b>${ad.title}</b><br>${ad.address || ''}<br>${ad.price || ''}`);
