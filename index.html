@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ru">
+
   
 <head>
 <meta charset="utf-8">
@@ -257,6 +258,8 @@ async function loadPlaces(){
     price:document.getElementById('price').value.trim() || 'Не указана',
 
 address:document.getElementById('address').value.trim(),
+    latitude: null,
+longitude: null,
 contact:document.getElementById('contact').value.trim(),
     
     city:'Подольск',
