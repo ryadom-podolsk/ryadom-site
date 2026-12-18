@@ -255,25 +255,54 @@ let latitude = null;
 let longitude = null;
 
 if (address) {
-  try {
-    const query = encodeURIComponent(
-  address.includes(city)
-    ? `${address}, Россия`
-    : `${address}, ${city}, Россия`
-);
-    const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ru&q=${query}`
-    );
-    const results = await response.json();
+    try {
+        const houseMatch = address.match(
+            /(?:дом\s*)?(\d+[а-яa-z]?(?:\/\d+)?)/i
+        );
 
-    if (results.length) {
-      latitude = Number(results[0].lat);
-      longitude = Number(results[0].lon);
+        if (!houseMatch) {
+            throw new Error('Укажите номер дома');
+        }
+
+        const houseNumber = houseMatch[1].toLowerCase();
+
+        const params = new URLSearchParams({
+            format: 'jsonv2',
+            addressdetails: '1',
+            limit: '10',
+            countrycodes: 'ru',
+            q: `${address}, ${city}, Россия`
+        });
+
+        const response = await fetch(
+            `https://nominatim.openstreetmap.org/search?${params}`
+        );
+
+        if (!response.ok) {
+            throw new Error('Ошибка поиска адреса');
+        }
+
+        const results = await response.json();
+
+        const exactResult = results.find(item =>
+            String(item.address?.house_number || '')
+                .toLowerCase() === houseNumber
+        );
+
+        if (!exactResult) {
+            throw new Error('Точный адрес дома не найден');
+        }
+
+        latitude = Number(exactResult.lat);
+        longitude = Number(exactResult.lon);
+
+    } catch (error) {
+        console.error('Ошибка поиска координат:', error);
+        alert('Не удалось найти точный адрес дома. Проверьте улицу и номер дома.');
+        return;
     }
-  } catch (error) {
-    console.error('Не удалось определить координаты:', error);
-  }
 }
+ 
   const button = document.getElementById('submitButton');
   button.disabled = true;
   button.textContent = 'Отправляем…';
