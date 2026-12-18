@@ -340,6 +340,9 @@ loadAds();
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     attribution:'© OpenStreetMap'
   }).addTo(window.ryadomMap);
+    L.marker([55.4303943, 37.5415286])
+  .addTo(window.ryadomMap)
+  .bindPopup('Кирова, 4, Подольск');
     fetch(`${SUPABASE_URL}/rest/v1/ads?select=title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
   headers: {
     apikey: SUPABASE_PUBLISHABLE_KEY,
