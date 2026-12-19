@@ -422,11 +422,35 @@ loadAds();
 })
 .then(response => response.json())
 .then(ads => {
-  (Array.isArray(ads) ? ads : []).forEach(ad => {
-    L.marker([ad.latitude, ad.longitude])
-      .addTo(window.ryadomMap)
-      .bindPopup(`<b>${ad.title}</b><br>${ad.address || ''}<br>${ad.price || ''}`);
+  const groupedAds = new Map();
+
+(Array.isArray(ads) ? ads : []).forEach(ad => {
+const key = `${Number(ad.latitude).toFixed(6)},${Number(ad.longitude).toFixed(6)}`;
+
+  if (!groupedAds.has(key)) {
+    groupedAds.set(key, []);
+  }
+
+  groupedAds.get(key).push(ad);
+});
+
+groupedAds.forEach((items, key) => {
+  const [lat, lon] = key.split(',').map(Number);
+  const marker = L.marker([lat, lon]).addTo(window.ryadomMap);
+
+  const popup = document.createElement('div');
+  const heading = document.createElement('b');
+  heading.textContent = `Объявления рядом: ${items.length}`;
+  popup.appendChild(heading);
+
+  items.forEach(ad => {
+    const item = document.createElement('p');
+    item.textContent = `${ad.title || 'Без названия'} — ${ad.price || 'Цена не указана'}`;
+    popup.appendChild(item);
   });
+
+  marker.bindPopup(popup);
+});
 })
 .catch(error => console.error('Ошибка загрузки объявлений:', error));
 }
