@@ -307,18 +307,20 @@ const streetQuery = normalizeStreet(
 );
 
 const exactResult = results.find(item => {
-  const foundHouse = String(
-    item.address?.house_number || ''
-  ).toLowerCase();
+    const foundHouse = String(
+        item.address?.house_number || ''
+    ).toLowerCase().replace(/\s/g, '');
 
-  const foundStreet = normalizeStreet(
-    item.address?.road ||
-    item.address?.pedestrian ||
-    item.address?.residential
-  );
+    const foundStreet = normalizeStreet(
+        item.address?.road ||
+        item.address?.pedestrian ||
+        item.address?.residential
+    );
 
-  return foundHouse === houseNumber &&
-         foundStreet === streetQuery;
+    const wantedHouse = houseNumber.replace(/\s/g, '');
+
+    return foundHouse === wantedHouse &&
+        foundStreet === streetQuery;
 });
 
         if (!exactResult) {
