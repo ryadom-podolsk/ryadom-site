@@ -296,8 +296,7 @@ if (address) {
      const normalizeStreet = value =>
   String(value || '')
     .toLowerCase()
-    .replace(/^(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)\s*/i, '')
-    .replace(/[.,]/g, '')
+    .replace(/^(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)\s*|\s+(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)$/gi, '')
     .trim();
 
 const streetQuery = normalizeStreet(
