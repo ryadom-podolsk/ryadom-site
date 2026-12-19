@@ -435,6 +435,7 @@ renderHome();
 })
 .then(response => response.json())
 .then(ads => {
+  console.log('Объявления для карты:', ads);
   const groupedAds = new Map();
 
 (Array.isArray(ads) ? ads : []).forEach(ad => {
