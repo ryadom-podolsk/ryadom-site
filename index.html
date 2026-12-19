@@ -424,10 +424,9 @@ loadAds();
   window.ryadomMap=L.map('mapBox').setView([55.431,37.545],13);
     window.ryadomMap.attributionControl.setPrefix(false);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    attribution:'© OpenStreetMap'
-  }).addTo(window.ryadomMap);
-  
+ L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&apikey=3e29a31e-897b-4a52-b230-8f8028e1dbf8', {
+  attribution: '© Яндекс'
+}).addTo(window.ryadomMap);
     fetch(`${SUPABASE_URL}/rest/v1/ads?select=title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
   headers: {
     apikey: SUPABASE_PUBLISHABLE_KEY,
