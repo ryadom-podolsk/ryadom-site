@@ -280,7 +280,7 @@ if (address) {
             addressdetails: '1',
             limit: '10',
             countrycodes: 'ru',
-            q: `${address}, ${city}, Россия`
+           q: `${address}, Россия`
         });
 
         const response = await fetch(
@@ -293,10 +293,13 @@ if (address) {
 
         const results = await response.json();
 
-     const normalizeStreet = value =>
+  const normalizeStreet = value =>
   String(value || '')
     .toLowerCase()
-    .replace(/^(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)\s*|\s+(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)$/gi, '')
+    .replace(/ё/g, 'е')
+    .replace(/^(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)\s*/i, '')
+    .replace(/[.,]/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
 
 const streetQuery = normalizeStreet(
@@ -305,23 +308,23 @@ const streetQuery = normalizeStreet(
     .replace(new RegExp(city, 'i'), '')
 );
 
+const wantedHouse = houseNumber.replace(/\s/g, '');
+
 const exactResult = results.find(item => {
-    const foundHouse = String(
-        item.address?.house_number || ''
-    ).toLowerCase().replace(/\s/g, '');
+  const foundHouse = String(item.address?.house_number || '')
+    .toLowerCase()
+    .replace(/\s/g, '');
 
-    const foundStreet = normalizeStreet(
-        item.address?.road ||
-        item.address?.pedestrian ||
-        item.address?.residential
-    );
+  const foundStreet = normalizeStreet(
+    item.address?.road ||
+    item.address?.pedestrian ||
+    item.address?.residential ||
+    ''
+  );
 
-    const wantedHouse = houseNumber.replace(/\s/g, '');
-
-    return foundHouse === wantedHouse &&
-        foundStreet === streetQuery;
+  return foundHouse === wantedHouse &&
+         foundStreet === streetQuery;
 });
-
         if (!exactResult) {
             throw new Error('Точный адрес дома не найден');
         }
