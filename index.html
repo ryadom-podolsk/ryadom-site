@@ -449,7 +449,13 @@ const key = `${Number(ad.latitude).toFixed(6)},${Number(ad.longitude).toFixed(6)
 
 groupedAds.forEach((items, key) => {
   const [lat, lon] = key.split(',').map(Number);
-  const marker = L.marker([lat, lon]).addTo(window.ryadomMap);
+ const marker = L.circleMarker([lat, lon], {
+  radius: 9,
+  color: '#ffffff',
+  weight: 3,
+  fillColor: '#6d4bd1',
+  fillOpacity: 1
+}).addTo(window.ryadomMap);
 
   const popup = document.createElement('div');
   const heading = document.createElement('b');
