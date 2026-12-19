@@ -280,7 +280,7 @@ if (address) {
             addressdetails: '1',
             limit: '10',
             countrycodes: 'ru',
-           q: `${address}, Россия`
+           q: `${address}, ${city}, Московская область, Россия`
         });
 
         const response = await fetch(
