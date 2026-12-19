@@ -297,8 +297,8 @@ if (address) {
   String(value || '')
     .toLowerCase()
     .replace(/ё/g, 'е')
-    .replace(/^(улица|ул\.?|проспект|пр-т|переулок|пер\.?|шоссе)\s*/i, '')
-    .replace(/[.,]/g, '')
+    .replace(/[.,]/g, ' ')
+    .replace(/^(улица|ул|проспект|пр т|переулок|пер|шоссе)\s+/i, '')
     .replace(/\s+/g, ' ')
     .trim();
 
