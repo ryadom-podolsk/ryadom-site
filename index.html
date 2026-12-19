@@ -335,7 +335,10 @@ item.display_name,
 
 const wantedCity = String(city).trim().toLowerCase();
   return foundHouse === wantedHouse &&
-         foundStreet === streetQuery &&
+        foundStreet && streetQuery &&
+(foundStreet === streetQuery ||
+ foundStreet.includes(streetQuery) ||
+ streetQuery.includes(foundStreet)) &&
         foundCity.includes(wantedCity);
 });
         if (!exactResult) {
