@@ -424,6 +424,34 @@ loadAds();
 })
 .catch(error => console.error('Ошибка загрузки объявлений:', error));
 }
+  function openAd(id) {
+  const ad = allItems().find(x => String(x.id) === String(id));
+  if (!ad) return;
+
+  const old = document.getElementById('adDetails');
+  if (old) old.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'adDetails';
+  modal.style.cssText = 'position:fixed;inset:0;background:#0008;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+
+  modal.innerHTML = `
+    <div style="background:white;color:#211d2d;border-radius:20px;padding:24px;width:100%;max-width:420px;position:relative;">
+      <button id="closeAd" style="position:absolute;right:14px;top:12px;border:0;background:#eee;border-radius:50%;padding:8px 12px;">✕</button>
+      <h2>${esc(ad.title)}</h2>
+      <p>${esc(ad.description || ad.desc || '')}</p>
+      <p><b>Категория:</b> ${esc(ad.category || ad.cat || '')}</p>
+      <p><b>Город:</b> ${esc(ad.city || 'Подольск')}</p>
+      <p><b>Цена:</b> ${esc(ad.price || 'Не указана')}</p>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+  document.getElementById('closeAd').onclick = () => modal.remove();
+  modal.onclick = e => {
+    if (e.target === modal) modal.remove();
+  };
+}
 </script>
 </body>
 </html>
