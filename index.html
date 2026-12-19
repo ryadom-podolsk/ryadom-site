@@ -308,6 +308,7 @@ const streetQuery = normalizeStreet(
   address
     .replace(houseMatch[0], '')
     .replace(new RegExp(city, 'i'), '')
+    .replace(/^[,\s]+|[,\s]+$/g, '')
 );
 
 const exactResult = results.find(item => {
