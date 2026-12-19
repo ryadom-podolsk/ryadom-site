@@ -322,18 +322,20 @@ const exactResult = results.find(item => {
     ''
   );
 
-  const foundCity = String(
-    item.address?.city ||
-    item.address?.town ||
-    item.address?.village ||
-    ''
-  ).trim().toLowerCase();
+ const foundCity = [
+  item.address?.city,
+  item.address?.town,
+  item.address?.village,
+  item.address?.municipality,
+  item.address?.city_district,
+  item.address?.county,
+  item.display_name
+].filter(Boolean).join(' ').toLowerCase();
 
-  const wantedCity = String(city).trim().toLowerCase();
-
+const wantedCity = String(city).trim().toLowerCase();
   return foundHouse === wantedHouse &&
          foundStreet === streetQuery &&
-         foundCity === wantedCity;
+        foundCity.includes(wantedCity);
 });
         if (!exactResult) {
             throw new Error('Точный адрес дома не найден');
