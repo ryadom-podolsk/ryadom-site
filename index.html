@@ -141,7 +141,15 @@ function esc(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function card(x){
-  return `<article class="listing"><div class="thumb">${x.icon || '📌'}</div><div><h3>${esc(x.title)}</h3><p>${esc(x.desc || x.description || '')}</p><div class="price">${esc(x.price || 'Цена не указана')}</div></div></article>`;
+  const itemId = String(x.id || '');
+  return `<article class="listing" onclick="openAd('${itemId}')" style="cursor:pointer">
+    <div class="thumb">${x.icon || '📌'}</div>
+    <div>
+      <h3>${esc(x.title)}</h3>
+      <p>${esc(x.desc || x.description || '')}</p>
+      <div class="price">${esc(x.price || 'Цена не указана')}</div>
+    </div>
+  </article>`;
 }
 function allItems(){ return [...samples, ...liveItems]; }
 function renderHome(){
@@ -193,6 +201,7 @@ async function loadAds(){
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
     const rows = await response.json();
     liveItems = rows.map(x => ({
+      id: x.id,
       cat:x.category, category:x.category, title:x.title, desc:x.description,
       price:x.price || 'Цена не указана', icon:'📌'
     }));
