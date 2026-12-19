@@ -328,8 +328,8 @@ const exactResult = results.find(item => {
   item.address?.village,
   item.address?.municipality,
   item.address?.city_district,
-  item.address?.county,
-  item.display_name
+  
+  
 ].filter(Boolean).join(' ').toLowerCase();
 
 const wantedCity = String(city).trim().toLowerCase();
