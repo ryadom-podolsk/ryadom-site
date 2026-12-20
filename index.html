@@ -480,7 +480,16 @@ groupedAds.forEach((items, key) => {
 
   item.addEventListener('click', () => {
     window.ryadomMap.closePopup();
-    openAd(ad.id);
+    const knownAd = allItems().find(x => String(x.id) === String(ad.id));
+if (!knownAd) {
+  liveItems.push({
+    ...ad,
+    cat: ad.category,
+    desc: ad.description,
+    price: ad.price || 'Цена не указана'
+  });
+}
+openAd(ad.id);
   });
 
   popup.appendChild(item);
