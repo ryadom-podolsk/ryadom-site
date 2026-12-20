@@ -249,16 +249,48 @@ async function loadPlaces(){
       return;
     }
 
-    list.innerHTML = places.map(p => `
-      <div class="card">
-        <h3>${esc(p.name || '')}</h3>
+  list.innerHTML = places.map(p => `
+  <div class="card place-card"
+       data-place-id="${esc(p.id)}"
+       style="cursor:pointer">
+    <h3>${esc(p.name || '')}</h3>
+    <p>${esc(p.category || '')} · ${esc(p.city || '')}</p>
+    <p>${esc(p.address || '')}</p>
+    <p>${esc(p.description || '')}</p>
+    ${p.phone ? `<p>Телефон: ${esc(p.phone)}</p>` : ''}
+    ${p.website ? `<p><a href="${esc(p.website)}" target="_blank" rel="noopener">Сайт организации</a></p>` : ''}
+  </div>
+`).join('');
+
+list.querySelectorAll('.place-card').forEach(card => {
+  card.addEventListener('click', event => {
+    if (event.target.closest('a')) return;
+
+    const p = places.find(x => String(x.id) === card.dataset.placeId);
+    if (!p) return;
+
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;inset:0;background:#0008;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+
+    modal.innerHTML = `
+      <div style="background:white;color:#211d2d;border-radius:20px;padding:24px;width:100%;max-width:420px;position:relative">
+        <button id="closePlace" style="float:right">✕</button>
+        <h2>${esc(p.name || '')}</h2>
         <p>${esc(p.category || '')} · ${esc(p.city || '')}</p>
         <p>${esc(p.address || '')}</p>
         <p>${esc(p.description || '')}</p>
         ${p.phone ? `<p>Телефон: ${esc(p.phone)}</p>` : ''}
         ${p.website ? `<p><a href="${esc(p.website)}" target="_blank" rel="noopener">Сайт организации</a></p>` : ''}
       </div>
-    `).join('');
+    `;
+
+    document.body.appendChild(modal);
+    modal.querySelector('#closePlace').onclick = () => modal.remove();
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.remove();
+    });
+  });
+});
   }catch(error){
     console.error('Ошибка загрузки организаций:', error);
     list.innerHTML = '<div class="empty">Не удалось загрузить организации.</div>';
