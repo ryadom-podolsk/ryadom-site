@@ -466,10 +466,17 @@ groupedAds.forEach((items, key) => {
   popup.appendChild(heading);
 
   items.forEach(ad => {
-    const item = document.createElement('p');
-    item.textContent = `${ad.title || 'Без названия'} — ${ad.price || 'Цена не указана'}`;
-    popup.appendChild(item);
+  const item = document.createElement('p');
+  item.textContent = `${ad.title || 'Без названия'} — ${ad.price || 'Цена не указана'}`;
+  item.style.cursor = 'pointer';
+
+  item.addEventListener('click', () => {
+    window.ryadomMap.closePopup();
+    openAd(ad.id);
   });
+
+  popup.appendChild(item);
+});
 
   marker.bindPopup(popup);
 });
