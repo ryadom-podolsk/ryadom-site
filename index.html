@@ -195,16 +195,24 @@ function openAdd(cat){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
     const rows = await response.json();
-    liveItems = rows.map(x => ({
-      id: x.id,
-      cat:x.category, category:x.category, title:x.title, desc:x.description,
-      price:x.price || 'Цена не указана', icon:'📌'
-    }));
+   liveItems = rows.map(x => ({
+  id: x.id,
+  cat: x.category,
+  category: x.category,
+  title: x.title,
+  desc: x.description,
+  price: x.price || 'Цена не указана',
+  address: x.address,
+  latitude: x.latitude,
+  longitude: x.longitude,
+  icon: '📌'
+}));
+      
     renderHome();
     if(document.getElementById('catalog').classList.contains('active')) renderCatalog();
   }catch(error){
