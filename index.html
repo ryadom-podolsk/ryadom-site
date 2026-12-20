@@ -430,7 +430,8 @@ renderHome();
     fetch(`${SUPABASE_URL}/rest/v1/ads?select=title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
   headers: {
     apikey: SUPABASE_PUBLISHABLE_KEY,
-    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+    "Accept-Profile": "public"
   }
 })
 .then(response => response.json())
