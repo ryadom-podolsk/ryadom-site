@@ -466,6 +466,8 @@ renderHome();
   }
 
   if(!window.L){
+    if(window.ryadomMapLoading) return;
+    window.ryadomMapLoading = true;
     const css=document.createElement('link');
     css.rel='stylesheet';
     css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
@@ -473,7 +475,12 @@ renderHome();
 
     const js=document.createElement('script');
     js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    js.onload=initMap;
+    js.onload=() => { window.ryadomMapLoading = false; initMap(); };
+    js.onerror=() => {
+      window.ryadomMapLoading = false;
+      const box=document.getElementById('mapBox');
+      if(box) box.innerHTML='<div style="padding:18px">Не удалось загрузить карту. Проверь подключение к интернету и попробуй обновить страницу.</div>';
+    };
     document.head.appendChild(js);
     return;
   }
@@ -491,12 +498,20 @@ renderHome();
     "Accept-Profile": "public"
   }
 })
-.then(response => response.json())
+.then(response => {
+  if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+  return response.json();
+})
 .then(ads => {
   console.log('Объявления для карты:', ads);
   const groupedAds = new Map();
 
-(Array.isArray(ads) ? ads : []).forEach(ad => {
+(Array.isArray(ads) ? ads : []).filter(ad =>
+  Number.isFinite(Number(ad.latitude)) &&
+  Number.isFinite(Number(ad.longitude)) &&
+  Math.abs(Number(ad.latitude)) <= 90 &&
+  Math.abs(Number(ad.longitude)) <= 180
+).forEach(ad => {
 const key = `${Number(ad.latitude).toFixed(6)},${Number(ad.longitude).toFixed(6)}`;
 
   if (!groupedAds.has(key)) {
@@ -545,8 +560,21 @@ openAd(ad.id);
 
   marker.bindPopup(popup);
 });
+});
+  if(groupedAds.size === 0){
+    const note=document.createElement('div');
+    note.textContent='Пока нет опубликованных объявлений с адресами на карте.';
+    note.style.cssText='background:#fff;padding:12px 14px;border-radius:12px;margin:12px;font-size:14px;box-shadow:0 2px 12px #0002';
+    window.ryadomMap.getContainer().appendChild(note);
+  }
 })
-.catch(error => console.error('Ошибка загрузки объявлений:', error));
+.catch(error => {
+  console.error('Ошибка загрузки объявлений:', error);
+  const note=document.createElement('div');
+  note.textContent='Не удалось загрузить объявления на карте. Попробуй обновить страницу.';
+  note.style.cssText='background:#fff;padding:12px 14px;border-radius:12px;margin:12px;font-size:14px;box-shadow:0 2px 12px #0002';
+  window.ryadomMap.getContainer().appendChild(note);
+});
 }
   function openAd(id) {
   const ad = allItems().find(x => String(x.id) === String(id));
