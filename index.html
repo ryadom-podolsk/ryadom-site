@@ -178,6 +178,33 @@ textarea{min-height:82px;resize:vertical}
 .empty{padding:20px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}
 footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 @media(min-width:521px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 8px 40px #33234a18}}
+
+/* Premium add-listing form */
+.add-view{padding-bottom:18px}
+.add-intro{padding:4px 2px 14px}
+.add-eyebrow{display:inline-block;margin-bottom:8px;color:#8065c5;font-size:10px;font-weight:800;letter-spacing:.12em}
+.add-intro h2{margin:0 0 7px}
+.add-intro .hint{max-width:390px;margin:0;font-size:13px;line-height:1.55}
+.add-form{gap:12px}
+.add-form-section{display:grid;gap:13px;padding:17px 15px;background:#fff;border:1px solid #ebe5f4;border-radius:18px;box-shadow:0 5px 18px #33234a08}
+.add-section-title{display:flex;align-items:center;gap:11px;padding-bottom:3px}
+.add-step{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#f0ebfb;color:#6949b5;font-size:13px;font-weight:800}
+.add-section-title strong{display:block;color:var(--ink);font-size:14px}
+.add-section-title small,.add-help{display:block;color:var(--muted);font-size:11px;font-weight:400;line-height:1.45}
+.add-section-title small{margin-top:2px}
+.add-required{justify-self:start;color:#8b79ad;font-size:10px;font-weight:600}
+.add-form label{gap:6px}
+.add-form input,.add-form select,.add-form textarea{box-sizing:border-box;background:#fdfcff;border-color:#e7e0f0;border-radius:12px;padding:12px;font-size:14px}
+.add-form textarea{min-height:112px}
+.add-help{margin-top:-2px}
+.add-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;margin-top:2px;font-size:15px}
+.add-submit span{font-size:19px}
+.add-moderation{display:flex;gap:11px;align-items:flex-start;margin-top:13px;padding:13px 14px;border:1px solid #e8e1f3;border-radius:15px;background:#f8f5fd;color:#766b88}
+.add-moderation>span{font-size:19px}
+.add-moderation p{margin:0;font-size:11px;line-height:1.5}
+.add-moderation strong{color:var(--ink);font-size:12px}
+@media(min-width:600px){.add-form-section{padding:19px}.add-intro{padding-top:8px}}
+
 </style>
 </head>
 <body>
@@ -214,19 +241,31 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 </div>
     <button class="secondary" onclick="openAdd()">+ Добавить объявление</button>
   </section>
-  <section id="add" class="view">
-    <h2>Добавить объявление</h2>
-    <p class="hint">Заполни данные. Объявление отправится на проверку и появится после одобрения.</p>
-    <form id="addForm">
-      <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
-      <label>Заголовок<input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
-      <label>Описание<textarea id="description" required maxlength="400" placeholder="Коротко расскажи, что предлагаешь или ищешь"></textarea></label>
-      <label>Цена<input id="price" placeholder="Например, от 1 000 ₽ или бесплатно"></label>
-      <label>Адрес или место<input id="address" placeholder="Например, Подольск, улица Кирова, 10"></label>
-      <label>Телефон или мессенджер<input id="contact" required placeholder="+7 ..."></label>
-      <button class="primary" id="submitButton" type="submit">Отправить на модерацию</button>
+  <section id="add" class="view add-view">
+    <div class="add-intro">
+      <span class="add-eyebrow">РЯДОМ • ПОДОЛЬСК</span>
+      <h2>Добавить объявление</h2>
+      <p class="hint">Расскажите соседям, что предлагаете или ищете. Это займёт всего пару минут.</p>
+    </div>
+    <form id="addForm" class="add-form">
+      <div class="add-form-section">
+        <div class="add-section-title"><span class="add-step">1</span><div><strong>Основная информация</strong><small>Что хотите разместить?</small></div></div>
+        <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
+        <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
+        <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
+      </div>
+      <div class="add-form-section">
+        <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
+        <label>Цена<input id="price" placeholder="Например, от 1 000 ₽ или бесплатно"><small class="add-help">Можно оставить поле пустым.</small></label>
+        <label>Адрес или место<input id="address" placeholder="Подольск, улица Кирова, 10"><small class="add-help">Если адрес указан точно, объявление сможет получить метку на карте.</small></label>
+      </div>
+      <div class="add-form-section">
+        <div class="add-section-title"><span class="add-step">3</span><div><strong>Как с вами связаться</strong><small>Контакт нужен для связи с вами</small></div></div>
+        <label>Телефон или мессенджер <span class="add-required">Обязательно</span><input id="contact" required placeholder="+7 … или @username"><small class="add-help">Контакт не показывается публично.</small></label>
+      </div>
+      <button class="primary add-submit" id="submitButton" type="submit">Отправить на модерацию <span aria-hidden="true">→</span></button>
     </form>
-    <p class="note">Объявления проходят модерацию. Контакты не показываются публично.</p>
+    <div class="add-moderation"><span aria-hidden="true">🛡️</span><p><strong>Сначала проверка — потом публикация</strong><br>Объявление появится в каталоге после одобрения модератором.</p></div>
   </section>
   <section id="profile" class="view">
     <div class="section-head"><h2>Мой профиль</h2><span class="hint">Личный кабинет</span></div>
