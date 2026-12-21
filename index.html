@@ -256,6 +256,19 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 .map-status{margin:11px 2px 5px;padding:11px 13px;border:1px solid #e8e1f3;border-radius:13px;background:#f8f5fd;color:#665a79;font-size:12px;line-height:1.5}
 .map-note{margin:7px 2px 0;color:#91889f;font-size:11px;line-height:1.45}
 
+
+/* Автоматические праздничные темы — без изменения структуры главной */
+body.holiday-mode .app{position:relative}
+body.holiday-mode header{background:linear-gradient(135deg,var(--holiday-a),var(--holiday-b))}
+.holiday-banner{display:flex;align-items:center;gap:13px;margin:12px 0 16px;padding:15px 16px;border:1px solid var(--holiday-border);border-radius:19px;background:linear-gradient(120deg,var(--holiday-bg),#fff);box-shadow:0 6px 18px #33234a0a}
+.holiday-banner-icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:#ffffffc9;font-size:29px}
+.holiday-banner strong{display:block;color:var(--ink);font-size:15px;line-height:1.25}
+.holiday-banner small{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.4}
+body.holiday-mode .event-card{border-color:var(--holiday-border)}
+body.holiday-mode .event-price{background:var(--holiday-bg);color:var(--holiday-text)}
+body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:var(--holiday-bg)}
+@media(prefers-reduced-motion:no-preference){.holiday-banner-icon{animation:holidayFloat 3s ease-in-out infinite}@keyframes holidayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}}
+
 </style>
 </head>
 <body>
@@ -981,5 +994,36 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<script>
+/* Тема выбирается автоматически по местной календарной дате устройства */
+(function(){
+  const themes=[
+    {id:'new-year',name:'С Новым годом!',icon:'🎄',from:'12-25',to:'01-08',a:'#5140a8',b:'#258b87',bg:'#eaf7f4',border:'#cce9e2',text:'#28776e',caption:'Пусть новый год принесёт тёплые встречи и добрые события.'},
+    {id:'defender',name:'С 23 февраля!',icon:'⭐',from:'02-20',to:'02-24',a:'#315b79',b:'#548c82',bg:'#edf5f2',border:'#d2e5df',text:'#386e61',caption:'Идеи событий и встреч для всей семьи.'},
+    {id:'women',name:'С 8 Марта!',icon:'🌷',from:'03-05',to:'03-09',a:'#a94d83',b:'#d77ca1',bg:'#fff0f5',border:'#f4d5e2',text:'#a34872',caption:'Весна, улыбки и красивые поводы провести время вместе.'},
+    {id:'cosmonautics',name:'С Днём космонавтики!',icon:'🚀',from:'04-10',to:'04-13',a:'#273c83',b:'#6554bb',bg:'#eef0ff',border:'#d9dcfa',text:'#4e55a0',caption:'Открываем новые места и впечатления.'},
+    {id:'may-day',name:'С праздником весны и труда!',icon:'🌼',from:'04-29',to:'05-02',a:'#4b8b68',b:'#8ebd72',bg:'#f0f8ed',border:'#d8ebcf',text:'#4d7b45',caption:'Больше прогулок, встреч и весенних событий.'},
+    {id:'victory',name:'С Днём Победы!',icon:'🌹',from:'05-07',to:'05-10',a:'#8b3c3c',b:'#c17a51',bg:'#fff3ee',border:'#f0d7ca',text:'#96513e',caption:'Помним историю и чтим подвиг поколения победителей.'},
+    {id:'russia',name:'С Днём России!',icon:'🇷🇺',from:'06-10',to:'06-13',a:'#4774b5',b:'#d36e75',bg:'#eef4ff',border:'#d8e3f5',text:'#45699b',caption:'Открываем родной город и проводим время вместе.'},
+    {id:'knowledge',name:'С Днём знаний!',icon:'📚',from:'08-30',to:'09-02',a:'#4f61a5',b:'#8b6bd1',bg:'#f1effb',border:'#e0d9f3',text:'#6653a3',caption:'Новый учебный год — новые открытия.'},
+    {id:'unity',name:'С Днём народного единства!',icon:'🤝',from:'11-02',to:'11-05',a:'#a65b3e',b:'#d39a55',bg:'#fff5eb',border:'#f0dfc9',text:'#95603c',caption:'Праздники объединяют семьи и соседей.'}
+  ];
+  const now=new Date(),md=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const theme=themes.find(t=>t.from<=t.to?(md>=t.from&&md<=t.to):(md>=t.from||md<=t.to));
+  if(!theme)return;
+  const root=document.documentElement;
+  root.style.setProperty('--holiday-a',theme.a);root.style.setProperty('--holiday-b',theme.b);
+  root.style.setProperty('--holiday-bg',theme.bg);root.style.setProperty('--holiday-border',theme.border);root.style.setProperty('--holiday-text',theme.text);
+  document.body.classList.add('holiday-mode');
+  const section=document.querySelector('#events .section-head');
+  if(section&&!document.getElementById('holidayBanner')){
+    const banner=document.createElement('div');banner.id='holidayBanner';banner.className='holiday-banner';
+    banner.innerHTML='<span class="holiday-banner-icon" aria-hidden="true">'+theme.icon+'</span><span><strong>'+theme.name+'</strong><small>'+theme.caption+'</small></span>';
+    section.insertAdjacentElement('afterend',banner);
+  }
+})();
+</script>
+
 </body>
 </html>
