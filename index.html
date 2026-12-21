@@ -137,11 +137,7 @@ const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
 const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
   const PLACES_URL = `${SUPABASE_URL}/rest/v1/places`;
-const samples = [
-  {cat:'Услуги и мастера',title:'Сантехнические работы',desc:'Демонстрационный пример местного мастера.',price:'Цена по договорённости',icon:'🔧'},
-  {cat:'Объявления',title:'Мебель для дома',desc:'Пример объявления о продаже вещи.',price:'Договорная',icon:'🪑'},
-  {cat:'Недвижимость',title:'Квартира в аренду',desc:'Демонстрационный пример объекта недвижимости.',price:'Цена по запросу',icon:'🏠'}
-];
+const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
 let liveItems = [];
 let currentCategory = 'Все объявления';
 
