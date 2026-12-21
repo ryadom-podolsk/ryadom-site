@@ -222,6 +222,21 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 .catalog-empty button{min-height:40px}
 @media(prefers-reduced-motion:reduce){.catalog-filter{transition:none}}
 
+
+/* Карточки организаций: ясная иерархия и детали */
+.place-visual>span{display:grid;place-items:center;width:66px;height:66px;border-radius:22px;background:#ffffffb8;box-shadow:0 6px 18px #5c43821a;font-size:34px}
+.place-card:hover{box-shadow:0 12px 30px #33234a16;transform:translateY(-2px)}
+.place-card .place-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.place-card .premium-address{display:flex;gap:6px;align-items:flex-start;color:#74658d;font-size:12px}
+.place-card .premium-contact{font-size:11px}
+.place-dialog-details{display:grid;gap:9px;margin:15px 0;padding:13px;border-radius:15px;background:#f8f6fc}
+.place-dialog-details:empty{display:none}
+.place-detail{display:flex;align-items:flex-start;gap:10px;margin:0!important;color:var(--ink)!important;font-size:13px!important}
+.place-detail>span:first-child{width:20px;flex:none;color:#7453c5;font-size:16px}
+.place-detail small{display:block;margin-bottom:2px;color:var(--muted);font-size:10px}
+.place-dialog-description{margin:12px 0;padding-top:12px;border-top:1px solid #f0edf5;color:#5f566f;font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){.place-card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -488,20 +503,30 @@ async function loadPlaces(){
       return;
     }
 
+  const placeIcon = category => {
+    const value = String(category || '').toLowerCase();
+    if(/мед|здоров|стомат|врач|клиник/.test(value)) return '✚';
+    if(/дет|образ|школ|сад|разв/.test(value)) return '✿';
+    if(/еда|кафе|ресторан|достав/.test(value)) return '☕';
+    if(/ремонт|мастер|стро|услуг/.test(value)) return '⚒';
+    if(/спорт|фитнес/.test(value)) return '↗';
+    if(/красот|салон/.test(value)) return '✧';
+    return '⌂';
+  };
   list.innerHTML = places.map(p => `
   <article class="premium-card place-card"
        data-place-id="${esc(p.id)}"
        role="button"
        tabindex="0"
        aria-label="Подробнее об организации: ${esc(p.name || '')}">
-    <div class="premium-visual place-visual"><span>⌂</span><small>${esc(p.category || 'Организация')}</small></div>
+    <div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || 'Организация')}</small></div>
     <div class="premium-content">
-      <div class="premium-kicker">${esc(p.city || 'Подольск')}</div>
-      <h3>${esc(p.name || '')}</h3>
-      <p>${esc(p.description || 'Информация об организации и её услугах.')}</p>
+      <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
+      <h3>${esc(p.name || 'Организация')}</h3>
+      ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
       <div class="premium-bottom">
-        <span class="premium-contact">${p.phone ? 'Телефон и контакты' : 'Информация о месте'}</span>
+        <span class="premium-contact">${p.phone ? '☎ Есть телефон' : p.website ? '↗ Есть сайт' : 'Информация об организации'}</span>
         <span class="premium-more">Подробнее <b>→</b></span>
       </div>
     </div>
@@ -527,11 +552,14 @@ list.querySelectorAll('.place-card').forEach(card => {
           </div>
           <button type="button" class="place-dialog-close" aria-label="Закрыть окно">×</button>
         </div>
-        ${p.city ? `<p>📍 ${esc(p.city)}</p>` : ''}
-        ${p.address ? `<p>⌖ ${esc(p.address)}</p>` : ''}
-        ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-        ${p.phone ? `<p>☎ Телефон: ${esc(p.phone)}</p>` : ''}
+        <div class="place-dialog-details">
+          ${p.city ? `<p class="place-detail"><span aria-hidden="true">📍</span><span><small>Город</small>${esc(p.city)}</span></p>` : ''}
+          ${p.address ? `<p class="place-detail"><span aria-hidden="true">⌖</span><span><small>Адрес</small>${esc(p.address)}</span></p>` : ''}
+          ${p.phone ? `<p class="place-detail"><span aria-hidden="true">☎</span><span><small>Телефон</small>${esc(p.phone)}</span></p>` : ''}
+        </div>
+        ${p.description ? `<div class="place-dialog-description">${esc(p.description)}</div>` : ''}
         ${websiteLink(p.website)}
+        ${!p.city && !p.address && !p.phone && !p.description && !p.website ? '<p>Подробная информация пока не добавлена.</p>' : ''}
       </section>
     `;
 
