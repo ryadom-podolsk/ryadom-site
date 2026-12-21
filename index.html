@@ -620,17 +620,17 @@ async function loadPlaces(){
 `).join('');
 
 list.querySelectorAll('.place-card').forEach(card => {
+  card.setAttribute('aria-haspopup','dialog');
   card.addEventListener('click', event => {
-    if (event.target.closest('a')) return;
-
+    if (event.target.closest('a') || document.querySelector('.place-modal')) return;
     const p = places.find(x => String(x.id) === card.dataset.placeId);
     if (!p) return;
-
+    const previousOverflow = document.body.style.overflow;
     const modal = document.createElement('div');
     modal.className = 'place-modal';
     modal.setAttribute('role','presentation');
     modal.innerHTML = `
-      <section class="place-dialog" role="dialog" aria-modal="true" aria-labelledby="placeDialogTitle">
+      <section class="place-dialog" role="dialog" aria-modal="true" aria-labelledby="placeDialogTitle" tabindex="-1">
         <div class="place-dialog-head">
           <div>
             <div class="place-dialog-category">${esc(p.category || 'Организация')}</div>
@@ -648,17 +648,40 @@ list.querySelectorAll('.place-card').forEach(card => {
         ${!p.city && !p.address && !p.phone && !p.description && !p.website ? '<p>Подробная информация пока не добавлена.</p>' : ''}
       </section>
     `;
-
+    const dialog = modal.querySelector('.place-dialog');
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
       document.removeEventListener('keydown', onModalKeydown);
       modal.remove();
+      document.body.style.overflow = previousOverflow;
       card.focus();
     };
     const onModalKeydown = event => {
-      if (event.key === 'Escape') closeModal();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = [...dialog.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+        if (!focusable.length) {
+          event.preventDefault();
+          dialog.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.body.appendChild(modal);
+    document.body.style.overflow = 'hidden';
     closeButton.addEventListener('click', closeModal);
     modal.addEventListener('click', event => {
       if (event.target === modal) closeModal();
