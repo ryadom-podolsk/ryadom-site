@@ -43,7 +43,8 @@ main{padding:19px 16px}
 .place-card h3{font-size:16px;margin:0 0 7px;color:var(--ink)}
 .place-card p{font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
 .place-card a{color:var(--purple);font-weight:700;text-decoration:none}
-.place-card a:focus-visible,.place-card button:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
+.place-card a:focus-visible,.place-card button:focus-visible,.place-card:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
+.place-more{font-size:12px;font-weight:800;color:var(--purple);margin-top:10px}
 .empty{line-height:1.5}
 .thumb{width:58px;height:58px;flex:none;border-radius:13px;background:#f0ebff;display:grid;place-items:center;font-size:26px}
 .listing h3{font-size:15px;margin:0 0 3px}
@@ -83,8 +84,10 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
       <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
-    <div class="section-head" style="margin-top:22px"><h2>Примеры объявлений</h2><span class="hint">Демонстрация</span></div>
-    <div id="homeListings"></div>
+    <div id="homeLatestSection">
+      <div class="section-head" style="margin-top:22px"><h2>Последние объявления</h2><span class="hint">От жителей города</span></div>
+      <div id="homeListings"></div>
+    </div>
   </section>
   <section id="catalog" class="view">
     <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
@@ -167,7 +170,11 @@ function card(x){
 }
 function allItems(){ return [...samples, ...liveItems]; }
 function renderHome(){
-  document.getElementById('homeListings').innerHTML = allItems().slice(0,3).map(card).join('');
+  const items = allItems().slice(0,3);
+  const section = document.getElementById('homeLatestSection');
+  const list = document.getElementById('homeListings');
+  if(section) section.style.display = items.length ? '' : 'none';
+  if(list) list.innerHTML = items.map(card).join('');
 }
 function renderCatalog(){
   const q = (document.getElementById('search').value || '').trim().toLowerCase();
@@ -266,6 +273,9 @@ async function loadPlaces(){
   list.innerHTML = places.map(p => `
   <div class="card place-card"
        data-place-id="${esc(p.id)}"
+       role="button"
+       tabindex="0"
+       aria-label="Подробнее об организации: ${esc(p.name || '')}"
        style="cursor:pointer">
     <h3>${esc(p.name || '')}</h3>
     <p>${esc(p.category || '')} · ${esc(p.city || '')}</p>
@@ -273,6 +283,7 @@ async function loadPlaces(){
     <p>${esc(p.description || '')}</p>
     ${p.phone ? `<p>Телефон: ${esc(p.phone)}</p>` : ''}
     ${websiteLink(p.website)}
+    <div class="place-more">Подробнее о месте →</div>
   </div>
 `).join('');
 
