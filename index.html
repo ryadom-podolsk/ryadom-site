@@ -315,6 +315,13 @@ list.querySelectorAll('.place-card').forEach(card => {
       if (e.target === modal) modal.remove();
     });
   });
+  card.addEventListener('keydown', event => {
+    if (event.target.closest('a')) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      card.click();
+    }
+  });
 });
   }catch(error){
     console.error('Ошибка загрузки организаций:', error);
