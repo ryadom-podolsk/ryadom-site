@@ -9,7 +9,7 @@
     "price": "Бесплатно",
     "description": "Интерактивное занятие для детей 5–8 лет. По информации музея, мероприятие входит в праздничную программу.",
     "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": false,
+    "approved": true,
     "cancelled": false
   },
   {
@@ -22,7 +22,7 @@
     "price": "Бесплатно",
     "description": "Интерактивное занятие для детей 5–8 лет. По информации музея, мероприятие входит в праздничную программу.",
     "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": false,
+    "approved": true,
     "cancelled": false
   },
   {
@@ -35,7 +35,7 @@
     "price": "Бесплатно",
     "description": "Ледовое представление с участием фигуристов. Возрастное ограничение 0+.",
     "source": "https://user.podolskofficial.ru/articles/news/Podolsk-aktivno-uchastvuet-v-proekte-Zima-v-Podmos/",
-    "approved": false,
+    "approved": true,
     "cancelled": false
   }
 ]
