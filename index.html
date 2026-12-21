@@ -205,6 +205,23 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 .add-moderation strong{color:var(--ink);font-size:12px}
 @media(min-width:600px){.add-form-section{padding:19px}.add-intro{padding-top:8px}}
 
+
+/* Каталог: быстрый выбор раздела */
+.catalog-tools{margin:12px 0 15px;padding:14px;background:#fff;border:1px solid #ebe5f4;border-radius:17px;box-shadow:0 5px 16px #33234a08}
+.catalog-tools-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.catalog-tools-head strong{font-size:13px;color:var(--ink)}
+.catalog-tools-head span{font-size:11px;color:var(--muted)}
+.catalog-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}
+.catalog-filter{flex:none;min-height:34px;padding:7px 12px;border:1px solid #e8e1f1;border-radius:30px;background:#faf9fc;color:#6d637d;font:600 11px inherit;cursor:pointer}
+.catalog-filter.active{border-color:#7656c5;background:#7656c5;color:#fff;box-shadow:0 4px 10px #7656c52b}
+.catalog-filter:focus-visible{outline:3px solid #b9a8f3;outline-offset:2px}
+.catalog-empty{padding:22px 17px;text-align:center;background:#fff;border:1px dashed #ded5eb;border-radius:17px;color:var(--muted)}
+.catalog-empty-icon{font-size:28px;margin-bottom:7px}
+.catalog-empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
+.catalog-empty p{font-size:12px;line-height:1.5;margin:0 0 13px}
+.catalog-empty button{min-height:40px}
+@media(prefers-reduced-motion:reduce){.catalog-filter{transition:none}}
+
 </style>
 </head>
 <body>
@@ -232,7 +249,11 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
   </section>
   <section id="catalog" class="view">
     <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
-    <div id="catalogListings"></div>
+    <div class="catalog-tools">
+      <div class="catalog-tools-head"><strong>Подобрать рядом</strong><span id="catalogCount" aria-live="polite">Загрузка объявлений</span></div>
+      <div id="catalogFilters" class="catalog-filters" aria-label="Фильтр по разделам"></div>
+    </div>
+    <div id="catalogListings" aria-live="polite"></div>
     <div class="panel">
   <h2>Организации Подольска</h2>
   <div id="placesListings">
@@ -365,12 +386,22 @@ function renderHome(){
 }
 function renderCatalog(){
   const q = (document.getElementById('search').value || '').trim().toLowerCase();
+  const categories = ['Все объявления','Услуги и мастера','Объявления','Недвижимость','Афиша'];
   let items = liveItems;
   if(currentCategory !== 'Все объявления') items = items.filter(x => (x.cat || x.category) === currentCategory);
-  if(q) items = items.filter(x => `${x.title} ${x.desc || x.description || ''} ${x.cat || x.category || ''}`.toLowerCase().includes(q));
+  if(q) items = items.filter(x => `${x.title} ${x.desc || x.description || ''} ${x.cat || x.category || ''} ${x.address || ''}`.toLowerCase().includes(q));
+  const filters = document.getElementById('catalogFilters');
+  if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat}</button>`).join('');
+  const count = document.getElementById('catalogCount');
+  if(count) count.textContent = `${items.length} ${items.length === 1 ? 'объявление' : items.length > 1 && items.length < 5 ? 'объявления' : 'объявлений'}`;
   document.getElementById('catalogListings').innerHTML = items.length
     ? items.map(card).join('')
-    : '<div class="empty">Пока нет опубликованных объявлений. Новые объявления появятся здесь после проверки.</div>';
+    : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p><button class="primary" type="button" onclick="openAdd('${currentCategory === 'Все объявления' ? '' : currentCategory}')">Добавить объявление</button></div>`;
+}
+function setCatalogCategory(category){
+  currentCategory = category;
+  document.getElementById('catalogTitle').textContent = category === 'Все объявления' ? 'Каталог' : category;
+  renderCatalog();
 }
 function navigate(id, btn){
   const target = document.getElementById(id);
