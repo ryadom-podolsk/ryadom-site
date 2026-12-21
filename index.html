@@ -959,6 +959,65 @@ renderHome();
     console.error('Ошибка загрузки объявлений:', error);
     if(mapStatus) mapStatus.textContent = 'Не удалось загрузить объявления на карте. Попробуйте обновить страницу позже.';
   });
+
+  // Отдельный слой организаций. Используются только сохранённые координаты,
+  // чтобы не создавать неточные метки автоматическим поиском по адресу.
+  fetch(`${PLACES_URL}?select=id,name,category,city,address,latitude,longitude&is_active=eq.true`, {
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      "Accept-Profile": "public"
+    }
+  })
+  .then(async response => {
+    if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + await response.text());
+    return response.json();
+  })
+  .then(places => {
+    let markedPlaces = 0;
+    (Array.isArray(places) ? places : []).forEach(place => {
+      const rawLat = place.latitude;
+      const rawLon = place.longitude;
+      if(rawLat === null || rawLat === undefined || String(rawLat).trim() === '' ||
+         rawLon === null || rawLon === undefined || String(rawLon).trim() === '') return;
+      const lat = Number(rawLat);
+      const lon = Number(rawLon);
+      if(!Number.isFinite(lat) || !Number.isFinite(lon) ||
+         Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return;
+
+      const marker = L.circleMarker([lat, lon], {
+        radius: 8,
+        color: '#ffffff',
+        weight: 3,
+        fillColor: '#16a085',
+        fillOpacity: 1
+      }).addTo(window.ryadomMap);
+      const popup = document.createElement('div');
+      const heading = document.createElement('b');
+      heading.textContent = place.name || 'Организация';
+      popup.appendChild(heading);
+      if(place.category) {
+        const category = document.createElement('p');
+        category.textContent = place.category;
+        popup.appendChild(category);
+      }
+      if(place.address) {
+        const address = document.createElement('p');
+        address.textContent = place.address;
+        popup.appendChild(address);
+      }
+      marker.bindPopup(popup);
+      markedPlaces++;
+    });
+    if(mapStatus) {
+      mapStatus.textContent += ` Организации на карте: ${markedPlaces}.` +
+        (markedPlaces ? '' : ' У опубликованных организаций пока нет координат в базе.');
+    }
+  })
+  .catch(error => {
+    console.warn('Слой организаций на карте не загружен:', error);
+    if(mapStatus) mapStatus.textContent += ' Организации не удалось показать: проверьте наличие координат latitude и longitude в таблице places.';
+  });
 }
   function openAd(id) {
   const ad = allItems().find(x => String(x.id) === String(id));
