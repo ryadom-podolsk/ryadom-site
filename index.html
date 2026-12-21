@@ -610,16 +610,19 @@ let longitude = null;
 
 if (address) {
     try {
-        const houseMatch = address.match(
-            /(?:дом\s*)?(\d+[а-яa-z]?(?:\/\d+)?)/i
-        );
+        // Ищем номер дома в конце адреса либо после явного маркера «дом/д.».
+        // Так улицы с цифрами в названии не путаются с номером дома.
+        const housePattern = /(\\d+[а-яa-z]?(?:\\/\\d+)?)/i;
+        const houseMatch =
+            address.match(new RegExp('(?:^|[,\\\\s])(?:дом|д\\\\.?)\\\\s*' + housePattern.source + '\\\\s*$', 'i')) ||
+            address.match(new RegExp('(?:^|[,\\\\s])' + housePattern.source + '\\\\s*$', 'i'));
 
         if (!houseMatch) {
-            throw new Error('Укажите номер дома');
+            throw new Error('Укажите номер дома в конце адреса или после слова «дом»');
         }
 
-        const houseNumber = houseMatch[1].toLowerCase();
-      const wantedHouse = houseNumber;
+        const houseNumber = houseMatch[1].toLowerCase().replace(/\\s/g, '');
+        const wantedHouse = houseNumber;
 
         const params = new URLSearchParams({
             format: 'jsonv2',
