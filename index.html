@@ -67,6 +67,30 @@ main{padding:19px 16px}
 .premium-contact{font-size:12px;color:#756b88;font-weight:700}
 .place-card .premium-content p{max-width:100%}
 
+/* Единый премиальный стиль объявлений */
+.ad-card .premium-visual{min-height:112px}
+.ad-card .premium-visual>span{display:grid;place-items:center;width:66px;height:66px;border-radius:22px;background:#ffffffb8;box-shadow:0 6px 18px #5c43821a;font-size:34px}
+.ad-card .premium-content h3{font-size:18px}
+.ad-card .premium-content>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ad-card .premium-bottom{align-items:center}
+.ad-card .premium-bottom .price{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.ad-card .premium-kicker{display:flex;align-items:center;gap:6px}
+.ad-card .premium-kicker:before{content:' ';display:inline-block;width:6px;height:6px;border-radius:50%;background:#8b6be7}
+.ad-card:hover{box-shadow:0 12px 30px #33234a16;transform:translateY(-2px)}
+.ad-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,20,43,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:placeFade .18s ease}
+.ad-dialog{width:100%;max-width:440px;max-height:min(82vh,720px);overflow:auto;background:#fff;color:var(--ink);border:1px solid #eee8f7;border-radius:24px;padding:24px;box-shadow:0 22px 70px #17102540;animation:placeRise .2s ease}
+.ad-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.ad-dialog h2{font-size:22px;line-height:1.25;margin:0;color:var(--ink);padding-right:4px}
+.ad-dialog p{font-size:14px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere;margin:11px 0}
+.ad-dialog .ad-dialog-category{display:inline-flex;padding:6px 10px;border-radius:30px;background:#f1edfb;color:#6748b3;font-size:12px;font-weight:800;margin-bottom:8px}
+.ad-dialog .ad-dialog-price{font-size:21px;font-weight:900;color:var(--purple);margin:16px 0 12px}
+.ad-dialog .ad-dialog-meta{padding-top:12px;border-top:1px solid #f0edf5}
+.ad-dialog-close{width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#f3eff9;color:#6548ad;font-size:20px;cursor:pointer}
+.ad-dialog-close:hover{background:#e9e1f8}
+.ad-dialog button:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
+.ad-dialog .ad-dialog-contact{display:block;margin-top:14px;padding:11px 14px;border-radius:12px;background:#f4f0fb;color:#6548ad;font-size:13px;font-weight:800;text-align:center}
+@media(min-width:420px){.ad-card .premium-visual{min-height:126px}}
+
 /* Аккуратное окно подробностей организации */
 .place-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,20,43,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:placeFade .18s ease}
 .place-dialog{width:100%;max-width:440px;max-height:min(82vh,720px);overflow:auto;background:#fff;color:var(--ink);border:1px solid #eee8f7;border-radius:24px;padding:24px;box-shadow:0 22px 70px #17102540;animation:placeRise .2s ease}
@@ -657,24 +681,41 @@ openAd(ad.id);
 
   const modal = document.createElement('div');
   modal.id = 'adDetails';
-  modal.style.cssText = 'position:fixed;inset:0;background:#0008;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
-
+  modal.className = 'ad-modal';
   modal.innerHTML = `
-    <div style="background:white;color:#211d2d;border-radius:20px;padding:24px;width:100%;max-width:420px;position:relative;">
-      <button id="closeAd" style="position:absolute;right:14px;top:12px;border:0;background:#eee;border-radius:50%;padding:8px 12px;">✕</button>
-      <h2>${esc(ad.title)}</h2>
-      <p>${esc(ad.description || ad.desc || '')}</p>
-      <p><b>Категория:</b> ${esc(ad.category || ad.cat || '')}</p>
-      <p><b>Город:</b> ${esc(ad.city || 'Подольск')}</p>
-      <p><b>Цена:</b> ${esc(ad.price || 'Не указана')}</p>
-    </div>
+    <section class="ad-dialog" role="dialog" aria-modal="true" aria-labelledby="adDialogTitle">
+      <div class="ad-dialog-head">
+        <div>
+          <div class="ad-dialog-category">${esc(ad.category || ad.cat || 'Объявление')}</div>
+          <h2 id="adDialogTitle">${esc(ad.title || 'Объявление')}</h2>
+        </div>
+        <button type="button" class="ad-dialog-close" aria-label="Закрыть окно">×</button>
+      </div>
+      <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
+      ${(ad.description || ad.desc) ? `<p>${esc(ad.description || ad.desc)}</p>` : ''}
+      <div class="ad-dialog-meta">
+        <p>📍 ${esc(ad.city || 'Подольск')}</p>
+        ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
+      </div>
+      <div class="ad-dialog-contact">Объявление опубликовано после проверки</div>
+    </section>
   `;
 
-  document.body.appendChild(modal);
-  document.getElementById('closeAd').onclick = () => modal.remove();
-  modal.onclick = e => {
-    if (e.target === modal) modal.remove();
+  const closeButton = modal.querySelector('.ad-dialog-close');
+  const closeModal = () => {
+    document.removeEventListener('keydown', onAdModalKeydown);
+    modal.remove();
   };
+  const onAdModalKeydown = event => {
+    if (event.key === 'Escape') closeModal();
+  };
+  document.body.appendChild(modal);
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', onAdModalKeydown);
+  closeButton.focus();
 }
   loadPlaces();
   loadAds();
