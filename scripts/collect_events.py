@@ -7,6 +7,7 @@ are skipped rather than guessed.
 import json
 import re
 import hashlib
+from urllib.parse import urlparse
 from datetime import date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -96,6 +97,10 @@ def parse_source(source):
         if not re.search(r"мастер-класс|экскурс|занятие|концерт|спектакль|представлен|мероприят", title, re.I):
             continue
         event_id = "museum-" + hashlib.sha1((source["url"] + event_date.isoformat() + time + title).encode()).hexdigest()[:12]
+        if urlparse(source["url"]).hostname not in {"pkmuseum.ru", "www.pkmuseum.ru"}:
+            continue
+        if not (title and time and current_venue and current_address and event_date >= date.today()):
+            continue
         candidates.append({
             "id": event_id,
             "title": title,
@@ -106,7 +111,7 @@ def parse_source(source):
             "price": "Бесплатно" if re.search(r"бесплатн", text, re.I) else "Условия уточняйте у организатора",
             "description": "Событие найдено на официальном сайте организатора. Проверьте детали перед публикацией.",
             "source": source["url"],
-            "approved": False,
+            "approved": True,
             "cancelled": False,
         })
     return candidates
@@ -130,7 +135,7 @@ def main():
                 known.add(event["id"])
                 known_keys.add(key)
     EVENTS_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Found {len(added)} new candidate(s); appended {len(added)} with approved=false.")
+    print(f"Found {len(added)} new candidate(s); published {len(added)} with approved=true.")
     for event in added:
         print(f"- {event['date']} {event['time']} — {event['title']}")
 
