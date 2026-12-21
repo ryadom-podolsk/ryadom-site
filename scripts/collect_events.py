@@ -39,12 +39,12 @@ class TextExtractor(HTMLParser):
         if tag in ("script", "style", "nav", "footer", "header"):
             self.skip += 1
         if tag in ("p", "li", "br", "h1", "h2", "h3"):
-            self.parts.append("\\n")
+            self.parts.append("\n")
     def handle_endtag(self, tag):
         if tag in ("script", "style", "nav", "footer", "header") and self.skip:
             self.skip -= 1
         if tag in ("p", "li", "h1", "h2", "h3"):
-            self.parts.append("\\n")
+            self.parts.append("\n")
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
@@ -55,18 +55,18 @@ def fetch_text(url):
         raw = response.read().decode("utf-8", "replace")
     parser = TextExtractor()
     parser.feed(raw)
-    return re.sub(r"[ \\t]+", " ", "".join(parser.parts))
+    return re.sub(r"[ \t]+", " ", "".join(parser.parts))
 
 def parse_source(source):
     text = fetch_text(source["url"])
     # The source article groups each venue and then lists events as separate text blocks.
-    blocks = [re.sub(r"\\s+", " ", x).strip(" •☃❄✅❗") for x in text.splitlines()]
+    blocks = [re.sub(r"\s+", " ", x).strip(" •☃❄✅❗🎄🏛") for x in text.splitlines()]
     current_venue = source["venue_main"]
     current_address = source["address_main"]
     candidates = []
     date_re = re.compile(
-        r"^(?:☃\\s*)?(\\d{1,2})\\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)"
-        r"(?:\\s+(\\d{4})\\s*г?\\.?)?\\s*(?:в\\s+(\\d{1,2}:\\d{2})\\s*[–—-]\\s*|[–—-]\\s*)?(.*)$",
+        r"^(?:☃\s*)?(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)"
+        r"(?:\s+(\d{4})\s*г?\.?)?\s*(?:в\s+(\d{1,2}:\d{2})\s*[–—-]\s*|[–—-]\s*)?(.*)$",
         re.IGNORECASE,
     )
     for block in blocks:
@@ -81,7 +81,7 @@ def parse_source(source):
         if not match:
             continue
         day, month_name, year, time, title = match.groups()
-        title = re.sub(r"\\s+", " ", title).strip(" .;:–—-")
+        title = re.sub(r"\s+", " ", title).strip(" .;:–—-")
         if not time or len(title) < 8:
             continue
         month = MONTHS[month_name.lower()]
@@ -90,7 +90,7 @@ def parse_source(source):
             event_date = date(event_year, month, int(day))
         except ValueError:
             continue
-        if event_date < date.today() or event_date > date.today().replace(year=date.today().year + 2):
+        if event_date < date.today() or event_date.year > date.today().year + 2:
             continue
         # Reject headings, opening-hour notes, and non-event prose.
         if not re.search(r"мастер-класс|экскурс|занятие|концерт|спектакль|представлен|мероприят", title, re.I):
@@ -129,7 +129,7 @@ def main():
                 added.append(event)
                 known.add(event["id"])
                 known_keys.add(key)
-    EVENTS_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    EVENTS_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Found {len(added)} new candidate(s); appended {len(added)} with approved=false.")
     for event in added:
         print(f"- {event['date']} {event['time']} — {event['title']}")
