@@ -1,2 +1,41 @@
 [
+  {
+    "id": "museum24",
+    "title": "История игрушки. Бабенская игрушка",
+    "date": "2026-12-24",
+    "time": "14:00",
+    "venue": "Подольский краеведческий музей, Главный дом",
+    "address": "Подольск, Советская площадь, 7",
+    "price": "Бесплатно",
+    "description": "Интерактивное занятие для детей 5–8 лет. По информации музея, мероприятие входит в праздничную программу.",
+    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": false,
+    "cancelled": false
+  },
+  {
+    "id": "museum26",
+    "title": "История игрушки. Ёлочная игрушка",
+    "date": "2026-12-26",
+    "time": "14:00",
+    "venue": "Подольский краеведческий музей, Главный дом",
+    "address": "Подольск, Советская площадь, 7",
+    "price": "Бесплатно",
+    "description": "Интерактивное занятие для детей 5–8 лет. По информации музея, мероприятие входит в праздничную программу.",
+    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": false,
+    "cancelled": false
+  },
+  {
+    "id": "ice4",
+    "title": "Ледовое шоу «Сказ о Руси» Ирины Слуцкой",
+    "date": "2027-01-04",
+    "time": "17:00",
+    "venue": "Парк имени Виктора Талалихина",
+    "address": "Подольск, улица Рабочая, 5Б",
+    "price": "Бесплатно",
+    "description": "Ледовое представление с участием фигуристов. Возрастное ограничение 0+.",
+    "source": "https://user.podolskofficial.ru/articles/news/Podolsk-aktivno-uchastvuet-v-proekte-Zima-v-Podmos/",
+    "approved": false,
+    "cancelled": false
+  }
 ]
