@@ -237,6 +237,12 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 .place-dialog-description{margin:12px 0;padding-top:12px;border-top:1px solid #f0edf5;color:#5f566f;font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
 @media(prefers-reduced-motion:reduce){.place-card{transition:none}}
 
+
+/* Карта: подписи и статусы вне области Leaflet */
+.map-caption{margin:0 0 11px;color:var(--muted);font-size:12px;line-height:1.45}
+.map-status{margin:11px 2px 5px;padding:11px 13px;border:1px solid #e8e1f3;border-radius:13px;background:#f8f5fd;color:#665a79;font-size:12px;line-height:1.5}
+.map-note{margin:7px 2px 0;color:#91889f;font-size:11px;line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -342,8 +348,10 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
   </section>
  <section id="map" class="view">
   <h2>Карта Подольска</h2>
+  <p class="map-caption">Опубликованные объявления с указанными координатами.</p>
   <div id="mapBox" style="height:420px;border-radius:16px;overflow:hidden"></div>
-  <p>Объявления на карте города</p>
+  <p id="mapStatus" class="map-status" role="status" aria-live="polite">Метки появятся здесь для объявлений с координатами.</p>
+  <p class="map-note">Организации пока отображаются в каталоге. Чтобы поставить метку на карте, объявлению нужны корректные координаты.</p>
 </section>
   <footer>РЯДОМ · Городской сервис</footer>
 </main>
@@ -770,89 +778,82 @@ renderHome();
  L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&projection=web_mercator&apikey=3e29a31e-897b-4a52-b230-8f8028e1dbf8', {
   attribution: '© Яндекс'
 }).addTo(window.ryadomMap);
-    fetch(`${SUPABASE_URL}/rest/v1/ads?select=id,title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
-  headers: {
-    apikey: SUPABASE_PUBLISHABLE_KEY,
-    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-    "Accept-Profile": "public"
-  }
-})
-.then(response => {
-  if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + response.statusText);
-  return response.json();
-})
-.then(ads => {
-  console.log('Объявления для карты:', ads);
-  const groupedAds = new Map();
+  const mapStatus = document.getElementById('mapStatus');
+  if(mapStatus) mapStatus.textContent = 'Загружаем опубликованные объявления…';
+  fetch(`${SUPABASE_URL}/rest/v1/ads?select=id,title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      "Accept-Profile": "public"
+    }
+  })
+  .then(response => {
+    if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+    return response.json();
+  })
+  .then(ads => {
+    const groupedAds = new Map();
+    (Array.isArray(ads) ? ads : []).filter(ad => {
+      const rawLat = ad.latitude;
+      const rawLon = ad.longitude;
+      if(rawLat === null || rawLat === undefined || String(rawLat).trim() === '' ||
+         rawLon === null || rawLon === undefined || String(rawLon).trim() === '') return false;
+      const lat = Number(rawLat);
+      const lon = Number(rawLon);
+      return Number.isFinite(lat) && Number.isFinite(lon) &&
+        Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0);
+    }).forEach(ad => {
+      const key = `${Number(ad.latitude).toFixed(6)},${Number(ad.longitude).toFixed(6)}`;
+      if(!groupedAds.has(key)) groupedAds.set(key, []);
+      groupedAds.get(key).push(ad);
+    });
 
-(Array.isArray(ads) ? ads : []).filter(ad =>
-  Number.isFinite(Number(ad.latitude)) &&
-  Number.isFinite(Number(ad.longitude)) &&
-  Math.abs(Number(ad.latitude)) <= 90 &&
-  Math.abs(Number(ad.longitude)) <= 180
-).forEach(ad => {
-const key = `${Number(ad.latitude).toFixed(6)},${Number(ad.longitude).toFixed(6)}`;
+    groupedAds.forEach((items, key) => {
+      const [lat, lon] = key.split(',').map(Number);
+      const marker = L.circleMarker([lat, lon], {
+        radius: 9,
+        color: '#ffffff',
+        weight: 3,
+        fillColor: '#6d4bd1',
+        fillOpacity: 1
+      }).addTo(window.ryadomMap);
 
-  if (!groupedAds.has(key)) {
-    groupedAds.set(key, []);
-  }
+      const popup = document.createElement('div');
+      const heading = document.createElement('b');
+      heading.textContent = `Объявления рядом: ${items.length}`;
+      popup.appendChild(heading);
 
-  groupedAds.get(key).push(ad);
-});
+      items.forEach(ad => {
+        const item = document.createElement('p');
+        item.textContent = `${ad.title || 'Без названия'} — ${ad.price || 'Цена не указана'}`;
+        item.style.cursor = 'pointer';
+        item.addEventListener('click', () => {
+          window.ryadomMap.closePopup();
+          const knownAd = allItems().find(x => String(x.id) === String(ad.id));
+          if(!knownAd) liveItems.push({
+            ...ad,
+            cat: ad.category,
+            desc: ad.description,
+            price: ad.price || 'Цена не указана'
+          });
+          openAd(ad.id);
+        });
+        popup.appendChild(item);
+      });
+      marker.bindPopup(popup);
+    });
 
-groupedAds.forEach((items, key) => {
-  const [lat, lon] = key.split(',').map(Number);
- const marker = L.circleMarker([lat, lon], {
-  radius: 9,
-  color: '#ffffff',
-  weight: 3,
-  fillColor: '#6d4bd1',
-  fillOpacity: 1
-}).addTo(window.ryadomMap);
-
-  const popup = document.createElement('div');
-  const heading = document.createElement('b');
-  heading.textContent = `Объявления рядом: ${items.length}`;
-  popup.appendChild(heading);
-
-  items.forEach(ad => {
-  const item = document.createElement('p');
-  item.textContent = `${ad.title || 'Без названия'} — ${ad.price || 'Цена не указана'}`;
-  item.style.cursor = 'pointer';
-
-  item.addEventListener('click', () => {
-    window.ryadomMap.closePopup();
-    const knownAd = allItems().find(x => String(x.id) === String(ad.id));
-if (!knownAd) {
-  liveItems.push({
-    ...ad,
-    cat: ad.category,
-    desc: ad.description,
-    price: ad.price || 'Цена не указана'
+    const markedAds = Array.from(groupedAds.values()).reduce((sum, items) => sum + items.length, 0);
+    if(mapStatus) {
+      mapStatus.textContent = groupedAds.size
+        ? `На карте ${markedAds} ${markedAds === 1 ? 'объявление' : 'объявлений'} в ${groupedAds.size} точках. Организации пока не отмечаются.`
+        : 'Пока нет опубликованных объявлений с корректными координатами. Метки появятся после публикации объявления с найденным адресом.';
+    }
+  })
+  .catch(error => {
+    console.error('Ошибка загрузки объявлений:', error);
+    if(mapStatus) mapStatus.textContent = 'Не удалось загрузить объявления на карте. Попробуйте обновить страницу позже.';
   });
-}
-openAd(ad.id);
-  });
-
-  popup.appendChild(item);
-});
-
-  marker.bindPopup(popup);
-});
-  if(groupedAds.size === 0){
-    const note=document.createElement('div');
-    note.textContent='Пока нет опубликованных объявлений с адресами на карте.';
-    note.style.cssText='background:#fff;padding:12px 14px;border-radius:12px;margin:12px;font-size:14px;box-shadow:0 2px 12px #0002';
-    window.ryadomMap.getContainer().appendChild(note);
-  }
-})
-.catch(error => {
-  console.error('Ошибка загрузки объявлений:', error);
-  const note=document.createElement('div');
-  note.textContent='Не удалось загрузить объявления на карте. Попробуй обновить страницу.';
-  note.style.cssText='background:#fff;padding:12px 14px;border-radius:12px;margin:12px;font-size:14px;box-shadow:0 2px 12px #0002';
-  window.ryadomMap.getContainer().appendChild(note);
-});
 }
   function openAd(id) {
   const ad = allItems().find(x => String(x.id) === String(id));
