@@ -139,6 +139,26 @@ nav button:hover{background:#f7f4fc}
 footer{padding:24px 12px;color:#958ca4}
 @media(max-width:360px){main{padding:16px 13px}.category{padding:13px;min-height:110px}.category b{font-size:13px}nav button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.category,.primary,.secondary,.search button,#submitButton,nav button{transition:none}}
+/* Экран профиля: аккуратный кабинет гостя без имитации регистрации */
+.profile-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #e8e1f4;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f3effc 100%);box-shadow:0 7px 22px #33234a0d}
+.profile-identity{display:flex;align-items:center;gap:14px}
+.profile-avatar{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:19px;background:linear-gradient(135deg,#6d4bd1,#9679e8);color:white;font-size:28px;box-shadow:0 7px 18px #6d4bd133}
+.profile-name{font-size:19px;font-weight:850;line-height:1.2}
+.profile-status{display:inline-flex;margin-top:6px;padding:4px 9px;border-radius:30px;background:#eee9fa;color:#6748b3;font-size:11px;font-weight:800}
+.profile-intro{margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.profile-section-title{font-size:17px;font-weight:850;margin:22px 0 10px}
+.profile-feature-list{display:grid;gap:9px}
+.profile-feature{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #eae5f2;border-radius:16px;background:#fff}
+.profile-feature-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:13px;background:#f2eefb;font-size:20px}
+.profile-feature-copy{min-width:0;flex:1}
+.profile-feature-copy b{display:block;font-size:13px}
+.profile-feature-copy small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.35}
+.profile-feature-tag{padding:4px 7px;border-radius:20px;background:#f5f2fa;color:#847995;font-size:10px;font-weight:800;white-space:nowrap}
+.profile-about{border:1px solid #e9e3f3;border-radius:18px;background:#fff;padding:17px}
+.profile-about h3{margin:0 0 6px;font-size:16px}
+.profile-about p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.profile-city{display:inline-flex;align-items:center;gap:6px;margin-top:13px;padding:7px 10px;border-radius:20px;background:#f1edfb;color:#6748b3;font-size:12px;font-weight:800}
+@media(max-width:360px){.profile-hero{padding:17px}.profile-feature{padding:11px}.profile-feature-tag{font-size:9px}}
 .empty{line-height:1.5}
 .thumb{width:58px;height:58px;flex:none;border-radius:13px;background:#f0ebff;display:grid;place-items:center;font-size:26px}
 .listing h3{font-size:15px;margin:0 0 3px}
@@ -209,9 +229,41 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
     <p class="note">Объявления проходят модерацию. Контакты не показываются публично.</p>
   </section>
   <section id="profile" class="view">
-    <h2>Мой профиль</h2>
-    <div class="panel"><div style="font-size:30px">👤</div><b>Гость</b><p>В демонстрационной версии регистрация ещё не подключена.</p><p class="note">В рабочей версии здесь будут ваши объявления, избранное и настройки.</p></div>
-    <div class="panel"><h2>О проекте</h2><p>РЯДОМ — городской сервис для жителей Подольска.</p></div>
+    <div class="section-head"><h2>Мой профиль</h2><span class="hint">Личный кабинет</span></div>
+    <div class="profile-hero">
+      <div class="profile-identity">
+        <div class="profile-avatar" aria-hidden="true">☺</div>
+        <div>
+          <div class="profile-name">Гость</div>
+          <span class="profile-status">Без регистрации</span>
+        </div>
+      </div>
+      <p class="profile-intro">Сейчас вы просматриваете «РЯДОМ» без входа в аккаунт. Основные разделы сервиса доступны для знакомства.</p>
+    </div>
+    <h3 class="profile-section-title">В личном кабинете</h3>
+    <div class="profile-feature-list">
+      <div class="profile-feature">
+        <div class="profile-feature-icon" aria-hidden="true">📋</div>
+        <div class="profile-feature-copy"><b>Мои объявления</b><small>Ваши публикации и их статус модерации</small></div>
+        <span class="profile-feature-tag">Позже</span>
+      </div>
+      <div class="profile-feature">
+        <div class="profile-feature-icon" aria-hidden="true">♡</div>
+        <div class="profile-feature-copy"><b>Избранное</b><small>Сохранённые организации и объявления</small></div>
+        <span class="profile-feature-tag">Позже</span>
+      </div>
+      <div class="profile-feature">
+        <div class="profile-feature-icon" aria-hidden="true">⚙</div>
+        <div class="profile-feature-copy"><b>Настройки</b><small>Контактные данные и параметры профиля</small></div>
+        <span class="profile-feature-tag">Позже</span>
+      </div>
+    </div>
+    <h3 class="profile-section-title">О проекте</h3>
+    <div class="profile-about">
+      <h3>📍 РЯДОМ</h3>
+      <p>Городской сервис, который помогает жителям Подольска находить услуги, организации, события и полезные объявления поблизости.</p>
+      <span class="profile-city">⌖ Подольск</span>
+    </div>
   </section>
  <section id="map" class="view">
   <h2>Карта Подольска</h2>
