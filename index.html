@@ -183,7 +183,7 @@ function websiteLink(value){
 function card(x){
   const itemId = String(x.id || '');
   const category = x.cat || x.category || 'Объявление';
-  return `<article class="premium-card ad-card" onclick="openAd('${itemId}')" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
+  return `<article class="premium-card ad-card" onclick="openAd('${itemId}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAd('${itemId}')}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
     <div class="premium-visual ad-visual"><span>${x.icon || '📌'}</span><small>${esc(category)}</small></div>
     <div class="premium-content">
       <div class="premium-kicker">${esc(x.city || 'Подольск')}</div>
