@@ -909,6 +909,7 @@ const wantedCity = normalizeStreet(city);
   const button = document.getElementById('submitButton');
   button.disabled = true;
   button.textContent = 'Отправляем…';
+  try{
   let imageUrl = null;
   const selectedPhoto = document.getElementById('adPhoto')?.files?.[0];
   const selectedCategory = document.getElementById('category').value;
@@ -941,7 +942,6 @@ contact:document.getElementById('contact').value.trim(),
     image_url:imageUrl,
     is_active:false
   };
-  try{
     const response = await fetch(TABLE_URL, {
       method:'POST',
       headers:{
