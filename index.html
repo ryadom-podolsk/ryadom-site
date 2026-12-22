@@ -406,6 +406,8 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .realty-photo-rules p{margin:5px 0 10px;font-size:12px;line-height:1.45;color:#526F8C}
 .realty-confirm{display:flex!important;grid-template-columns:20px 1fr;align-items:flex-start;gap:8px;font-size:12px!important;line-height:1.4;font-weight:600!important}
 .realty-confirm input{width:18px;min-height:18px;margin:1px 0 0;flex:none}
+
+.admin-panel{margin:18px 12px;padding:13px;border:1px solid #D7E7F7;border-radius:16px;background:#fff;text-align:left}.admin-panel summary{cursor:pointer;color:#175b91;font-size:13px;font-weight:800}.admin-box{display:grid;gap:12px;padding-top:12px}.admin-box form{display:grid;gap:9px}.admin-item{padding:13px;margin:10px 0;border:1px solid #dceaf7;border-radius:14px;background:#f8fbff}.admin-item img{width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#edf4fb}.admin-actions{display:flex;gap:8px;margin-top:10px}.admin-actions button{flex:1}.admin-reject{background:#fff;border:1px solid #e4baba;color:#a33}
 </style>
 </head>
 <body>
@@ -523,7 +525,8 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <p id="mapStatus" class="map-status" role="status" aria-live="polite">Метки появятся здесь для объявлений с координатами.</p>
   <p class="map-note">Организации пока отображаются в каталоге. Чтобы поставить метку на карте, объявлению нужны корректные координаты.</p>
 </section>
-  <footer>РЯДОМ · Городской сервис</footer>
+  <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div></div></details>
+<footer>РЯДОМ · Городской сервис</footer>
 </main>
 <nav>
   <button class="active" data-view="home" onclick="navigate('home',this)"><span>⌂</span>Главная</button>
@@ -1389,6 +1392,54 @@ if ('serviceWorker' in navigator) {
     section.insertAdjacentElement('afterend',banner);
   }
 })();
+
+/* Закрытая модерация владельца */
+let ryadomAdminToken = null;
+const RYADOM_ADMIN_UID = '180183e1-3d6d-440b-bdc8-19f3a5144f69';
+const adminLoginForm = document.getElementById('adminLoginForm');
+const adminStatus = document.getElementById('adminStatus');
+const adminQueue = document.getElementById('adminQueue');
+async function loadAdminQueue(){
+  if(!ryadomAdminToken) return;
+  adminStatus.textContent='Загружаем заявки…';
+  try{
+    const response=await fetch(`${TABLE_URL}?select=id,title,description,category,price,address,image_url,created_at,photo_owner_confirmed,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
+    if(!response.ok) throw new Error('Не удалось получить заявки: HTTP '+response.status);
+    const rows=await response.json();
+    adminStatus.textContent='Заявок на проверку: '+rows.length;
+    adminQueue.innerHTML=rows.length?rows.map(x=>`<article class="admin-item" data-admin-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><p>${esc(x.category)} · ${esc(x.price||'Цена не указана')}</p><p>${esc(x.address||'Адрес не указан')}</p>${x.image_url?`<img src="${esc(x.image_url)}" alt="Фото объявления">`:'<p>Фотография не приложена</p>'}<p class="note">${x.photo_owner_confirmed?'☑ Автор подтвердил актуальность фото':'Фото без подтверждения'} · ${esc(x.created_at||'')}</p><div class="admin-actions"><button class="primary" type="button" data-admin-action="approve">Одобрить</button><button class="admin-reject" type="button" data-admin-action="reject">Отклонить</button></div></article>`).join(''):'<p class="note">Новых заявок пока нет.</p>';
+  }catch(e){adminStatus.textContent=e.message;}
+}
+adminLoginForm?.addEventListener('submit',async e=>{
+  e.preventDefault();adminStatus.textContent='Проверяем вход…';
+  try{
+    const response=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('adminEmail').value.trim(),password:document.getElementById('adminPassword').value})});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.msg||data.message||'Не удалось войти');
+    if(data.user?.id!==RYADOM_ADMIN_UID) throw new Error('У этой учётной записи нет прав владельца.');
+    ryadomAdminToken=data.access_token;
+    adminLoginForm.style.display='none';
+    adminStatus.textContent='Вы вошли как владелец сайта.';
+    await loadAdminQueue();
+  }catch(err){ryadomAdminToken=null;adminStatus.textContent=err.message;}
+});
+adminQueue?.addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-admin-action]');
+  if(!btn||!ryadomAdminToken)return;
+  const item=btn.closest('[data-admin-id]');const id=item?.dataset.adminId;
+  if(!id)return;
+  const approved=btn.dataset.adminAction==='approve';
+  if(!confirm(approved?'Опубликовать это объявление?':'Отклонить это объявление?'))return;
+  btn.disabled=true;
+  try{
+    const response=await fetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}&is_active=eq.false`,{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({is_active:approved,moderation_status:approved?'approved':'rejected'})});
+    if(!response.ok)throw new Error('Не удалось сохранить решение: HTTP '+response.status+' '+await response.text());
+    const changed=await response.json();
+    if(!changed.length)throw new Error('Заявка не обновлена. Проверьте права доступа.');
+    item.remove();adminStatus.textContent=approved?'Объявление опубликовано.':'Объявление отклонено.';
+    if(!adminQueue.querySelector('.admin-item'))adminQueue.innerHTML='<p class="note">Новых заявок пока нет.</p>';
+  }catch(err){adminStatus.textContent=err.message;btn.disabled=false;}
+});
 </script>
 
 </body>
