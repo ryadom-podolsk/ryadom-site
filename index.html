@@ -852,6 +852,7 @@ async function loadAds(){
       
     renderHome();
     if(document.getElementById('catalog').classList.contains('active')) renderCatalog();
+    if(document.getElementById('favorites')?.classList.contains('active')) renderFavorites();
   }catch(error){
     console.error('Ошибка загрузки объявлений:', error);
     const list = document.getElementById('catalogListings');
