@@ -337,6 +337,17 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 }
 .grid .category b{color:#1E293B;font-size:15px;margin-bottom:4px}
 .grid .category small{color:#64748B;font-size:12px}
+
+/* Фото-карточки объявлений и недвижимости: фото 4:3, цена на первом плане */
+.ad-photo-card{overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 4px 12px rgba(30,41,59,.04);margin:12px 0;cursor:pointer}
+.ad-photo-card .ad-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f5f9}
+.ad-photo-placeholder{width:100%;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#F1F5F9;color:#64748B}
+.ad-photo-placeholder span{font-size:52px;color:#2563EB}
+.ad-photo-placeholder small{font-size:12px}
+.ad-photo-card .premium-content{padding:12px 15px 15px}
+.ad-photo-price{font-size:20px;line-height:1.2;font-weight:900;color:#1E293B;margin-bottom:6px}
+.ad-photo-card .premium-content h3{font-size:16px;line-height:1.3;color:#1E293B;margin:0 0 5px}
+.ad-photo-card .premium-address{font-size:12px;color:#64748B;margin:0}
 </style>
 </head>
 <body>
@@ -395,6 +406,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
         <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
+        <label id="photoField" style="display:none">Фотография <span class="add-help">Для объявлений и недвижимости. JPG, PNG или WebP, до 5 МБ.</span><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small class="add-help">Добавьте чёткое фото товара или жилья — оно будет главным в карточке.</small></label>
       </div>
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
@@ -490,8 +502,23 @@ function card(x){
   const itemId = String(x.id || '');
   const category = x.cat || x.category || 'Объявление';
   const value = String(category).toLowerCase();
-  const kind = /недвиж/.test(value) ? 'realty' : /услуг|мастер/.test(value) ? 'service' : 'notice';
-  const icon = /недвиж/.test(value) ? '⌂' : /услуг|мастер/.test(value) ? '⚒' : '✦';
+  const isRealty = /недвиж/.test(value);
+  const isClassified = /объявлен/.test(value);
+  const kind = isRealty ? 'realty' : /услуг|мастер/.test(value) ? 'service' : 'notice';
+  if(isRealty || isClassified){
+    const photo = x.image_url
+      ? `<img class="ad-photo" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy">`
+      : `<div class="ad-photo-placeholder"><span>${isRealty ? '⌂' : '▧'}</span><small>Фото не добавлено</small></div>`;
+    return `<article class="premium-card ad-card ad-photo-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
+      ${photo}
+      <div class="premium-content">
+        <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
+        <h3>${esc(x.title)}</h3>
+        ${x.address ? `<p class="premium-address">⌖ ${esc(x.address)}</p>` : `<p class="premium-address">⌖ ${esc(x.city || 'Подольск')}</p>`}
+      </div>
+    </article>`;
+  }
+  const icon = /услуг|мастер/.test(value) ? '⚒' : '✦';
   return `<article class="premium-card ad-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
     <div class="premium-visual ad-visual"><span aria-hidden="true">${icon}</span><small>${esc(category)}</small></div>
     <div class="premium-content">
@@ -607,7 +634,7 @@ async function loadEvents(){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
@@ -882,6 +909,23 @@ const wantedCity = normalizeStreet(city);
   const button = document.getElementById('submitButton');
   button.disabled = true;
   button.textContent = 'Отправляем…';
+  let imageUrl = null;
+  const selectedPhoto = document.getElementById('adPhoto')?.files?.[0];
+  const selectedCategory = document.getElementById('category').value;
+  const photoCategory = selectedCategory === 'Объявления' || selectedCategory === 'Недвижимость';
+  if(selectedPhoto && photoCategory){
+    if(!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)) throw new Error('Можно загрузить только JPG, PNG или WebP.');
+    if(selectedPhoto.size > 5 * 1024 * 1024) throw new Error('Размер фотографии не должен превышать 5 МБ.');
+    const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
+    const filePath = `ads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {
+      method:'POST',
+      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':selectedPhoto.type,'x-upsert':'false'},
+      body:selectedPhoto
+    });
+    if(!upload.ok) throw new Error('Не удалось загрузить фото: ' + await upload.text());
+    imageUrl = `${SUPABASE_URL}/storage/v1/object/public/ad-photos/${filePath}`;
+  }
   const payload = {
     category:document.getElementById('category').value,
     title:document.getElementById('title').value.trim(),
@@ -894,6 +938,7 @@ longitude: longitude,
 contact:document.getElementById('contact').value.trim(),
     
     city:city,
+    image_url:imageUrl,
     is_active:false
   };
   try{
@@ -922,6 +967,14 @@ contact:document.getElementById('contact').value.trim(),
     button.textContent = 'Отправить на модерацию';
   }
 });
+const categorySelect = document.getElementById('category');
+const photoField = document.getElementById('photoField');
+function updatePhotoField(){
+  if(photoField) photoField.style.display = ['Объявления','Недвижимость'].includes(categorySelect.value) ? '' : 'none';
+}
+categorySelect?.addEventListener('change', updatePhotoField);
+updatePhotoField();
+
 renderHome();
 
 // Поиск работает и по нажатию Enter на мобильной и компьютерной клавиатуре.
