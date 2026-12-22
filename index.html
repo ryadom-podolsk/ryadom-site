@@ -455,6 +455,21 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .install-actions #installAppButton:hover{background:linear-gradient(110deg,#12699f 0%,#118b88 100%);box-shadow:0 9px 20px rgba(21,132,157,.30)}
 .install-actions #installHelpButton{border:1px solid #b9dce2;background:rgba(255,255,255,.88);color:#176b82;box-shadow:0 3px 9px rgba(27,105,135,.06)}
 .install-actions #installHelpButton:hover{background:#fff;border-color:#82c5c8}
+/* Мягкая подсветка кнопок установки приложения */
+@keyframes installGlowPrimary{
+  0%,100%{box-shadow:0 6px 16px rgba(21,132,157,.24),0 0 0 0 rgba(43,190,190,0)}
+  50%{box-shadow:0 8px 22px rgba(21,132,157,.34),0 0 0 5px rgba(43,190,190,.13)}
+}
+@keyframes installGlowHelp{
+  0%,100%{box-shadow:0 3px 9px rgba(27,105,135,.06),0 0 0 0 rgba(109,75,209,0)}
+  50%{box-shadow:0 5px 16px rgba(75,89,180,.15),0 0 0 4px rgba(109,75,209,.09)}
+}
+.install-actions #installAppButton{animation:installGlowPrimary 2.8s ease-in-out infinite}
+.install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
+.install-actions button:focus-visible{outline:3px solid #6d4bd1;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .install-actions #installAppButton,.install-actions #installHelpButton{animation:none}
+}
 .install-help{display:none;position:relative;margin-top:13px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid #cde5e7;font-size:12px;line-height:1.6;color:#315d70}
 .install-help.show{display:block}
 
