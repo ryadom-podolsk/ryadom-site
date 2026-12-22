@@ -139,11 +139,22 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#9b83dc;box-sh
 label{display:grid;gap:7px;color:var(--ink)}
 form{gap:13px}
 .note{line-height:1.5}
-nav{padding:9px 5px max(9px,env(safe-area-inset-bottom));gap:3px;box-shadow:0 -5px 22px #33234a0a}
-nav button{flex:1;min-width:0;min-height:48px;align-content:center;justify-items:center;gap:2px;border-radius:13px;font-weight:650;transition:background .15s ease,color .15s ease}
-nav button span{font-size:21px;line-height:1.1}
-nav button.active{background:#f1edfb;color:var(--purple)}
-nav button:hover{background:#f7f4fc}
+nav.bottom-nav{position:fixed;z-index:900;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,520px);display:flex;align-items:center;justify-content:space-around;gap:3px;padding:9px 8px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e4edf0;box-shadow:0 -8px 28px rgba(27,75,92,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav.bottom-nav button{position:relative;display:flex;flex:1;min-width:0;min-height:55px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:0;border-radius:15px;background:transparent;color:#7a8b94;font:inherit;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+nav.bottom-nav button small{font-size:10px;line-height:1.2;font-weight:700;white-space:nowrap}
+nav.bottom-nav .nav-icon{display:grid;place-items:center;width:29px;height:27px;font-size:23px;line-height:1;color:inherit}
+nav.bottom-nav button.active{color:#087f8b;background:#eaf8f6}
+nav.bottom-nav button.active:before{content:"";position:absolute;top:0;width:19px;height:3px;border-radius:0 0 4px 4px;background:#16a58f}
+nav.bottom-nav .nav-add-icon{display:grid;place-items:center;width:37px;height:34px;margin-top:-12px;border-radius:13px;background:linear-gradient(135deg,#147db4,#16a58f);color:#fff;font-size:25px;line-height:1;box-shadow:0 5px 13px rgba(19,139,153,.28)}
+nav.bottom-nav button[data-view="add"]{color:#147f8c}
+nav.bottom-nav button:active{transform:scale(.96)}
+.ad-card{position:relative}
+.favorite-toggle{position:absolute;z-index:3;top:11px;right:11px;display:grid;place-items:center;width:39px;height:39px;border:1px solid #e5edf0;border-radius:50%;background:rgba(255,255,255,.96);color:#71838d;font-size:21px;line-height:1;box-shadow:0 3px 12px rgba(26,65,82,.12);cursor:pointer}
+.favorite-toggle.is-saved{color:#e34f70;background:#fff3f6;border-color:#f6cbd6}
+.favorite-empty{padding:28px 18px;text-align:center;border:1px dashed #cbdfe3;border-radius:19px;background:#f8fcfc;color:#58717c}
+.favorite-empty span{display:block;font-size:34px;margin-bottom:8px}
+.favorite-empty b{display:block;color:#244b5a;margin-bottom:5px}
+@media(max-width:360px){nav.bottom-nav button small{font-size:9px}}
 footer{padding:24px 12px;color:#958ca4}
 @media(max-width:360px){main{padding:16px 13px}.category{padding:13px;min-height:110px}.category b{font-size:13px}nav button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.category,.primary,.secondary,.search button,#submitButton,nav button{transition:none}}
@@ -556,6 +567,11 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
       <span class="profile-city">⌖ Подольск</span>
     </div>
   </section>
+  <section id="favorites" class="view">
+    <div class="section-head"><h2>Избранное</h2><span class="hint">Ваши сохранения</span></div>
+    <p class="note">Сохраняйте понравившиеся объявления с помощью значка сердечка.</p>
+    <div id="favoriteListings" aria-live="polite"></div>
+  </section>
  <section id="map" class="view">
   <h2>Карта Подольска</h2>
   <p class="map-caption">Опубликованные объявления с указанными координатами.</p>
@@ -579,12 +595,12 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 
 <footer>РЯДОМ · Городской сервис</footer>
 </main>
-<nav>
-  <button class="active" data-view="home" onclick="navigate('home',this)"><span>⌂</span>Главная</button>
-  <button data-view="catalog" onclick="navigate('catalog',this)"><span>⌕</span>Поиск</button>
-  <button data-view="map" onclick="navigate('map',this)"><span>⌖</span>Карта</button>
-  <button data-view="add" onclick="navigate('add',this)"><span>＋</span>Добавить</button>
-  <button data-view="profile" onclick="navigate('profile',this)"><span>☺</span>Профиль</button>
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная"><span class="nav-icon">⌂</span><small>Главная</small></button>
+  <button data-view="map" onclick="navigate('map',this)" aria-label="Карта"><span class="nav-icon">⌖</span><small>Карта</small></button>
+  <button data-view="favorites" onclick="navigate('favorites',this)" aria-label="Избранное"><span class="nav-icon">♡</span><small>Избранное</small></button>
+  <button data-view="add" onclick="openAdd()" aria-label="Добавить"><span class="nav-add-icon">＋</span><small>Добавить</small></button>
+  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль"><span class="nav-icon">☺</span><small>Профиль</small></button>
 </nav>
 </div>
 <script>
@@ -610,6 +626,37 @@ function websiteLink(value){
     return '';
   }
 }
+const FAVORITES_KEY = 'ryadom_favorites_v1';
+function readFavorites(){
+  try { const value=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]'); return Array.isArray(value)?value:[]; }
+  catch(error){ return []; }
+}
+function isFavorite(id){ return readFavorites().includes(String(id)); }
+function toggleFavorite(id, event){
+  if(event){ event.preventDefault(); event.stopPropagation(); }
+  const key=String(id), saved=readFavorites();
+  const next=saved.includes(key)?saved.filter(x=>x!==key):[...saved,key];
+  try { localStorage.setItem(FAVORITES_KEY,JSON.stringify(next)); }
+  catch(error){ alert('Не удалось сохранить избранное на этом устройстве.'); return; }
+  document.querySelectorAll('.favorite-toggle[data-favorite-id]').forEach(button=>{
+    if(button.dataset.favoriteId===key){
+      const active=next.includes(key);
+      button.classList.toggle('is-saved',active);
+      button.setAttribute('aria-pressed',String(active));
+      button.setAttribute('aria-label',active?'Убрать из избранного':'Добавить в избранное');
+      button.textContent=active?'♥':'♡';
+    }
+  });
+  if(document.getElementById('favorites')?.classList.contains('active')) renderFavorites();
+}
+function renderFavorites(){
+  const target=document.getElementById('favoriteListings');
+  if(!target) return;
+  const ids=readFavorites();
+  const items=allItems().filter(item=>ids.includes(String(item.id)));
+  target.innerHTML=items.length?items.map(card).join(''):'<div class="favorite-empty"><span>♡</span><b>Пока ничего не сохранено</b>Нажмите на сердечко в объявлении, чтобы добавить его сюда.</div>';
+  bindAdCards(target);
+}
 function card(x){
   const itemId = String(x.id || '');
   const category = x.cat || x.category || 'Объявление';
@@ -622,6 +669,7 @@ function card(x){
       ? `<img class="ad-photo" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy">`
       : `<div class="ad-photo-placeholder"><span>${isRealty ? '⌂' : '▧'}</span><small>Фото не добавлено</small></div>`;
     return `<article class="premium-card ad-card ad-photo-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
+      <button type="button" class="favorite-toggle${isFavorite(itemId)?' is-saved':''}" data-favorite-id="${esc(itemId)}" aria-label="${isFavorite(itemId)?'Убрать из избранного':'Добавить в избранное'}" aria-pressed="${isFavorite(itemId)}" onclick="toggleFavorite('${esc(itemId)}',event)">${isFavorite(itemId)?'♥':'♡'}</button>
       ${photo}
       <div class="premium-content">
         <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
@@ -632,6 +680,7 @@ function card(x){
   }
   const icon = /услуг|мастер/.test(value) ? '⚒' : '✦';
   return `<article class="premium-card ad-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
+    <button type="button" class="favorite-toggle${isFavorite(itemId)?' is-saved':''}" data-favorite-id="${esc(itemId)}" aria-label="${isFavorite(itemId)?'Убрать из избранного':'Добавить в избранное'}" aria-pressed="${isFavorite(itemId)}" onclick="toggleFavorite('${esc(itemId)}',event)">${isFavorite(itemId)?'♥':'♡'}</button>
     <div class="premium-visual ad-visual"><span aria-hidden="true">${icon}</span><small>${esc(category)}</small></div>
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(x.city || 'Подольск')}</div>
@@ -726,6 +775,7 @@ function navigate(id, btn){
   const activeButton = btn || document.querySelector(`[data-view="${id}"]`);
   if(activeButton) activeButton.classList.add('active');
   if(id === 'catalog') renderCatalog();
+  if(id === 'favorites') renderFavorites();
 if(id === 'map') {
   initMap();
   setTimeout(() => window.ryadomMap?.invalidateSize(), 300);
