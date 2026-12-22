@@ -331,6 +331,27 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .grid .category small{position:relative;z-index:1;color:#64809e;font-size:12px}
 
 
+
+/* Главная: четыре разные карточки по утверждённому макету */
+.home-category-grid .category{position:relative;isolation:isolate;overflow:hidden;min-height:154px;padding:17px 15px;border:1px solid #d5eaff;border-radius:20px;text-align:left;background:linear-gradient(130deg,#fff 0%,#f2f9ff 60%,#dcefff 100%);box-shadow:0 7px 20px #0878df16;transition:transform .18s ease,box-shadow .18s ease}
+.home-category-grid .category:before{content:"";position:absolute;z-index:-1;right:-30px;top:-45px;width:155px;height:155px;border:15px solid #ffffffa8;border-radius:50%}
+.home-category-grid .category .emoji{position:relative;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin:0 0 10px;border-radius:14px;background:linear-gradient(145deg,#1498f2,#0868d5);color:white;font-size:23px;box-shadow:0 6px 15px #0878df30}
+.home-category-grid .category b{position:relative;z-index:2;display:block;max-width:78%;margin-bottom:5px;color:#102b55;font-size:15px;line-height:1.2}
+.home-category-grid .category small{position:relative;z-index:2;display:block;max-width:78%;color:#526f91;font-size:12px;line-height:1.35}
+.home-category-grid .category-art{position:absolute;z-index:1;right:5px;bottom:2px;display:grid;place-items:center;width:104px;height:112px;border-radius:48% 48% 18px 18px;background:linear-gradient(145deg,#d9f0ff,#8bcfff);font-size:61px;filter:drop-shadow(0 7px 8px #173b6420)}
+.home-category-grid .category-workers{background:linear-gradient(125deg,#fff 0%,#eff8ff 55%,#cfeaff 100%)}
+.home-category-grid .category-workers .category-art{right:4px;bottom:0;width:118px;height:128px;border-radius:60% 60% 14px 14px;background:linear-gradient(145deg,#c7e9ff,#62b8f5);font-size:66px}
+.home-category-grid .category-plumber{background:linear-gradient(125deg,#fff 0%,#edf7ff 52%,#c9e8ff 100%)}
+.home-category-grid .category-plumber:before{right:-22px;top:-35px;border-width:17px;border-color:#fff9}
+.home-category-grid .category-plumber .category-art{right:0;bottom:0;width:118px;height:122px;border-radius:50% 0 18px 50%;background:linear-gradient(145deg,#d9f2ff,#8acfff);font-size:68px}
+.home-category-grid .category-realty{background:linear-gradient(125deg,#fff 0%,#edf7ff 55%,#c4e5ff 100%)}
+.home-category-grid .category-realty .category-art{right:0;bottom:0;width:126px;height:110px;border-radius:45% 0 18px 0;background:linear-gradient(145deg,#d6efff,#85c9f8);font-size:65px}
+.home-category-grid .category-events{background:linear-gradient(125deg,#fff 0%,#f0f8ff 55%,#d8ecff 100%)}
+.home-category-grid .category-events .category-art{right:4px;bottom:7px;width:105px;height:104px;border-radius:20px;background:linear-gradient(145deg,#fff,#b8ddff);font-size:58px;transform:rotate(5deg)}
+.home-category-grid .category:active{transform:scale(.985)}
+.home-category-grid .category:hover{box-shadow:0 11px 26px #0878df22;border-color:#8fc9f5}
+@media(max-width:360px){.home-category-grid .category{min-height:140px;padding:13px}.home-category-grid .category-art{width:78px;height:84px;font-size:46px}.home-category-grid .category b{max-width:83%;font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -344,11 +365,11 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 <main>
   <section id="home" class="view active">
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
-    <div class="grid">
-      <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
-      <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
-      <button class="category" onclick="showCategory('Недвижимость')"><span class="emoji">🏠</span><b>Недвижимость</b><small>Аренда и жильё</small></button>
-      <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
+    <div class="grid home-category-grid">
+      <button class="category category-workers" onclick="showCategory('Услуги и мастера')"><span class="emoji">🔧</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small><span class="category-art" aria-hidden="true">👨‍🔧</span></button>
+      <button class="category category-plumber" onclick="showPlumberCategory()"><span class="emoji">🚰</span><b>Сантехник</b><small>Установка, ремонт, замена</small><span class="category-art" aria-hidden="true">🚿</span></button>
+      <button class="category category-realty" onclick="showCategory('Недвижимость')"><span class="emoji">⌂</span><b>Недвижимость</b><small>Аренда и жильё</small><span class="category-art" aria-hidden="true">🏢</span></button>
+      <button class="category category-events" onclick="showCategory('Афиша')"><span class="emoji">▦</span><b>Афиша</b><small>События и досуг</small><span class="category-art" aria-hidden="true">🎟️</span></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
     <div id="homeLatestSection">
@@ -563,6 +584,12 @@ if(id === 'map') {
   currentCategory = cat;
   document.getElementById('search').value = '';
   document.getElementById('catalogTitle').textContent = cat;
+  navigate('catalog', document.querySelector('[data-view="catalog"]'));
+}
+function showPlumberCategory(){
+  currentCategory = 'Услуги и мастера';
+  document.getElementById('search').value = 'сантехник';
+  document.getElementById('catalogTitle').textContent = 'Сантехник';
   navigate('catalog', document.querySelector('[data-view="catalog"]'));
 }
 function searchItems(){
