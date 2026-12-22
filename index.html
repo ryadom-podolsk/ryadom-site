@@ -1056,7 +1056,7 @@ if (searchInput) {
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
         ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
       </div>
-      <div class="ad-dialog-contact">Объявление опубликовано после проверки</div>
+      <div class="ad-dialog-contact"><button type="button" class="show-ad-contact">Показать контакт</button><div class="ad-contact-result" aria-live="polite"></div></div>
     </section>
   `;
 
@@ -1076,6 +1076,38 @@ if (searchInput) {
     if (event.target === modal) closeModal();
   });
   document.addEventListener('keydown', onAdModalKeydown);
+  const showContactButton = modal.querySelector('.show-ad-contact');
+  const contactResult = modal.querySelector('.ad-contact-result');
+  showContactButton.addEventListener('click', async () => {
+    showContactButton.disabled = true;
+    showContactButton.textContent = 'Загружаем…';
+    contactResult.textContent = '';
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/reveal-ad-contact`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ id: String(ad.id) })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Не удалось получить контакт');
+      const contact = String(data.contact || '').trim();
+      if (!contact) throw new Error('Контакт не указан');
+      const link = document.createElement('a');
+      link.textContent = contact;
+      link.href = /^\+?[\d\s()\-]+$/.test(contact) ? 'tel:' + contact.replace(/[^+\d]/g, '') : '#';
+      if (link.href === '#') link.removeAttribute('href');
+      link.className = 'ad-contact-value';
+      contactResult.replaceChildren(link);
+      showContactButton.textContent = 'Контакт показан';
+    } catch (error) {
+      contactResult.textContent = error.message || 'Ошибка загрузки контакта';
+      showContactButton.disabled = false;
+      showContactButton.textContent = 'Попробовать ещё раз';
+    }
+  });
   closeButton.focus();
 }
   loadPlaces();
