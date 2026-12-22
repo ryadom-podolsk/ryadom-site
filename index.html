@@ -213,6 +213,8 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 .add-form label{gap:6px}
 .add-form input,.add-form select,.add-form textarea{box-sizing:border-box;background:#fdfcff;border-color:#e7e0f0;border-radius:12px;padding:12px;font-size:14px}
 .add-form textarea{min-height:112px}
+#photoField input[type=file]{display:block;width:100%;padding:10px;background:#f8f6fc;border:1px dashed #cfc4e5;border-radius:12px;font-size:13px}
+#choosePhotoButton{width:100%;min-height:46px;margin-top:8px}
 .add-help{margin-top:-2px}
 .add-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;margin-top:2px;font-size:15px}
 .add-submit span{font-size:19px}
@@ -406,7 +408,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
         <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
-        <label id="photoField" style="display:none">Фотография <span class="add-help">Для объявлений и недвижимости. JPG, PNG или WebP, до 5 МБ.</span><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small class="add-help">Добавьте чёткое фото товара или жилья — оно будет главным в карточке.</small></label>
+        <label id="photoField" style="display:none">Фотография <span class="add-help">Для объявлений и недвижимости. JPG, PNG или WebP, до 5 МБ.</span><input id="adPhoto" type="file" accept="image/*,.jpg,.jpeg,.png,.webp"><button id="choosePhotoButton" class="secondary" type="button">Выбрать фото из галереи</button><small id="photoSelection" class="add-help">Можно выбрать снимок из галереи iPhone или сделать новое фото.</small><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></label>
       </div>
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
@@ -973,6 +975,28 @@ function updatePhotoField(){
   if(photoField) photoField.style.display = ['Объявления','Недвижимость'].includes(categorySelect.value) ? '' : 'none';
 }
 categorySelect?.addEventListener('change', updatePhotoField);
+const photoInput = document.getElementById('adPhoto');
+const choosePhotoButton = document.getElementById('choosePhotoButton');
+const photoSelection = document.getElementById('photoSelection');
+const photoPreview = document.getElementById('photoPreview');
+choosePhotoButton?.addEventListener('click', () => photoInput?.click());
+photoInput?.addEventListener('change', () => {
+  const file = photoInput.files?.[0];
+  if (!file) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    alert('Выберите фото в формате JPG, PNG или WebP.');
+    photoInput.value = '';
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    alert('Размер фотографии не должен превышать 5 МБ.');
+    photoInput.value = '';
+    return;
+  }
+  photoSelection.textContent = 'Выбрано: ' + file.name;
+  photoPreview.src = URL.createObjectURL(file);
+  photoPreview.style.display = 'block';
+});
 updatePhotoField();
 
 renderHome();
