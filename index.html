@@ -416,6 +416,16 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .realty-confirm input{width:18px;min-height:18px;margin:1px 0 0;flex:none}
 
 .admin-panel{margin:18px 12px;padding:13px;border:1px solid #D7E7F7;border-radius:16px;background:#fff;text-align:left}.admin-panel summary{cursor:pointer;color:#175b91;font-size:13px;font-weight:800}.admin-box{display:grid;gap:12px;padding-top:12px}.admin-box form{display:grid;gap:9px}.admin-item{padding:13px;margin:10px 0;border:1px solid #dceaf7;border-radius:14px;background:#f8fbff}.admin-item img{width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#edf4fb}.admin-actions{display:flex;gap:8px;margin-top:10px}.admin-actions button{flex:1}.admin-reject{background:#fff;border:1px solid #e4baba;color:#a33}
+
+/* Установка РЯДОМ как приложения */
+.install-panel{margin:18px 0 8px;padding:18px;border:1px solid #e8e1f3;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f3effc 100%);box-shadow:0 5px 18px #33234a08}
+.install-panel h2{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.install-panel p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.5}
+.install-actions{display:grid;grid-template-columns:1fr;gap:8px}
+.install-actions button{width:100%;min-height:44px}
+.install-help{display:none;margin-top:12px;padding:12px;border-radius:13px;background:#fff;border:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--ink)}
+.install-help.show{display:block}
+
 </style>
 </head>
 <body>
@@ -549,6 +559,19 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <p class="map-note">Организации пока отображаются в каталоге. Чтобы поставить метку на карте, объявлению нужны корректные координаты.</p>
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div></div></details>
+
+<section class="install-panel" aria-labelledby="installTitle">
+  <h2 id="installTitle">Установить РЯДОМ на телефон</h2>
+  <p>Добавьте городской сервис на главный экран — он будет открываться как приложение.</p>
+  <div class="install-actions">
+    <button class="primary" id="installAppButton" type="button">Установить приложение</button>
+    <button class="secondary" id="installHelpButton" type="button">Как установить на iPhone</button>
+  </div>
+  <div class="install-help" id="installHelp" aria-live="polite">
+    На iPhone откройте сайт в Safari, нажмите кнопку «Поделиться» (квадрат со стрелкой вверх), выберите «На экран Домой», затем нажмите «Добавить».
+  </div>
+</section>
+
 <footer>РЯДОМ · Городской сервис</footer>
 </main>
 <nav>
@@ -1542,6 +1565,57 @@ adminQueue?.addEventListener('click',async e=>{
     if(!adminQueue.querySelector('.admin-item'))adminQueue.innerHTML='<p class="note">Новых заявок пока нет.</p>';
   }catch(err){adminStatus.textContent=err.message;btn.disabled=false;}
 });
+</script>
+
+
+<script>
+/* Установка PWA: Android/поддерживаемые браузеры и инструкция для iPhone */
+(function(){
+  let deferredInstallPrompt = null;
+  const installButton = document.getElementById('installAppButton');
+  const helpButton = document.getElementById('installHelpButton');
+  const helpPanel = document.getElementById('installHelp');
+  if(!installButton || !helpButton || !helpPanel) return;
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installButton.textContent = 'Установить приложение';
+    installButton.disabled = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installButton.textContent = 'РЯДОМ установлено';
+    installButton.disabled = true;
+    deferredInstallPrompt = null;
+  });
+
+  installButton.addEventListener('click', async () => {
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if(choice && choice.outcome === 'accepted'){
+        installButton.textContent = 'Установка…';
+      }
+      deferredInstallPrompt = null;
+      return;
+    }
+    if(isIOS){
+      helpPanel.classList.add('show');
+      helpPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    helpPanel.textContent = 'Если кнопка установки недоступна, откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран». Убедитесь, что сайт открыт по HTTPS.';
+    helpPanel.classList.add('show');
+  });
+
+  helpButton.addEventListener('click', () => {
+    helpPanel.classList.toggle('show');
+  });
+})();
 </script>
 
 </body>
