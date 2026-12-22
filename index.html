@@ -851,6 +851,17 @@ contact:document.getElementById('contact').value.trim(),
 });
 renderHome();
 
+// Поиск работает и по нажатию Enter на мобильной и компьютерной клавиатуре.
+const searchInput = document.getElementById('search');
+if (searchInput) {
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      searchItems();
+    }
+  });
+}
+
   function initMap(){
   if(window.ryadomMap) {
     window.ryadomMap.invalidateSize();
