@@ -331,51 +331,6 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .grid .category small{position:relative;z-index:1;color:#64809e;font-size:12px}
 
 
-
-
-
-
-
-/* Аккуратные фото-карточки главной РЯДОМ */
-.home-category-grid{gap:14px}
-.home-category-grid .category{position:relative;display:block;isolation:isolate;overflow:hidden;min-height:174px;padding:17px 48% 48px 16px;border:1px solid #d6e8f8;border-radius:20px;text-align:left;background:#fff;box-shadow:0 6px 18px #123c6810;transition:transform .18s ease,box-shadow .18s ease}
-.home-category-grid .category:before{content:"";position:absolute;z-index:2;inset:0 45% 0 0;background:linear-gradient(90deg,#fff 0%,#fff 78%,#ffffff00 100%);pointer-events:none}
-.home-category-grid .category .emoji{position:relative;z-index:3;display:grid;place-items:center;width:40px;height:40px;margin:0 0 10px;border-radius:13px;background:#0878df;color:#fff;font-size:22px;box-shadow:0 4px 11px #0878df25}
-.home-category-grid .category b{display:block;position:relative;z-index:3;max-width:100%;margin:0 0 6px;color:#102b55;font-size:15px;line-height:1.2}
-.home-category-grid .category small{display:block;position:relative;z-index:3;max-width:100%;color:#607b98;font-size:11px;line-height:1.35}
-
-
-/* Фото вырезаны непосредственно из утверждённого макета */
-.home-category-grid .category-photo{background-image:url('/assets/home-cards.svg');background-size:200% 200%;background-repeat:no-repeat}
-.home-category-grid .category-workers .category-photo{background-position:0 0}
-.home-category-grid .category-plumber .category-photo{background-position:100% 0}
-.home-category-grid .category-realty .category-photo{background-position:0 100%}
-.home-category-grid .category-events .category-photo{background-position:100% 100%}
-.home-category-grid .category-photo{background-image:url('https://raw.githubusercontent.com/ryadom-podolsk/ryadom-site/main/assets/home-cards.svg')!important;background-size:200% 200%!important;background-repeat:no-repeat!important}
-.home-category-grid .category-workers .category-photo{background-position:left top!important}
-.home-category-grid .category-plumber .category-photo{background-position:right top!important}
-.home-category-grid .category-realty .category-photo{background-position:left bottom!important}
-.home-category-grid .category-events .category-photo{background-position:right bottom!important}
-
-.home-category-grid .category-photo{position:absolute;z-index:1;right:0;top:0;bottom:0;width:49%;background-size:cover;background-position:center}
-.home-category-grid .category-workers .category-photo{background-position:48% center}
-.home-category-grid .category-plumber .category-photo{background-position:55% center}
-.home-category-grid .category-realty .category-photo{background-position:55% center}
-.home-category-grid .category-events .category-photo{background-position:52% center}
-.home-category-grid .category-arrow{position:absolute;left:15px;bottom:12px;z-index:4;display:grid;place-items:center;width:36px;height:30px;border-radius:18px;background:#0878df;color:#fff;font-size:21px;line-height:1;font-weight:700}
-.home-category-grid .category:active{transform:scale(.985)}
-.home-category-grid .category:hover{border-color:#9acdf2;box-shadow:0 10px 24px #0878df1c}
-@media(min-width:600px){.home-category-grid .category{min-height:190px;padding:19px 48% 50px 18px}.home-category-grid .category b{font-size:17px}.home-category-grid .category small{font-size:12px}}
-@media(max-width:420px){.home-category-grid{gap:10px}.home-category-grid .category{min-height:158px;padding:13px 46% 43px 11px}.home-category-grid .category:before{right:44%}.home-category-grid .category .emoji{width:35px;height:35px;font-size:19px;margin-bottom:8px}.home-category-grid .category b{font-size:13px}.home-category-grid .category small{font-size:10px}.home-category-grid .category-photo{width:48%}.home-category-grid .category-arrow{left:10px;bottom:9px;width:31px;height:27px;font-size:19px}}
-
-
-/* Финальные параметры спрайта: не переопределять общим правилом background-size */
-.home-category-grid .category-photo{background-image:url('/assets/home-cards.svg');background-size:200% 200% !important;background-repeat:no-repeat;background-origin:border-box}
-.home-category-grid .category-workers .category-photo{background-position:0 0 !important}
-.home-category-grid .category-plumber .category-photo{background-position:100% 0 !important}
-.home-category-grid .category-realty .category-photo{background-position:0 100% !important}
-.home-category-grid .category-events .category-photo{background-position:100% 100% !important}
-
 </style>
 </head>
 <body>
@@ -389,11 +344,11 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 <main>
   <section id="home" class="view active">
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
-    <div class="grid home-category-grid">
-      <button class="category category-workers" onclick="showCategory('Услуги и мастера')"><span class="emoji">⚒</span><b>Услуги и мастера</b><small>Ремонт, монтаж, помощь по дому</small><span class="category-photo" aria-hidden="true"></span><span class="category-arrow">→</span></button>
-      <button class="category category-plumber" onclick="showPlumberCategory()"><span class="emoji">♧</span><b>Сантехник</b><small>Установка, ремонт, замена сантехники</small><span class="category-photo" aria-hidden="true"></span><span class="category-arrow">→</span></button>
-      <button class="category category-realty" onclick="showCategory('Недвижимость')"><span class="emoji">⌂</span><b>Недвижимость</b><small>Аренда, покупка, продажа жилья</small><span class="category-photo" aria-hidden="true"></span><span class="category-arrow">→</span></button>
-      <button class="category category-events" onclick="showCategory('Афиша')"><span class="emoji">▦</span><b>Афиша</b><small>События, концерты и досуг</small><span class="category-photo" aria-hidden="true"></span><span class="category-arrow">→</span></button>
+    <div class="grid">
+      <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
+      <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
+      <button class="category" onclick="showCategory('Недвижимость')"><span class="emoji">🏠</span><b>Недвижимость</b><small>Аренда и жильё</small></button>
+      <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
     <div id="homeLatestSection">
@@ -608,12 +563,6 @@ if(id === 'map') {
   currentCategory = cat;
   document.getElementById('search').value = '';
   document.getElementById('catalogTitle').textContent = cat;
-  navigate('catalog', document.querySelector('[data-view="catalog"]'));
-}
-function showPlumberCategory(){
-  currentCategory = 'Услуги и мастера';
-  document.getElementById('search').value = 'сантехник';
-  document.getElementById('catalogTitle').textContent = 'Сантехник';
   navigate('catalog', document.querySelector('[data-view="catalog"]'));
 }
 function searchItems(){
