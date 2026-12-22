@@ -6,7 +6,7 @@
   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d4bd1">
+<meta name="theme-color" content="#0878df">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -272,6 +272,48 @@ body.holiday-mode .event-card{border-color:var(--holiday-border)}
 body.holiday-mode .event-price{background:var(--holiday-bg);color:var(--holiday-text)}
 body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:var(--holiday-bg)}
 @media(prefers-reduced-motion:no-preference){.holiday-banner-icon{animation:holidayFloat 3s ease-in-out infinite}@keyframes holidayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}}
+
+
+/* Единая синяя палитра РЯДОМ */
+:root{--purple:#0878df;--ink:#102b55;--muted:#657b98;--bg:#f4f9ff;--line:#dcecff;--white:#fff}
+body{background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0878df,#45b5f5);color:#fff}
+header p{color:#eaf6ff}
+.search button,.primary,#submitButton,.ad-dialog .show-ad-contact{background:#0878df;box-shadow:0 5px 13px #0878df26}
+.search button:hover,.primary:hover,#submitButton:hover{background:#0668c5}
+.secondary{color:#0878df;border-color:#cfe5fb}
+.category,.panel,.listing,.card,.premium-card,.event-card,.catalog-tools,.add-form-section,.profile-feature,.profile-about{border-color:#dcecff}
+.category .emoji,.profile-feature-icon,.add-step,.profile-city,.profile-status{background:#e8f4ff;color:#0878df}
+.category:hover{border-color:#8bc9f5;box-shadow:0 9px 22px #0878df18}
+.premium-card{border-color:#d7eaff;box-shadow:0 7px 22px #0878df10}
+.premium-visual,.place-visual{background:linear-gradient(135deg,#eaf6ff,#d9efff);color:#0878df}
+.ad-visual{background:linear-gradient(135deg,#edf7ff,#dcefff)}
+.premium-visual small{color:#075ba8}
+.premium-more,.place-card a,.event-card a{color:#0878df}
+.premium-bottom{border-top-color:#e5f1fc}
+.ad-card .premium-kicker:before{background:#1689e8}
+.ad-dialog,.place-dialog{border-color:#dcecff}
+.ad-dialog .ad-dialog-category,.place-dialog .place-dialog-category,.event-price{background:#eaf4ff;color:#086bc4}
+.ad-dialog .ad-dialog-price{color:#0878df}
+.ad-dialog-close,.place-dialog-close{background:#eaf4ff;color:#0878df}
+.ad-dialog .ad-dialog-contact{background:#edf6ff;color:#086bc4}
+.ad-dialog .ad-contact-value{color:#075ba8}
+.place-dialog a{background:#0878df}
+.place-card:focus-visible,.place-card a:focus-visible,.place-card button:focus-visible,.place-card:focus-visible,
+.ad-dialog button:focus-visible,.place-dialog button:focus-visible,.place-dialog a:focus-visible,
+.category:focus-visible,.primary:focus-visible,.secondary:focus-visible,.search button:focus-visible,nav button:focus-visible{outline-color:#80c8ff}
+nav button.active{background:#e8f4ff;color:#0878df}
+nav button:hover{background:#f1f8ff}
+.profile-hero{border-color:#dcecff;background:linear-gradient(135deg,#fff 0%,#edf7ff 100%)}
+.profile-avatar{background:linear-gradient(135deg,#0878df,#45b5f5);box-shadow:0 7px 18px #0878df30}
+.profile-feature{border-color:#e1effc}
+.profile-city{background:#e8f4ff;color:#0878df}
+.event-card{border-color:#dcecff}
+.add-eyebrow{color:#0878df}
+.add-moderation{border-color:#dcecff;background:#f1f8ff}
+.add-moderation strong{color:var(--ink)}
+.add-form input:focus,.add-form select:focus,.add-form textarea:focus,input:focus,select:focus,textarea:focus{border-color:#70baf2;box-shadow:0 0 0 3px #0878df1c}
+.catalog-filter.active{border-color:#0878df;background:#0878df;color:#fff}
 
 </style>
 </head>
