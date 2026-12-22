@@ -108,10 +108,10 @@ def parse_source(source):
             "time": time,
             "venue": current_venue,
             "address": current_address,
-            "price": "Бесплатно" if re.search(r"бесплатн", text, re.I) else "Условия уточняйте у организатора",
+            "price": "Требует проверки у организатора",
             "description": "Событие найдено на официальном сайте организатора. Проверьте детали перед публикацией.",
             "source": source["url"],
-            "approved": True,
+            "approved": False,
             "cancelled": False,
         })
     return candidates
@@ -135,7 +135,7 @@ def main():
                 known.add(event["id"])
                 known_keys.add(key)
     EVENTS_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Found {len(added)} new candidate(s); published {len(added)} with approved=true.")
+    print(f"Found {len(added)} new candidate(s); all saved with approved=false for owner moderation.")
     for event in added:
         print(f"- {event['date']} {event['time']} — {event['title']}")
 
