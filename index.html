@@ -274,6 +274,23 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 @media(prefers-reduced-motion:no-preference){.holiday-banner-icon{animation:holidayFloat 3s ease-in-out infinite}@keyframes holidayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}}
 
 
+
+/* Обновлённая синяя карточка организации — только для раздела организаций */
+.place-card{border:1px solid #d9eaff;border-radius:22px;box-shadow:0 8px 24px #0878df12;background:#fff}
+.place-card:hover{box-shadow:0 12px 30px #0878df20;transform:translateY(-2px)}
+.place-card .place-visual{min-height:150px;overflow:hidden;isolation:isolate;justify-content:flex-start;padding:22px;background:linear-gradient(115deg,#eaf6ff 0%,#d9efff 56%,#b9e2ff 100%);color:#0878df}
+.place-card .place-visual:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-28px;top:-62px;border:22px solid #fff9;border-radius:50%}
+.place-card .place-visual:after{content:"♡";position:absolute;right:34px;top:22px;color:#1689e8;font-size:58px;font-weight:800;line-height:1;transform:rotate(9deg)}
+.place-card .place-visual>span{display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:#ffffffdf;color:#0878df;box-shadow:0 8px 20px #0878df18;font-size:42px}
+.place-card .place-visual small{left:16px;bottom:14px;background:#fff;color:#075ba8;border:1px solid #cfe8ff}
+.place-card .premium-content{padding:17px 18px 16px}
+.place-card .premium-kicker{color:#1680d8}
+.place-card .premium-content h3{font-size:20px;color:#102b55}
+.place-card .premium-content p{color:#627995}
+.place-card .premium-bottom{border-top:1px solid #e6f2fd}
+.place-card .premium-contact{color:#526f91}
+.place-card .premium-more{color:#0878df}
+
 </style>
 </head>
 <body>
