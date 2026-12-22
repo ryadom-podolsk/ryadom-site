@@ -904,7 +904,6 @@ if (searchInput) {
   fetch(`${SUPABASE_URL}/rest/v1/ads?select=id,title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
     headers: {
       apikey: SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
       "Accept-Profile": "public"
     }
   })
@@ -981,7 +980,6 @@ if (searchInput) {
   fetch(`${PLACES_URL}?select=id,name,category,city,address,latitude,longitude&is_active=eq.true`, {
     headers: {
       apikey: SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
       "Accept-Profile": "public"
     }
   })
