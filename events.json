@@ -284,5 +284,31 @@
     "source": "https://dkmol.ru/events/teatralizovannoe-predstavlenie-tajna-mudrogo-kamnya-2/",
     "approved": false,
     "cancelled": false
+  },
+  {
+    "id": "museum-4efcd5ae5d2b",
+    "title": "интерактивное занятие «История игрушки. Бабенская игрушка» (для детей 5-8 лет)",
+    "date": "2027-12-24",
+    "time": "14:00",
+    "venue": "Подольский краеведческий музей, Главный дом",
+    "address": "Подольск, Советская площадь, 7",
+    "price": "Требует проверки у организатора",
+    "description": "Событие найдено на официальном сайте организатора. Проверьте детали перед публикацией.",
+    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": false,
+    "cancelled": false
+  },
+  {
+    "id": "museum-4ae495472c97",
+    "title": "интерактивное занятие «История игрушки. Ёлочная игрушка» (для детей 5-8 лет)",
+    "date": "2027-12-26",
+    "time": "14:00",
+    "venue": "Подольский краеведческий музей, Главный дом",
+    "address": "Подольск, Советская площадь, 7",
+    "price": "Требует проверки у организатора",
+    "description": "Событие найдено на официальном сайте организатора. Проверьте детали перед публикацией.",
+    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": false,
+    "cancelled": false
   }
 ]
