@@ -291,6 +291,35 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .place-card .premium-contact{color:#526f91}
 .place-card .premium-more{color:#0878df}
 
+
+/* Синие карточки разделов каталога */
+.ad-card{border-color:#d8eaff;border-radius:21px;box-shadow:0 7px 22px #0878df12}
+.ad-card .premium-visual{min-height:132px;justify-content:flex-start;padding:18px 20px;background:linear-gradient(120deg,#edf7ff,#d8efff 65%,#c2e6ff);color:#0878df}
+.ad-card .premium-visual:before{content:"";position:absolute;right:-34px;top:-76px;width:210px;height:210px;border:22px solid #ffffffa8;border-radius:50%}
+.ad-card .premium-visual>span{display:grid;place-items:center;width:68px;height:68px;border-radius:22px;background:#ffffffdf;color:#0878df;box-shadow:0 8px 22px #0878df1c;font-size:37px}
+.ad-card .premium-visual small{left:18px;bottom:13px;background:#fff;color:#075ba8;border:1px solid #d5eaff}
+.ad-card .premium-content{padding:16px 18px}
+.ad-card .premium-kicker{color:#1680d8}
+.ad-card .premium-content h3{font-size:19px}
+.ad-card .premium-content p{color:#617995}
+.ad-card .premium-address{font-size:12px}
+.ad-card .premium-bottom{border-top-color:#e5f1fc}
+.ad-card .premium-bottom .price{color:#075ba8}
+.ad-card .premium-more{color:#0878df}
+.ad-card .premium-visual:after{position:absolute;right:35px;top:15px;font-size:64px;line-height:1;color:#1689e833;font-weight:900}
+.ad-service .premium-visual:after{content:"⚒"}
+.ad-realty .premium-visual{background:linear-gradient(120deg,#eaf5ff,#cfe8ff)}
+.ad-realty .premium-visual:after{content:"⌂";font-size:82px;right:42px;top:4px}
+.ad-notice .premium-visual:after{content:"✦"}
+.event-card{position:relative;overflow:hidden;border:1px solid #d8eaff;border-radius:21px;background:#fff;padding:19px 20px 18px;box-shadow:0 7px 22px #0878df12;margin:12px 0}
+.event-card:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(#0878df,#72c7ff)}
+.event-card h3{font-size:19px;line-height:1.3;color:#102b55;margin:10px 0}
+.event-card p{font-size:14px;line-height:1.5;color:#617995}
+.event-card .event-price{display:inline-flex;padding:6px 11px;border-radius:30px;background:#eaf4ff;color:#086bc4;font-size:12px;font-weight:800}
+.event-card .event-meta{display:grid;gap:7px;margin:12px 0;color:#315b87;font-size:13px}
+.event-card a{display:inline-block;margin-top:8px;color:#0878df;font-weight:800;text-decoration:none}
+@media(min-width:600px){.ad-card{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);min-height:220px}.ad-card .premium-visual{min-height:100%;}.ad-card .premium-content{align-self:center}}
+
 </style>
 </head>
 <body>
@@ -443,12 +472,16 @@ function websiteLink(value){
 function card(x){
   const itemId = String(x.id || '');
   const category = x.cat || x.category || 'Объявление';
-  return `<article class="premium-card ad-card" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
-    <div class="premium-visual ad-visual"><span aria-hidden="true">${esc(x.icon || '📌')}</span><small>${esc(category)}</small></div>
+  const value = String(category).toLowerCase();
+  const kind = /недвиж/.test(value) ? 'realty' : /услуг|мастер/.test(value) ? 'service' : 'notice';
+  const icon = /недвиж/.test(value) ? '⌂' : /услуг|мастер/.test(value) ? '⚒' : '✦';
+  return `<article class="premium-card ad-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
+    <div class="premium-visual ad-visual"><span aria-hidden="true">${icon}</span><small>${esc(category)}</small></div>
     <div class="premium-content">
-      <div class="premium-kicker">${esc(x.city || 'Подольск')}</div>
+      <div class="premium-kicker">📍 ${esc(x.city || 'Подольск')}</div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.desc || x.description || '')}</p>
+      ${x.address ? `<p class="premium-address">⌖ ${esc(x.address)}</p>` : ''}
       <div class="premium-bottom"><strong class="price">${esc(x.price || 'Цена не указана')}</strong><span class="premium-more">Подробнее <b>→</b></span></div>
     </div>
   </article>`;
