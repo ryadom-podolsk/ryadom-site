@@ -234,6 +234,14 @@ footer{text-align:center;color:#9992a5;font-size:11px;padding:20px}
 .catalog-filter{flex:none;min-height:34px;padding:7px 12px;border:1px solid #e8e1f1;border-radius:30px;background:#faf9fc;color:#6d637d;font:600 11px inherit;cursor:pointer}
 .catalog-filter.active{border-color:#7656c5;background:#7656c5;color:#fff;box-shadow:0 4px 10px #7656c52b}
 .catalog-filter:focus-visible{outline:3px solid #b9a8f3;outline-offset:2px}
+.catalog-advanced{margin-top:10px;border-top:1px solid #eee9f5;padding-top:10px}
+.catalog-advanced summary{cursor:pointer;color:#66528d;font-size:12px;font-weight:800;list-style:none}
+.catalog-advanced summary::-webkit-details-marker{display:none}
+.catalog-advanced-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.catalog-advanced-grid label{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:700}
+.catalog-advanced-grid input,.catalog-advanced-grid select{min-height:40px;padding:9px;font-size:13px}
+.catalog-sort-label{grid-column:1/-1}
+.catalog-reset{grid-column:1/-1;min-height:40px}
 .catalog-empty{padding:22px 17px;text-align:center;background:#fff;border:1px dashed #ded5eb;border-radius:17px;color:var(--muted)}
 .catalog-empty-icon{font-size:28px;margin-bottom:7px}
 .catalog-empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
@@ -444,6 +452,21 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
     <div class="catalog-tools">
       <div class="catalog-tools-head"><strong>Подобрать рядом</strong><span id="catalogCount" aria-live="polite">Загрузка объявлений</span></div>
       <div id="catalogFilters" class="catalog-filters" aria-label="Фильтр по разделам"></div>
+      <details class="catalog-advanced">
+        <summary>⚙️ Фильтры поиска</summary>
+        <div class="catalog-advanced-grid">
+          <label>Цена от, ₽<input id="filterPriceMin" type="number" min="0" inputmode="numeric" placeholder="Не важно" oninput="renderCatalog()"></label>
+          <label>Цена до, ₽<input id="filterPriceMax" type="number" min="0" inputmode="numeric" placeholder="Не важно" oninput="renderCatalog()"></label>
+          <label class="catalog-sort-label">Сортировка
+            <select id="filterSort" onchange="renderCatalog()">
+              <option value="newest">Сначала новые</option>
+              <option value="priceAsc">Сначала дешевле</option>
+              <option value="priceDesc">Сначала дороже</option>
+            </select>
+          </label>
+          <button type="button" class="secondary catalog-reset" onclick="resetCatalogFilters()">Сбросить фильтры</button>
+        </div>
+      </details>
     </div>
     <div id="catalogListings" aria-live="polite"></div>
     <div class="panel">
@@ -616,9 +639,30 @@ function renderHome(){
 function renderCatalog(){
   const q = (document.getElementById('search').value || '').trim().toLowerCase();
   const categories = ['Все объявления','Услуги и мастера','Объявления','Недвижимость','Афиша'];
+  const minValue = Number(document.getElementById('filterPriceMin')?.value || 0);
+  const maxRaw = document.getElementById('filterPriceMax')?.value || '';
+  const maxValue = maxRaw === '' ? Infinity : Number(maxRaw);
+  const sort = document.getElementById('filterSort')?.value || 'newest';
+  const priceNumber = item => {
+    const raw = String(item.price || '').replace(/\\s/g,'').replace(/,/g,'.');
+    const match = raw.match(/\\d+(?:\\.\\d+)?/);
+    return match ? Number(match[0]) : null;
+  };
   let items = liveItems;
   if(currentCategory !== 'Все объявления') items = items.filter(x => (x.cat || x.category) === currentCategory);
   if(q) items = items.filter(x => `${x.title} ${x.desc || x.description || ''} ${x.cat || x.category || ''} ${x.address || ''}`.toLowerCase().includes(q));
+  if(minValue > 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p >= minValue; });
+  if(maxValue !== Infinity && maxValue >= 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p <= maxValue; });
+  items = [...items].sort((a,b) => {
+    if(sort === 'priceAsc' || sort === 'priceDesc'){
+      const pa=priceNumber(a), pb=priceNumber(b);
+      if(pa === null && pb === null) return 0;
+      if(pa === null) return 1;
+      if(pb === null) return -1;
+      return sort === 'priceAsc' ? pa-pb : pb-pa;
+    }
+    return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  });
   const filters = document.getElementById('catalogFilters');
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
@@ -627,6 +671,18 @@ function renderCatalog(){
     ? items.map(card).join('')
     : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p><button class="primary" type="button" onclick="openAdd('${currentCategory === 'Все объявления' ? '' : currentCategory}')">Добавить объявление</button></div>`;
   bindAdCards(document.getElementById('catalogListings'));
+}
+function resetCatalogFilters(){
+  const min=document.getElementById('filterPriceMin');
+  const max=document.getElementById('filterPriceMax');
+  const sort=document.getElementById('filterSort');
+  if(min) min.value='';
+  if(max) max.value='';
+  if(sort) sort.value='newest';
+  document.getElementById('search').value='';
+  currentCategory='Все объявления';
+  document.getElementById('catalogTitle').textContent='Каталог';
+  renderCatalog();
 }
 function setCatalogCategory(category){
   currentCategory = category;
@@ -711,6 +767,8 @@ async function loadAds(){
   address: x.address,
   latitude: x.latitude,
   longitude: x.longitude,
+  created_at: x.created_at,
+  image_url: x.image_url,
   icon: '📌'
 }));
       
