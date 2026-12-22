@@ -399,6 +399,13 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .ad-photo-price{color:#075FA8;font-size:21px}
 @media(prefers-reduced-motion:reduce){.place-card,.ad-card{transition:none}}
 
+
+/* Требования к фотографиям недвижимости */
+.realty-photo-rules{margin-top:11px;padding:13px;border:1px solid #BFDDF7;border-radius:13px;background:#F2F8FF;color:#23496B}
+.realty-photo-rules strong{font-size:13px;color:#075FA8}
+.realty-photo-rules p{margin:5px 0 10px;font-size:12px;line-height:1.45;color:#526F8C}
+.realty-confirm{display:flex!important;grid-template-columns:20px 1fr;align-items:flex-start;gap:8px;font-size:12px!important;line-height:1.4;font-weight:600!important}
+.realty-confirm input{width:18px;min-height:18px;margin:1px 0 0;flex:none}
 </style>
 </head>
 <body>
@@ -457,7 +464,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
         <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
-        <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фото товара или жилья. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small id="photoSelection" class="add-help">Нажмите «Выбрать файл» и укажите фотографию на устройстве.</small><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
+        <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фото товара или жилья. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small id="photoSelection" class="add-help">Нажмите «Выбрать файл» и укажите фотографию на устройстве.</small><div id="realtyPhotoRules" class="realty-photo-rules" style="display:none"><strong>Важно для недвижимости</strong><p>Загрузите свежие фотографии именно этого дома или квартиры. Фото из интернета, рекламных каталогов и чужих объявлений не принимаются.</p><label class="realty-confirm"><input id="photoOwnerConfirmed" type="checkbox"> Подтверждаю, что фотографии актуальны и относятся к этому объекту, а также у меня есть право их размещать.</label></div><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
       </div>
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
@@ -853,6 +860,38 @@ list.querySelectorAll('.place-card').forEach(card => {
     list.innerHTML = '<div class="empty">Не удалось загрузить организации.</div>';
   }
 }
+async function addRyadomWatermark(file){
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width; canvas.height = bitmap.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bitmap,0,0);
+  const scale = Math.max(1, canvas.width / 900);
+  const fontSize = Math.max(22, Math.round(30 * scale));
+  const pad = Math.round(18 * scale);
+  const label = '📍 РЯДОМ';
+  ctx.font = '800 ' + fontSize + 'px Arial, sans-serif';
+  const textWidth = ctx.measureText(label).width;
+  const boxW = textWidth + pad * 2, boxH = fontSize + pad * 1.4;
+  const x = canvas.width - boxW - Math.round(18 * scale);
+  const y = canvas.height - boxH - Math.round(18 * scale);
+  ctx.fillStyle = 'rgba(5,73,137,.78)';
+  const radius = Math.round(12 * scale);
+  ctx.beginPath(); ctx.roundRect(x,y,boxW,boxH,radius); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(label,x+pad,y+boxH/2);
+  bitmap.close();
+  const type = ['image/jpeg','image/png','image/webp'].includes(file.type) ? file.type : 'image/jpeg';
+  const blob = await new Promise(resolve => canvas.toBlob(resolve,type,.90));
+  if(!blob) throw new Error('Не удалось подготовить фотографию с логотипом.');
+  return new File([blob],file.name,{type,lastModified:Date.now()});
+}
+function updateRealtyPhotoRules(){
+  const isRealty = document.getElementById('category').value === 'Недвижимость';
+  const rules = document.getElementById('realtyPhotoRules');
+  if(rules) rules.style.display = isRealty ? 'block' : 'none';
+  const confirm = document.getElementById('photoOwnerConfirmed');
+  if(confirm && !isRealty) confirm.checked = false;
+}
   document.getElementById('addForm').addEventListener('submit', async event => {
   event.preventDefault();
  const address = document.getElementById('address').value.trim();
@@ -965,15 +1004,20 @@ const wantedCity = normalizeStreet(city);
   const selectedPhoto = document.getElementById('adPhoto')?.files?.[0];
   const selectedCategory = document.getElementById('category').value;
   const photoCategory = selectedCategory === 'Объявления' || selectedCategory === 'Недвижимость';
+  const isRealty = selectedCategory === 'Недвижимость';
+  const photoOwnerConfirmed = !!document.getElementById('photoOwnerConfirmed')?.checked;
+  if(isRealty && !selectedPhoto) throw new Error('Для недвижимости обязательно добавьте актуальные фотографии объекта.');
+  if(isRealty && !photoOwnerConfirmed) throw new Error('Подтвердите, что фотографии актуальны и относятся к этому объекту.');
   if(selectedPhoto && photoCategory){
     if(!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)) throw new Error('Можно загрузить только JPG, PNG или WebP.');
     if(selectedPhoto.size > 5 * 1024 * 1024) throw new Error('Размер фотографии не должен превышать 5 МБ.');
     const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
+    const uploadPhoto = isRealty ? await addRyadomWatermark(selectedPhoto) : selectedPhoto;
     const filePath = `ads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {
       method:'POST',
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':selectedPhoto.type,'x-upsert':'false'},
-      body:selectedPhoto
+      body:uploadPhoto
     });
     if(!upload.ok) throw new Error('Не удалось загрузить фото: ' + await upload.text());
     imageUrl = `${SUPABASE_URL}/storage/v1/object/public/ad-photos/${filePath}`;
@@ -991,6 +1035,7 @@ contact:document.getElementById('contact').value.trim(),
     
     city:city,
     image_url:imageUrl,
+    photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
     is_active:false
   };
     const response = await fetch(TABLE_URL, {
@@ -1023,7 +1068,7 @@ const photoField = document.getElementById('photoField');
 function updatePhotoField(){
   if(photoField) photoField.style.display = 'block';
 }
-categorySelect?.addEventListener('change', updatePhotoField);
+categorySelect?.addEventListener('change', () => { updatePhotoField(); updateRealtyPhotoRules(); });
 const photoInput = document.getElementById('adPhoto');
 const photoSelection = document.getElementById('photoSelection');
 const photoPreview = document.getElementById('photoPreview');
@@ -1045,6 +1090,7 @@ photoInput?.addEventListener('change', () => {
   photoPreview.style.display = 'block';
 });
 updatePhotoField();
+updateRealtyPhotoRules();
 
 renderHome();
 
