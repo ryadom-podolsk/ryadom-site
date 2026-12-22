@@ -6,18 +6,18 @@
   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d4bd1">
+<meta name="theme-color" content="#3158b8">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>РЯДОМ — Подольск</title>
 <style>
-:root{--purple:#6d4bd1;--ink:#211d2d;--muted:#777184;--bg:#f6f4fb;--line:#e9e5f1;--white:#fff}
+:root{--purple:#3158b8;--ink:#172746;--muted:#777f92;--bg:#f6f7fc;--line:#e5e9f3;--white:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
 .app{max-width:520px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:82px}
-header{background:linear-gradient(135deg,#1769d2,#6842c8);color:white;padding:22px 18px 24px;border-radius:0 0 26px 26px}
+header{background:linear-gradient(135deg,#2879c8,#6951b8);color:white;padding:22px 18px 24px;border-radius:0 0 26px 26px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;font-size:25px;letter-spacing:.5px}
 .city{font-size:13px;background:#ffffff25;padding:7px 11px;border-radius:20px}
@@ -26,7 +26,7 @@ header{background:linear-gradient(135deg,#1769d2,#6842c8);color:white;padding:22
 .notification-bell:hover{background:#ffffff35}
 .notification-bell:active{transform:scale(.95)}
 .notification-bell svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.notification-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border:2px solid #6842c8;border-radius:50%;background:#cbbaff;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
+.notification-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border:2px solid #6951b8;border-radius:50%;background:#cbbaff;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
 .notification-panel{position:absolute;z-index:1200;top:72px;right:16px;width:min(340px,calc(100% - 32px));padding:15px;border:1px solid #e8e1f3;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 16px 42px rgba(32,23,54,.22);animation:placeRise .18s ease}
 .notification-panel[hidden]{display:none}
 .notification-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #f0edf5}
@@ -109,7 +109,7 @@ main{padding:19px 16px}
 .ad-dialog-close:hover{background:#e9e1f8}
 .ad-dialog button:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
 .ad-dialog .ad-dialog-contact{display:block;margin-top:14px;padding:11px 14px;border-radius:12px;background:#f4f0fb;color:#6548ad;font-size:13px;font-weight:800;text-align:center}
-.ad-dialog .show-ad-contact{border:0;border-radius:10px;background:#6d4bd1;color:#fff;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.ad-dialog .show-ad-contact{border:0;border-radius:10px;background:#3158b8;color:#fff;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
 .ad-dialog .show-ad-contact:disabled{opacity:.65;cursor:wait}
 .ad-dialog .ad-contact-result{margin-top:9px;overflow-wrap:anywhere}
 .ad-dialog .ad-contact-value{color:#4d369d;font-weight:800;text-decoration:none}
@@ -145,13 +145,13 @@ main>.view>h2{font-size:22px;line-height:1.25;margin:3px 0 8px;letter-spacing:-.
 .panel{border-color:#e9e3f3;border-radius:20px;padding:18px;box-shadow:0 5px 18px #33234a08}
 .panel h2{font-size:18px;letter-spacing:-.01em}
 .primary,.secondary,.search button,#submitButton{min-height:44px;border-radius:13px;font-size:14px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
-.primary,.search button,#submitButton{box-shadow:0 5px 13px #6d4bd126}
-.primary:hover,.search button:hover,#submitButton:hover{background:#5e3fc0;box-shadow:0 7px 17px #6d4bd133}
+.primary,.search button,#submitButton{box-shadow:0 5px 13px #3158b826}
+.primary:hover,.search button:hover,#submitButton:hover{background:#5e3fc0;box-shadow:0 7px 17px #3158b833}
 .primary:active,.secondary:active,.search button:active,#submitButton:active{transform:scale(.98)}
 .secondary{border-color:#dcd2f0;background:#fff}
 .secondary:hover{background:#f7f4fc;border-color:#c7b7e9}
 input,select,textarea{border-color:#e5dfef;border-radius:13px;min-height:44px;transition:border-color .15s ease,box-shadow .15s ease}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#9b83dc;box-shadow:0 0 0 3px #6d4bd11c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#9b83dc;box-shadow:0 0 0 3px #3158b81c}
 label{display:grid;gap:7px;color:var(--ink)}
 form{gap:13px}
 .note{line-height:1.5}
@@ -160,8 +160,8 @@ nav.bottom-nav button{position:relative;display:flex;flex:1;min-width:0;min-heig
 nav.bottom-nav button small{font-size:10px;line-height:1.2;font-weight:700;white-space:nowrap}
 nav.bottom-nav .nav-icon{display:grid;place-items:center;width:29px;height:27px;font-size:23px;line-height:1;color:inherit}
 nav.bottom-nav button.active{color:#5e3fc0;background:#f1edfb}
-nav.bottom-nav button.active:before{content:"";position:absolute;top:0;width:19px;height:3px;border-radius:0 0 4px 4px;background:#6d4bd1}
-nav.bottom-nav .nav-add-icon{display:grid;place-items:center;width:37px;height:34px;margin-top:-12px;border-radius:13px;background:linear-gradient(135deg,#1769d2,#6842c8);color:#fff;font-size:25px;line-height:1;box-shadow:0 5px 13px rgba(76,55,130,.28)}
+nav.bottom-nav button.active:before{content:"";position:absolute;top:0;width:19px;height:3px;border-radius:0 0 4px 4px;background:#3158b8}
+nav.bottom-nav .nav-add-icon{display:grid;place-items:center;width:37px;height:34px;margin-top:-12px;border-radius:13px;background:linear-gradient(135deg,#2879c8,#6951b8);color:#fff;font-size:25px;line-height:1;box-shadow:0 5px 13px rgba(76,55,130,.28)}
 nav.bottom-nav button[data-view="add"]{color:#59438f}
 nav.bottom-nav button:active{transform:scale(.96)}
 .ad-card{position:relative}
@@ -177,7 +177,7 @@ footer{padding:24px 12px;color:#958ca4}
 /* Экран профиля: аккуратный кабинет гостя без имитации регистрации */
 .profile-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #e8e1f4;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f3effc 100%);box-shadow:0 7px 22px #33234a0d}
 .profile-identity{display:flex;align-items:center;gap:14px}
-.profile-avatar{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:19px;background:linear-gradient(135deg,#6d4bd1,#9679e8);color:white;font-size:28px;box-shadow:0 7px 18px #6d4bd133}
+.profile-avatar{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:19px;background:linear-gradient(135deg,#3158b8,#9679e8);color:white;font-size:28px;box-shadow:0 7px 18px #3158b833}
 .profile-name{font-size:19px;font-weight:850;line-height:1.2}
 .profile-status{display:inline-flex;margin-top:6px;padding:4px 9px;border-radius:30px;background:#eee9fa;color:#6748b3;font-size:11px;font-weight:800}
 .profile-intro{margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
@@ -451,7 +451,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .install-panel p{position:relative;margin:0 0 16px;color:#756b88;font-size:13px;line-height:1.55;max-width:330px}
 .install-actions{position:relative;display:grid;grid-template-columns:1fr;gap:10px}
 .install-actions button{width:100%;min-height:49px;border-radius:15px;font-size:14px;font-weight:800;letter-spacing:.01em}
-.install-actions #installAppButton{border:0;background:linear-gradient(110deg,#1769d2 0%,#6842c8 100%);color:#fff;box-shadow:0 7px 16px rgba(76,55,130,.24)}
+.install-actions #installAppButton{border:0;background:linear-gradient(110deg,#2879c8 0%,#6951b8 100%);color:#fff;box-shadow:0 7px 16px rgba(76,55,130,.24)}
 .install-actions #installAppButton:hover{background:linear-gradient(110deg,#125bb8 0%,#5735b5 100%);box-shadow:0 9px 20px rgba(76,55,130,.30)}
 .install-actions #installHelpButton{border:1px solid #d8ccef;background:rgba(255,255,255,.9);color:#59438f;box-shadow:0 3px 9px rgba(76,55,130,.06)}
 .install-actions #installHelpButton:hover{background:#fff;border-color:#b9a8f3}
@@ -466,7 +466,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 }
 .install-actions #installAppButton{animation:installGlowPrimary 2.8s ease-in-out infinite}
 .install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
-.install-actions button:focus-visible{outline:3px solid #6d4bd1;outline-offset:3px}
+.install-actions button:focus-visible{outline:3px solid #3158b8;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   .install-actions #installAppButton,.install-actions #installHelpButton{animation:none}
 }
@@ -1427,7 +1427,7 @@ if (searchInput) {
         radius: 9,
         color: '#ffffff',
         weight: 3,
-        fillColor: '#6d4bd1',
+        fillColor: '#3158b8',
         fillOpacity: 1
       }).addTo(window.ryadomMap);
 
