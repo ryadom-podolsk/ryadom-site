@@ -546,6 +546,7 @@ async function loadAds(){
   category: x.category,
   title: x.title,
   desc: x.description,
+  city: x.city || 'Подольск',
   price: x.price || 'Цена не указана',
   address: x.address,
   latitude: x.latitude,
@@ -820,7 +821,7 @@ address:document.getElementById('address').value.trim(),
 longitude: longitude,
 contact:document.getElementById('contact').value.trim(),
     
-    city:'Подольск',
+    city:city,
     is_active:false
   };
   try{
