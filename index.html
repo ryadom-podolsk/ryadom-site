@@ -331,29 +331,6 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .grid .category small{position:relative;z-index:1;color:#64809e;font-size:12px}
 
 
-/* Четыре разные иллюстрированные плитки главной */
-.grid .category{min-height:150px;padding:17px 15px;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;text-align:left;background:#fff;border:1px solid #d8eaff;box-shadow:0 7px 20px #0878df12}
-.grid .category:after{content:"";position:absolute;z-index:-1;right:-34px;top:-42px;width:148px;height:148px;border-radius:50%;border:16px solid #ffffffa8}
-.grid .category .emoji{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;margin:0 0 10px;background:#0878df;color:#fff;font-size:23px;box-shadow:0 5px 13px #0878df30}
-.grid .category b{display:block;max-width:76%;font-size:15px;line-height:1.2;color:#102b55;margin-bottom:5px}
-.grid .category small{display:block;max-width:75%;font-size:12px;color:#607b9a}
-.grid .category-art{position:absolute;right:9px;bottom:10px;display:grid;place-items:center;width:88px;height:88px;border-radius:26px;font-size:54px;filter:drop-shadow(0 7px 7px #173b6420);pointer-events:none}
-.grid .category-service{background:linear-gradient(125deg,#fff 0%,#eef8ff 60%,#d7efff 100%)}
-.grid .category-service:before{content:"";position:absolute;right:25px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:#83ceff55;z-index:-1}
-.grid .category-service .category-art{right:13px;bottom:8px;width:100px;height:100px;border-radius:50%;background:linear-gradient(145deg,#d9f1ff,#8acfff);font-size:58px}
-.grid .category-ads{background:linear-gradient(135deg,#fff 0%,#f0f7ff 58%,#dceaff 100%)}
-.grid .category-ads:after{border-radius:24px;transform:rotate(18deg);border-color:#ffffffa8}
-.grid .category-ads .category-art{right:10px;bottom:8px;background:linear-gradient(145deg,#e8f4ff,#b9d9ff);border-radius:20px 20px 28px 28px;font-size:55px}
-.grid .category-realty{background:linear-gradient(135deg,#fff 0%,#edf7ff 55%,#cde8ff 100%)}
-.grid .category-realty:before{content:"";position:absolute;right:14px;bottom:0;width:106px;height:70px;border-radius:45% 45% 0 0;background:#9bd5ff55;z-index:-1}
-.grid .category-realty .category-art{right:8px;bottom:5px;width:105px;height:95px;background:linear-gradient(145deg,#d9efff,#a8d7ff);border-radius:18px 18px 8px 8px;font-size:53px}
-.grid .category-events{background:linear-gradient(135deg,#fff 0%,#f1f8ff 55%,#dceeff 100%)}
-.grid .category-events:after{border-radius:18px;border-color:#ffffffb8}
-.grid .category-events .category-art{right:12px;bottom:9px;width:90px;height:90px;border-radius:18px;background:linear-gradient(145deg,#fff,#b9ddff);font-size:49px;transform:rotate(5deg)}
-.grid .category:active{transform:scale(.985)}
-.grid .category:hover{border-color:#8fc9f5;box-shadow:0 11px 26px #0878df20}
-@media(max-width:360px){.grid .category{min-height:138px;padding:13px}.grid .category-art{right:4px;width:70px;height:70px;font-size:43px}.grid .category b{max-width:82%;font-size:14px}}
-
 </style>
 </head>
 <body>
@@ -368,10 +345,10 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <section id="home" class="view active">
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
     <div class="grid">
-      <button class="category category-service" onclick="showCategory('Услуги и мастера')"><span class="emoji">🔧</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small><span class="category-art art-plumber" aria-hidden="true">🔧</span></button>
-      <button class="category category-ads" onclick="showCategory('Объявления')"><span class="emoji">📦</span><b>Объявления</b><small>Купить, продать, отдать</small><span class="category-art art-box" aria-hidden="true">🧸</span></button>
-      <button class="category category-realty" onclick="showCategory('Недвижимость')"><span class="emoji">⌂</span><b>Недвижимость</b><small>Аренда и жильё</small><span class="category-art art-home" aria-hidden="true">🏢</span></button>
-      <button class="category category-events" onclick="showCategory('Афиша')"><span class="emoji">▦</span><b>Афиша</b><small>События и досуг</small><span class="category-art art-calendar" aria-hidden="true">🎟️</span></button>
+      <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
+      <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
+      <button class="category" onclick="showCategory('Недвижимость')"><span class="emoji">🏠</span><b>Недвижимость</b><small>Аренда и жильё</small></button>
+      <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
     <div id="homeLatestSection">
