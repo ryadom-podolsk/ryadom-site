@@ -540,7 +540,7 @@ async function loadEvents(){
 async function loadAds(){
   try{
     const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
-      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${key}`,'Accept-Profile':'public'}
+      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
     const rows = await response.json();
@@ -904,7 +904,6 @@ if (searchInput) {
   fetch(`${SUPABASE_URL}/rest/v1/ads?select=id,title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
     headers: {
       apikey: SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${key}`,
       "Accept-Profile": "public"
     }
   })
