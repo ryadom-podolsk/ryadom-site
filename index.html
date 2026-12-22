@@ -888,6 +888,47 @@ async function addRyadomWatermark(file){
   if(!blob) throw new Error('Не удалось подготовить фотографию с логотипом.');
   return new File([blob],file.name,{type,lastModified:Date.now()});
 }
+async function inspectRealtyPhoto(file){
+  // Проверка служебных метаданных исходника ДО нанесения водяного знака.
+  // Наличие EXIF не доказывает подлинность, а отсутствие не доказывает скачивание.
+  let cameraMetadata = false;
+  try {
+    const bytes = new Uint8Array(await file.slice(0, Math.min(file.size, 2 * 1024 * 1024)).arrayBuffer());
+    if(file.type === 'image/jpeg' && bytes[0] === 0xFF && bytes[1] === 0xD8){
+      let p = 2;
+      while(p + 4 < bytes.length && bytes[p] === 0xFF){
+        const marker = bytes[p + 1];
+        if(marker === 0xDA || marker === 0xD9) break;
+        const length = (bytes[p + 2] << 8) | bytes[p + 3];
+        if(length < 2 || p + 2 + length > bytes.length) break;
+        if(marker === 0xE1 && String.fromCharCode(...bytes.slice(p + 4, p + 10)) === 'Exif\\0\\0'){
+          cameraMetadata = true; break;
+        }
+        p += 2 + length;
+      }
+    } else if(file.type === 'image/png'){
+      let p = 8;
+      while(p + 12 < bytes.length){
+        const length = (bytes[p] * 0x1000000) + (bytes[p+1] << 16) + (bytes[p+2] << 8) + bytes[p+3];
+        const type = String.fromCharCode(...bytes.slice(p+4,p+8));
+        if(type === 'eXIf'){ cameraMetadata = true; break; }
+        if(!length || p + 12 + length > bytes.length) break;
+        p += 12 + length;
+      }
+    }
+  } catch(error) {
+    console.warn('Не удалось прочитать метаданные фото:', error);
+  }
+  let dimensions = 'размеры не определены';
+  try {
+    const bitmap = await createImageBitmap(file);
+    dimensions = bitmap.width + '×' + bitmap.height + ' px';
+    bitmap.close();
+  } catch(error) {}
+  return cameraMetadata
+    ? 'Метаданные камеры обнаружены (' + dimensions + '). Это не подтверждает подлинность — проверить вручную.'
+    : 'Метаданные камеры не найдены (' + dimensions + '). Фото отправлено на обязательную ручную проверку.';
+}
 function updateRealtyPhotoRules(){
   const isRealty = document.getElementById('category').value === 'Недвижимость';
   const rules = document.getElementById('realtyPhotoRules');
@@ -1009,12 +1050,14 @@ const wantedCity = normalizeStreet(city);
   const photoCategory = selectedCategory === 'Объявления' || selectedCategory === 'Недвижимость';
   const isRealty = selectedCategory === 'Недвижимость';
   const photoOwnerConfirmed = !!document.getElementById('photoOwnerConfirmed')?.checked;
+  let photoCheckNote = null;
   if(isRealty && !selectedPhoto) throw new Error('Для недвижимости обязательно добавьте актуальные фотографии объекта.');
   if(isRealty && !photoOwnerConfirmed) throw new Error('Подтвердите, что фотографии актуальны и относятся к этому объекту.');
   if(selectedPhoto && photoCategory){
     if(!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)) throw new Error('Можно загрузить только JPG, PNG или WebP.');
     if(selectedPhoto.size > 5 * 1024 * 1024) throw new Error('Размер фотографии не должен превышать 5 МБ.');
     const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
+    if(isRealty) photoCheckNote = await inspectRealtyPhoto(selectedPhoto);
     const uploadPhoto = isRealty ? await addRyadomWatermark(selectedPhoto) : selectedPhoto;
     const filePath = `ads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {
@@ -1039,6 +1082,7 @@ contact:document.getElementById('contact').value.trim(),
     city:city,
     image_url:imageUrl,
     photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
+    photo_check_note:isRealty ? photoCheckNote : null,
     is_active:false
   };
     const response = await fetch(TABLE_URL, {
@@ -1403,11 +1447,11 @@ async function loadAdminQueue(){
   if(!ryadomAdminToken) return;
   adminStatus.textContent='Загружаем заявки…';
   try{
-    const response=await fetch(`${TABLE_URL}?select=id,title,description,category,price,address,image_url,created_at,photo_owner_confirmed,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
+    const response=await fetch(`${TABLE_URL}?select=id,title,description,category,price,address,image_url,created_at,photo_owner_confirmed,photo_check_note,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
     if(!response.ok) throw new Error('Не удалось получить заявки: HTTP '+response.status);
     const rows=await response.json();
     adminStatus.textContent='Заявок на проверку: '+rows.length;
-    adminQueue.innerHTML=rows.length?rows.map(x=>`<article class="admin-item" data-admin-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><p>${esc(x.category)} · ${esc(x.price||'Цена не указана')}</p><p>${esc(x.address||'Адрес не указан')}</p>${x.image_url?`<img src="${esc(x.image_url)}" alt="Фото объявления">`:'<p>Фотография не приложена</p>'}<p class="note">${x.photo_owner_confirmed?'☑ Автор подтвердил актуальность фото':'Фото без подтверждения'} · ${esc(x.created_at||'')}</p><div class="admin-actions"><button class="primary" type="button" data-admin-action="approve">Одобрить</button><button class="admin-reject" type="button" data-admin-action="reject">Отклонить</button></div></article>`).join(''):'<p class="note">Новых заявок пока нет.</p>';
+    adminQueue.innerHTML=rows.length?rows.map(x=>`<article class="admin-item" data-admin-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><p>${esc(x.category)} · ${esc(x.price||'Цена не указана')}</p><p>${esc(x.address||'Адрес не указан')}</p>${x.image_url?`<img src="${esc(x.image_url)}" alt="Фото объявления">`:'<p>Фотография не приложена</p>'}<p class="note">${x.photo_owner_confirmed?'☑ Автор подтвердил актуальность фото':'Фото без подтверждения'}<br>${x.photo_check_note?esc(x.photo_check_note):'Автоматическая проверка фото не проводилась'} · ${esc(x.created_at||'')}</p><div class="admin-actions"><button class="primary" type="button" data-admin-action="approve">Одобрить</button><button class="admin-reject" type="button" data-admin-action="reject">Отклонить</button></div></article>`).join(''):'<p class="note">Новых заявок пока нет.</p>';
   }catch(e){adminStatus.textContent=e.message;}
 }
 adminLoginForm?.addEventListener('submit',async e=>{
