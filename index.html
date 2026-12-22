@@ -21,6 +21,22 @@ header{background:linear-gradient(135deg,#6d4bd1,#8b6be7);color:white;padding:22
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;font-size:25px;letter-spacing:.5px}
 .city{font-size:13px;background:#ffffff25;padding:7px 11px;border-radius:20px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.notification-bell{position:relative;display:grid;place-items:center;width:39px;height:39px;border:1px solid #ffffff55;border-radius:13px;background:#ffffff20;color:#fff;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.notification-bell:hover{background:#ffffff35}
+.notification-bell:active{transform:scale(.95)}
+.notification-bell svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notification-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border:2px solid #7958d7;border-radius:50%;background:#ff657d}
+.notification-panel{position:absolute;z-index:1200;top:72px;right:16px;width:min(340px,calc(100% - 32px));padding:15px;border:1px solid #e8e1f3;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 16px 42px rgba(32,23,54,.22);animation:placeRise .18s ease}
+.notification-panel[hidden]{display:none}
+.notification-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #f0edf5}
+.notification-panel-head strong{display:block;font-size:16px}
+.notification-panel-head small{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.notification-panel-head button{width:30px;height:30px;border:0;border-radius:10px;background:#f3eff9;color:#6548ad;font-size:20px;cursor:pointer}
+.notification-empty{padding:23px 10px 15px;text-align:center}
+.notification-empty-icon{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:17px;background:linear-gradient(135deg,#f1edfb,#e9f8f5);color:#7453d2;font-size:27px}
+.notification-empty strong{display:block;font-size:14px;color:#33294a}
+.notification-empty p{max-width:245px;margin:5px auto 0;color:#7b7489;font-size:12px;line-height:1.5}
 h1{font-size:25px;line-height:1.15;margin:24px 0 7px}
 header p{margin:0 0 17px;color:#eee8ff}
 .search{display:flex;background:white;border-radius:14px;padding:5px;gap:6px}
@@ -447,7 +463,20 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 <body>
 <div class="app">
 <header>
-  <div class="top"><div class="logo">📍 РЯДОМ</div><div class="city">Подольск ▾</div></div>
+  <div class="top">
+    <div class="logo">📍 РЯДОМ</div>
+    <div class="top-actions">
+      <button class="notification-bell" id="notificationBell" type="button" aria-label="Уведомления" aria-expanded="false" onclick="toggleNotifications()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        <span class="notification-dot" id="notificationDot" hidden></span>
+      </button>
+      <div class="city">Подольск ▾</div>
+    </div>
+  </div>
+  <div class="notification-panel" id="notificationPanel" hidden>
+    <div class="notification-panel-head"><div><strong>Уведомления</strong><small>Всё важное о РЯДОМ</small></div><button type="button" aria-label="Закрыть уведомления" onclick="toggleNotifications(false)">×</button></div>
+    <div class="notification-empty"><span class="notification-empty-icon">♧</span><strong>Пока тихо</strong><p>Здесь появятся новые объявления, ответы и важные сообщения.</p></div>
+  </div>
   <h1>Всё нужное<br>в твоём городе</h1>
   <p>Найди мастера, услугу или нужную вещь рядом.</p>
   <div class="search"><input id="search" placeholder="Например, сантехник"><button type="button" onclick="searchItems()">Найти</button></div>
@@ -613,6 +642,19 @@ const samples = []; // Демонстрационные объявления о�
 let liveItems = [];
 let currentCategory = 'Все объявления';
 
+function toggleNotifications(force){
+  const panel=document.getElementById('notificationPanel');
+  const button=document.getElementById('notificationBell');
+  if(!panel||!button) return;
+  const open=typeof force==='boolean'?force:panel.hidden;
+  panel.hidden=!open;
+  button.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',event=>{
+  const panel=document.getElementById('notificationPanel');
+  const button=document.getElementById('notificationBell');
+  if(panel&&!panel.hidden&&!panel.contains(event.target)&&!button?.contains(event.target)) toggleNotifications(false);
+});
 function esc(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
