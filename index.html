@@ -321,16 +321,22 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 @media(min-width:600px){.ad-card{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);min-height:220px}.ad-card .premium-visual{min-height:100%;}.ad-card .premium-content{align-self:center}}
 
 
-/* Главные плитки разделов: синий стиль макета РЯДОМ */
-.grid .category{position:relative;overflow:hidden;min-height:132px;padding:17px 16px;border:1px solid #d5eaff;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f4faff 65%,#e7f4ff 100%);box-shadow:0 6px 18px #0878df12;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.grid .category:after{content:"";position:absolute;right:-28px;top:-38px;width:112px;height:112px;border:13px solid #d9efff99;border-radius:50%;pointer-events:none}
+/* Главные карточки разделов — белые, с тонкой серой обводкой */
+.grid .category{
+ position:relative;overflow:hidden;min-height:132px;padding:17px 16px;
+ border:1px solid #E2E8F0;border-radius:20px;background:#FFFFFF;
+ box-shadow:0 3px 12px rgba(15,35,65,.06);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease
+}
+.grid .category:after{content:none}
 .grid .category:active{transform:scale(.985)}
-.grid .category:hover{border-color:#9bcefa;box-shadow:0 10px 24px #0878df1c}
-.grid .category .emoji{position:relative;z-index:1;display:grid;place-items:center;width:47px;height:47px;margin:0 0 11px;border-radius:15px;background:linear-gradient(145deg,#eaf6ff,#d6edff);color:#0878df;font-size:26px}
-.grid .category b{position:relative;z-index:1;color:#102b55;font-size:15px;margin-bottom:4px}
-.grid .category small{position:relative;z-index:1;color:#64809e;font-size:12px}
-
-
+.grid .category:hover{border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,35,65,.09)}
+.grid .category .emoji{
+ display:grid;place-items:center;width:47px;height:47px;margin:0 0 11px;
+ border-radius:15px;background:#EFF6FF;color:#0878DF;font-size:26px
+}
+.grid .category b{color:#102B55;font-size:15px;margin-bottom:4px}
+.grid .category small{color:#64748B;font-size:12px}
 </style>
 </head>
 <body>
