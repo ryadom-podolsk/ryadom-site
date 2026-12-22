@@ -325,25 +325,20 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 
 /* Главные карточки разделов — белые, с мягкой рамкой и тенью */
 .grid .category{
- position:relative;overflow:hidden;min-height:140px;padding:18px 16px;
- border:1px solid #CFE4FA;border-radius:20px;background:linear-gradient(145deg,#FFFFFF 0%,#F4F9FF 100%);
- box-shadow:0 5px 15px rgba(8,83,153,.08);
+ position:relative;overflow:hidden;min-height:132px;padding:17px 16px;
+ border:1px solid #E2E8F0;border-radius:20px;background:#FFFFFF;
+ box-shadow:0 4px 12px rgba(30,41,59,.04);
  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease
 }
-.grid .category:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#0878DF,#55B5F5)}
-.grid .category:after{content:"";position:absolute;width:92px;height:92px;right:-34px;top:-42px;border:13px solid #DCEEFF;border-radius:50%;pointer-events:none}
+.grid .category:after{content:none}
 .grid .category:active{transform:scale(.985)}
-.grid .category:hover{border-color:#83BDF0;box-shadow:0 8px 20px rgba(8,83,153,.13)}
+.grid .category:hover{border-color:#CBD5E1;box-shadow:0 6px 16px rgba(30,41,59,.07)}
 .grid .category .emoji{
- position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;min-width:48px;margin:0 0 11px;
- border-radius:14px;background:linear-gradient(145deg,#0878DF,#36A2F0);color:#FFFFFF;font-size:25px;box-shadow:0 5px 12px #0878df30
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;margin:0 0 11px;
+ border-radius:12px;background:#EEF2FF;color:#0878DF;font-size:24px
 }
-.grid .category b{position:relative;z-index:1;color:#12345A;font-size:15px;margin-bottom:4px}
-.grid .category small{position:relative;z-index:1;color:#55718F;font-size:12px}
-.ad-photo-card{border-color:#CFE4FA;box-shadow:0 6px 18px rgba(8,83,153,.08)}
-.ad-photo-price{color:#075BA8}
-.ad-photo-placeholder{background:linear-gradient(145deg,#EFF7FF,#DCEEFF);color:#38658E}
-.ad-photo-placeholder span{color:#0878DF}
+.grid .category b{color:#1E293B;font-size:15px;margin-bottom:4px}
+.grid .category small{color:#64748B;font-size:12px}
 
 /* Фото-карточки объявлений и недвижимости: фото 4:3, цена на первом плане */
 .ad-photo-card{overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 4px 12px rgba(30,41,59,.04);margin:12px 0;cursor:pointer}
