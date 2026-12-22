@@ -9,6 +9,7 @@ import re
 import hashlib
 from urllib.parse import urlparse
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.request import Request, urlopen
 from html.parser import HTMLParser
@@ -123,6 +124,27 @@ def main():
         existing = []
     if not isinstance(existing, list):
         raise SystemExit("events.json must contain a JSON array")
+
+    # Remove expired events automatically using Podolsk/Moscow calendar date.
+    today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+    before_prune = len(existing)
+    kept = []
+    for item in existing:
+        if not isinstance(item, dict):
+            kept.append(item)
+            continue
+        raw_date = item.get("date")
+        try:
+            event_date = date.fromisoformat(str(raw_date))
+        except (TypeError, ValueError):
+            # Keep malformed/uncertain records for owner review; never delete by guess.
+            kept.append(item)
+            continue
+        if event_date >= today:
+            kept.append(item)
+    removed_expired = before_prune - len(kept)
+    existing = kept
+
     known = {str(item.get("id")) for item in existing if isinstance(item, dict)}
     known_keys = {(item.get("date"), item.get("time"), item.get("title")) for item in existing if isinstance(item, dict)}
     added = []
@@ -135,6 +157,7 @@ def main():
                 known.add(event["id"])
                 known_keys.add(key)
     EVENTS_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Removed {removed_expired} expired event(s) dated before {today.isoformat()} (Moscow time).")
     print(f"Found {len(added)} new candidate(s); all saved with approved=false for owner moderation.")
     for event in added:
         print(f"- {event['date']} {event['time']} — {event['title']}")
