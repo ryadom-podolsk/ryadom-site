@@ -458,6 +458,14 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .install-help{display:none;position:relative;margin-top:13px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid #cde5e7;font-size:12px;line-height:1.6;color:#315d70}
 .install-help.show{display:block}
 
+
+.voice-assistant{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:10px}
+.voice-assistant-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;border:1px solid #ffffff70;border-radius:12px;background:#ffffff20;color:#fff;font:700 13px/1.2 inherit;cursor:pointer}
+.voice-assistant-button span{font-size:17px}
+.voice-assistant-button:disabled{opacity:.65;cursor:wait}
+.voice-assistant-status{color:#f0eaff;font-size:11px;line-height:1.35}
+.voice-assistant-button.listening{background:#ffffff35;box-shadow:0 0 0 3px #ffffff25}
+@media(max-width:360px){.voice-assistant{grid-template-columns:1fr}.voice-assistant-status{padding-left:3px}}
 </style>
 </head>
 <body>
@@ -480,6 +488,12 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <h1>Всё нужное<br>в твоём городе</h1>
   <p>Найди мастера, услугу или нужную вещь рядом.</p>
   <div class="search"><input id="search" placeholder="Поиск услуг, организаций и объявлений" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
+  <div class="voice-assistant">
+    <button type="button" id="voiceAssistantButton" class="voice-assistant-button" aria-label="Спросить голосового помощника">
+      <span aria-hidden="true">🎙</span> Спросить голосом
+    </button>
+    <div id="voiceAssistantStatus" class="voice-assistant-status" role="status" aria-live="polite">Например: «Найди сантехника» или «Открой афишу».</div>
+  </div>
 </header>
 <main>
   <section id="home" class="view active">
@@ -1712,6 +1726,101 @@ adminQueue?.addEventListener('click',async e=>{
 
   helpButton.addEventListener('click', () => {
     helpPanel.classList.toggle('show');
+  });
+})();
+</script>
+
+
+<script>
+/* Голосовой помощник РЯДОМ: распознавание речи браузером и голосовой ответ */
+(function(){
+  const button = document.getElementById('voiceAssistantButton');
+  const status = document.getElementById('voiceAssistantStatus');
+  const search = document.getElementById('search');
+  if(!button || !status || !search) return;
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let speaking = false;
+
+  function say(message){
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = 'ru-RU';
+    utterance.rate = 1;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function finish(message, speakIt){
+    status.textContent = message;
+    button.disabled = false;
+    button.classList.remove('listening');
+    button.innerHTML = '<span aria-hidden="true">🎙</span> Спросить голосом';
+    if(speakIt) say(speakIt);
+  }
+
+  if(!SpeechRecognition){
+    button.addEventListener('click', () => finish(
+      'Голосовой ввод не поддерживается этим браузером. Попробуйте открыть РЯДОМ в другом браузере.',
+      'Голосовой ввод пока не поддерживается этим браузером.'
+    ));
+    return;
+  }
+
+  button.addEventListener('click', () => {
+    if(recognition){
+      try{ recognition.stop(); }catch(e){}
+      return;
+    }
+    recognition = new SpeechRecognition();
+    recognition.lang = 'ru-RU';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    button.disabled = true;
+    button.classList.add('listening');
+    button.innerHTML = '<span aria-hidden="true">🔴</span> Слушаю…';
+    status.textContent = 'Говорите. Например: «Найди электрика в Подольске».';
+    recognition.onstart = () => { button.disabled = false; };
+    recognition.onresult = event => {
+      const phrase = String(event.results?.[0]?.[0]?.transcript || '').trim();
+      if(!phrase){
+        finish('Не удалось разобрать команду. Попробуйте ещё раз.', 'Повторите, пожалуйста.');
+        return;
+      }
+      const command = phrase.toLocaleLowerCase('ru-RU');
+      if(/\b(афиша|событи|мероприят|куда сходить)\b/.test(command)){
+        navigate('events');
+        if(typeof loadEvents === 'function') loadEvents();
+        finish('Открываю афишу.', 'Открываю афишу.');
+        return;
+      }
+      if(/\b(организац|магазин|компан|клиник)\b/.test(command) && /\b(открой|покажи|найди|список)\b/.test(command)){
+        navigate('places');
+        finish('Открываю организации.', 'Открываю раздел организаций.');
+        return;
+      }
+      const cleaned = phrase.replace(/^\s*(найди|поищи|покажи|мне нужен|мне нужна|ищу)\s*/i,'').trim() || phrase;
+      search.value = cleaned;
+      searchItems();
+      finish('Ищу: ' + cleaned, 'Ищу ' + cleaned + '. Результаты поиска показаны на экране.');
+    };
+    recognition.onerror = event => {
+      const message = event.error === 'not-allowed'
+        ? 'Нет доступа к микрофону. Разрешите его в настройках браузера.'
+        : event.error === 'no-speech'
+          ? 'Не услышал речь. Нажмите и попробуйте ещё раз.'
+          : 'Не получилось распознать речь. Попробуйте ещё раз.';
+      finish(message, message);
+    };
+    recognition.onend = () => {
+      recognition = null;
+      button.disabled = false;
+      button.classList.remove('listening');
+      button.innerHTML = '<span aria-hidden="true">🎙</span> Спросить голосом';
+    };
+    try{ recognition.start(); }
+    catch(error){ recognition = null; finish('Не удалось включить микрофон. Попробуйте ещё раз.'); }
   });
 })();
 </script>
