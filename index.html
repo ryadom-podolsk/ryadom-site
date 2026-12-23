@@ -746,6 +746,16 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
         <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
+        <div id="realtyFields" class="realty-fields" style="display:none">
+          <div class="add-section-title"><span class="add-step">⌂</span><div><strong>Характеристики недвижимости</strong><small>Заполните, чтобы покупателям и арендаторам было проще выбрать объект</small></div></div>
+          <label>Тип объекта<select id="propertyType"><option value="">Не выбрано</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option></select></label>
+          <label>Тип предложения<select id="dealType"><option value="">Не выбрано</option><option value="Продажа">Продажа</option><option value="Долгосрочная аренда">Долгосрочная аренда</option><option value="Посуточная аренда">Посуточная аренда</option></select></label>
+          <div class="catalog-advanced-grid">
+            <label>Комнат<input id="propertyRooms" type="number" min="0" max="50" step="1" inputmode="numeric" placeholder="Например, 2"></label>
+            <label>Площадь, м²<input id="propertyArea" type="number" min="0" max="100000" step="0.1" inputmode="decimal" placeholder="Например, 54"></label>
+          </div>
+          <small class="add-help">Характеристики можно пока не заполнять — они необязательные.</small>
+        </div>
         <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фото товара или жилья. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp" multiple><small id="photoSelection" class="add-help">Можно выбрать до 10 разных фотографий. JPG, PNG или WebP, до 5 МБ каждая.</small><div id="photoPreviews" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px"></div><div id="realtyPhotoRules" class="realty-photo-rules" style="display:none"><strong>Важно для недвижимости</strong><p>Загрузите свежие фотографии именно этого дома или квартиры. Фото из интернета, рекламных каталогов и чужих объявлений не принимаются.</p><label class="realty-confirm"><input id="photoOwnerConfirmed" type="checkbox"> Подтверждаю, что фотографии актуальны и относятся к этому объекту, а также у меня есть право их размещать.</label></div><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
       </div>
       <div class="add-form-section">
@@ -1067,6 +1077,7 @@ function card(x){
       <div class="premium-content">
         <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
         <h3>${esc(x.title)}</h3>
+        ${x.property_type || x.deal_type || x.rooms || x.area ? `<p class="premium-address">🏠 ${[x.property_type,x.deal_type,x.rooms ? (x.rooms + ' комн.') : '',x.area ? (String(x.area).replace('.',',') + ' м²') : ''].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
         ${x.address ? `<p class="premium-address">⌖ ${esc(x.address)}</p>` : `<p class="premium-address">⌖ ${esc(x.city || 'Подольск')}</p>`}
       </div>
     </article>`;
@@ -1253,7 +1264,7 @@ async function loadEvents(){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,property_type,deal_type,rooms,area,created_at&is_active=eq.true&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
@@ -1272,6 +1283,10 @@ async function loadAds(){
   created_at: x.created_at,
   image_url: x.image_url,
   image_urls: x.image_urls || [],
+  property_type: x.property_type || '',
+  deal_type: x.deal_type || '',
+  rooms: x.rooms,
+  area: x.area,
   icon: '📌'
 }));
       
@@ -1501,7 +1516,9 @@ async function inspectRealtyPhoto(file){
 function updateRealtyPhotoRules(){
   const isRealty = document.getElementById('category').value === 'Недвижимость';
   const rules = document.getElementById('realtyPhotoRules');
+  const fields = document.getElementById('realtyFields');
   if(rules) rules.style.display = isRealty ? 'block' : 'none';
+  if(fields) fields.style.display = isRealty ? 'grid' : 'none';
   const confirm = document.getElementById('photoOwnerConfirmed');
   if(confirm && !isRealty) confirm.checked = false;
 }
@@ -1686,6 +1703,10 @@ contact:document.getElementById('contact').value.trim(),
     image_urls:imageUrls,
     photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
     photo_check_note:isRealty ? photoCheckNote : null,
+    property_type:isRealty ? (document.getElementById('propertyType').value || null) : null,
+    deal_type:isRealty ? (document.getElementById('dealType').value || null) : null,
+    rooms:isRealty && document.getElementById('propertyRooms').value !== '' ? Number(document.getElementById('propertyRooms').value) : null,
+    area:isRealty && document.getElementById('propertyArea').value !== '' ? Number(document.getElementById('propertyArea').value) : null,
     is_active:false
   };
     const response = await fetch(TABLE_URL, {
@@ -1963,6 +1984,7 @@ if (searchInput) {
       <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
       ${(ad.description || ad.desc) ? `<p>${esc(ad.description || ad.desc)}</p>` : ''}
       <div class="ad-dialog-meta">
+        ${/недвиж/.test(String(ad.category || ad.cat || '').toLowerCase()) && (ad.property_type || ad.deal_type || ad.rooms || ad.area) ? `<p>🏠 ${[ad.property_type,ad.deal_type,ad.rooms ? (ad.rooms + ' комн.') : '',ad.area ? (String(ad.area).replace('.',',') + ' м²') : ''].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
         ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
       </div>
