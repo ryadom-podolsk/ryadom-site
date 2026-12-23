@@ -600,6 +600,19 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
       </div>
       <p class="profile-intro">Сейчас вы просматриваете «РЯДОМ» без входа в аккаунт. Основные разделы сервиса доступны для знакомства.</p>
     </div>
+    <div class="panel" id="userAuthPanel">
+      <h2>Аккаунт РЯДОМ</h2>
+      <p id="userAuthStatus" class="note" aria-live="polite">Войдите или зарегистрируйтесь, чтобы загружать фотографии к объявлениям.</p>
+      <form id="userAuthForm">
+        <label>Email<input id="userAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Пароль<input id="userAuthPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов"></label>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <button class="primary" type="submit" id="userSignInButton">Войти</button>
+          <button class="secondary" type="button" id="userSignUpButton">Регистрация</button>
+        </div>
+      </form>
+      <button class="secondary" type="button" id="userSignOutButton" style="display:none;margin-top:10px">Выйти из аккаунта</button>
+    </div>
     <h3 class="profile-section-title">В личном кабинете</h3>
     <div class="profile-feature-list">
       <div class="profile-feature">
@@ -659,10 +672,90 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <button data-view="profile" onclick="navigate('profile',this)"><span>☺</span>Профиль</button>
 </nav>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Используется только публичный publishable key. Не добавляйте сюда service_role/secret key.
 const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
+const ryadomAuthClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let ryadomUserSession = null;
+const userAuthForm = document.getElementById('userAuthForm');
+const userAuthStatus = document.getElementById('userAuthStatus');
+const userSignInButton = document.getElementById('userSignInButton');
+const userSignUpButton = document.getElementById('userSignUpButton');
+const userSignOutButton = document.getElementById('userSignOutButton');
+function renderUserAuth(session){
+  ryadomUserSession = session || null;
+  const panel = document.getElementById('userAuthPanel');
+  const profileName = document.querySelector('.profile-name');
+  const profileStatus = document.querySelector('.profile-status');
+  const profileIntro = document.querySelector('.profile-intro');
+  if(!panel || !userAuthStatus) return;
+  if(ryadomUserSession?.user){
+    const email = ryadomUserSession.user.email || 'Пользователь';
+    userAuthStatus.textContent = 'Вы вошли как ' + email + '. Фотографии можно загружать к объявлениям.';
+    if(userAuthForm) userAuthForm.style.display = 'none';
+    if(userSignOutButton) userSignOutButton.style.display = 'inline-block';
+    if(profileName) profileName.textContent = email;
+    if(profileStatus) profileStatus.textContent = 'Аккаунт подтверждён';
+    if(profileIntro) profileIntro.textContent = 'Вы вошли в аккаунт РЯДОМ. Теперь можно загружать фотографии к объявлениям.';
+  } else {
+    userAuthStatus.textContent = 'Войдите или зарегистрируйтесь, чтобы загружать фотографии к объявлениям.';
+    if(userAuthForm) userAuthForm.style.display = 'grid';
+    if(userSignOutButton) userSignOutButton.style.display = 'none';
+    if(profileName) profileName.textContent = 'Гость';
+    if(profileStatus) profileStatus.textContent = 'Без регистрации';
+    if(profileIntro) profileIntro.textContent = 'Сейчас вы просматриваете «РЯДОМ» без входа в аккаунт. Основные разделы сервиса доступны для знакомства.';
+  }
+}
+if(ryadomAuthClient){
+  ryadomAuthClient.auth.getSession().then(({data,error})=>{
+    if(error) userAuthStatus.textContent = 'Не удалось проверить вход: ' + error.message;
+    renderUserAuth(data?.session || null);
+  });
+  ryadomAuthClient.auth.onAuthStateChange((_event,session)=>renderUserAuth(session));
+} else if(userAuthStatus){
+  userAuthStatus.textContent = 'Не удалось загрузить модуль авторизации. Обновите страницу и попробуйте снова.';
+}
+userAuthForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!ryadomAuthClient){userAuthStatus.textContent='Авторизация временно недоступна.';return;}
+  const email=document.getElementById('userAuthEmail').value.trim();
+  const password=document.getElementById('userAuthPassword').value;
+  userAuthStatus.textContent='Выполняем вход…';
+  userSignInButton.disabled=true;
+  userSignUpButton.disabled=true;
+  try{
+    const {data,error}=await ryadomAuthClient.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    renderUserAuth(data.session);
+  }catch(error){userAuthStatus.textContent=error.message || 'Не удалось войти.';}
+  finally{userSignInButton.disabled=false;userSignUpButton.disabled=false;}
+});
+userSignUpButton?.addEventListener('click',async()=>{
+  if(!ryadomAuthClient){userAuthStatus.textContent='Авторизация временно недоступна.';return;}
+  const email=document.getElementById('userAuthEmail').value.trim();
+  const password=document.getElementById('userAuthPassword').value;
+  if(!email || password.length<8){userAuthStatus.textContent='Укажите email и пароль не короче 8 символов.';return;}
+  userAuthStatus.textContent='Создаём аккаунт…';
+  userSignInButton.disabled=true;
+  userSignUpButton.disabled=true;
+  try{
+    const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin + window.location.pathname}});
+    if(error) throw error;
+    if(data.session) renderUserAuth(data.session);
+    else userAuthStatus.textContent='Аккаунт создан. Проверьте почту, подтвердите email по ссылке, затем вернитесь на сайт и войдите.';
+  }catch(error){userAuthStatus.textContent=error.message || 'Не удалось создать аккаунт.';}
+  finally{userSignInButton.disabled=false;userSignUpButton.disabled=false;}
+});
+userSignOutButton?.addEventListener('click',async()=>{
+  if(!ryadomAuthClient)return;
+  userAuthStatus.textContent='Выходим…';
+  const {error}=await ryadomAuthClient.auth.signOut();
+  if(error) userAuthStatus.textContent='Не удалось выйти: '+error.message;
+  else renderUserAuth(null);
+});
+
 const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
   const PLACES_URL = `${SUPABASE_URL}/rest/v1/places`;
 const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
@@ -1266,10 +1359,11 @@ const wantedCity = normalizeStreet(city);
     const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
     if(isRealty) photoCheckNote = await inspectRealtyPhoto(selectedPhoto);
     const uploadPhoto = isRealty ? await addRyadomWatermark(selectedPhoto) : selectedPhoto;
-    const filePath = `ads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    if(!ryadomAuthClient || !ryadomUserSession?.user?.id || !ryadomUserSession?.access_token) throw new Error('Чтобы загрузить фотографию, войдите в аккаунт через раздел «Профиль». Текст объявления можно отправить без фотографии.');
+     const filePath = `users/${ryadomUserSession.user.id}/ads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {
       method:'POST',
-      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':selectedPhoto.type,'x-upsert':'false'},
+      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':selectedPhoto.type,'x-upsert':'false'},
       body:uploadPhoto
     });
     if(!upload.ok) throw new Error('Не удалось загрузить фото: ' + await upload.text());
