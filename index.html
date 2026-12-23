@@ -556,6 +556,16 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 /* Убираем декоративное пятно в углу карточки установки */
 .install-panel:before{display:none!important;content:none!important}
 
+
+
+/* Полностью убираем декоративные круги в углах карточки установки */
+.install-panel::before,
+.install-panel::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+}
+
 </style>
 </head>
 <body>
