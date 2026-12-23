@@ -455,7 +455,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 @property --install-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes installLineRun{to{--install-angle:360deg}}
 .install-actions #installAppButton{position:relative;isolation:isolate;overflow:visible;animation:installGlowPrimary 2.8s ease-in-out infinite}
-.install-actions #installAppButton:before{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:17px;padding:2px;background:conic-gradient(from var(--install-angle),transparent 0deg 275deg,#8feaff 300deg,#fff 316deg,#9a83ff 330deg,transparent 350deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 5px rgba(139,221,255,.9));animation:installLineRun 2.4s linear infinite;pointer-events:none}
+.install-actions #installAppButton:before{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:17px;padding:2px;background:conic-gradient(from var(--install-angle),transparent 0deg 292deg,rgba(111,226,255,.12) 310deg,rgba(111,226,255,.95) 326deg,#fff 334deg,rgba(164,139,255,.9) 343deg,transparent 356deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(.25px) drop-shadow(0 0 3px rgba(111,226,255,.65)) drop-shadow(0 0 7px rgba(164,139,255,.38));animation:installLineRun 3.8s linear infinite;pointer-events:none}
 .install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
 .install-actions button:focus-visible{outline:3px solid #3158b8;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
