@@ -452,11 +452,14 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   0%,100%{box-shadow:0 3px 9px rgba(76,55,130,.06),0 0 0 0 rgba(109,75,209,0)}
   50%{box-shadow:0 5px 16px rgba(75,58,140,.15),0 0 0 4px rgba(109,75,209,.09)}
 }
-.install-actions #installAppButton{animation:installGlowPrimary 2.8s ease-in-out infinite}
+@property --install-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes installLineRun{to{--install-angle:360deg}}
+.install-actions #installAppButton{position:relative;isolation:isolate;overflow:visible;animation:installGlowPrimary 2.8s ease-in-out infinite}
+.install-actions #installAppButton:before{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:17px;padding:2px;background:conic-gradient(from var(--install-angle),transparent 0deg 275deg,#8feaff 300deg,#fff 316deg,#9a83ff 330deg,transparent 350deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 5px rgba(139,221,255,.9));animation:installLineRun 2.4s linear infinite;pointer-events:none}
 .install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
 .install-actions button:focus-visible{outline:3px solid #3158b8;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
-  .install-actions #installAppButton,.install-actions #installHelpButton{animation:none}
+  .install-actions #installAppButton,.install-actions #installHelpButton{animation:none}.install-actions #installAppButton:before{animation:none}
 }
 .install-help{display:none;position:relative;margin-top:13px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid #cde5e7;font-size:12px;line-height:1.6;color:#315d70}
 .install-help.show{display:block}
