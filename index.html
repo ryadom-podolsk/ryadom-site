@@ -1366,7 +1366,7 @@ const wantedCity = normalizeStreet(city);
     for(let index=0; index<selectedPhotos.length; index++){
       const selectedPhoto = selectedPhotos[index];
       const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
-      if(isRealty && index===0) photoCheckNote = await inspectRealtyPhoto(selectedPhoto);
+      if(isRealty){ const note = await inspectRealtyPhoto(selectedPhoto); if(note) photoCheckNote = [photoCheckNote,note].filter(Boolean).join(' | '); }
       const uploadPhoto = isRealty ? await addRyadomWatermark(selectedPhoto) : selectedPhoto;
       const filePath = `users/${ryadomUserSession.user.id}/ads/${Date.now()}-${index}-${Math.random().toString(36).slice(2)}.${ext}`;
       const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':selectedPhoto.type,'x-upsert':'false'},body:uploadPhoto});
