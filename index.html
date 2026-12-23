@@ -664,6 +664,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
 const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
+const ADS_PUBLIC_URL = `${SUPABASE_URL}/rest/v1/ads_public`;
   const PLACES_URL = `${SUPABASE_URL}/rest/v1/places`;
 const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
 let liveItems = [];
@@ -898,7 +899,7 @@ async function loadEvents(){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${ADS_PUBLIC_URL}?select=id,title,description,category,city,price,address,image_url,latitude,longitude,created_at&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
