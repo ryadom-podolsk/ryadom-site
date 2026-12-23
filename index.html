@@ -992,7 +992,7 @@ async function loadEvents(){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,created_at&is_active=eq.true&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
@@ -1010,6 +1010,7 @@ async function loadAds(){
   longitude: x.longitude,
   created_at: x.created_at,
   image_url: x.image_url,
+  image_urls: x.image_urls || [],
   icon: '📌'
 }));
       
