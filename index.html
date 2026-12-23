@@ -1249,8 +1249,35 @@ function updateRealtyPhotoRules(){
   const confirm = document.getElementById('photoOwnerConfirmed');
   if(confirm && !isRealty) confirm.checked = false;
 }
+
+// Предварительная автоматическая проверка качества объявления.
+// Она не заменяет серверную защиту и ручную модерацию.
+function validateAdBeforeSubmit(){
+  const category = document.getElementById('category').value.trim();
+  const title = document.getElementById('title').value.trim();
+  const description = document.getElementById('description').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const allowedCategories = ['Услуги и мастера','Объявления','Недвижимость','Афиша'];
+  if(!allowedCategories.includes(category)) return 'Выберите раздел из списка.';
+  if(title.length < 4) return 'Заголовок слишком короткий: укажите не менее 4 символов.';
+  if(description.length < 10) return 'Добавьте описание подробнее — не менее 10 символов.';
+  if(title.length > 65 || description.length > 400) return 'Проверьте длину заголовка и описания.';
+  if(!contact) return 'Укажите телефон или имя в мессенджере.';
+  const digits = contact.replace(/\\D/g,'');
+  const handle = /^@[a-zа-я0-9_.-]{3,32}$/i.test(contact);
+  const phone = digits.length >= 7 && digits.length <= 15 && /^[+\\d\\s().-]+$/.test(contact);
+  if(!phone && !handle) return 'Проверьте контакт: укажите телефон или имя пользователя с @.';
+  const combined = title + ' ' + description;
+  const links = combined.match(/https?:\\/\\/|www\\./gi) || [];
+  if(links.length > 2) return 'В объявлении слишком много ссылок. Оставьте только необходимые.';
+  if(/(.)\\1{7,}/u.test(title) || /([!?.,])\\1{5,}/u.test(description)) return 'Похоже на набор повторяющихся символов. Исправьте текст.';
+  if(title.toLocaleLowerCase().replace(/[^a-zа-я0-9]/gi,'') === description.toLocaleLowerCase().replace(/[^a-zа-я0-9]/gi,'')) return 'Заголовок и описание не должны полностью повторять друг друга.';
+  return '';
+}
   document.getElementById('addForm').addEventListener('submit', async event => {
   event.preventDefault();
+ const validationError = validateAdBeforeSubmit();
+ if(validationError){ alert(validationError); return; }
  const address = document.getElementById('address').value.trim();
 const city = document.getElementById('city')?.value || 'Подольск';
 let latitude = null;
