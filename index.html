@@ -1263,14 +1263,14 @@ function validateAdBeforeSubmit(){
   if(description.length < 10) return 'Добавьте описание подробнее — не менее 10 символов.';
   if(title.length > 65 || description.length > 400) return 'Проверьте длину заголовка и описания.';
   if(!contact) return 'Укажите телефон или имя в мессенджере.';
-  const digits = contact.replace(/\\D/g,'');
+  const digits = contact.replace(/\D/g,'');
   const handle = /^@[a-zа-я0-9_.-]{3,32}$/i.test(contact);
-  const phone = digits.length >= 7 && digits.length <= 15 && /^[+\\d\\s().-]+$/.test(contact);
+  const phone = digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(contact);
   if(!phone && !handle) return 'Проверьте контакт: укажите телефон или имя пользователя с @.';
   const combined = title + ' ' + description;
-  const links = combined.match(/https?:\\/\\/|www\\./gi) || [];
+  const links = combined.match(/https?:\/\/|www\./gi) || [];
   if(links.length > 2) return 'В объявлении слишком много ссылок. Оставьте только необходимые.';
-  if(/(.)\\1{7,}/u.test(title) || /([!?.,])\\1{5,}/u.test(description)) return 'Похоже на набор повторяющихся символов. Исправьте текст.';
+  if(/(.)\1{7,}/u.test(title) || /([!?.,])\1{5,}/u.test(description)) return 'Похоже на набор повторяющихся символов. Исправьте текст.';
   if(title.toLocaleLowerCase().replace(/[^a-zа-я0-9]/gi,'') === description.toLocaleLowerCase().replace(/[^a-zа-я0-9]/gi,'')) return 'Заголовок и описание не должны полностью повторять друг друга.';
   return '';
 }
