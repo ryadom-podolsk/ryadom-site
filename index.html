@@ -1840,7 +1840,7 @@ if (searchInput) {
     const markedAds = Array.from(groupedAds.values()).reduce((sum, items) => sum + items.length, 0);
     if(mapStatus) {
       mapStatus.textContent = groupedAds.size
-        ? `На карте ${markedAds} ${markedAds === 1 ? 'объявление' : 'объявлений'} в ${groupedAds.size} точках. Организации пока не отмечаются.`
+        ? `На карте ${markedAds} ${markedAds === 1 ? 'объявление' : 'объявлений'} в ${groupedAds.size} точках. Организации также отмечены зелёными метками, если для них сохранены координаты.`
         : 'Пока нет опубликованных объявлений с корректными координатами. Метки появятся после публикации объявления с найденным адресом.';
     }
   })
