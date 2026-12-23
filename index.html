@@ -481,19 +481,21 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .voice-assistant-status{color:#f0eaff;font-size:11px;line-height:1.35}
 .voice-assistant-button.listening{background:#ffffff35;box-shadow:0 0 0 3px #ffffff25}
 @media(max-width:360px){.voice-assistant{grid-template-columns:1fr}.voice-assistant-status{padding-left:3px}}
+.brand-name{color:#fff;font-size:30px;font-weight:900;letter-spacing:1.5px;line-height:1;text-shadow:0 2px 8px rgba(20,25,80,.18)}
+@media(max-width:360px){.brand-name{font-size:27px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="top">
-    <div class="logo" aria-label="РЯДОМ"><span>РЯД</span><span class="logo-pin" aria-hidden="true"><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoPinGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d9ee"/><stop offset="1" stop-color="#a34de8"/></linearGradient></defs><path d="M16 34S4 20.5 4 13a12 12 0 1 1 24 0c0 7.5-12 21-12 21Z" fill="url(#logoPinGradient)"/><circle cx="16" cy="13" r="4.7" fill="#263a91"/><path d="M3 5 0 2M29 5l3-3M16 0v-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>М</span></div>
+    <div class="brand-name" aria-label="РЯДОМ">РЯДОМ</div>
     <div class="top-actions">
       <div class="city">Подольск ▾</div>
     </div>
   </div>
-  <h1>Всё нужное<br>в твоём городе</h1>
-  <p>Найди мастера, услугу или нужную вещь рядом.</p>
+  <h1>РЯДОМ</h1>
+  <p>Всё нужное рядом — мастера, услуги и вещи в твоём городе.</p>
   <div class="search"><input id="search" placeholder="Поиск услуг, организаций и объявлений" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
 </header>
 <main>
