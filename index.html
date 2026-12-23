@@ -481,21 +481,34 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .voice-assistant-status{color:#f0eaff;font-size:11px;line-height:1.35}
 .voice-assistant-button.listening{background:#ffffff35;box-shadow:0 0 0 3px #ffffff25}
 @media(max-width:360px){.voice-assistant{grid-template-columns:1fr}.voice-assistant-status{padding-left:3px}}
-.brand-name{color:#fff;font-size:30px;font-weight:900;letter-spacing:1.5px;line-height:1;text-shadow:0 2px 8px rgba(20,25,80,.18)}
-@media(max-width:360px){.brand-name{font-size:27px}}
+.logo{font-weight:900;font-size:25px;letter-spacing:.5px}
+@media(max-width:360px){.logo{font-size:23px}}
+
+/* Возврат к первоначальному оформлению главной */
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.grid .category{
+  display:block;position:relative;min-height:100px;padding:15px;overflow:visible;
+  border:1px solid var(--line);border-radius:16px;background:#fff;
+  text-align:left;box-shadow:none
+}
+.grid .category:after{content:none}
+.grid .category .emoji{display:block;width:auto;height:auto;margin:0 0 7px;padding:0;border-radius:0;background:transparent;color:inherit;font-size:25px}
+.grid .category b{display:block;color:var(--ink);font-size:14px}
+.grid .category small{display:block;color:var(--muted);font-size:12px}
+.grid .category:hover{transform:none;border-color:var(--line);box-shadow:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="top">
-    <div class="brand-name" aria-label="РЯДОМ">РЯДОМ</div>
+    <div class="logo" aria-label="РЯДОМ">РЯДОМ</div>
     <div class="top-actions">
       <div class="city">Подольск ▾</div>
     </div>
   </div>
-  <h1>РЯДОМ</h1>
-  <p>Всё нужное рядом — мастера, услуги и вещи в твоём городе.</p>
+  <h1>Всё нужное<br>в твоём городе</h1>
+  <p>Найди мастера, услугу или нужную вещь рядом.</p>
   <div class="search"><input id="search" placeholder="Поиск услуг, организаций и объявлений" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
 </header>
 <main>
