@@ -2307,10 +2307,21 @@ adminSupportQueue?.addEventListener('submit',async event=>{
   if(!id)return;button.disabled=true;
   try{
     const body=form.elements.body.value.trim();
+    const thread=await adminApi('support_threads?select=user_id&id=eq.'+encodeURIComponent(id));
+    if(!thread.length)throw new Error('Обращение не найдено.');
     await adminApi('support_messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({thread_id:id,sender_id:RYADOM_ADMIN_UID,body})});
-    await adminApi('user_notifications',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:(await adminApi('support_threads?select=user_id&id=eq.'+encodeURIComponent(id)))[0].user_id,notification_type:'support',title:'Ответ администрации',body:'В вашем обращении появился ответ.' ,related_thread_id:id})});
+    form.elements.body.value='';
+    adminStatus.textContent='Ответ отправлен.';
+    try{
+      await adminApi('user_notifications',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:thread[0].user_id,notification_type:'support',title:'Ответ администрации',body:'В вашем обращении появился ответ.',related_thread_id:id})});
+    }catch(notificationError){
+      adminStatus.textContent='Ответ отправлен. Уведомление не создано: '+notificationError.message;
+    }
     await loadAdminSupport();
-  }catch(error){adminStatus.textContent='Не удалось отправить ответ: '+error.message;button.disabled=false;}
+  }catch(error){
+    adminStatus.textContent='Не удалось отправить ответ: '+error.message;
+    button.disabled=false;
+  }
 });
 adminSupportQueue?.addEventListener('click',async event=>{
   const close=event.target.closest('[data-support-close]'),reopen=event.target.closest('[data-support-reopen]');
