@@ -495,6 +495,34 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .grid .category b{display:block;color:var(--ink);font-size:14px}
 .grid .category small{display:block;color:var(--muted);font-size:12px}
 .grid .category:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+/* Mobile readability refinement: preserve the approved visual design */
+@media(max-width:600px){
+  body{font-size:16px;line-height:1.5}
+  h1{font-size:27px;line-height:1.18}
+  .section-head h2,main>.view>h2{font-size:20px;line-height:1.3}
+  .hint,.note,.map-caption,.map-status,.events-note{font-size:13px;line-height:1.5}
+  .grid .category b,.category b{font-size:15px;line-height:1.3}
+  .grid .category small,.category small{font-size:13px;line-height:1.4}
+  .place-card .premium-content h3,.ad-card .premium-content h3,.event-card h3{font-size:19px;line-height:1.35}
+  .place-card p,.premium-content p,.event-card p{font-size:14px;line-height:1.55}
+  .premium-address,.premium-contact,.event-meta{font-size:13px;line-height:1.45}
+  .listing h3{font-size:16px;line-height:1.35}
+  .listing p,.price{font-size:14px;line-height:1.4}
+  label{font-size:14px}
+  .add-form input,.add-form select,.add-form textarea{font-size:16px}
+  .add-help,.add-section-title small,.realty-photo-rules p{font-size:13px;line-height:1.5}
+  .catalog-advanced summary,.catalog-advanced-grid label{font-size:13px}
+  .catalog-advanced-grid input,.catalog-advanced-grid select{font-size:14px}
+  nav button{font-size:12px;min-height:52px}
+  nav button span{font-size:22px}
+  footer{font-size:12px}
+}
+@media(max-width:360px){
+  .grid .category b,.category b{font-size:14px}
+  nav button{font-size:11px}
+}
+
 </style>
 </head>
 <body>
