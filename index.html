@@ -1591,6 +1591,20 @@ function validateAdBeforeSubmit(){
   const handle = /^@[a-zа-я0-9_.-]{3,32}$/i.test(contact);
   const phone = digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(contact);
   if(!phone && !handle) return 'Проверьте контакт: укажите телефон или имя пользователя с @.';
+  if(category === 'Недвижимость'){
+    const roomsField = document.getElementById('propertyRooms');
+    const areaField = document.getElementById('propertyArea');
+    const roomsRaw = roomsField?.value.trim() || '';
+    const areaRaw = areaField?.value.trim() || '';
+    if(roomsRaw !== ''){
+      const rooms = Number(roomsRaw);
+      if(!Number.isInteger(rooms) || rooms < 0 || rooms > 50) return 'Количество комнат должно быть целым числом от 0 до 50.';
+    }
+    if(areaRaw !== ''){
+      const area = Number(areaRaw);
+      if(!Number.isFinite(area) || area <= 0 || area > 100000) return 'Площадь должна быть больше 0 и не превышать 100 000 м².';
+    }
+  }
   const combined = title + ' ' + description;
   const links = combined.match(/https?:\/\/|www\./gi) || [];
   if(links.length > 2) return 'В объявлении слишком много ссылок. Оставьте только необходимые.';
