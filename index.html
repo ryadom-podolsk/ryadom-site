@@ -842,6 +842,14 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
       <h2>Уведомления</h2>
       <div id="userNotifications" aria-live="polite"><p class="note">Уведомления появятся после входа в аккаунт.</p></div>
     </section>
+    <section class="panel" id="infoPreferencePanel" style="margin-top:14px">
+      <h2>Новости и обновления РЯДОМ</h2>
+      <label style="display:flex;align-items:flex-start;gap:10px;font-weight:600">
+        <input id="infoNotificationsEnabled" type="checkbox" style="width:20px;min-height:20px;flex:none;margin-top:2px" disabled>
+        <span>Хочу получать информационные уведомления о новостях и обновлениях сервиса.</span>
+      </label>
+      <p id="infoPreferenceStatus" class="note" aria-live="polite">Войдите в аккаунт, чтобы настроить подписку. По умолчанию она выключена.</p>
+    </section>
     <button class="primary" type="button" onclick="openAdd()" style="width:100%;margin-top:14px">＋ Добавить объявление</button>
     <h3 class="profile-section-title">В личном кабинете</h3>
     <div class="profile-feature-list">
@@ -936,6 +944,7 @@ function renderUserAuth(session){
     userAuthStatus.textContent = 'Вы вошли как ' + email + '. Фотографии можно загружать к объявлениям.';
     if(userAuthForm) userAuthForm.style.display = 'none';
     if(userSignOutButton) userSignOutButton.style.display = 'inline-block';
+    if(infoNotificationsEnabled)infoNotificationsEnabled.disabled=false;
     if(profileName) profileName.textContent = email;
     if(profileStatus) profileStatus.textContent = 'Аккаунт подтверждён';
     if(profileIntro) profileIntro.textContent = 'Вы вошли в аккаунт РЯДОМ. Теперь можно загружать фотографии к объявлениям.';
@@ -943,6 +952,8 @@ function renderUserAuth(session){
     userAuthStatus.textContent = 'Войдите или зарегистрируйтесь, чтобы загружать фотографии к объявлениям.';
     if(userAuthForm) userAuthForm.style.display = 'grid';
     if(userSignOutButton) userSignOutButton.style.display = 'none';
+    if(infoNotificationsEnabled){infoNotificationsEnabled.checked=false;infoNotificationsEnabled.disabled=true;}
+    if(infoPreferenceStatus)infoPreferenceStatus.textContent='Войдите в аккаунт, чтобы настроить подписку. По умолчанию она выключена.';
     if(profileName) profileName.textContent = 'Гость';
     if(profileStatus) profileStatus.textContent = 'Без регистрации';
     if(profileIntro) profileIntro.textContent = 'Сейчас вы просматриваете «РЯДОМ» без входа в аккаунт. Основные разделы сервиса доступны для знакомства.';
@@ -1053,11 +1064,15 @@ const supportForm=document.getElementById('supportForm');
 const supportStatus=document.getElementById('supportStatus');
 const supportThreads=document.getElementById('supportThreads');
 const userNotifications=document.getElementById('userNotifications');
+const infoNotificationsEnabled=document.getElementById('infoNotificationsEnabled');
+const infoPreferenceStatus=document.getElementById('infoPreferenceStatus');
 const supportCategoryNames={site_issue:'Проблема на сайте',ad:'Объявление',real_estate:'Недвижимость',suggestion:'Предложение',other:'Другое'};
 async function loadUserSupport(){
   if(!ryadomAuthClient||!ryadomUserSession?.user){
     if(supportThreads)supportThreads.innerHTML='<p class="note">Войдите в аккаунт, чтобы пользоваться обращениями.</p>';
     if(userNotifications)userNotifications.innerHTML='<p class="note">Войдите в аккаунт, чтобы видеть уведомления.</p>';
+    if(infoNotificationsEnabled){infoNotificationsEnabled.checked=false;infoNotificationsEnabled.disabled=true;}
+    if(infoPreferenceStatus)infoPreferenceStatus.textContent='Войдите в аккаунт, чтобы настроить подписку. По умолчанию она выключена.';
     return;
   }
   if(supportThreads)supportThreads.innerHTML='<p class="note">Загружаем обращения…</p>';
@@ -1083,6 +1098,10 @@ async function loadUserSupport(){
     const {data:notices,error:noticeError}=await ryadomAuthClient.from('user_notifications').select('id,notification_type,title,body,read_at,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(30);
     if(noticeError)throw noticeError;
     if(userNotifications)userNotifications.innerHTML=notices?.length?notices.map(n=>'<article style="padding:10px 0;border-bottom:1px solid #eeeaf4"><b>'+esc(n.title)+'</b><p style="margin:5px 0;white-space:pre-wrap">'+esc(n.body)+'</p><small class="note">'+esc(new Date(n.created_at).toLocaleString('ru-RU'))+(n.read_at?' · Прочитано':' · Новое')+'</small>'+(n.read_at?'':' <button class="secondary notification-read" type="button" data-notification-id="'+esc(n.id)+'">Прочитано</button>')+'</article>').join(''):'<p class="note">Новых уведомлений пока нет.</p>';
+    const {data:preference,error:preferenceError}=await ryadomAuthClient.from('user_notification_preferences').select('info_enabled').eq('user_id',uid).maybeSingle();
+    if(preferenceError)throw preferenceError;
+    if(infoNotificationsEnabled){infoNotificationsEnabled.checked=!!preference?.info_enabled;infoNotificationsEnabled.disabled=false;}
+    if(infoPreferenceStatus)infoPreferenceStatus.textContent=preference?.info_enabled?'Подписка включена. Её можно отключить в любой момент.':'Подписка выключена. Включите её, если хотите получать новости и обновления.';
   }catch(error){
     if(supportStatus)supportStatus.textContent='Не удалось загрузить данные: '+(error.message||error);
   }
@@ -1107,6 +1126,19 @@ supportThreads?.addEventListener('submit',async event=>{
     const {error}=await ryadomAuthClient.from('support_messages').insert({thread_id:form.dataset.threadId,sender_id:ryadomUserSession.user.id,body:form.elements.body.value.trim()});
     if(error)throw error;await loadUserSupport();
   }catch(error){supportStatus.textContent='Не удалось отправить ответ: '+(error.message||error);button.disabled=false;}
+});
+infoNotificationsEnabled?.addEventListener('change',async()=>{
+  if(!ryadomUserSession?.user){infoNotificationsEnabled.checked=false;infoPreferenceStatus.textContent='Сначала войдите в аккаунт.';return;}
+  infoNotificationsEnabled.disabled=true;
+  const enabled=infoNotificationsEnabled.checked;
+  try{
+    const {error}=await ryadomAuthClient.from('user_notification_preferences').upsert({user_id:ryadomUserSession.user.id,info_enabled:enabled,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    if(error)throw error;
+    if(infoPreferenceStatus)infoPreferenceStatus.textContent=enabled?'Подписка включена. Её можно отключить в любой момент.':'Подписка отключена.';
+  }catch(error){
+    infoNotificationsEnabled.checked=!enabled;
+    if(infoPreferenceStatus)infoPreferenceStatus.textContent='Не удалось сохранить настройку: '+error.message;
+  }finally{infoNotificationsEnabled.disabled=false;}
 });
 userNotifications?.addEventListener('click',async event=>{
   const button=event.target.closest('.notification-read');if(!button)return;button.disabled=true;
