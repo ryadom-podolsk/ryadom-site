@@ -1505,6 +1505,18 @@ renderHome();
 // Поиск работает и по нажатию Enter на мобильной и компьютерной клавиатуре.
 const searchInput = document.getElementById('search');
 if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const catalog=document.getElementById('catalog');
+    if (!catalog?.classList.contains('active')) {
+      currentCategory='Все объявления';
+      document.getElementById('catalogTitle').textContent='Результаты поиска';
+      navigate('catalog', document.querySelector('[data-view="catalog"]'));
+    } else {
+      currentCategory='Все объявления';
+      document.getElementById('catalogTitle').textContent=searchInput.value.trim()?'Результаты поиска':'Каталог';
+      renderCatalog();
+    }
+  });
   searchInput.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
       event.preventDefault();
