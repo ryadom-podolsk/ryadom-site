@@ -132,6 +132,9 @@ main{padding:19px 16px}
 .place-dialog-photo,.ad-dialog-photo{display:block;width:100%;max-height:260px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:0 0 16px;background:#edf4fb}
 .place-card .place-photo{border-radius:0}
 
+.place-dialog-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 4px}
+.place-dialog .place-dialog-actions a{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:11px 14px;border-radius:12px;background:var(--purple);color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+.place-dialog .place-dialog-actions .place-dialog-route{background:#f1edfb;color:#6045aa;border:1px solid #e4daf8}
 /* Аккуратное окно подробностей организации */
 .place-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,20,43,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:placeFade .18s ease}
 .place-dialog{width:100%;max-width:440px;max-height:min(82vh,720px);overflow:auto;background:#fff;color:var(--ink);border:1px solid #eee8f7;border-radius:24px;padding:24px;box-shadow:0 22px 70px #17102540;animation:placeRise .2s ease}
@@ -1356,8 +1359,12 @@ list.querySelectorAll('.place-card').forEach(card => {
           ${p.phone ? `<p class="place-detail"><span aria-hidden="true">☎</span><span><small>Телефон</small>${esc(p.phone)}</span></p>` : ''}
         </div>
         ${p.description ? `<div class="place-dialog-description">${esc(p.description)}</div>` : ''}
+        <div class="place-dialog-actions">
+          ${p.phone ? `<a class="place-dialog-action" href="tel:${esc(String(p.phone).replace(/[^0-9+*#,;]/g,''))}">☎ Позвонить</a>` : ''}
+          ${p.address ? `<a class="place-dialog-action place-dialog-route" href="https://yandex.ru/maps/?text=${encodeURIComponent([p.address,p.city].filter(Boolean).join(', '))}" target="_blank" rel="noopener noreferrer">⌖ Построить маршрут</a>` : ''}
+        </div>
         ${websiteLink(p.website)}
-        ${!p.city && !p.address && !p.phone && !p.description && !p.website ? '<p>Подробная информация пока не добавлена.</p>' : ''}
+                ${!p.city && !p.address && !p.phone && !p.description && !p.website ? '<p>Подробная информация пока не добавлена.</p>' : ''}
       </section>
     `;
     const dialog = modal.querySelector('.place-dialog');
