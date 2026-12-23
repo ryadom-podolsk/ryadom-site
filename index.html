@@ -1884,7 +1884,7 @@ if (searchInput) {
         radius: 8,
         color: '#ffffff',
         weight: 3,
-        fillColor: '#16a085',
+        fillColor: '#6d4bd1',
         fillOpacity: 1
       }).addTo(window.ryadomMap);
       const popup = document.createElement('div');
@@ -1901,6 +1901,21 @@ if (searchInput) {
         address.textContent = place.address;
         popup.appendChild(address);
       }
+      const detailsButton = document.createElement('button');
+      detailsButton.type = 'button';
+      detailsButton.textContent = 'Подробнее об организации';
+      detailsButton.style.cssText = 'margin-top:8px;padding:9px 12px;border:0;border-radius:10px;background:#6d4bd1;color:#fff;font-weight:700;cursor:pointer';
+      detailsButton.addEventListener('click', async () => {
+        window.ryadomMap.closePopup();
+        let placeCard = document.querySelector(`.place-card[data-place-id="${CSS.escape(String(place.id))}"]`);
+        if(!placeCard) {
+          await loadPlaces();
+          placeCard = document.querySelector(`.place-card[data-place-id="${CSS.escape(String(place.id))}"]`);
+        }
+        if(placeCard) placeCard.click();
+        else if(mapStatus) mapStatus.textContent = 'Не удалось открыть карточку организации. Проверьте её публикацию в каталоге.';
+      });
+      popup.appendChild(detailsButton);
       marker.bindPopup(popup);
       markedPlaces++;
     });
