@@ -452,10 +452,9 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   0%,100%{box-shadow:0 3px 9px rgba(76,55,130,.06),0 0 0 0 rgba(109,75,209,0)}
   50%{box-shadow:0 5px 16px rgba(75,58,140,.15),0 0 0 4px rgba(109,75,209,.09)}
 }
-@property --install-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes installLineRun{to{--install-angle:360deg}}
-.install-actions #installAppButton{position:relative;isolation:isolate;overflow:visible;animation:installGlowPrimary 2.8s ease-in-out infinite}
-.install-actions #installAppButton:before{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:17px;padding:2px;background:conic-gradient(from var(--install-angle),transparent 0deg 292deg,rgba(111,226,255,.12) 310deg,rgba(111,226,255,.95) 326deg,#fff 334deg,rgba(164,139,255,.9) 343deg,transparent 356deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(.25px) drop-shadow(0 0 3px rgba(111,226,255,.65)) drop-shadow(0 0 7px rgba(164,139,255,.38));animation:installLineRun 3.8s linear infinite;pointer-events:none}
+@keyframes installGradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.install-actions #installAppButton{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#2879c8 0%,#5268c7 35%,#7652bd 68%,#2879c8 100%);background-size:220% 220%;animation:installGradientFlow 6s ease-in-out infinite,installGlowPrimary 2.8s ease-in-out infinite}
+.install-actions #installAppButton:before{content:none}
 .install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
 .install-actions button:focus-visible{outline:3px solid #3158b8;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
