@@ -155,22 +155,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#9b83dc;box-sh
 label{display:grid;gap:7px;color:var(--ink)}
 form{gap:13px}
 .note{line-height:1.5}
-nav.bottom-nav{position:fixed;z-index:900;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,520px);display:flex;align-items:center;justify-content:space-around;gap:3px;padding:9px 8px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e4def5;box-shadow:0 -8px 28px rgba(51,35,74,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-nav.bottom-nav button{position:relative;display:flex;flex:1;min-width:0;min-height:55px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:0;border-radius:15px;background:transparent;color:#7a8b94;font:inherit;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
-nav.bottom-nav button small{font-size:10px;line-height:1.2;font-weight:700;white-space:nowrap}
-nav.bottom-nav .nav-icon{display:grid;place-items:center;width:29px;height:27px;font-size:23px;line-height:1;color:inherit}
-nav.bottom-nav button.active{color:#5e3fc0;background:#f1edfb}
-nav.bottom-nav button.active:before{content:"";position:absolute;top:0;width:19px;height:3px;border-radius:0 0 4px 4px;background:#3158b8}
-nav.bottom-nav .nav-add-icon{display:grid;place-items:center;width:37px;height:34px;margin-top:-12px;border-radius:13px;background:linear-gradient(135deg,#2879c8,#6951b8);color:#fff;font-size:25px;line-height:1;box-shadow:0 5px 13px rgba(76,55,130,.28)}
-nav.bottom-nav button[data-view="add"]{color:#59438f}
-nav.bottom-nav button:active{transform:scale(.96)}
-.ad-card{position:relative}
-.favorite-toggle{position:absolute;z-index:3;top:11px;right:11px;display:grid;place-items:center;width:39px;height:39px;border:1px solid #e5edf0;border-radius:50%;background:rgba(255,255,255,.96);color:#71838d;font-size:21px;line-height:1;box-shadow:0 3px 12px rgba(26,65,82,.12);cursor:pointer}
-.favorite-toggle.is-saved{color:#e34f70;background:#fff3f6;border-color:#f6cbd6}
-.favorite-empty{padding:28px 18px;text-align:center;border:1px dashed #d8ccef;border-radius:19px;background:#fbf9ff;color:#756b88}
-.favorite-empty span{display:block;font-size:34px;margin-bottom:8px}
-.favorite-empty b{display:block;color:#4d369d;margin-bottom:5px}
-@media(max-width:360px){nav.bottom-nav button small{font-size:9px}}
+nav{padding:9px 5px max(9px,env(safe-area-inset-bottom));gap:3px;box-shadow:0 -5px 22px #33234a0a}
+nav button{flex:1;min-width:0;min-height:48px;align-content:center;justify-items:center;gap:2px;border-radius:13px;font-weight:650;transition:background .15s ease,color .15s ease}
+nav button span{font-size:21px;line-height:1.1}
+nav button.active{background:#f1edfb;color:var(--purple)}
+nav button:hover{background:#f7f4fc}
 footer{padding:24px 12px;color:#958ca4}
 @media(max-width:360px){main{padding:16px 13px}.category{padding:13px;min-height:110px}.category b{font-size:13px}nav button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.category,.primary,.secondary,.search button,#submitButton,nav button{transition:none}}
@@ -653,12 +642,12 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 
 <footer>РЯДОМ · Городской сервис</footer>
 </main>
-<nav class="bottom-nav" aria-label="Основная навигация">
-  <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная"><span class="nav-icon">⌂</span><small>Главная</small></button>
-  <button data-view="map" onclick="navigate('map',this)" aria-label="Карта"><span class="nav-icon">⌖</span><small>Карта</small></button>
-  <button data-view="favorites" onclick="navigate('favorites',this)" aria-label="Избранное"><span class="nav-icon">♡</span><small>Избранное</small></button>
-  <button data-view="add" onclick="openAdd()" aria-label="Добавить"><span class="nav-add-icon">＋</span><small>Добавить</small></button>
-  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль"><span class="nav-icon">☺</span><small>Профиль</small></button>
+<nav>
+  <button class="active" data-view="home" onclick="navigate('home',this)"><span>⌂</span>Главная</button>
+  <button data-view="catalog" onclick="navigate('catalog',this)"><span>⌕</span>Поиск</button>
+  <button data-view="map" onclick="navigate('map',this)"><span>⌖</span>Карта</button>
+  <button data-view="add" onclick="navigate('add',this)"><span>＋</span>Добавить</button>
+  <button data-view="profile" onclick="navigate('profile',this)"><span>☺</span>Профиль</button>
 </nav>
 </div>
 <script>
