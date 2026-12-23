@@ -977,15 +977,15 @@ async function loadEvents(){
     const officialEventHosts=['pkmuseum.ru','dkmol.ru','podolskofficial.ru','xn--d1agdgw.xn--p1ai'];
     const isAutoApprovableEvent=e=>{
       if(!e || e.cancelled===true || !e.title || !e.date || !e.time || !e.venue || !e.address || !e.source) return false;
-      if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date) || Number.isNaN(new Date(e.date+'T00:00:00').getTime()) || new Date(e.date+'T00:00:00')<today) return false;
-      if(!/^\\d{1,2}:\\d{2}(\\s*(и|-)\\s*\\d{1,2}:\\d{2})?$/.test(String(e.time).trim())) return false;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(new Date(e.date+'T00:00:00').getTime()) || new Date(e.date+'T00:00:00')<today) return false;
+      if(!/^\d{1,2}:\d{2}(\s*(и|-)\s*\d{1,2}:\d{2})?$/.test(String(e.time).trim())) return false;
       try{
         const url=new URL(e.source);
-        const host=url.hostname.toLowerCase().replace(/^www\\./,'');
+        const host=url.hostname.toLowerCase().replace(/^www\./,'');
         return url.protocol==='https:' && officialEventHosts.some(domain=>host===domain || host.endsWith('.'+domain));
       }catch(_){return false;}
     };
-    const valid=(Array.isArray(events)?events:[]).filter(e=>e && (e.approved===true || isAutoApprovableEvent(e)) && e.title && e.date && e.source && !e.cancelled && /^\\d{4}-\\d{2}-\\d{2}$/.test(e.date) && !Number.isNaN(new Date(e.date+'T00:00:00').getTime()) && new Date(e.date+'T00:00:00')>=today);
+    const valid=(Array.isArray(events)?events:[]).filter(e=>e && (e.approved===true || isAutoApprovableEvent(e)) && e.title && e.date && e.source && !e.cancelled && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && !Number.isNaN(new Date(e.date+'T00:00:00').getTime()) && new Date(e.date+'T00:00:00')>=today);
     valid.sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
     if(!valid.length){
       list.innerHTML='<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🎟️</div><strong>Скоро здесь появятся события</strong><p>Афиша обновляется после проверки организаторов и первоисточников. Неподтверждённые мероприятия не публикуются.</p></div>';
