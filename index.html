@@ -674,6 +674,92 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   .place-card:hover,.ad-card:hover,.category:hover{transform:none}
 }
 
+
+/* Обновлённые карточки организаций — единый стиль РЯДОМ */
+.place-card{
+  border:1px solid #e8e1f3;
+  border-radius:22px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 6px 20px rgba(48,32,82,.07);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.place-card:hover,.place-card:focus-visible{
+  border-color:#cfc0f4;
+  box-shadow:0 12px 28px rgba(72,48,125,.13);
+  transform:translateY(-2px);
+}
+.place-card .place-visual{
+  min-height:104px;
+  height:104px;
+  padding:15px 17px;
+  justify-content:flex-start;
+  align-items:center;
+  background:linear-gradient(115deg,#f1edff 0%,#e9e2ff 58%,#ddd3fb 100%);
+  color:#6d4bd1;
+}
+.place-card .place-visual:before{
+  width:150px;height:150px;right:-34px;top:-74px;
+  border:17px solid rgba(255,255,255,.62);
+}
+.place-card .place-visual:after{display:none}
+.place-card .place-visual>span{
+  width:58px;height:58px;border-radius:18px;
+  background:#fff;color:#6d4bd1;
+  border:1px solid #e5dcfb;
+  box-shadow:0 5px 15px rgba(67,44,119,.10);
+  font-size:30px;
+}
+.place-card .place-visual small{
+  left:auto;right:14px;bottom:14px;
+  background:#fff;color:#6045b5;
+  border:1px solid #e7defa;
+  font-size:11px;padding:6px 10px;
+}
+.place-card .place-photo{
+  width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;
+}
+.place-card .premium-content{padding:16px 17px 15px}
+.place-card .premium-kicker{
+  display:flex;align-items:center;gap:6px;
+  margin-bottom:7px;color:#7455bd;
+  font-size:11px;letter-spacing:.035em;font-weight:800;
+}
+.place-card .premium-content h3{
+  margin:0 0 8px;color:#272139;
+  font-size:19px;line-height:1.28;font-weight:750;
+  letter-spacing:-.02em;
+}
+.place-card .premium-content .place-description{
+  margin:0 0 9px;color:#6e687b;
+  font-size:14px;line-height:1.5;
+  -webkit-line-clamp:3;
+}
+.place-card .premium-address{
+  margin-top:8px;padding:8px 10px;
+  border-radius:11px;background:#f8f6fc;
+  color:#655a78;font-size:12px;line-height:1.4;
+}
+.place-card .premium-bottom{
+  margin-top:12px;padding-top:12px;
+  border-top:1px solid #f0edf6;
+  gap:8px;align-items:center;
+}
+.place-card .premium-contact{color:#81798f;font-size:11px;font-weight:650}
+.place-card .premium-more{
+  display:inline-flex;align-items:center;gap:4px;
+  color:#6848c5;font-size:13px;font-weight:800;
+}
+.place-card .premium-more b{font-size:17px}
+@media(max-width:380px){
+  .place-card .premium-content{padding:14px}
+  .place-card .premium-content h3{font-size:18px}
+  .place-card .place-visual{height:96px;min-height:96px}
+}
+body,button,input,select,textarea{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
 </style>
 </head>
 <body>
