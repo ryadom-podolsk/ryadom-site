@@ -1530,7 +1530,8 @@ if (searchInput) {
         </div>
         <button type="button" class="ad-dialog-close" aria-label="Закрыть окно">×</button>
       </div>
-      ${ad.image_url && /^(https?:\/\/)/i.test(String(ad.image_url)) ? `<img class="ad-dialog-photo" src="${esc(ad.image_url)}" alt="${esc(ad.title || 'Фото объявления')}" loading="lazy">` : ''}\n      <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
+      ${ad.image_url && /^(https?:\/\/)/i.test(String(ad.image_url)) ? `<img class="ad-dialog-photo" src="${esc(ad.image_url)}" alt="${esc(ad.title || 'Фото объявления')}" loading="lazy">` : ''}
+      <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
       ${(ad.description || ad.desc) ? `<p>${esc(ad.description || ad.desc)}</p>` : ''}
       <div class="ad-dialog-meta">
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
