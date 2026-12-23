@@ -755,7 +755,7 @@ userSignUpButton?.addEventListener('click',async()=>{
   userSignInButton.disabled=true;
   userSignUpButton.disabled=true;
   try{
-    const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin + window.location.pathname}});
+    const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:'https://ryadom-podolsk.tuqo.app/'}});
     if(error) throw error;
     if(data.session) renderUserAuth(data.session);
     else userAuthStatus.textContent='Аккаунт создан. Проверьте почту, подтвердите email по ссылке, затем вернитесь на сайт и войдите.';
@@ -771,7 +771,7 @@ userResetRequestButton?.addEventListener('click',async()=>{
   userResetRequestButton.disabled=true;
   userAuthStatus.textContent='Отправляем письмо для восстановления пароля…';
   try{
-    const {error}=await ryadomAuthClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+    const {error}=await ryadomAuthClient.auth.resetPasswordForEmail(email,{redirectTo:'https://ryadom-podolsk.tuqo.app/'});
     if(error) throw error;
     userAuthStatus.textContent='Если аккаунт с таким email существует, письмо для восстановления отправлено. Проверьте входящие и папку «Спам».';
   }catch(error){userAuthStatus.textContent=error.message||'Не удалось отправить письмо.';}
