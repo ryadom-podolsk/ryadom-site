@@ -19,10 +19,11 @@ body{margin:0;background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFo
 .app{max-width:520px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:82px}
 header{background:linear-gradient(135deg,#2879c8,#6951b8);color:white;padding:22px 18px 24px;border-radius:0 0 26px 26px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{display:inline-flex;align-items:center;gap:0;padding:5px 12px;border:2px solid transparent;border-radius:13px;background:linear-gradient(135deg,#214b9f,#252d78) padding-box,linear-gradient(110deg,#39d8ef,#9c55ed,#39d8ef) border-box;color:#fff;font-weight:900;font-size:24px;letter-spacing:.2px;line-height:1.15;box-shadow:0 4px 14px rgba(17,24,76,.18)}
-.logo-pin{width:22px;height:27px;margin:0 1px;flex:none;filter:drop-shadow(0 1px 2px #141b58aa)}
-.logo-pin svg{display:block;width:100%;height:100%}
-@media(max-width:360px){.logo{font-size:21px;padding:5px 9px}.logo-pin{width:19px;height:24px}}
+.logo{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:0;padding:7px 15px;color:#fff;font-weight:950;font-size:25px;letter-spacing:-.7px;line-height:1.08;font-style:italic;text-shadow:0 2px 2px rgba(9,20,65,.2);white-space:nowrap}
+.logo:before{content:"";position:absolute;z-index:-1;inset:0;border:5px solid transparent;border-radius:18px 13px 18px 13px;background:linear-gradient(135deg,#142d78,#1e276e) padding-box,linear-gradient(110deg,#35d9ee 0%,#4e8df0 38%,#a64ee8 72%,#35d9ee 100%) border-box;transform:skewX(-7deg);box-shadow:0 4px 14px rgba(17,24,76,.2)}
+.logo-pin{position:relative;width:24px;height:29px;margin:0 2px;flex:none;filter:drop-shadow(0 1px 2px #141b58aa)}
+.logo-pin svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:360px){.logo{font-size:22px;padding:7px 12px}.logo-pin{width:21px;height:26px}}
 .city{font-size:13px;background:#ffffff25;padding:7px 11px;border-radius:20px}
 .top-actions{display:flex;align-items:center;gap:10px}
 .notification-bell{position:relative;display:grid;place-items:center;width:39px;height:39px;border:1px solid #ffffff55;border-radius:13px;background:#ffffff20;color:#fff;cursor:pointer;transition:background .18s ease,transform .18s ease}
@@ -480,7 +481,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 <div class="app">
 <header>
   <div class="top">
-    <div class="logo" aria-label="РЯДОМ"><span>РЯД</span><span class="logo-pin" aria-hidden="true"><svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoPinGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d9ee"/><stop offset="1" stop-color="#a34de8"/></linearGradient></defs><path d="M12 29S2 17.5 2 11.5a10 10 0 1 1 20 0C22 17.5 12 29 12 29Z" fill="url(#logoPinGradient)"/><circle cx="12" cy="11.5" r="4" fill="#263a91"/></svg></span><span>М</span></div>
+    <div class="logo" aria-label="РЯДОМ"><span>РЯД</span><span class="logo-pin" aria-hidden="true"><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoPinGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d9ee"/><stop offset="1" stop-color="#a34de8"/></linearGradient></defs><path d="M16 34S4 20.5 4 13a12 12 0 1 1 24 0c0 7.5-12 21-12 21Z" fill="url(#logoPinGradient)"/><circle cx="16" cy="13" r="4.7" fill="#263a91"/><path d="M3 5 0 2M29 5l3-3M16 0v-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>М</span></div>
     <div class="top-actions">
       <div class="city">Подольск ▾</div>
     </div>
