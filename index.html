@@ -355,27 +355,29 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 @media(min-width:600px){.ad-card{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);min-height:220px}.ad-card .premium-visual{min-height:100%;}.ad-card .premium-content{align-self:center}}
 
 
-/* Главные карточки разделов — фото сверху, чистая подпись снизу */
+/* Главные карточки разделов — единые векторные иллюстрации */
 .grid .category{
- position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
- min-width:0;min-height:190px;padding:0;overflow:hidden;text-align:left;
- border:1px solid #e8e2f4;border-radius:19px;
- background:#fff;box-shadow:0 5px 16px rgba(48,42,90,.08);
+ position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+ min-width:0;min-height:180px;padding:0;overflow:hidden;text-align:left;
+ border:1px solid #e8e2f4;border-radius:19px;background:#fff;
+ box-shadow:0 5px 16px rgba(48,42,90,.07);
  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease
 }
 .grid .category:before,.grid .category:after{content:none;display:none}
 .grid .category:active{transform:scale(.985)}
-.grid .category:hover{border-color:#cfc1ef;box-shadow:0 8px 22px rgba(48,42,90,.12)}
-.grid .category .category-photo{
- position:absolute;inset:0 0 78px;display:block;overflow:hidden;
- background:linear-gradient(135deg,#e9e5fb,#dce8f8)
+.grid .category:hover{border-color:#cfc1ef;box-shadow:0 8px 22px rgba(48,42,90,.11)}
+.grid .category .category-icon{
+ height:102px;flex:0 0 102px;display:flex;align-items:center;justify-content:center;
+ margin:0;background:linear-gradient(135deg,#f0edfb 0%,#e7eafa 100%);
+ color:#6652b5
 }
-.grid .category .category-photo img{
- display:block;width:100%;height:100%;object-fit:cover;object-position:center;
- transition:transform .3s ease
+.grid .category:nth-child(2) .category-icon{background:linear-gradient(135deg,#edf1fc,#e5eafa);color:#536ebd}
+.grid .category:nth-child(3) .category-icon{background:linear-gradient(135deg,#f1edfb,#e9e7f8);color:#6552b2}
+.grid .category:nth-child(4) .category-icon{background:linear-gradient(135deg,#edf0fc,#e5e9fb);color:#536ebd}
+.grid .category .category-icon svg{
+ width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.5;
+ stroke-linecap:round;stroke-linejoin:round
 }
-.grid .category:hover .category-photo img{transform:scale(1.035)}
-.grid .category .category-photo:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(24,28,57,.10))}
 .grid .category .category-copy{
  position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;
  min-height:78px;padding:10px 12px 11px;background:#fff
@@ -383,7 +385,12 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .grid .category b{display:block;color:#292344;font-size:14px;line-height:1.2;margin:0}
 .grid .category small{display:block;color:#7e788f;font-size:11px;line-height:1.3}
 .grid .category .category-link{margin-top:2px;color:#6250b5;font-size:10px;line-height:1.2;font-weight:800}
-@media(max-width:380px){.grid .category{min-height:174px}.grid .category .category-photo{bottom:76px}.grid .category .category-copy{min-height:76px;padding:9px 10px}.grid .category b{font-size:13px}}
+@media(max-width:380px){
+ .grid .category{min-height:168px}
+ .grid .category .category-icon{height:92px;flex-basis:92px}
+ .grid .category .category-copy{min-height:76px;padding:9px 10px}
+ .grid .category b{font-size:13px}
+}
  
 /* Фото-карточки объявлений и недвижимости: фото 4:3, цена на первом плане */
 .ad-photo-card{overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 4px 12px rgba(30,41,59,.04);margin:12px 0;cursor:pointer}
@@ -516,21 +523,21 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
     <div class="grid">
       <button class="category" onclick="showCategory('Услуги и мастера')">
-        <span class="category-photo"><img src="data:image/jpeg;base64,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" alt="" loading="lazy"></span>
-        <span class="category-copy"><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small><span class="category-link">Найти мастера →</span></span>
-      </button>
+  <span class="category-icon icon-services" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M39 13a13 13 0 0 0-16 16L10 42a6 6 0 0 0 8 8l13-13a13 13 0 0 0 16-16l-8 8-9-9z"/><path d="m13 45 6 6"/></svg></span>
+  <span class="category-copy"><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small><span class="category-link">Найти мастера →</span></span>
+</button>
       <button class="category" onclick="showCategory('Объявления')">
-        <span class="category-photo"><img src="data:image/jpeg;base64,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" alt="" loading="lazy"></span>
-        <span class="category-copy"><b>Объявления</b><small>Купить, продать, отдать</small><span class="category-link">Смотреть объявления →</span></span>
-      </button>
+  <span class="category-icon icon-listings" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M12 22h40v29H12z"/><path d="M9 22 15 11h34l6 11M9 22h46M20 31h24M20 39h15"/><path d="M25 51V40h14v11"/></svg></span>
+  <span class="category-copy"><b>Объявления</b><small>Купить, продать, отдать</small><span class="category-link">Смотреть объявления →</span></span>
+</button>
       <button class="category" onclick="showCategory('Недвижимость')">
-        <span class="category-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=82" alt="" loading="lazy"></span>
-        <span class="category-copy"><b>Недвижимость</b><small>Аренда и жильё</small><span class="category-link">Выбрать жильё →</span></span>
-      </button>
+  <span class="category-icon icon-property" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="m8 29 24-19 24 19"/><path d="M14 26v28h36V26M26 54V37h12v17"/><path d="M20 32h6v6h-6zM40 32h6v6h-6z"/></svg></span>
+  <span class="category-copy"><b>Недвижимость</b><small>Аренда и жильё</small><span class="category-link">Выбрать жильё →</span></span>
+</button>
       <button class="category" onclick="showCategory('Афиша')">
-        <span class="category-photo"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=82" alt="" loading="lazy"></span>
-        <span class="category-copy"><b>Афиша</b><small>События и досуг</small><span class="category-link">Куда сходить →</span></span>
-      </button>
+  <span class="category-icon icon-events" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><rect x="11" y="15" width="42" height="38" rx="5"/><path d="M20 10v10M44 10v10M11 26h42M21 36h7M36 36h7M21 44h7"/></svg></span>
+  <span class="category-copy"><b>Афиша</b><small>События и досуг</small><span class="category-link">Куда сходить →</span></span>
+</button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
     <div id="homeLatestSection">
