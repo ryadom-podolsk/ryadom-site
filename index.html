@@ -714,6 +714,25 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
         <div class="catalog-advanced-grid">
           <label>Цена от, ₽<input id="filterPriceMin" type="number" min="0" inputmode="numeric" placeholder="Не важно" oninput="renderCatalog()"></label>
           <label>Цена до, ₽<input id="filterPriceMax" type="number" min="0" inputmode="numeric" placeholder="Не важно" oninput="renderCatalog()"></label>
+          <div id="realtyCatalogFilters" class="catalog-advanced-grid" style="display:none;grid-column:1/-1">
+            <label>Тип объекта
+              <select id="filterPropertyType" onchange="renderCatalog()">
+                <option value="">Любой</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option>
+              </select>
+            </label>
+            <label>Предложение
+              <select id="filterDealType" onchange="renderCatalog()">
+                <option value="">Продажа и аренда</option><option>Продажа</option><option>Долгосрочная аренда</option><option>Посуточная аренда</option>
+              </select>
+            </label>
+            <label>Комнат
+              <select id="filterRooms" onchange="renderCatalog()">
+                <option value="">Любое количество</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 и более</option>
+              </select>
+            </label>
+            <label>Площадь от, м²<input id="filterAreaMin" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
+            <label>Площадь до, м²<input id="filterAreaMax" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
+          </div>
           <label class="catalog-sort-label">Сортировка
             <select id="filterSort" onchange="renderCatalog()">
               <option value="newest">Сначала новые</option>
@@ -1143,6 +1162,16 @@ function renderCatalog(){
   const maxRaw = document.getElementById('filterPriceMax')?.value || '';
   const maxValue = maxRaw === '' ? Infinity : Number(maxRaw);
   const sort = document.getElementById('filterSort')?.value || 'newest';
+  const realtyFilters = {
+    propertyType: document.getElementById('filterPropertyType')?.value || '',
+    dealType: document.getElementById('filterDealType')?.value || '',
+    rooms: document.getElementById('filterRooms')?.value || '',
+    areaMin: document.getElementById('filterAreaMin')?.value || '',
+    areaMax: document.getElementById('filterAreaMax')?.value || ''
+  };
+  const isRealtyCatalog = currentCategory === 'Недвижимость';
+  const areaMin = realtyFilters.areaMin === '' ? 0 : Number(realtyFilters.areaMin);
+  const areaMax = realtyFilters.areaMax === '' ? Infinity : Number(realtyFilters.areaMax);
   const priceNumber = item => {
     const raw = String(item.price || '').replace(/\\s/g,'').replace(/,/g,'.');
     const match = raw.match(/\\d+(?:\\.\\d+)?/);
@@ -1153,6 +1182,16 @@ function renderCatalog(){
   if(q) items = items.filter(x => `${x.title} ${x.desc || x.description || ''} ${x.cat || x.category || ''} ${x.address || ''}`.toLowerCase().includes(q));
   if(minValue > 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p >= minValue; });
   if(maxValue !== Infinity && maxValue >= 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p <= maxValue; });
+  if(isRealtyCatalog){
+    if(realtyFilters.propertyType) items = items.filter(x => x.property_type === realtyFilters.propertyType);
+    if(realtyFilters.dealType) items = items.filter(x => x.deal_type === realtyFilters.dealType);
+    if(realtyFilters.rooms){
+      const wantedRooms = Number(realtyFilters.rooms);
+      items = items.filter(x => Number.isFinite(Number(x.rooms)) && (wantedRooms === 4 ? Number(x.rooms) >= 4 : Number(x.rooms) === wantedRooms));
+    }
+    if(areaMin > 0) items = items.filter(x => Number.isFinite(Number(x.area)) && Number(x.area) >= areaMin);
+    if(areaMax !== Infinity && areaMax >= 0) items = items.filter(x => Number.isFinite(Number(x.area)) && Number(x.area) <= areaMax);
+  }
   items = [...items].sort((a,b) => {
     if(sort === 'priceAsc' || sort === 'priceDesc'){
       const pa=priceNumber(a), pb=priceNumber(b);
@@ -1163,6 +1202,8 @@ function renderCatalog(){
     }
     return String(b.created_at || '').localeCompare(String(a.created_at || ''));
   });
+  const realtyFilterPanel = document.getElementById('realtyCatalogFilters');
+  if(realtyFilterPanel) realtyFilterPanel.style.display = isRealtyCatalog ? 'grid' : 'none';
   const filters = document.getElementById('catalogFilters');
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
@@ -1180,6 +1221,10 @@ function resetCatalogFilters(){
   if(min) min.value='';
   if(max) max.value='';
   if(sort) sort.value='newest';
+  ['filterPropertyType','filterDealType','filterRooms','filterAreaMin','filterAreaMax'].forEach(id => {
+    const field=document.getElementById(id);
+    if(field) field.value='';
+  });
   document.getElementById('search').value='';
   currentCategory='Все объявления';
   document.getElementById('catalogTitle').textContent='Каталог';
