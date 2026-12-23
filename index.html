@@ -620,11 +620,9 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <p>Добавьте городской сервис на главный экран — он будет открываться как приложение.</p>
   <div class="install-actions">
     <button class="primary" id="installAppButton" type="button">Установить приложение</button>
-    <button class="secondary" id="installHelpButton" type="button">Как установить на iPhone</button>
+    <button class="secondary" id="installHelpButton" type="button">Как установить на телефон</button>
   </div>
-  <div class="install-help" id="installHelp" aria-live="polite">
-    На iPhone откройте сайт в Safari, нажмите кнопку «Поделиться» (квадрат со стрелкой вверх), выберите «На экран Домой», затем нажмите «Добавить».
-  </div>
+  <div class="install-help" id="installHelp" aria-live="polite"></div>
 </section>
 
 <footer>РЯДОМ · Городской сервис</footer>
@@ -1672,7 +1670,7 @@ adminQueue?.addEventListener('click',async e=>{
 
 
 <script>
-/* Установка PWA: Android/поддерживаемые браузеры и инструкция для iPhone */
+/* Установка PWA: универсальная инструкция для iPhone и Android */
 (function(){
   let deferredInstallPrompt = null;
   const installButton = document.getElementById('installAppButton');
@@ -1682,6 +1680,19 @@ adminQueue?.addEventListener('click',async e=>{
 
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(navigator.userAgent);
+
+  function showInstallHelp(){
+    if(isIOS){
+      helpPanel.textContent = 'На iPhone: откройте сайт в браузере Safari, нажмите «Поделиться» (квадрат со стрелкой вверх), выберите «На экран Домой», затем нажмите «Добавить».';
+    } else if(isAndroid){
+      helpPanel.textContent = 'На Android: откройте сайт в Chrome, нажмите меню ⋮ в правом верхнем углу и выберите «Установить приложение» или «Добавить на главный экран». Если появится предложение установить РЯДОМ, подтвердите установку.';
+    } else {
+      helpPanel.textContent = 'Откройте сайт в браузере на телефоне. В меню браузера найдите пункт «Установить приложение» или «Добавить на главный экран». Название пункта зависит от браузера.';
+    }
+    helpPanel.classList.add('show');
+    helpPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -1706,17 +1717,15 @@ adminQueue?.addEventListener('click',async e=>{
       deferredInstallPrompt = null;
       return;
     }
-    if(isIOS){
-      helpPanel.classList.add('show');
-      helpPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
-      return;
-    }
-    helpPanel.textContent = 'Если кнопка установки недоступна, откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран». Убедитесь, что сайт открыт по HTTPS.';
-    helpPanel.classList.add('show');
+    showInstallHelp();
   });
 
   helpButton.addEventListener('click', () => {
-    helpPanel.classList.toggle('show');
+    if(helpPanel.classList.contains('show')){
+      helpPanel.classList.remove('show');
+    } else {
+      showInstallHelp();
+    }
   });
 })();
 </script>
