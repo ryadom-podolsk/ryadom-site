@@ -788,6 +788,7 @@ const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
 const ryadomAuthClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let ryadomUserSession = null;
+let passwordRecoveryMode = false;
 const userAuthForm = document.getElementById('userAuthForm');
 const userAuthStatus = document.getElementById('userAuthStatus');
 const userSignInButton = document.getElementById('userSignInButton');
@@ -818,18 +819,21 @@ function renderUserAuth(session){
   }
 }
 if(ryadomAuthClient){
-  ryadomAuthClient.auth.getSession().then(({data,error})=>{
-    if(error) userAuthStatus.textContent = 'Не удалось проверить вход: ' + error.message;
-    renderUserAuth(data?.session || null);
-  });
   ryadomAuthClient.auth.onAuthStateChange((event,session)=>{
-    renderUserAuth(session);
     if(event==='PASSWORD_RECOVERY'){
+      passwordRecoveryMode = true;
+      renderUserAuth(session);
       if(userAuthForm) userAuthForm.style.display='none';
       const resetForm=document.getElementById('userPasswordResetForm');
       if(resetForm) resetForm.style.display='grid';
-      userAuthStatus.textContent='Откройте ссылку из письма. Теперь задайте новый пароль.';
+      userAuthStatus.textContent='Ссылка подтверждена. Введите новый пароль и нажмите «Сохранить новый пароль».';
+      return;
     }
+    renderUserAuth(session);
+  });
+  ryadomAuthClient.auth.getSession().then(({data,error})=>{
+    if(error) userAuthStatus.textContent = 'Не удалось проверить вход: ' + error.message;
+    if(!passwordRecoveryMode) renderUserAuth(data?.session || null);
   });
 } else if(userAuthStatus){
   userAuthStatus.textContent = 'Не удалось загрузить модуль авторизации. Обновите страницу и попробуйте снова.';
@@ -889,11 +893,18 @@ userPasswordResetForm?.addEventListener('submit',async event=>{
   submit.disabled=true;
   userAuthStatus.textContent='Сохраняем новый пароль…';
   try{
-    const {error}=await ryadomAuthClient.auth.updateUser({password});
+    const {data:sessionData,error:sessionError}=await ryadomAuthClient.auth.getSession();
+    if(sessionError) throw sessionError;
+    if(!sessionData?.session){
+      throw new Error('Ссылка восстановления не активна или устарела. Запросите новое письмо и откройте самую свежую ссылку.');
+    }
+    const {data,error}=await ryadomAuthClient.auth.updateUser({password});
     if(error) throw error;
+    passwordRecoveryMode=false;
     userPasswordResetForm.style.display='none';
-    userAuthStatus.textContent='Пароль успешно изменён. Вы вошли в аккаунт.';
-    renderUserAuth((await ryadomAuthClient.auth.getSession()).data.session);
+    document.getElementById('userNewPassword').value='';
+    userAuthStatus.textContent='Пароль успешно изменён. Теперь можно войти в аккаунт.';
+    renderUserAuth(data?.user ? (await ryadomAuthClient.auth.getSession()).data.session : sessionData.session);
   }catch(error){userAuthStatus.textContent=error.message||'Не удалось изменить пароль.';}
   finally{submit.disabled=false;}
 });
