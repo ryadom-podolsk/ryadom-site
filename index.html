@@ -611,6 +611,11 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
           <button class="secondary" type="button" id="userSignUpButton">Регистрация</button>
         </div>
       </form>
+      <button class="secondary" type="button" id="userResetRequestButton" style="margin-top:9px">Забыли пароль?</button>
+      <form id="userPasswordResetForm" style="display:none;gap:9px;margin-top:12px">
+        <label>Новый пароль<input id="userNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов"></label>
+        <button class="primary" type="submit">Сохранить новый пароль</button>
+      </form>
       <button class="secondary" type="button" id="userSignOutButton" style="display:none;margin-top:10px">Выйти из аккаунта</button>
     </div>
     <button class="primary" type="button" onclick="openAdd()" style="width:100%;margin-top:14px">＋ Добавить объявление</button>
@@ -714,7 +719,15 @@ if(ryadomAuthClient){
     if(error) userAuthStatus.textContent = 'Не удалось проверить вход: ' + error.message;
     renderUserAuth(data?.session || null);
   });
-  ryadomAuthClient.auth.onAuthStateChange((_event,session)=>renderUserAuth(session));
+  ryadomAuthClient.auth.onAuthStateChange((event,session)=>{
+    renderUserAuth(session);
+    if(event==='PASSWORD_RECOVERY'){
+      if(userAuthForm) userAuthForm.style.display='none';
+      const resetForm=document.getElementById('userPasswordResetForm');
+      if(resetForm) resetForm.style.display='grid';
+      userAuthStatus.textContent='Откройте ссылку из письма. Теперь задайте новый пароль.';
+    }
+  });
 } else if(userAuthStatus){
   userAuthStatus.textContent = 'Не удалось загрузить модуль авторизации. Обновите страницу и попробуйте снова.';
 }
@@ -748,6 +761,38 @@ userSignUpButton?.addEventListener('click',async()=>{
     else userAuthStatus.textContent='Аккаунт создан. Проверьте почту, подтвердите email по ссылке, затем вернитесь на сайт и войдите.';
   }catch(error){userAuthStatus.textContent=error.message || 'Не удалось создать аккаунт.';}
   finally{userSignInButton.disabled=false;userSignUpButton.disabled=false;}
+});
+const userResetRequestButton=document.getElementById('userResetRequestButton');
+const userPasswordResetForm=document.getElementById('userPasswordResetForm');
+userResetRequestButton?.addEventListener('click',async()=>{
+  if(!ryadomAuthClient){userAuthStatus.textContent='Авторизация временно недоступна.';return;}
+  const email=document.getElementById('userAuthEmail').value.trim();
+  if(!email){userAuthStatus.textContent='Сначала укажите email в поле выше.';document.getElementById('userAuthEmail').focus();return;}
+  userResetRequestButton.disabled=true;
+  userAuthStatus.textContent='Отправляем письмо для восстановления пароля…';
+  try{
+    const {error}=await ryadomAuthClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+    if(error) throw error;
+    userAuthStatus.textContent='Если аккаунт с таким email существует, письмо для восстановления отправлено. Проверьте входящие и папку «Спам».';
+  }catch(error){userAuthStatus.textContent=error.message||'Не удалось отправить письмо.';}
+  finally{userResetRequestButton.disabled=false;}
+});
+userPasswordResetForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!ryadomAuthClient)return;
+  const password=document.getElementById('userNewPassword').value;
+  if(password.length<8){userAuthStatus.textContent='Пароль должен содержать не менее 8 символов.';return;}
+  const submit=userPasswordResetForm.querySelector('button[type="submit"]');
+  submit.disabled=true;
+  userAuthStatus.textContent='Сохраняем новый пароль…';
+  try{
+    const {error}=await ryadomAuthClient.auth.updateUser({password});
+    if(error) throw error;
+    userPasswordResetForm.style.display='none';
+    userAuthStatus.textContent='Пароль успешно изменён. Вы вошли в аккаунт.';
+    renderUserAuth((await ryadomAuthClient.auth.getSession()).data.session);
+  }catch(error){userAuthStatus.textContent=error.message||'Не удалось изменить пароль.';}
+  finally{submit.disabled=false;}
 });
 userSignOutButton?.addEventListener('click',async()=>{
   if(!ryadomAuthClient)return;
