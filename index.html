@@ -881,7 +881,8 @@ function applyPlaceSearch(){
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
-    const match=!query || card.textContent.toLocaleLowerCase('ru').includes(query);
+    const haystack=(card.dataset.search||card.textContent).toLocaleLowerCase('ru');
+    const match=!query || haystack.includes(query);
     card.hidden=!match;
     if(match) visible++;
   });
@@ -1094,6 +1095,7 @@ async function loadPlaces(){
   list.innerHTML = places.map(p => `
   <article class="premium-card place-card"
        data-place-id="${esc(p.id)}"
+       data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.phone,p.website].filter(Boolean).join(' '))}"
        role="button"
        tabindex="0"
        aria-label="Подробнее об организации: ${esc(p.name || '')}">
