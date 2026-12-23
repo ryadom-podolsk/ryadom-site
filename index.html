@@ -127,6 +127,12 @@ main{padding:19px 16px}
 .ad-dialog .ad-contact-value{color:#4d369d;font-weight:800;text-decoration:none}
 @media(min-width:420px){.ad-card .premium-visual{min-height:126px}}
 
+
+/* Фотографии в карточках и подробностях */
+.place-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#edf4fb}
+.place-dialog-photo,.ad-dialog-photo{display:block;width:100%;max-height:260px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:0 0 16px;background:#edf4fb}
+.place-card .place-photo{border-radius:0}
+
 /* Аккуратное окно подробностей организации */
 .place-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,20,43,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:placeFade .18s ease}
 .place-dialog{width:100%;max-width:440px;max-height:min(82vh,720px);overflow:auto;background:#fff;color:var(--ink);border:1px solid #eee8f7;border-radius:24px;padding:24px;box-shadow:0 22px 70px #17102540;animation:placeRise .2s ease}
@@ -918,7 +924,7 @@ async function loadPlaces(){
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website,image_url&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -952,7 +958,7 @@ async function loadPlaces(){
        role="button"
        tabindex="0"
        aria-label="Подробнее об организации: ${esc(p.name || '')}">
-    <div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || 'Организация')}</small></div>
+    ${p.image_url && /^https?:\\/\\//i.test(String(p.image_url)) ? `<img class="place-photo" src="${esc(p.image_url)}" alt="${esc(p.name || 'Фото организации')}" loading="lazy">` : `<div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || 'Организация')}</small></div>`}
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
       <h3>${esc(p.name || 'Организация')}</h3>
@@ -985,7 +991,7 @@ list.querySelectorAll('.place-card').forEach(card => {
           </div>
           <button type="button" class="place-dialog-close" aria-label="Закрыть окно">×</button>
         </div>
-        <div class="place-dialog-details">
+        ${p.image_url && /^https?:\\/\\//i.test(String(p.image_url)) ? `<img class="place-dialog-photo" src="${esc(p.image_url)}" alt="${esc(p.name || 'Фото организации')}" loading="lazy">` : ''}\n        <div class="place-dialog-details">
           ${p.city ? `<p class="place-detail"><span aria-hidden="true">📍</span><span><small>Город</small>${esc(p.city)}</span></p>` : ''}
           ${p.address ? `<p class="place-detail"><span aria-hidden="true">⌖</span><span><small>Адрес</small>${esc(p.address)}</span></p>` : ''}
           ${p.phone ? `<p class="place-detail"><span aria-hidden="true">☎</span><span><small>Телефон</small>${esc(p.phone)}</span></p>` : ''}
@@ -1523,7 +1529,7 @@ if (searchInput) {
         </div>
         <button type="button" class="ad-dialog-close" aria-label="Закрыть окно">×</button>
       </div>
-      <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
+      ${ad.image_url && /^https?:\\/\\//i.test(String(ad.image_url)) ? `<img class="ad-dialog-photo" src="${esc(ad.image_url)}" alt="${esc(ad.title || 'Фото объявления')}" loading="lazy">` : ''}\n      <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
       ${(ad.description || ad.desc) ? `<p>${esc(ad.description || ad.desc)}</p>` : ''}
       <div class="ad-dialog-meta">
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
