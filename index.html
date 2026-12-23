@@ -880,7 +880,16 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   <p id="mapStatus" class="map-status" role="status" aria-live="polite">Метки появятся здесь для объявлений с координатами.</p>
   <p class="map-note">Организации пока отображаются в каталоге. Чтобы поставить метку на карте, объявлению нужны корректные координаты.</p>
 </section>
-  <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div></div></details>
+  <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
+<div class="admin-support">
+  <h3 style="margin:8px 0 0">Обращения пользователей</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="secondary" type="button" id="adminSupportRefresh">Обновить обращения</button>
+    <select id="adminSupportFilter" aria-label="Фильтр обращений"><option value="open">Открытые</option><option value="in_progress">В работе</option><option value="closed">Закрытые</option><option value="all">Все обращения</option></select>
+  </div>
+  <div id="adminSupportQueue"><p class="note">Войдите как владелец сайта, чтобы просматривать обращения.</p></div>
+</div>
+</div></details>
 
 <section class="install-panel" aria-labelledby="installTitle">
   <h2 id="installTitle">Установить РЯДОМ на телефон</h2>
@@ -2260,7 +2269,56 @@ adminLoginForm?.addEventListener('submit',async e=>{
     adminLoginForm.style.display='none';
     adminStatus.textContent='Вы вошли как владелец сайта.';
     await loadAdminQueue();
+    await loadAdminSupport();
   }catch(err){ryadomAdminToken=null;adminStatus.textContent=err.message;}
+});
+/* Очередь обращений и ответы владельца */
+const adminSupportQueue=document.getElementById('adminSupportQueue');
+const adminSupportFilter=document.getElementById('adminSupportFilter');
+async function adminApi(path,options={}){
+  const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...options,headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Content-Type':'application/json','Accept-Profile':'public','Content-Profile':'public',...(options.headers||{})}});
+  const body=await response.text();
+  if(!response.ok)throw new Error('HTTP '+response.status+': '+body);
+  return body?JSON.parse(body):[];
+}
+async function loadAdminSupport(){
+  if(!ryadomAdminToken||!adminSupportQueue)return;
+  adminSupportQueue.innerHTML='<p class="note">Загружаем обращения…</p>';
+  try{
+    const status=adminSupportFilter?.value||'open';
+    const query='support_threads?select=id,user_id,subject,category,status,created_at,updated_at&'+(status==='all'?'':'status=eq.'+encodeURIComponent(status)+'&')+'order=created_at.desc&limit=100';
+    const threads=await adminApi(query);
+    if(!threads.length){adminSupportQueue.innerHTML='<p class="note">Обращений в этой категории нет.</p>';return;}
+    const html=[];
+    for(const thread of threads){
+      const messages=await adminApi('support_messages?select=id,sender_id,body,created_at&thread_id=eq.'+encodeURIComponent(thread.id)+'&order=created_at.asc');
+      html.push('<article class="admin-item" data-support-thread="'+esc(thread.id)+'"><strong>'+esc(thread.subject)+'</strong><p class="note">'+esc(supportCategoryNames[thread.category]||'Другое')+' · '+esc(thread.status)+' · Пользователь: '+esc(thread.user_id)+'</p>'+
+        (messages||[]).map(m=>'<div style="padding:9px;margin:7px 0;border-radius:10px;background:'+(m.sender_id===RYADOM_ADMIN_UID?'#eef7f5':'#f1edfb')+'"><small><b>'+(m.sender_id===RYADOM_ADMIN_UID?'Администрация':'Пользователь')+'</b> · '+esc(new Date(m.created_at).toLocaleString('ru-RU'))+'</small><p style="white-space:pre-wrap;margin:5px 0">'+esc(m.body)+'</p></div>').join('')+
+        (thread.status!=='closed'?'<form class="admin-support-reply" style="display:grid;gap:8px;margin-top:9px"><textarea name="body" rows="3" maxlength="5000" required placeholder="Ответ пользователю"></textarea><div class="admin-actions"><button class="primary" type="submit">Отправить ответ</button><button class="secondary" type="button" data-support-close>Закрыть обращение</button></div></form>':'<button class="secondary" type="button" data-support-reopen>Открыть снова</button>')+'</article>');
+    }
+    adminSupportQueue.innerHTML=html.join('');
+  }catch(error){adminSupportQueue.innerHTML='<p class="note">Не удалось загрузить обращения: '+esc(error.message)+'</p>';}
+}
+document.getElementById('adminSupportRefresh')?.addEventListener('click',loadAdminSupport);
+adminSupportFilter?.addEventListener('change',loadAdminSupport);
+adminSupportQueue?.addEventListener('submit',async event=>{
+  const form=event.target.closest('.admin-support-reply');if(!form)return;event.preventDefault();
+  const article=form.closest('[data-support-thread]'),id=article?.dataset.supportThread,button=form.querySelector('button[type="submit"]');
+  if(!id)return;button.disabled=true;
+  try{
+    const body=form.elements.body.value.trim();
+    await adminApi('support_messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({thread_id:id,sender_id:RYADOM_ADMIN_UID,body})});
+    await adminApi('user_notifications',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:(await adminApi('support_threads?select=user_id&id=eq.'+encodeURIComponent(id)))[0].user_id,notification_type:'support',title:'Ответ администрации',body:'В вашем обращении появился ответ.' ,related_thread_id:id})});
+    await loadAdminSupport();
+  }catch(error){adminStatus.textContent='Не удалось отправить ответ: '+error.message;button.disabled=false;}
+});
+adminSupportQueue?.addEventListener('click',async event=>{
+  const close=event.target.closest('[data-support-close]'),reopen=event.target.closest('[data-support-reopen]');
+  if(!close&&!reopen)return;
+  const article=event.target.closest('[data-support-thread]'),id=article?.dataset.supportThread;if(!id)return;
+  const status=close?'closed':'open';
+  try{await adminApi('support_threads?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status})});await loadAdminSupport();}
+  catch(error){adminStatus.textContent='Не удалось изменить статус: '+error.message;}
 });
 adminQueue?.addEventListener('click',async e=>{
   const btn=e.target.closest('button[data-admin-action]');
