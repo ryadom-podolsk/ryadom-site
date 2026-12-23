@@ -826,6 +826,22 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
       </form>
       <button class="secondary" type="button" id="userSignOutButton" style="display:none;margin-top:10px">Выйти из аккаунта</button>
     </div>
+    <section class="panel" id="supportPanel" style="margin-top:14px">
+      <h2>Обращения в администрацию</h2>
+      <p class="note">Задайте вопрос или сообщите о проблеме. Ответ появится здесь.</p>
+      <form id="supportForm" style="display:grid;gap:9px">
+        <label>Тема обращения<select id="supportCategory" required><option value="site_issue">Проблема на сайте</option><option value="ad">Объявление</option><option value="real_estate">Недвижимость</option><option value="suggestion">Предложение</option><option value="other">Другое</option></select></label>
+        <label>Краткая тема<input id="supportSubject" maxlength="160" required placeholder="О чём обращение?"></label>
+        <label>Сообщение<textarea id="supportBody" maxlength="5000" required rows="4" placeholder="Опишите вопрос или проблему"></textarea></label>
+        <button class="primary" type="submit" id="supportSubmit">Отправить обращение</button>
+      </form>
+      <p id="supportStatus" class="note" aria-live="polite"></p>
+      <div id="supportThreads" aria-live="polite"><p class="note">Войдите в аккаунт, чтобы увидеть обращения.</p></div>
+    </section>
+    <section class="panel" id="userNotificationsPanel" style="margin-top:14px">
+      <h2>Уведомления</h2>
+      <div id="userNotifications" aria-live="polite"><p class="note">Уведомления появятся после входа в аккаунт.</p></div>
+    </section>
     <button class="primary" type="button" onclick="openAdd()" style="width:100%;margin-top:14px">＋ Добавить объявление</button>
     <h3 class="profile-section-title">В личном кабинете</h3>
     <div class="profile-feature-list">
@@ -925,6 +941,7 @@ function renderUserAuth(session){
 }
 if(ryadomAuthClient){
   ryadomAuthClient.auth.onAuthStateChange((event,session)=>{
+    setTimeout(loadUserSupport,0);
     if(event==='PASSWORD_RECOVERY'){
       passwordRecoveryMode = true;
       renderUserAuth(session);
@@ -937,6 +954,7 @@ if(ryadomAuthClient){
     renderUserAuth(session);
   });
   ryadomAuthClient.auth.getSession().then(({data,error})=>{
+    setTimeout(loadUserSupport,0);
     if(error) userAuthStatus.textContent = 'Не удалось проверить вход: ' + error.message;
     if(!passwordRecoveryMode) renderUserAuth(data?.session || null);
   });
@@ -1021,6 +1039,73 @@ userSignOutButton?.addEventListener('click',async()=>{
   else renderUserAuth(null);
 });
 
+/* Обращения и уведомления пользователя */
+const supportForm=document.getElementById('supportForm');
+const supportStatus=document.getElementById('supportStatus');
+const supportThreads=document.getElementById('supportThreads');
+const userNotifications=document.getElementById('userNotifications');
+const supportCategoryNames={site_issue:'Проблема на сайте',ad:'Объявление',real_estate:'Недвижимость',suggestion:'Предложение',other:'Другое'};
+async function loadUserSupport(){
+  if(!ryadomAuthClient||!ryadomUserSession?.user){
+    if(supportThreads)supportThreads.innerHTML='<p class="note">Войдите в аккаунт, чтобы пользоваться обращениями.</p>';
+    if(userNotifications)userNotifications.innerHTML='<p class="note">Войдите в аккаунт, чтобы видеть уведомления.</p>';
+    return;
+  }
+  if(supportThreads)supportThreads.innerHTML='<p class="note">Загружаем обращения…</p>';
+  if(userNotifications)userNotifications.innerHTML='<p class="note">Загружаем уведомления…</p>';
+  try{
+    const uid=ryadomUserSession.user.id;
+    const {data:threads,error:threadError}=await ryadomAuthClient.from('support_threads').select('id,subject,category,status,created_at,updated_at').eq('user_id',uid).order('updated_at',{ascending:false});
+    if(threadError)throw threadError;
+    if(supportThreads){
+      if(!threads?.length)supportThreads.innerHTML='<p class="note">Пока обращений нет.</p>';
+      else{
+        const blocks=[];
+        for(const t of threads){
+          const {data:messages,error:messageError}=await ryadomAuthClient.from('support_messages').select('id,sender_id,body,created_at').eq('thread_id',t.id).order('created_at',{ascending:true});
+          if(messageError)throw messageError;
+          blocks.push('<article class="admin-item" style="margin-top:10px"><strong>'+esc(t.subject)+'</strong><p class="note">'+esc(supportCategoryNames[t.category]||'Другое')+' · '+(t.status==='closed'?'Закрыто':t.status==='in_progress'?'В работе':'Открыто')+'</p>'+
+            (messages||[]).map(m=>'<div style="padding:9px;margin:7px 0;border-radius:10px;background:'+(m.sender_id===uid?'#f1edfb':'#eef7f5')+'"><small><b>'+(m.sender_id===uid?'Вы':'Администрация')+'</b> · '+esc(new Date(m.created_at).toLocaleString('ru-RU'))+'</small><p style="white-space:pre-wrap;margin:5px 0">'+esc(m.body)+'</p></div>').join('')+
+            (t.status!=='closed'?'<form class="support-reply-form" data-thread-id="'+esc(t.id)+'" style="display:grid;gap:7px;margin-top:8px"><textarea name="body" maxlength="5000" required rows="2" placeholder="Ваш ответ"></textarea><button class="secondary" type="submit">Отправить ответ</button></form>':'')+'</article>');
+        }
+        supportThreads.innerHTML=blocks.join('');
+      }
+    }
+    const {data:notices,error:noticeError}=await ryadomAuthClient.from('user_notifications').select('id,notification_type,title,body,read_at,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(30);
+    if(noticeError)throw noticeError;
+    if(userNotifications)userNotifications.innerHTML=notices?.length?notices.map(n=>'<article style="padding:10px 0;border-bottom:1px solid #eeeaf4"><b>'+esc(n.title)+'</b><p style="margin:5px 0;white-space:pre-wrap">'+esc(n.body)+'</p><small class="note">'+esc(new Date(n.created_at).toLocaleString('ru-RU'))+(n.read_at?' · Прочитано':' · Новое')+'</small>'+(n.read_at?'':' <button class="secondary notification-read" type="button" data-notification-id="'+esc(n.id)+'">Прочитано</button>')+'</article>').join(''):'<p class="note">Новых уведомлений пока нет.</p>';
+  }catch(error){
+    if(supportStatus)supportStatus.textContent='Не удалось загрузить данные: '+(error.message||error);
+  }
+}
+supportForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!ryadomUserSession?.user){supportStatus.textContent='Сначала войдите в аккаунт.';return;}
+  const button=document.getElementById('supportSubmit');button.disabled=true;supportStatus.textContent='Отправляем обращение…';
+  try{
+    const {data:thread,error:threadError}=await ryadomAuthClient.from('support_threads').insert({user_id:ryadomUserSession.user.id,subject:document.getElementById('supportSubject').value.trim(),category:document.getElementById('supportCategory').value}).select('id').single();
+    if(threadError)throw threadError;
+    const {error:messageError}=await ryadomAuthClient.from('support_messages').insert({thread_id:thread.id,sender_id:ryadomUserSession.user.id,body:document.getElementById('supportBody').value.trim()});
+    if(messageError)throw messageError;
+    supportForm.reset();supportStatus.textContent='Обращение отправлено. Ответ появится в этом разделе.';await loadUserSupport();
+  }catch(error){supportStatus.textContent='Не удалось отправить обращение: '+(error.message||error);}
+  finally{button.disabled=false;}
+});
+supportThreads?.addEventListener('submit',async event=>{
+  const form=event.target.closest('.support-reply-form');if(!form)return;event.preventDefault();
+  const button=form.querySelector('button');button.disabled=true;
+  try{
+    const {error}=await ryadomAuthClient.from('support_messages').insert({thread_id:form.dataset.threadId,sender_id:ryadomUserSession.user.id,body:form.elements.body.value.trim()});
+    if(error)throw error;await loadUserSupport();
+  }catch(error){supportStatus.textContent='Не удалось отправить ответ: '+(error.message||error);button.disabled=false;}
+});
+userNotifications?.addEventListener('click',async event=>{
+  const button=event.target.closest('.notification-read');if(!button)return;button.disabled=true;
+  try{
+    const {error}=await ryadomAuthClient.from('user_notifications').update({read_at:new Date().toISOString()}).eq('id',button.dataset.notificationId).eq('user_id',ryadomUserSession.user.id);
+    if(error)throw error;await loadUserSupport();
+  }catch(error){button.disabled=false;if(supportStatus)supportStatus.textContent='Не удалось отметить уведомление: '+error.message;}
+});
 const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
   const PLACES_URL = `${SUPABASE_URL}/rest/v1/places`;
 const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
