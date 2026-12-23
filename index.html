@@ -116,6 +116,8 @@ main{padding:19px 16px}
 .ad-dialog .ad-dialog-category{display:inline-flex;padding:6px 10px;border-radius:30px;background:#f1edfb;color:#6748b3;font-size:12px;font-weight:800;margin-bottom:8px}
 .ad-dialog .ad-dialog-price{font-size:21px;font-weight:900;color:var(--purple);margin:16px 0 12px}
 .ad-dialog .ad-dialog-meta{padding-top:12px;border-top:1px solid #f0edf5}
+.ad-dialog .realty-dialog-specs{margin:0 0 12px}
+.ad-dialog .realty-dialog-specs span{font-size:12px}
 .ad-dialog-close{width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#f3eff9;color:#6548ad;font-size:20px;cursor:pointer}
 .ad-dialog-close:hover{background:#e9e1f8}
 .ad-dialog button:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
@@ -2033,7 +2035,7 @@ if (searchInput) {
       <p class="ad-dialog-price">${esc(ad.price || 'Цена не указана')}</p>
       ${(ad.description || ad.desc) ? `<p>${esc(ad.description || ad.desc)}</p>` : ''}
       <div class="ad-dialog-meta">
-        ${/недвиж/.test(String(ad.category || ad.cat || '').toLowerCase()) && (ad.property_type || ad.deal_type || ad.rooms || ad.area) ? `<p>🏠 ${[ad.property_type,ad.deal_type,ad.rooms ? (ad.rooms + ' комн.') : '',ad.area ? (String(ad.area).replace('.',',') + ' м²') : ''].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
+        ${/недвиж/.test(String(ad.category || ad.cat || '').toLowerCase()) && (ad.property_type || ad.deal_type || ad.rooms || ad.area) ? `<div class="realty-specs realty-dialog-specs">${ad.property_type ? `<span>🏠 ${esc(ad.property_type)}</span>` : ''}${ad.deal_type ? `<span>↔ ${esc(ad.deal_type)}</span>` : ''}${ad.rooms ? `<span>▦ ${esc(ad.rooms)} комн.</span>` : ''}${ad.area ? `<span>▱ ${esc(String(ad.area).replace('.',','))} м²</span>` : ''}</div>` : ''}
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
         ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
       </div>
