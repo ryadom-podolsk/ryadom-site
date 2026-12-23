@@ -445,8 +445,8 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 .install-panel p{position:relative;margin:0 0 16px;color:#756b88;font-size:13px;line-height:1.55;max-width:330px}
 .install-actions{position:relative;display:grid;grid-template-columns:1fr;gap:10px}
 .install-actions button{width:100%;min-height:49px;border-radius:15px;font-size:14px;font-weight:800;letter-spacing:.01em}
-.install-actions #installAppButton{border:0;background:linear-gradient(110deg,#2879c8 0%,#6951b8 100%);color:#fff;box-shadow:0 7px 16px rgba(76,55,130,.24)}
-.install-actions #installAppButton:hover{background:linear-gradient(110deg,#125bb8 0%,#5735b5 100%);box-shadow:0 9px 20px rgba(76,55,130,.30)}
+.install-actions #installAppButton{border:0;background:linear-gradient(110deg,#6d4bd1 0%,#8b6be7 100%);color:#fff;box-shadow:0 7px 16px rgba(76,55,130,.24)}
+.install-actions #installAppButton:hover{background:linear-gradient(110deg,#5b3fc0 0%,#7656dc 100%);box-shadow:0 9px 20px rgba(76,55,130,.30)}
 .install-actions #installHelpButton{border:1px solid #d8ccef;background:rgba(255,255,255,.9);color:#59438f;box-shadow:0 3px 9px rgba(76,55,130,.06)}
 .install-actions #installHelpButton:hover{background:#fff;border-color:#b9a8f3}
 /* Мягкая подсветка кнопок установки приложения */
@@ -459,10 +459,10 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   50%{box-shadow:0 5px 16px rgba(75,58,140,.15),0 0 0 4px rgba(109,75,209,.09)}
 }
 @keyframes installGradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.install-actions #installAppButton{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#2879c8 0%,#5268c7 35%,#7652bd 68%,#2879c8 100%);background-size:220% 220%;animation:installGradientFlow 6s ease-in-out infinite,installGlowPrimary 2.8s ease-in-out infinite}
+.install-actions #installAppButton{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#6d4bd1 0%,#7955d9 35%,#8b6be7 68%,#6d4bd1 100%);background-size:220% 220%;animation:installGradientFlow 6s ease-in-out infinite,installGlowPrimary 2.8s ease-in-out infinite}
 .install-actions #installAppButton:before{content:none}
 .install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
-.install-actions button:focus-visible{outline:3px solid #3158b8;outline-offset:3px}
+.install-actions button:focus-visible{outline:3px solid #6d4bd1;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   .install-actions #installAppButton,.install-actions #installHelpButton{animation:none}.install-actions #installAppButton:before{animation:none}
 }
