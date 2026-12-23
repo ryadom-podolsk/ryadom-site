@@ -876,6 +876,24 @@ function renderHome(){
   if(section) section.style.display = items.length ? '' : 'none';
   if(list){ list.innerHTML = items.map(card).join(''); bindAdCards(list); }
 }
+function applyPlaceSearch(){
+  const query=(document.getElementById('search')?.value||'').trim().toLocaleLowerCase('ru');
+  const cards=[...document.querySelectorAll('#placesListings .place-card')];
+  let visible=0;
+  cards.forEach(card=>{
+    const match=!query || card.textContent.toLocaleLowerCase('ru').includes(query);
+    card.hidden=!match;
+    if(match) visible++;
+  });
+  const list=document.getElementById('placesListings');
+  if(list){
+    let note=list.querySelector('.place-search-empty');
+    if(query && cards.length && visible===0){
+      if(!note){note=document.createElement('p');note.className='empty place-search-empty';list.appendChild(note);}
+      note.textContent='Среди организаций по запросу ничего не найдено.';
+    }else if(note) note.remove();
+  }
+}
 function renderCatalog(){
   const q = (document.getElementById('search').value || '').trim().toLowerCase();
   const categories = ['Все объявления','Услуги и мастера','Объявления','Недвижимость','Афиша'];
@@ -911,6 +929,7 @@ function renderCatalog(){
     ? items.map(card).join('')
     : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p><button class="primary" type="button" onclick="openAdd('${currentCategory === 'Все объявления' ? '' : currentCategory}')">Добавить объявление</button></div>`;
   bindAdCards(document.getElementById('catalogListings'));
+  applyPlaceSearch();
 }
 function resetCatalogFilters(){
   const min=document.getElementById('filterPriceMin');
@@ -1091,6 +1110,7 @@ async function loadPlaces(){
     </div>
   </article>
 `).join('');
+  applyPlaceSearch();
 
 list.querySelectorAll('.place-card').forEach(card => {
   card.setAttribute('aria-haspopup','dialog');
