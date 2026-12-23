@@ -573,7 +573,7 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
         <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
-        <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фото товара или жилья. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small id="photoSelection" class="add-help">Нажмите «Выбрать файл» и укажите фотографию на устройстве.</small><div id="realtyPhotoRules" class="realty-photo-rules" style="display:none"><strong>Важно для недвижимости</strong><p>Загрузите свежие фотографии именно этого дома или квартиры. Фото из интернета, рекламных каталогов и чужих объявлений не принимаются.</p><label class="realty-confirm"><input id="photoOwnerConfirmed" type="checkbox"> Подтверждаю, что фотографии актуальны и относятся к этому объекту, а также у меня есть право их размещать.</label></div><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
+        <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фото товара или жилья. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp" multiple><small id="photoSelection" class="add-help">Можно выбрать до 10 разных фотографий. JPG, PNG или WebP, до 5 МБ каждая.</small><div id="photoPreviews" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px"></div><div id="realtyPhotoRules" class="realty-photo-rules" style="display:none"><strong>Важно для недвижимости</strong><p>Загрузите свежие фотографии именно этого дома или квартиры. Фото из интернета, рекламных каталогов и чужих объявлений не принимаются.</p><label class="realty-confirm"><input id="photoOwnerConfirmed" type="checkbox"> Подтверждаю, что фотографии актуальны и относятся к этому объекту, а также у меня есть право их размещать.</label></div><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
       </div>
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
@@ -1346,29 +1346,34 @@ const wantedCity = normalizeStreet(city);
   button.textContent = 'Отправляем…';
   try{
   let imageUrl = null;
-  const selectedPhoto = document.getElementById('adPhoto')?.files?.[0];
+  let imageUrls = [];
+  const selectedPhotos = Array.from(document.getElementById('adPhoto')?.files || []);
   const selectedCategory = document.getElementById('category').value;
   const photoCategory = selectedCategory === 'Объявления' || selectedCategory === 'Недвижимость';
   const isRealty = selectedCategory === 'Недвижимость';
   const photoOwnerConfirmed = !!document.getElementById('photoOwnerConfirmed')?.checked;
   let photoCheckNote = null;
-  if(isRealty && !selectedPhoto) throw new Error('Для недвижимости обязательно добавьте актуальные фотографии объекта.');
+  if(selectedPhotos.length > 10) throw new Error('Можно загрузить не более 10 фотографий.');
+  if(isRealty && !selectedPhotos.length) throw new Error('Для недвижимости добавьте хотя бы одну актуальную фотографию объекта.');
   if(isRealty && !photoOwnerConfirmed) throw new Error('Подтвердите, что фотографии актуальны и относятся к этому объекту.');
-  if(selectedPhoto && photoCategory){
-    if(!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)) throw new Error('Можно загрузить только JPG, PNG или WebP.');
-    if(selectedPhoto.size > 5 * 1024 * 1024) throw new Error('Размер фотографии не должен превышать 5 МБ.');
-    const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
-    if(isRealty) photoCheckNote = await inspectRealtyPhoto(selectedPhoto);
-    const uploadPhoto = isRealty ? await addRyadomWatermark(selectedPhoto) : selectedPhoto;
-    if(!ryadomAuthClient || !ryadomUserSession?.user?.id || !ryadomUserSession?.access_token) throw new Error('Чтобы загрузить фотографию, войдите в аккаунт через раздел «Профиль». Текст объявления можно отправить без фотографии.');
-     const filePath = `users/${ryadomUserSession.user.id}/ads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-    const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {
-      method:'POST',
-      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':selectedPhoto.type,'x-upsert':'false'},
-      body:uploadPhoto
-    });
-    if(!upload.ok) throw new Error('Не удалось загрузить фото: ' + await upload.text());
-    imageUrl = `${SUPABASE_URL}/storage/v1/object/public/ad-photos/${filePath}`;
+  if(selectedPhotos.length && !photoCategory) throw new Error('Фотографии доступны для разделов «Объявления» и «Недвижимость».');
+  if(selectedPhotos.length){
+    for(const photo of selectedPhotos){
+      if(!['image/jpeg','image/png','image/webp'].includes(photo.type)) throw new Error('Можно загрузить только JPG, PNG или WebP.');
+      if(photo.size > 5 * 1024 * 1024) throw new Error('Каждая фотография должна быть не больше 5 МБ.');
+    }
+    if(!ryadomAuthClient || !ryadomUserSession?.user?.id || !ryadomUserSession?.access_token) throw new Error('Чтобы загрузить фотографии, войдите в аккаунт через раздел «Профиль». Текстовое объявление можно отправить без фото.');
+    for(let index=0; index<selectedPhotos.length; index++){
+      const selectedPhoto = selectedPhotos[index];
+      const ext = selectedPhoto.type === 'image/png' ? 'png' : selectedPhoto.type === 'image/webp' ? 'webp' : 'jpg';
+      if(isRealty && index===0) photoCheckNote = await inspectRealtyPhoto(selectedPhoto);
+      const uploadPhoto = isRealty ? await addRyadomWatermark(selectedPhoto) : selectedPhoto;
+      const filePath = `users/${ryadomUserSession.user.id}/ads/${Date.now()}-${index}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/ad-photos/${filePath}`, {method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':selectedPhoto.type,'x-upsert':'false'},body:uploadPhoto});
+      if(!upload.ok) throw new Error('Не удалось загрузить фото «'+selectedPhoto.name+'»: '+await upload.text());
+      imageUrls.push(`${SUPABASE_URL}/storage/v1/object/public/ad-photos/${filePath}`);
+    }
+    imageUrl = imageUrls[0] || null;
   }
   const payload = {
     category:document.getElementById('category').value,
@@ -1383,6 +1388,7 @@ contact:document.getElementById('contact').value.trim(),
     
     city:city,
     image_url:imageUrl,
+    image_urls:imageUrls,
     photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
     photo_check_note:isRealty ? photoCheckNote : null,
     is_active:false
@@ -1422,21 +1428,13 @@ const photoInput = document.getElementById('adPhoto');
 const photoSelection = document.getElementById('photoSelection');
 const photoPreview = document.getElementById('photoPreview');
 photoInput?.addEventListener('change', () => {
-  const file = photoInput.files?.[0];
-  if (!file) return;
-  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
-    alert('Выберите фото в формате JPG, PNG или WebP.');
-    photoInput.value = '';
-    return;
-  }
-  if (file.size > 5 * 1024 * 1024) {
-    alert('Размер фотографии не должен превышать 5 МБ.');
-    photoInput.value = '';
-    return;
-  }
-  photoSelection.textContent = 'Выбрано: ' + file.name;
-  photoPreview.src = URL.createObjectURL(file);
-  photoPreview.style.display = 'block';
+  const files = Array.from(photoInput.files || []);
+  const previews = document.getElementById('photoPreviews');
+  if(files.length > 10){ alert('Можно выбрать не более 10 фотографий.'); photoInput.value=''; if(previews) previews.innerHTML=''; return; }
+  const invalid=files.find(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024);
+  if(invalid){ alert(!['image/jpeg','image/png','image/webp'].includes(invalid.type)?'Выберите фото в формате JPG, PNG или WebP.':'Размер каждого фото не должен превышать 5 МБ.'); photoInput.value=''; if(previews) previews.innerHTML=''; return; }
+  photoSelection.textContent=files.length?'Выбрано фотографий: '+files.length+' из 10':'Можно выбрать до 10 разных фотографий.';
+  if(previews){ previews.innerHTML=''; files.forEach((file,index)=>{ const img=document.createElement('img'); img.src=URL.createObjectURL(file); img.alt='Фотография '+(index+1); img.style.cssText='width:100%;height:100px;object-fit:cover;border-radius:10px;background:#f1f5f9'; previews.appendChild(img); }); }
 });
 updatePhotoField();
 updateRealtyPhotoRules();
