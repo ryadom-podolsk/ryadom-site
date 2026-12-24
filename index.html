@@ -1640,7 +1640,7 @@ nav[aria-label="Основная навигация"] button small{
 @media(max-width:370px){.bottom-nav{gap:1px;padding-left:4px;padding-right:4px}.bottom-nav button{min-height:52px}.bottom-nav button small{font-size:9px}.bottom-nav button svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.bottom-nav button{transition:none}}
 
-/* РЯДОМ: мягкая фиолетово-синяя подсветка нажатых и выбранных элементов */
+/* РЯДОМ: подсветка без изменения размеров кнопок */
 .bottom-nav button{
   position:relative;
   border:1px solid transparent;
@@ -1650,29 +1650,29 @@ nav[aria-label="Основная навигация"] button small{
 }
 .bottom-nav button.active{
   color:#6546c4;
-  background:linear-gradient(145deg,#f6f2ff,#edf1ff);
+  background:#f2edfc;
   border-color:#9276e8;
-  box-shadow:0 0 0 1px rgba(137,108,226,.18),0 0 10px rgba(125,91,220,.28),0 0 20px rgba(76,132,232,.16);
+  box-shadow:0 0 5px rgba(125,91,220,.28),inset 0 0 3px rgba(125,91,220,.10);
 }
 .bottom-nav button:active{
   border-color:#8b70e2;
-  box-shadow:0 0 0 2px rgba(139,112,226,.2),0 0 14px rgba(125,91,220,.38),0 0 24px rgba(76,132,232,.2);
+  box-shadow:0 0 7px rgba(125,91,220,.34),inset 0 0 3px rgba(125,91,220,.12);
 }
 .bottom-nav .nav-add.active{
   border-color:#9276e8;
-  background:linear-gradient(145deg,#f6f2ff,#edf1ff);
-  box-shadow:0 0 0 1px rgba(137,108,226,.18),0 0 10px rgba(125,91,220,.28),0 0 20px rgba(76,132,232,.16);
+  background:transparent;
+  box-shadow:0 0 5px rgba(125,91,220,.28);
 }
 .bottom-nav .nav-add.active .nav-add-icon{
-  box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(139,112,226,.42),0 0 14px rgba(125,91,220,.42);
+  box-shadow:0 0 0 2px #fff,0 0 6px rgba(125,91,220,.35);
 }
 .category:active,.catalog-filter.active{
   border-color:#8b70e2;
-  box-shadow:0 0 0 2px rgba(139,112,226,.16),0 0 14px rgba(125,91,220,.24);
+  box-shadow:0 0 7px rgba(125,91,220,.24);
 }
 .bottom-nav button:focus-visible,.category:focus-visible,.catalog-filter:focus-visible{
   outline:2px solid #8b70e2;
-  outline-offset:3px;
+  outline-offset:2px;
 }
 @media(prefers-reduced-motion:reduce){
   .bottom-nav button{transition:none}
