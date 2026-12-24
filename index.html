@@ -1357,6 +1357,47 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
 .site-footer-tagline{position:relative;margin:0;color:#706780;font-size:13px;line-height:1.5}
 .site-footer-copy{position:relative;margin-top:15px;padding-top:12px;border-top:1px solid #e7e1f0;color:#958ca4;font-size:11px}
 @media(min-width:600px){.site-footer{max-width:488px;margin:30px auto 22px}}
+
+/* Единая понятная навигация: все главные разделы доступны сразу */
+nav[aria-label="Основная навигация"]{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:stretch;
+  gap:2px;
+  width:min(520px,calc(100% - 16px));
+  padding:6px 6px max(6px,env(safe-area-inset-bottom));
+}
+nav[aria-label="Основная навигация"] button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:58px;
+  padding:5px 1px;
+  gap:3px;
+  font-size:10px;
+  line-height:1.1;
+  white-space:nowrap;
+}
+nav[aria-label="Основная навигация"] button span{
+  width:28px;height:26px;
+  font-size:20px;
+}
+nav[aria-label="Основная навигация"] button small{
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+@media(max-width:380px){
+  nav[aria-label="Основная навигация"]{width:calc(100% - 10px);padding-left:3px;padding-right:3px;gap:0}
+  nav[aria-label="Основная навигация"] button{min-height:54px}
+  nav[aria-label="Основная навигация"] button small{font-size:9px}
+  nav[aria-label="Основная навигация"] button span{width:25px;height:24px;font-size:19px}
+}
+
 </style>
 <footer class="site-footer">
   <div class="site-footer-brand"><span class="site-footer-mark" aria-hidden="true">⌖</span><span>РЯДОМ</span></div>
@@ -1364,12 +1405,13 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
   <div class="site-footer-copy">© 2026 РЯДОМ · Подольск и Климовск</div>
 </footer>
 </main>
-<nav>
-  <button class="active" data-view="home" onclick="navigate('home',this)"><span>⌂</span>Главная</button>
-  <button data-view="catalog" onclick="navigate('catalog',this)"><span>⌕</span>Поиск</button>
-  <button data-view="map" onclick="navigate('map',this)"><span>⌖</span>Карта</button>
-  <button data-view="add" onclick="navigate('add',this)"><span>＋</span>Добавить</button>
-  <button data-view="profile" onclick="navigate('profile',this)"><span>☺</span>Профиль</button>
+<nav aria-label="Основная навигация">
+  <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная" title="Главная"><span aria-hidden="true">⌂</span><small>Главная</small></button>
+  <button data-view="catalog" onclick="navigate('catalog',this)" aria-label="Каталог" title="Каталог"><span aria-hidden="true">⌕</span><small>Каталог</small></button>
+  <button data-view="events" onclick="navigate('events',this)" aria-label="Афиша" title="Афиша"><span aria-hidden="true">▣</span><small>Афиша</small></button>
+  <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><span aria-hidden="true">⌖</span><small>Карта</small></button>
+  <button data-view="add" onclick="navigate('add',this)" aria-label="Добавить" title="Добавить"><span aria-hidden="true">＋</span><small>Добавить</small></button>
+  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><span aria-hidden="true">☺</span><small>Профиль</small></button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
