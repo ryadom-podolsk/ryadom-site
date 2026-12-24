@@ -1119,7 +1119,7 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
 #home .grid>.category:last-child b{font-size:16px}
 #home .grid>.category:last-child small{font-size:13px}
 @media(max-width:380px){#home .grid>.category:last-child{min-height:92px;padding:14px 16px;gap:12px}}
-</style>
+nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:none}</style>
 </head>
 <body>
 <div class="app">
@@ -1557,7 +1557,7 @@ nav[aria-label="Основная навигация"] button small{
   <button data-view="events" onclick="navigate('events',this)" aria-label="Афиша" title="Афиша"><span aria-hidden="true">▣</span><small>Афиша</small></button>
   <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><span aria-hidden="true">⌖</span><small>Карта</small></button>
   <button data-view="add" onclick="navigate('add',this)" aria-label="Добавить" title="Добавить"><span aria-hidden="true">＋</span><small>Добавить</small></button>
-  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><span aria-hidden="true">☺</span><small>Профиль</small></button>
+  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><span class="nav-profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"/></svg></span><small>Профиль</small></button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
