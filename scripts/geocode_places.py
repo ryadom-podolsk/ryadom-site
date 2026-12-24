@@ -17,8 +17,8 @@ def norm(s):
     return re.sub(r"[^a-zа-я0-9]+", "", s)
 def norm_street(s):
     s = (s or "").lower().replace("ё", "е").strip()
-    s = re.sub(r"^(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)\\s*", "", s)
-    s = re.sub(r"\\s*(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)$", "", s)
+    s = re.sub(r"^(улица|ул\.?|проспект|пр-т|шоссе|бульвар|проезд)\s*", "", s)
+    s = re.sub(r"\s*(улица|ул\.?|проспект|пр-т|шоссе|бульвар|проезд)$", "", s)
     return norm(s)
 def parse_address(addr):
     """Extract only an unambiguous street + house pair from comma-separated addresses."""
