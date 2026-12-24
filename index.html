@@ -1349,6 +1349,16 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
 <div class="admin-stay-bookings"><h3 style="margin:18px 0 8px">Заявки на посуточную аренду</h3><button class="secondary" type="button" id="adminStayRefresh">Обновить заявки</button><div id="adminStayQueue"><p class="note">Войдите как владелец сайта, чтобы просматривать заявки.</p></div></div>
+<div class="admin-owner-assign">
+  <h3 style="margin:18px 0 8px">Назначить владельца объявления</h3>
+  <p class="note">Пользователь должен заранее зарегистрироваться на сайте. Укажите номер объявления и email его владельца.</p>
+  <form id="adminAssignOwnerForm" style="display:grid;gap:9px">
+    <label>Номер объявления<input id="adminAssignAdId" type="number" min="1" step="1" required placeholder="Например, 125"></label>
+    <label>Email владельца<input id="adminAssignOwnerEmail" type="email" required placeholder="name@example.com"></label>
+    <button class="primary" type="submit">Назначить владельца</button>
+  </form>
+  <div id="adminAssignOwnerStatus" class="note" role="status" aria-live="polite"></div>
+</div>
 <div class="admin-support">
   <h3 style="margin:8px 0 0">Обращения пользователей</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -3098,6 +3108,23 @@ async function adminApi(path,options={}){
   if(!response.ok)throw new Error('HTTP '+response.status+': '+body);
   return body?JSON.parse(body):[];
 }
+const adminAssignOwnerForm=document.getElementById('adminAssignOwnerForm');
+adminAssignOwnerForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const status=document.getElementById('adminAssignOwnerStatus');
+  const adId=Number(document.getElementById('adminAssignAdId').value);
+  const email=document.getElementById('adminAssignOwnerEmail').value.trim();
+  if(!ryadomAdminToken){status.textContent='Сначала войдите в закрытую панель.';return;}
+  if(!Number.isSafeInteger(adId)||adId<1){status.textContent='Укажите корректный номер объявления.';return;}
+  const submit=adminAssignOwnerForm.querySelector('button[type="submit"]');
+  submit.disabled=true;status.textContent='Назначаем владельца…';
+  try{
+    const result=await adminApi('rpc/admin_assign_ad_owner',{method:'POST',body:JSON.stringify({p_ad_id:adId,p_owner_email:email})});
+    status.textContent='Готово: объявление №'+adId+' привязано к аккаунту владельца. Теперь владелец увидит его в кабинете после входа.';
+    adminAssignOwnerForm.reset();
+  }catch(error){status.textContent='Не удалось назначить владельца: '+error.message;}
+  finally{submit.disabled=false;}
+});
 async function loadAdminSupport(){
   if(!ryadomAdminToken||!adminSupportQueue)return;
   adminSupportQueue.innerHTML='<p class="note">Загружаем обращения…</p>';
