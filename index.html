@@ -1167,13 +1167,16 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
             <label id="filterSellerTypeWrap">Продавец
               <select id="filterSellerType" onchange="renderCatalog()"><option value="">Все</option><option>Собственник</option><option>Агентство</option></select>
             </label>
-            <label>Комнат
+            <label id="filterRoomsWrap">Комнат
               <select id="filterRooms" onchange="renderCatalog()">
                 <option value="">Любое количество</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 и более</option>
               </select>
             </label>
-            <label>Площадь от, м²<input id="filterAreaMin" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
-            <label>Площадь до, м²<input id="filterAreaMax" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
+            <label id="filterAreaMinWrap">Площадь от, м²<input id="filterAreaMin" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
+            <label id="filterAreaMaxWrap">Площадь до, м²<input id="filterAreaMax" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
+            <label id="filterCheckInWrap">Заезд с<input id="filterCheckIn" type="date" onchange="renderCatalog()"></label>
+            <label id="filterCheckOutWrap">Выезд до<input id="filterCheckOut" type="date" onchange="renderCatalog()"></label>
+            <label id="filterGuestsWrap">Гостей от<input id="filterGuests" type="number" min="1" max="30" step="1" placeholder="Любое" oninput="renderCatalog()"></label>
           </div>
           <label class="catalog-sort-label">Сортировка
             <select id="filterSort" onchange="renderCatalog()">
@@ -1913,6 +1916,9 @@ function renderCatalog(){
   const realtyFilters = {
     propertyType: document.getElementById('filterPropertyType')?.value || '',
     sellerType: document.getElementById('filterSellerType')?.value || '',
+    checkIn: document.getElementById('filterCheckIn')?.value || '',
+    checkOut: document.getElementById('filterCheckOut')?.value || '',
+    guests: document.getElementById('filterGuests')?.value || '',
     dealType: document.getElementById('filterDealType')?.value || '',
     rooms: document.getElementById('filterRooms')?.value || '',
     areaMin: document.getElementById('filterAreaMin')?.value || '',
@@ -1934,6 +1940,11 @@ function renderCatalog(){
   if(isRealtyCatalog){
     if(realtyFilters.propertyType) items = items.filter(x => x.property_type === realtyFilters.propertyType);
     if(realtyFilters.sellerType && currentCategory === 'Продажа недвижимости') items = items.filter(x => (x.seller_type || 'Собственник') === realtyFilters.sellerType);
+    if(currentCategory === 'Посуточная аренда'){
+      if(realtyFilters.checkIn) items = items.filter(x => !x.check_in || x.check_in <= realtyFilters.checkIn);
+      if(realtyFilters.checkOut) items = items.filter(x => !x.check_out || x.check_out >= realtyFilters.checkOut);
+      if(realtyFilters.guests) items = items.filter(x => Number(x.guests || 0) >= Number(realtyFilters.guests));
+    }
     if(currentCategory === 'Продажа недвижимости') items = items.filter(x => !x.deal_type || x.deal_type === 'Продажа');
     if(currentCategory === 'Посуточная аренда') items = items.filter(x => !x.deal_type || x.deal_type === 'Посуточная аренда');
     if(realtyFilters.dealType) items = items.filter(x => x.deal_type === realtyFilters.dealType);
@@ -1958,6 +1969,8 @@ function renderCatalog(){
   if(realtyFilterPanel) realtyFilterPanel.style.display = isRealtyCatalog ? 'grid' : 'none';
   const sellerFilter=document.getElementById('filterSellerTypeWrap');
   if(sellerFilter) sellerFilter.style.display=currentCategory==='Продажа недвижимости'?'':'none';
+  ['filterRoomsWrap','filterAreaMinWrap','filterAreaMaxWrap'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=currentCategory==='Посуточная аренда'?'none':'';});
+  ['filterCheckInWrap','filterCheckOutWrap','filterGuestsWrap'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=currentCategory==='Посуточная аренда'?'':'none';});
   const priceMinLabel=document.querySelector('label:has(#filterPriceMin)');
   const priceMaxLabel=document.querySelector('label:has(#filterPriceMax)');
   if(priceMinLabel) priceMinLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки от, ₽':'Цена от, ₽';
@@ -1983,7 +1996,7 @@ function resetCatalogFilters(){
   if(min) min.value='';
   if(max) max.value='';
   if(sort) sort.value='newest';
-  ['filterPropertyType','filterSellerType','filterDealType','filterRooms','filterAreaMin','filterAreaMax'].forEach(id => {
+  ['filterPropertyType','filterSellerType','filterDealType','filterRooms','filterAreaMin','filterAreaMax','filterCheckIn','filterCheckOut','filterGuests'].forEach(id => {
     const field=document.getElementById(id);
     if(field) field.value='';
   });
