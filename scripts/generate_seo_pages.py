@@ -54,11 +54,13 @@ places = []
 page_size = 1000
 offset = 0
 while True:
-    query = "/rest/v1/places?select=id,name,description,category,city,address,phone,website,image_url&is_active=eq.true&order=name.asc"
+    query = "/rest/v1/places?select=id,name,description,category,city,address,phone,website,image_url&is_active=eq.true&order=created_at.desc"
     req = urllib.request.Request(
         SUPABASE_URL + query,
         headers={
             "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Accept-Profile": "public",
             "Accept": "application/json",
             "Range-Unit": "items",
             "Range": f"{offset}-{offset + page_size - 1}",
