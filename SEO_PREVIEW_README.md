@@ -1,15 +1,10 @@
 # SEO preview build
 
-This workflow is isolated on branch `seo-pages-preview`. It does not publish to the live site and does not change Supabase data.
+The workflow runs on the isolated `seo-pages-preview` branch. It does not publish to the live site and does not change Supabase data.
 
-## Required GitHub Actions secrets
+## Configuration
 
-In the repository, open **Settings → Secrets and variables → Actions** and add:
-
-- `SUPABASE_URL`: the project's Supabase URL.
-- `SUPABASE_PUBLISHABLE_KEY`: the project's publishable/anon key.
-
-Do not put either value in source files or commit them.
+The workflow reads the existing public Supabase URL and publishable key from `index.html`. These are the same public client settings used by the site; no service-role key or private credential is used.
 
 ## Run the preview
 
