@@ -2891,7 +2891,7 @@ if (searchInput) {
       const submit = form.querySelector('button[type="submit"]');
       const data = Object.fromEntries(new FormData(form).entries());
       if(data.check_out <= data.check_in){ result.textContent = 'Дата выезда должна быть позже даты заезда.'; return; }
-      const phoneDigits = data.guest_phone.replace(/\\D/g,'');
+      const phoneDigits = data.guest_phone.replace(/\D/g,'');
       if(phoneDigits.length < 7 || phoneDigits.length > 15){ result.textContent = 'Проверьте номер телефона.'; return; }
       submit.disabled = true; submit.textContent = 'Отправляем запрос…'; result.textContent = '';
       try{
@@ -3050,7 +3050,7 @@ async function loadAdminStayBookings(){
   try{
     const rows=await adminApi('stay_booking_requests?select=id,ad_id,guest_name,guest_phone,check_in,check_out,guests,message,status,created_at&order=created_at.desc&limit=100');
     if(!rows.length){adminStayQueue.innerHTML='<p class="note">Заявок пока нет.</p>';return;}
-    adminStayQueue.innerHTML=rows.map(x=>`<article class="admin-item" data-stay-request="${esc(x.id)}"><strong>Объявление №${esc(x.ad_id)} · ${esc(x.guest_name)}</strong><p>📞 <a href="tel:${esc(x.guest_phone.replace(/[^+\\d]/g,''))}">${esc(x.guest_phone)}</a></p><p>📅 ${esc(x.check_in)} — ${esc(x.check_out)} · 👥 ${esc(x.guests)} гостей</p>${x.message?`<p>${esc(x.message)}</p>`:''}<p class="note">Статус: ${x.status==='pending'?'Ожидает':x.status==='accepted'?'Подтверждена':'Отклонена'} · ${esc(new Date(x.created_at).toLocaleString('ru-RU'))}</p>${x.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-stay-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-stay-action="rejected">Отклонить</button></div>':''}</article>`).join('');
+    adminStayQueue.innerHTML=rows.map(x=>`<article class="admin-item" data-stay-request="${esc(x.id)}"><strong>Объявление №${esc(x.ad_id)} · ${esc(x.guest_name)}</strong><p>📞 <a href="tel:${esc(x.guest_phone.replace(/[^+\d]/g,''))}">${esc(x.guest_phone)}</a></p><p>📅 ${esc(x.check_in)} — ${esc(x.check_out)} · 👥 ${esc(x.guests)} гостей</p>${x.message?`<p>${esc(x.message)}</p>`:''}<p class="note">Статус: ${x.status==='pending'?'Ожидает':x.status==='accepted'?'Подтверждена':'Отклонена'} · ${esc(new Date(x.created_at).toLocaleString('ru-RU'))}</p>${x.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-stay-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-stay-action="rejected">Отклонить</button></div>':''}</article>`).join('');
   }catch(error){adminStayQueue.innerHTML='<p class="note">Не удалось загрузить заявки: '+esc(error.message)+'</p>';}
 }
 const adminStayQueue=document.getElementById('adminStayQueue');
