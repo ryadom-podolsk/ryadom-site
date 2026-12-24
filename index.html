@@ -2086,7 +2086,7 @@ async function loadEvents(){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,property_type,deal_type,rooms,area,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,property_type,deal_type,rooms,area,seller_type,check_in,check_out,guests,created_at&is_active=eq.true&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
@@ -2109,10 +2109,6 @@ async function loadAds(){
   deal_type: x.deal_type || '',
   rooms: x.rooms,
   area: x.area,
-  seller_type: x.seller_type || '',
-  check_in: x.check_in || '',
-  check_out: x.check_out || '',
-  guests: x.guests,
   seller_type: x.seller_type || '',
   check_in: x.check_in || '',
   check_out: x.check_out || '',
