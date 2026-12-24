@@ -19,7 +19,6 @@ EVENTS_FILE = ROOT / "events.json"
 SOURCES = [
     {
         "url": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-        "default_year": 2027,
         "venue_main": "Подольский краеведческий музей, Главный дом",
         "address_main": "Подольск, Советская площадь, 7",
         "venue_klimovsk": "Климовский отдел краеведения",
@@ -87,7 +86,8 @@ def parse_source(source):
         if not time or len(title) < 8:
             continue
         month = MONTHS[month_name.lower()]
-        event_year = int(year) if year else source["default_year"]
+        moscow_today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+        event_year = int(year) if year else (moscow_today.year + (1 if month < moscow_today.month else 0))
         try:
             event_date = date(event_year, month, int(day))
         except ValueError:
