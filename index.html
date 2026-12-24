@@ -2353,191 +2353,142 @@ if (searchInput) {
 }
 
   function initMap(){
-  if(window.ryadomMap) {
+  const mapSection=document.getElementById('map');
+  if(!mapSection) return;
+  if(window.ryadomMap){
     window.ryadomMap.invalidateSize();
     return;
   }
-
   if(!window.L){
     if(window.ryadomMapLoading) return;
-    window.ryadomMapLoading = true;
+    window.ryadomMapLoading=true;
     const css=document.createElement('link');
     css.rel='stylesheet';
     css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
     document.head.appendChild(css);
-
     const js=document.createElement('script');
     js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    js.onload=() => { window.ryadomMapLoading = false; initMap(); };
-    js.onerror=() => {
-      window.ryadomMapLoading = false;
-      const box=document.getElementById('mapBox');
-      if(box) box.innerHTML='<div style="padding:18px">Не удалось загрузить карту. Проверь подключение к интернету и попробуй обновить страницу.</div>';
-    };
+    js.onload=()=>{window.ryadomMapLoading=false;initMap();};
+    js.onerror=()=>{window.ryadomMapLoading=false;const box=document.getElementById('mapBox');if(box)box.innerHTML='<div style="padding:18px">Не удалось загрузить карту. Обновите страницу.</div>';};
     document.head.appendChild(js);
     return;
   }
 
+  // Кластеризация подключается отдельно; если библиотека недоступна, карта продолжает работать.
+  if(!window.L.markerClusterGroup && !window.ryadomClusterLoading){
+    window.ryadomClusterLoading=true;
+    const clusterCss=document.createElement('link');
+    clusterCss.rel='stylesheet';
+    clusterCss.href='https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';
+    document.head.appendChild(clusterCss);
+    const clusterDefault=document.createElement('link');
+    clusterDefault.rel='stylesheet';
+    clusterDefault.href='https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css';
+    document.head.appendChild(clusterDefault);
+    const clusterJs=document.createElement('script');
+    clusterJs.src='https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
+    clusterJs.onload=()=>{window.ryadomClusterLoading=false;initMap();};
+    clusterJs.onerror=()=>{window.ryadomClusterLoading=false;initMap();};
+    document.head.appendChild(clusterJs);
+    return;
+  }
+
+  const mapTitle=mapSection.querySelector('h2');
+  if(mapTitle) mapTitle.textContent='Карта города';
+  const caption=mapSection.querySelector('.map-caption');
+  if(caption) caption.textContent='Организации и опубликованные объявления рядом с вами.';
+  let controls=document.getElementById('mapControls');
+  if(!controls){
+    controls=document.createElement('div');
+    controls.id='mapControls';
+    controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0';
+    controls.innerHTML='<button type="button" data-map-city="Подольск" class="primary">Подольск</button><button type="button" data-map-city="Климовск" class="secondary">Климовск</button><button type="button" id="mapNearbyButton" class="secondary">Показать организации рядом</button><button type="button" id="mapAllButton" class="secondary">Все организации</button><span style="display:flex;align-items:center;gap:10px;font-size:13px;color:#625b72"><span>🟣 Организации</span><span>🔵 Объявления</span></span>';
+    mapSection.insertBefore(controls,document.getElementById('mapBox'));
+  }
+
   window.ryadomMap=L.map('mapBox').setView([55.431,37.545],13);
-    window.ryadomMap.attributionControl.setPrefix(false);
+  window.ryadomMap.attributionControl.setPrefix(false);
+  L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&projection=web_mercator&apikey=3e29a31e-897b-4a52-b230-8f8028e1dbf8',{attribution:'© Яндекс'}).addTo(window.ryadomMap);
 
- L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&projection=web_mercator&apikey=3e29a31e-897b-4a52-b230-8f8028e1dbf8', {
-  attribution: '© Яндекс'
-}).addTo(window.ryadomMap);
-  const mapStatus = document.getElementById('mapStatus');
-  if(mapStatus) mapStatus.textContent = 'Загружаем опубликованные объявления…';
-  const adsMapController = new AbortController();
-  const adsMapTimeout = setTimeout(() => adsMapController.abort(), 12000);
-  fetch(`${SUPABASE_URL}/rest/v1/ads?select=id,title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
-    signal: adsMapController.signal,
-    headers: {
-      apikey: SUPABASE_PUBLISHABLE_KEY,
-      "Accept-Profile": "public"
-    }
-  })
-  .then(response => {
-    clearTimeout(adsMapTimeout);
-    if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + response.statusText);
-    return response.json();
-  })
-  .then(ads => {
-    const groupedAds = new Map();
-    (Array.isArray(ads) ? ads : []).filter(ad => {
-      const rawLat = ad.latitude;
-      const rawLon = ad.longitude;
-      if(rawLat === null || rawLat === undefined || String(rawLat).trim() === '' ||
-         rawLon === null || rawLon === undefined || String(rawLon).trim() === '') return false;
-      const lat = Number(rawLat);
-      const lon = Number(rawLon);
-      return Number.isFinite(lat) && Number.isFinite(lon) &&
-        Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0);
-    }).forEach(ad => {
-      const key = `${Number(ad.latitude).toFixed(6)},${Number(ad.longitude).toFixed(6)}`;
-      if(!groupedAds.has(key)) groupedAds.set(key, []);
-      groupedAds.get(key).push(ad);
-    });
-
-    groupedAds.forEach((items, key) => {
-      const [lat, lon] = key.split(',').map(Number);
-      const marker = L.circleMarker([lat, lon], {
-        radius: 9,
-        color: '#ffffff',
-        weight: 3,
-        fillColor: '#3158b8',
-        fillOpacity: 1
-      }).addTo(window.ryadomMap);
-
-      const popup = document.createElement('div');
-      const heading = document.createElement('b');
-      heading.textContent = `Объявления рядом: ${items.length}`;
-      popup.appendChild(heading);
-
-      items.forEach(ad => {
-        const item = document.createElement('p');
-        item.textContent = `${ad.title || 'Без названия'} — ${ad.price || 'Цена не указана'}`;
-        item.style.cursor = 'pointer';
-        item.addEventListener('click', () => {
-          window.ryadomMap.closePopup();
-          const knownAd = allItems().find(x => String(x.id) === String(ad.id));
-          if(!knownAd) liveItems.push({
-            ...ad,
-            cat: ad.category,
-            desc: ad.description,
-            price: ad.price || 'Цена не указана'
-          });
-          openAd(ad.id);
-        });
-        popup.appendChild(item);
-      });
-      marker.bindPopup(popup);
-    });
-
-    const markedAds = Array.from(groupedAds.values()).reduce((sum, items) => sum + items.length, 0);
-    if(mapStatus) {
-      mapStatus.textContent = groupedAds.size
-        ? `На карте ${markedAds} ${markedAds === 1 ? 'объявление' : 'объявлений'} в ${groupedAds.size} точках. Организации также отмечены фиолетовыми метками, если для них сохранены координаты.`
-        : 'Пока нет опубликованных объявлений с корректными координатами. Метки появятся после публикации объявления с найденным адресом.';
-    }
-  })
-  .catch(error => {
-    clearTimeout(adsMapTimeout);
-    console.error('Ошибка загрузки объявлений:', error);
-    if(mapStatus) mapStatus.textContent = error.name === 'AbortError'
-      ? 'Загрузка объявлений заняла слишком много времени. Организации на карте доступны; попробуйте обновить страницу.'
-      : 'Не удалось загрузить объявления на карте. Организации на карте доступны; попробуйте обновить страницу позже.';
-  });
-
-  // Отдельный слой организаций. Используются только сохранённые координаты,
-  // чтобы не создавать неточные метки автоматическим поиском по адресу.
-  fetch(`${PLACES_URL}?select=id,name,category,city,address,latitude,longitude&is_active=eq.true`, {
-    headers: {
-      apikey: SUPABASE_PUBLISHABLE_KEY,
-      "Accept-Profile": "public"
-    }
-  })
-  .then(async response => {
-    if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + await response.text());
-    return response.json();
-  })
-  .then(places => {
-    let markedPlaces = 0;
-    (Array.isArray(places) ? places : []).forEach(place => {
-      const rawLat = place.latitude;
-      const rawLon = place.longitude;
-      if(rawLat === null || rawLat === undefined || String(rawLat).trim() === '' ||
-         rawLon === null || rawLon === undefined || String(rawLon).trim() === '') return;
-      const lat = Number(rawLat);
-      const lon = Number(rawLon);
-      if(!Number.isFinite(lat) || !Number.isFinite(lon) ||
-         Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return;
-
-      const marker = L.circleMarker([lat, lon], {
-        radius: 8,
-        color: '#ffffff',
-        weight: 3,
-        fillColor: '#6d4bd1',
-        fillOpacity: 1
-      }).addTo(window.ryadomMap);
-      const popup = document.createElement('div');
-      const heading = document.createElement('b');
-      heading.textContent = place.name || 'Организация';
-      popup.appendChild(heading);
-      if(place.category) {
-        const category = document.createElement('p');
-        category.textContent = place.category;
-        popup.appendChild(category);
-      }
-      if(place.address) {
-        const address = document.createElement('p');
-        address.textContent = place.address;
-        popup.appendChild(address);
-      }
-      const detailsButton = document.createElement('button');
-      detailsButton.type = 'button';
-      detailsButton.textContent = 'Подробнее об организации';
-      detailsButton.style.cssText = 'margin-top:8px;padding:9px 12px;border:0;border-radius:10px;background:#6d4bd1;color:#fff;font-weight:700;cursor:pointer';
-      detailsButton.addEventListener('click', async () => {
+  const mapStatus=document.getElementById('mapStatus');
+  const makeGroup=()=>window.L.markerClusterGroup?L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:16,maxClusterRadius:48}):L.layerGroup();
+  const orgLayer=makeGroup(), adLayer=makeGroup();
+  orgLayer.addTo(window.ryadomMap); adLayer.addTo(window.ryadomMap);
+  let allPlaces=[], allAds=[], activeCity='Подольск', nearbyCenter=null;
+  const validPoint=item=>{
+    const lat=Number(item.latitude),lon=Number(item.longitude);
+    return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&!(lat===0&&lon===0);
+  };
+  const cityMatches=(item,city)=>{
+    const value=String(item.city||'').toLowerCase();
+    if(city==='Климовск') return value.includes('климовск');
+    return value.includes('подольск')||!value.includes('климовск');
+  };
+  const popupNode=(tag,txt,className)=>{
+    const node=document.createElement(tag);node.textContent=txt||'';if(className)node.className=className;return node;
+  };
+  const refreshMap=()=>{
+    orgLayer.clearLayers();adLayer.clearLayers();
+    const visiblePlaces=allPlaces.filter(p=>validPoint(p)&&cityMatches(p,activeCity));
+    const visibleAds=allAds.filter(a=>validPoint(a)&&cityMatches(a,activeCity));
+    visiblePlaces.forEach(place=>{
+      const marker=L.circleMarker([Number(place.latitude),Number(place.longitude)],{radius:8,color:'#fff',weight:2,fillColor:'#704bd1',fillOpacity:1});
+      const popup=document.createElement('div');popup.style.minWidth='190px';
+      if(place.image_url&&/^https?:\/\//i.test(String(place.image_url))){const img=document.createElement('img');img.src=place.image_url;img.alt=place.name||'Фото организации';img.style.cssText='width:100%;max-height:110px;object-fit:cover;border-radius:8px;margin-bottom:7px';popup.appendChild(img);}
+      popup.appendChild(popupNode('b',place.name||'Организация'));
+      if(place.category)popup.appendChild(popupNode('p',place.category));
+      if(place.address)popup.appendChild(popupNode('p','⌖ '+place.address));
+      if(place.phone){const phone=document.createElement('a');phone.href='tel:'+String(place.phone).replace(/[^0-9+*#,;]/g,'');phone.textContent='☎ '+place.phone;phone.style.cssText='display:block;margin:7px 0;color:#6242c4;font-weight:700';popup.appendChild(phone);}
+      const detail=document.createElement('button');detail.type='button';detail.textContent='Открыть карточку';detail.style.cssText='margin-top:7px;padding:8px 11px;border:0;border-radius:9px;background:#704bd1;color:#fff;font-weight:700';
+      detail.addEventListener('click',async()=>{
         window.ryadomMap.closePopup();
-        let placeCard = document.querySelector(`.place-card[data-place-id="${CSS.escape(String(place.id))}"]`);
-        if(!placeCard) {
-          await loadPlaces();
-          placeCard = document.querySelector(`.place-card[data-place-id="${CSS.escape(String(place.id))}"]`);
-        }
-        if(placeCard) placeCard.click();
-        else if(mapStatus) mapStatus.textContent = 'Не удалось открыть карточку организации. Проверьте её публикацию в каталоге.';
+        navigate('catalog',document.querySelector('[data-view="catalog"]'));
+        await loadPlaces();
+        const card=document.querySelector('.place-card[data-place-id="'+CSS.escape(String(place.id))+'"]');
+        if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.click();}
+        else if(mapStatus)mapStatus.textContent='Карточка организации не найдена в каталоге.';
       });
-      popup.appendChild(detailsButton);
-      marker.bindPopup(popup);
-      markedPlaces++;
+      popup.appendChild(detail);marker.bindPopup(popup);orgLayer.addLayer(marker);
     });
-    if(mapStatus) {
-      mapStatus.textContent += ` Организации на карте: ${markedPlaces}.` +
-        (markedPlaces ? '' : ' У опубликованных организаций пока нет координат в базе.');
-    }
-  })
-  .catch(error => {
-    console.warn('Слой организаций на карте не загружен:', error);
-    if(mapStatus) mapStatus.textContent += ' Организации не удалось показать: проверьте наличие координат latitude и longitude в таблице places.';
+    visibleAds.forEach(ad=>{
+      const marker=L.circleMarker([Number(ad.latitude),Number(ad.longitude)],{radius:7,color:'#fff',weight:2,fillColor:'#2585d8',fillOpacity:1});
+      const popup=document.createElement('div');popup.appendChild(popupNode('b',ad.title||'Объявление'));
+      if(ad.price)popup.appendChild(popupNode('p',ad.price));
+      if(ad.address)popup.appendChild(popupNode('p','⌖ '+ad.address));
+      const open=document.createElement('button');open.type='button';open.textContent='Открыть объявление';open.style.cssText='padding:8px 10px;border:0;border-radius:8px;background:#2585d8;color:#fff;font-weight:700';
+      open.addEventListener('click',()=>{window.ryadomMap.closePopup();const known=allItems().find(x=>String(x.id)===String(ad.id));if(!known)liveItems.push({...ad,cat:ad.category,desc:ad.description,price:ad.price||'Цена не указана'});openAd(ad.id);});
+      popup.appendChild(open);marker.bindPopup(popup);adLayer.addLayer(marker);
+    });
+    if(mapStatus)mapStatus.textContent='Организаций на карте: '+visiblePlaces.length+'. Объявлений: '+visibleAds.length+'.';
+    controls.querySelectorAll('[data-map-city]').forEach(button=>{const selected=button.dataset.mapCity===activeCity;button.className=selected?'primary':'secondary';});
+  };
+
+  if(mapStatus)mapStatus.textContent='Загружаем организации и объявления…';
+  Promise.all([
+    fetch(PLACES_URL+'?select=id,name,description,category,city,address,phone,website,image_url,latitude,longitude&is_active=eq.true',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}).then(r=>{if(!r.ok)throw new Error('places HTTP '+r.status);return r.json();}),
+    fetch(TABLE_URL+'?select=id,title,description,category,price,address,city,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}).then(r=>{if(!r.ok)throw new Error('ads HTTP '+r.status);return r.json();})
+  ]).then(([places,ads])=>{allPlaces=Array.isArray(places)?places:[];allAds=Array.isArray(ads)?ads:[];refreshMap();})
+   .catch(error=>{console.error('Ошибка карты:',error);if(mapStatus)mapStatus.textContent='Не удалось загрузить данные карты. Проверьте подключение и обновите страницу.';});
+
+  controls.querySelectorAll('[data-map-city]').forEach(button=>button.addEventListener('click',()=>{activeCity=button.dataset.mapCity;nearbyCenter=null;const center=activeCity==='Климовск'?[55.365,37.531]:[55.431,37.545];window.ryadomMap.setView(center,13);refreshMap();}));
+  document.getElementById('mapAllButton').addEventListener('click',()=>{nearbyCenter=null;window.ryadomMap.setView(activeCity==='Климовск'?[55.365,37.531]:[55.431,37.545],13);refreshMap();});
+  document.getElementById('mapNearbyButton').addEventListener('click',()=>{
+    if(!navigator.geolocation){if(mapStatus)mapStatus.textContent='Геолокация недоступна. Выберите город.';return;}
+    if(mapStatus)mapStatus.textContent='Определяем ваше местоположение…';
+    navigator.geolocation.getCurrentPosition(position=>{
+      const lat=position.coords.latitude,lon=position.coords.longitude;
+      nearbyCenter=L.latLng(lat,lon);window.ryadomMap.setView([lat,lon],14);
+      const nearby=allPlaces.filter(p=>validPoint(p)&&window.ryadomMap.distance([lat,lon],[Number(p.latitude),Number(p.longitude)])<=5000);
+      orgLayer.clearLayers();adLayer.clearLayers();
+      nearby.forEach(place=>{
+        const marker=L.circleMarker([Number(place.latitude),Number(place.longitude)],{radius:9,color:'#fff',weight:2,fillColor:'#704bd1',fillOpacity:1});
+        const popup=document.createElement('div');popup.appendChild(popupNode('b',place.name||'Организация'));
+        if(place.address)popup.appendChild(popupNode('p','⌖ '+place.address));
+        if(place.phone){const a=document.createElement('a');a.href='tel:'+String(place.phone).replace(/[^0-9+*#,;]/g,'');a.textContent='☎ '+place.phone;popup.appendChild(a);}
+        marker.bindPopup(popup);orgLayer.addLayer(marker);
+      });
+      if(mapStatus)mapStatus.textContent='Рядом с вами (в радиусе 5 км): '+nearby.length+' организаций. Для возврата нажмите «Все организации».';
+    },error=>{if(mapStatus)mapStatus.textContent=error.code===1?'Разрешите доступ к геолокации или выберите город.':'Не удалось определить местоположение. Выберите город.';},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
   });
 }
   function openAd(id) {
