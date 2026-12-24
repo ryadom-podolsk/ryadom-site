@@ -1736,6 +1736,16 @@ async function loadPlaces(){
     </div>
   </article>
 `).join('');
+  // Если фотография организации недоступна, показываем фирменную заглушку вместо битого изображения.
+  list.querySelectorAll('.place-card .place-photo').forEach(photo => {
+    photo.addEventListener('error', () => {
+      const fallback = document.createElement('div');
+      fallback.className = 'premium-visual place-visual';
+      fallback.innerHTML = '<span aria-hidden="true">' + placeIcon(photo.alt) + '</span><small>Фото организации</small>';
+      photo.replaceWith(fallback);
+    }, { once:true });
+  });
+
   applyPlaceSearch();
 
 list.querySelectorAll('.place-card').forEach(card => {
@@ -1773,6 +1783,10 @@ list.querySelectorAll('.place-card').forEach(card => {
       </section>
     `;
     const dialog = modal.querySelector('.place-dialog');
+    const dialogPhoto = dialog.querySelector('.place-dialog-photo');
+    if(dialogPhoto){
+      dialogPhoto.addEventListener('error', () => dialogPhoto.remove(), { once:true });
+    }
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
       document.removeEventListener('keydown', onModalKeydown);
