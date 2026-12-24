@@ -1597,6 +1597,22 @@ nav[aria-label="Основная навигация"] button small{
   .catalog-add-copy small{font-size:10px}
 }
 
+
+/* Компактная нижняя навигация РЯДОМ */
+.bottom-nav{position:fixed;z-index:1100;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:3px;padding:8px 8px max(9px,env(safe-area-inset-bottom));border:1px solid #eee9f6;border-bottom:0;border-radius:20px 20px 0 0;background:rgba(255,255,255,.97);box-shadow:0 -7px 28px rgba(43,30,72,.10);backdrop-filter:blur(16px)}
+.bottom-nav button{min-width:0;min-height:54px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:13px;background:transparent;color:#81798f;font:650 10px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,transform .15s ease}
+.bottom-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav button small{display:block;font-size:10px;line-height:1.1;white-space:nowrap}
+.bottom-nav button.active{background:#f2edfc;color:#6848c7;font-weight:800}
+.bottom-nav button:focus-visible{outline:3px solid #b9a8f3;outline-offset:1px}
+.bottom-nav button:active{transform:scale(.96)}
+.bottom-nav .nav-add{color:#6848c7;font-weight:800}
+.bottom-nav .nav-add-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:linear-gradient(145deg,#7657d5,#5f40bd);color:#fff;font-size:23px;line-height:1;box-shadow:0 4px 11px #6848c744}
+.bottom-nav .nav-add.active{background:transparent}
+.bottom-nav .nav-add.active .nav-add-icon{box-shadow:0 0 0 4px #eee8fb,0 4px 11px #6848c744}
+@media(min-width:900px){.bottom-nav{bottom:18px;width:min(760px,calc(100% - 48px));padding:9px 14px;border:1px solid #e8e1f3;border-radius:20px;box-shadow:0 10px 36px rgba(35,24,61,.16)}.bottom-nav button{min-height:52px;font-size:12px}.bottom-nav button small{font-size:11px}}
+@media(max-width:370px){.bottom-nav{gap:1px;padding-left:4px;padding-right:4px}.bottom-nav button{min-height:52px}.bottom-nav button small{font-size:9px}.bottom-nav button svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.bottom-nav button{transition:none}}
 </style>
 <footer class="site-footer">
   <div class="site-footer-brand"><span class="site-footer-mark" aria-hidden="true">⌖</span><span>РЯДОМ</span></div>
@@ -1604,13 +1620,13 @@ nav[aria-label="Основная навигация"] button small{
   <div class="site-footer-copy">© 2026 РЯДОМ · Подольск и Климовск</div>
 </footer>
 </main>
-<nav aria-label="Основная навигация">
-  <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная" title="Главная"><span aria-hidden="true">⌂</span><small>Главная</small></button>
-  <button data-view="catalog" onclick="navigate('catalog',this)" aria-label="Каталог" title="Каталог"><span aria-hidden="true">⌕</span><small>Каталог</small></button>
-  <button data-view="events" onclick="navigate('events',this)" aria-label="Афиша" title="Афиша"><span aria-hidden="true">▣</span><small>Афиша</small></button>
-  <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><span aria-hidden="true">⌖</span><small>Карта</small></button>
-  <button data-view="add" onclick="navigate('add',this)" aria-label="Добавить" title="Добавить"><span aria-hidden="true">＋</span><small>Добавить</small></button>
-  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><span class="nav-profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"/></svg></span><small>Профиль</small></button>
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная" title="Главная" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Главная</small></button>
+  <button data-view="catalog" onclick="navigate('catalog',this)" aria-label="Каталог" title="Каталог"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/></svg><small>Каталог</small></button>
+  <button data-view="events" onclick="navigate('events',this)" aria-label="Афиша" title="Афиша"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h7"/></svg><small>Афиша</small></button>
+  <button class="nav-add" data-view="add" onclick="navigate('add',this)" aria-label="Добавить объявление" title="Добавить объявление"><span class="nav-add-icon" aria-hidden="true">＋</span><small>Добавить</small></button>
+  <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/><circle cx="12" cy="10" r="2"/></svg><small>Карта</small></button>
+  <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><small>Профиль</small></button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2255,9 +2271,9 @@ function navigate(id, btn){
   if(!target) return;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   target.classList.add('active');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  const activeButton = btn || document.querySelector(`[data-view="${id}"]`);
-  if(activeButton) activeButton.classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
+  const activeButton = btn || document.querySelector(`.bottom-nav [data-view="${id}"]`);
+  if(activeButton){ activeButton.classList.add('active'); activeButton.setAttribute('aria-current','page'); }
   if(id === 'catalog') renderCatalog();
   if(id === 'favorites') renderFavorites();
 if(id === 'map') {
