@@ -258,5 +258,83 @@
     "source": "https://dkmol.ru/events/teatralizovannoe-predstavlenie-tajna-mudrogo-kamnya-2/",
     "approved": true,
     "cancelled": false
+  },
+  {
+    "id": "lepsa-sunduchok-20261227",
+    "title": "Сундучок со сказками",
+    "date": "2026-12-27",
+    "time": "10:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "800 ₽",
+    "description": "Новогодняя интерактивная программа проекта «Детское время»: мастер-классы, дискотека и фотография с Дедом Морозом.",
+    "source": "https://www.dklepse.ru/events/?event=9369",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "lepsa-carnival-night-20270103",
+    "title": "Карнавальная ночь",
+    "date": "2027-01-03",
+    "time": "18:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "1 800–3 700 ₽",
+    "description": "Мюзикл Егора Дружинина по мотивам комедий Эльдара Рязанова «Карнавальная ночь» и «Девушка без адреса».",
+    "source": "https://www.dklepse.ru/events/?event=9314",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "lepsa-snow-queen-20270107",
+    "title": "Снежная королева",
+    "date": "2027-01-07",
+    "time": "12:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "1 000–2 000 ₽",
+    "description": "Спектакль артистов Московского театра Евгения Вахтангова. Возраст 0+, продолжительность 1 час 40 минут с антрактом.",
+    "source": "https://www.dklepse.ru/events/?event=9353",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "lepsa-samaya-samaya-20270107",
+    "title": "Самая-самая",
+    "date": "2027-01-07",
+    "time": "18:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "2 500–4 500 ₽",
+    "description": "Авантюрная комедия с Ириной Алфёровой и Игорем Бочкиным. Возраст 12+, продолжительность 1 час 40 минут.",
+    "source": "https://www.dklepse.ru/events/?event=9318",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "lepsa-butyrka-20270110",
+    "title": "Бутырка. Легенда шансона",
+    "date": "2027-01-10",
+    "time": "18:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "2 300–5 000 ₽",
+    "description": "Концерт группы «Бутырка» к 25-летию коллектива. Возраст 16+, продолжительность 2 часа.",
+    "source": "https://www.dklepse.ru/events/?event=9320",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "lepsa-opasnaya-nochyovka-20270128",
+    "title": "Опасная ночёвка",
+    "date": "2027-01-28",
+    "time": "19:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "1 600–2 800 ₽",
+    "description": "Комедия о случайной встрече нескольких людей на заброшенной станции. Возраст 16+, продолжительность 2 часа 10 минут с антрактом.",
+    "source": "https://www.dklepse.ru/events/?event=9381",
+    "approved": true,
+    "cancelled": false
   }
 ]
