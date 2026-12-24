@@ -1009,13 +1009,13 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
         </div>
       </details>
     </div>
-    <div id="catalogListings" aria-live="polite"></div>
-    <div class="panel">
-  <h2>Организации Подольска</h2>
+    <div class="panel" id="placesPanel">
+  <h2>Организации рядом</h2>
   <div id="placesListings">
     <div class="empty">Загрузка организаций...</div>
   </div>
 </div>
+    <div id="catalogListings" aria-live="polite"></div>
     <button class="secondary" onclick="openAdd()">+ Добавить объявление</button>
   </section>
   <section id="add" class="view add-view">
@@ -1423,6 +1423,7 @@ const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
   const PLACES_URL = `${SUPABASE_URL}/rest/v1/places`;
 const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
 let liveItems = [];
+let livePlaces = [];
 let currentCategory = 'Все объявления';
 
 function toggleNotifications(force){
@@ -1619,10 +1620,14 @@ function renderCatalog(){
   const filters = document.getElementById('catalogFilters');
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
-  if(count) count.textContent = `${items.length} ${items.length === 1 ? 'объявление' : items.length > 1 && items.length < 5 ? 'объявления' : 'объявлений'}`;
+  const placePanel = document.getElementById('placesPanel');
+  const showPlaces = currentCategory === 'Услуги и мастера' || currentCategory === 'Все объявления';
+  if(placePanel) placePanel.style.display = showPlaces ? '' : 'none';
+  const totalCount = items.length + (currentCategory === 'Услуги и мастера' ? livePlaces.length : 0);
+  if(count) count.textContent = `${totalCount} ${totalCount === 1 ? 'объявление' : totalCount > 1 && totalCount < 5 ? 'объявления' : 'объявлений'}`;
   document.getElementById('catalogListings').innerHTML = items.length
     ? items.map(card).join('')
-    : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p><button class="primary" type="button" onclick="openAdd('${currentCategory === 'Все объявления' ? '' : currentCategory}')">Добавить объявление</button></div>`;
+    : (currentCategory === 'Услуги и мастера' && livePlaces.length ? '' : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p><button class="primary" type="button" onclick="openAdd('${currentCategory === 'Все объявления' ? '' : currentCategory}')">Добавить объявление</button></div>`);
   bindAdCards(document.getElementById('catalogListings'));
   applyPlaceSearch();
 }
@@ -1777,6 +1782,7 @@ async function loadPlaces(){
     if(!response.ok) throw new Error(await response.text());
 
     const places = await response.json();
+    livePlaces = places;
 
     if(!places.length){
       list.innerHTML = '<div class="empty">Пока нет опубликованных организаций.</div>';
@@ -1825,6 +1831,7 @@ async function loadPlaces(){
   });
 
   applyPlaceSearch();
+  if(document.getElementById('catalog')?.classList.contains('active')) renderCatalog();
 
 list.querySelectorAll('.place-card').forEach(card => {
   card.setAttribute('aria-haspopup','dialog');
