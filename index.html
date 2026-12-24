@@ -1329,6 +1329,8 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
       </div>
       <button type="button" id="ownerMaxConnectButton" style="display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:13px;padding:12px 15px;border:0;border-radius:12px;background:#6d4bd1;color:#fff;font-weight:800;cursor:pointer">Подключить MAX <span aria-hidden="true">↗</span></button>
       <p id="ownerMaxConnectStatus" style="margin:9px 0 0;color:#827991;font-size:11px" aria-live="polite">Создадим защищённую одноразовую ссылку. Она действует 10 минут.</p>
+      <button type="button" id="ownerMaxRegisterWebhookButton" style="display:none;width:100%;margin-top:9px;padding:10px 12px;border:1px solid #d8cafa;border-radius:11px;background:#fff;color:#5d43ae;font-weight:700;cursor:pointer">Активировать приём событий MAX</button>
+      <p id="ownerMaxWebhookStatus" style="display:none;margin:7px 0 0;color:#827991;font-size:11px" aria-live="polite"></p>
     </section>
     <section class="panel" id="ownerDashboard" style="display:none;margin-top:14px">
       <h2>Кабинет владельца</h2>
@@ -1598,6 +1600,27 @@ const userSignOutButton = document.getElementById('userSignOutButton');
 let ryadomProfileRole = null;
 
 const ownerDashboard = document.getElementById('ownerDashboard');
+const ownerMaxRegisterWebhookButton=document.getElementById('ownerMaxRegisterWebhookButton');
+if(ownerMaxRegisterWebhookButton){
+  ownerMaxRegisterWebhookButton.addEventListener('click',async()=>{
+    const status=document.getElementById('ownerMaxWebhookStatus');
+    if(!ryadomUserSession?.access_token){if(status)status.textContent='Сначала войдите в аккаунт.';return;}
+    ownerMaxRegisterWebhookButton.disabled=true;
+    ownerMaxRegisterWebhookButton.textContent='Подключаем…';
+    if(status){status.style.display='block';status.textContent='Регистрируем защищённый webhook в MAX…';}
+    try{
+      const response=await fetch(SUPABASE_URL+'/functions/v1/max-webhook-register',{
+        method:'POST',
+        headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json'},
+        body:'{}'
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.success)throw new Error(result.error||'MAX не подтвердил подключение.');
+      if(status)status.textContent='Приём событий MAX активирован. Можно подключать аккаунты владельцев.';
+    }catch(error){if(status)status.textContent=error.message||'Не удалось активировать webhook.';}
+    finally{ownerMaxRegisterWebhookButton.disabled=false;ownerMaxRegisterWebhookButton.textContent='Повторно активировать приём событий MAX';}
+  });
+}
 const ownerMaxConnectButton = document.getElementById('ownerMaxConnectButton');
 if(ownerMaxConnectButton){
   ownerMaxConnectButton.addEventListener('click', async ()=>{
@@ -1646,7 +1669,7 @@ async function loadOwnerDashboard(){
     ryadomProfileRole=profile?.role||'user';
     const isOwner=['owner','admin'].includes(ryadomProfileRole);
     if(ownerDashboard) ownerDashboard.style.display=isOwner?'block':'none';
-    const maxBotPanel=document.getElementById('ownerMaxBotConnect');if(maxBotPanel)maxBotPanel.style.display=isOwner?'block':'none';
+    const maxBotPanel=document.getElementById('ownerMaxBotConnect');if(maxBotPanel)maxBotPanel.style.display=isOwner?'block':'none';if(ownerMaxRegisterWebhookButton){ownerMaxRegisterWebhookButton.style.display=ryadomProfileRole==='admin'?'block':'none';}
     const info=document.getElementById('ownerAccessInfo'); if(info) info.style.display=isOwner?'none':'block';
     if(!isOwner) return;
     if(status) status.textContent='Загружаем ваши объекты…';
