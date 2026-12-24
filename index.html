@@ -1113,6 +1113,27 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
 .map-city-row button{min-height:36px;font-weight:800}
 .map-legend{display:flex;gap:14px;align-items:center;padding:1px 3px;color:#625b72;font-size:12px}
 @media(min-width:420px){.map-controls-compact{grid-template-columns:1fr 1fr;align-items:center}.map-city-row,.map-action-row{min-width:0}.map-legend{grid-column:1/-1}}
+/* Главная: заметный отдельный вход в посуточную аренду для гостей */
+.home-rent-entry{
+  position:relative;display:flex;align-items:center;gap:14px;width:100%;min-width:0;
+  margin:0 0 15px;padding:17px 16px;text-align:left;border:1px solid #d9cef2;
+  border-radius:20px;background:linear-gradient(120deg,#5f45b7 0%,#7656cf 58%,#8a70df 100%);
+  color:#fff;box-shadow:0 9px 22px rgba(87,61,151,.19);cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.home-rent-entry:active{transform:translateY(1px) scale(.99)}
+.home-rent-entry:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
+.home-rent-entry-icon{display:grid;place-items:center;flex:none;width:54px;height:54px;border:1px solid #ffffff55;border-radius:17px;background:#ffffff20;font-size:31px}
+.home-rent-entry-copy{display:grid;gap:4px;min-width:0;flex:1}
+.home-rent-entry-copy strong{font-size:17px;line-height:1.25;font-weight:850}
+.home-rent-entry-copy small{font-size:12px;line-height:1.4;color:#f0eaff}
+.home-rent-entry-copy b{display:inline-flex;align-items:center;gap:8px;margin-top:5px;font-size:13px;color:#fff}
+.home-rent-entry-copy b span{font-size:18px}
+.home-rent-entry-arrow{align-self:flex-start;color:#ffffffbd;font-size:21px}
+@media(min-width:900px){.home-rent-entry{max-width:620px;margin-bottom:20px;padding:20px}.home-rent-entry-copy strong{font-size:19px}.home-rent-entry-copy small{font-size:14px}}
+@media(max-width:360px){.home-rent-entry{gap:10px;padding:14px}.home-rent-entry-icon{width:46px;height:46px;font-size:27px}.home-rent-entry-copy strong{font-size:15px}.home-rent-entry-copy small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.home-rent-entry{transition:none}}
+
 /* Главная: пятая карточка «Афиша» завершает сетку на всю ширину */
 #home .grid>.category:last-child{grid-column:1/-1;min-height:104px;flex-direction:row;align-items:center;justify-content:flex-start;gap:15px;padding:18px 22px}
 #home .grid>.category:last-child .emoji{flex:none;margin:0;width:48px;height:48px}
@@ -1164,11 +1185,15 @@ body.new-year-mode header>*{position:relative;z-index:1}
 <main>
   <section id="home" class="view active">
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
+    <button class="home-rent-entry" type="button" onclick="showCategory('Посуточная аренда')" aria-label="Перейти к поиску жилья посуточно">
+      <span class="home-rent-entry-icon" aria-hidden="true">⌂</span>
+      <span class="home-rent-entry-copy"><strong>Нужно снять жильё?</strong><small>Квартиры и дома посуточно в Подольске и Климовске</small><b>Смотреть варианты <span aria-hidden="true">→</span></b></span>
+      <span class="home-rent-entry-arrow" aria-hidden="true">↗</span>
+    </button>
     <div class="grid">
       <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
       <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
       <button class="category" onclick="showCategory('Продажа недвижимости')"><span class="emoji">🏠</span><b>Продажа недвижимости</b><small>Квартиры, дома и участки</small></button>
-      <button class="category" onclick="showCategory('Посуточная аренда')"><span class="emoji">🔑</span><b>Посуточная аренда</b><small>Квартиры и дома на сутки</small></button>
       <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
