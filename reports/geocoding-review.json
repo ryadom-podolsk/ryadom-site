@@ -1,0 +1,296 @@
+{
+  "total_checked": 48,
+  "confirmed_candidates": 0,
+  "not_confirmed": 48,
+  "candidates": [],
+  "skipped": [
+    {
+      "id": "1ad51f30-578d-4825-ae6b-8ea33130fa41",
+      "name": "artSERVICE",
+      "address": "Московская улица, 19",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "fc5003c8-8ee8-4c4d-9c43-63306e178e4c",
+      "name": "SV Studio",
+      "address": "Садовая улица, 4Б",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "c13cf81b-cc50-4dab-86db-26f1d7bb3978",
+      "name": "ZARUBA FITNESS",
+      "address": "Улица Заводская, 24А",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "2a1433fc-0baa-49ae-944b-e88e289d76d9",
+      "name": "Детский игровой центр «Понимаша»",
+      "address": "Улица Заводская, 9/1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "0936edaf-05ce-41a5-bdb1-01a812bd1bd8",
+      "name": "Детский мир — Климовск",
+      "address": "Симферопольская улица, 37",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "a70b4b50-4716-414e-9f7a-ddd43cd907a8",
+      "name": "Детский центр «Дом Солнца» — Западная",
+      "address": "Улица Западная, 9, стр. 1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "c9f51a69-9758-497a-8201-824e9f903c91",
+      "name": "Детский центр «Дом Солнца» — Ленина",
+      "address": "Улица Ленина, 1, подъезд 1, 3 этаж",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "4dd398f8-c31b-4225-94c9-04c08b26a7f8",
+      "name": "Медицинский офис CMD — Климовск",
+      "address": "Улица Ленина, 19, помещение 1, комната 1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "74341b8d-682f-4335-8192-62d930d9ef68",
+      "name": "Томоград — центр в Климовске",
+      "address": "Улица Западная, 11",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "b63505c1-ef22-4fd7-b51e-a0169b4ba56c",
+      "name": "Универсальный спортивный центр «Юность»",
+      "address": "Проезд Юности, 1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "ac479f36-6e35-4d1b-8965-7f171fd75d41",
+      "name": "ФСК «Заречье»",
+      "address": "Спортивный проезд, 2",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "5b2ceb64-c8c1-4153-aa29-adb54c3c7fac",
+      "name": "Центр детского творчества",
+      "address": "Школьная улица, 10/1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "f0fdde57-5133-4f55-93f3-90ea37bd09e3",
+      "name": "AVK AutoService",
+      "address": "Улица 43-й Армии, 16",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "b474b333-2d28-4270-821c-aa5dff43db53",
+      "name": "QuestRunners",
+      "address": "Улица Готвальда, 6В, ТЦ «Атак-Ашан»",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "845fd480-fd28-4d3d-83bf-925f32f4f00e",
+      "name": "Боулинг-клуб «Мандрагора»",
+      "address": "М-2 Крым, 41-й километр, 1, корпус 3",
+      "reason": "Не удалось безопасно выделить улицу и номер дома"
+    },
+    {
+      "id": "b628b483-42ba-4b8b-a3d2-90c41dc526a2",
+      "name": "Детский клуб «Радуга»",
+      "address": "Улица Первомайская, 11",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "08fa9117-d79b-46b7-adda-f4f21b175602",
+      "name": "Детский клуб «Чудо-Чадо»",
+      "address": "Тепличная улица, 2",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "8d7ff024-476f-4448-8f0c-044398a8d8e5",
+      "name": "Детский экоклуб «Я расту!»",
+      "address": "Юбилейная улица, 7А",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "638a2a11-ec21-46cc-8ef7-9a9622c16c41",
+      "name": "Дорсуммед — филиал на Литейной, 13Б",
+      "address": "Улица Литейная, 13Б",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "8afa70e8-3cb8-457f-88dc-ad9714a335c9",
+      "name": "Дорсуммед — филиал на Литейной, 23/7",
+      "address": "Улица Литейная, 23/7",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "35f3c8fd-c17d-4b38-9fd1-632ba93bc947",
+      "name": "ДЮОЦ «Мечта»",
+      "address": "Деревня Луковня, территория ДЮОЦ «Мечта»",
+      "reason": "Не удалось безопасно выделить улицу и номер дома"
+    },
+    {
+      "id": "6a1876dd-2fec-4ead-b64c-51dcb30c2ff6",
+      "name": "Игровая Дети Подольск",
+      "address": "Комсомольская улица, 3",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "0bc1fce0-7067-41ad-ba84-72221c12b801",
+      "name": "Кафе «Оазис»",
+      "address": "Большая Серпуховская улица, 183",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "a63ae340-995f-4548-a484-fb43e7219901",
+      "name": "Квест Боярд",
+      "address": "Проспект Ленина, 130/25",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "7140988b-7942-47ea-90ab-636dbae7956a",
+      "name": "Конно-спортивный клуб «Фаворит»",
+      "address": "Деревня Бородино, Варшавское шоссе, 1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "22c47b34-63f7-41cd-b34c-64b39fd90839",
+      "name": "Кофейня «Здрасте»",
+      "address": "Проспект Ленина, 113/62",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "55f78fcb-81c8-43eb-bf56-c5ad5643437b",
+      "name": "Ледовый дворец «Витязь»",
+      "address": "Улица Кирова, 63А",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "ac537ad2-812f-4a45-8bab-9fd1b954c16d",
+      "name": "Медицинский центр «Эльбрус»",
+      "address": "Рязанское шоссе, 21",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "49594f82-1097-45fb-8ee3-aff53b4f244b",
+      "name": "Пейнтбольный клуб Suricats",
+      "address": "Красногвардейский бульвар, 48Б",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "90fcdef1-3ffa-471e-a279-37e068b16147",
+      "name": "Развивающий центр «Эрудит»",
+      "address": "Литейная улица, 42А",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "98fc0db0-9447-4246-8103-141379c8416f",
+      "name": "Сеть фитнес-клубов PROфитнес",
+      "address": "Улица Клемента Готвальда, 1/42",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "6d731bc4-a633-4d87-9d7e-676dc483ca34",
+      "name": "СКА-Сервис",
+      "address": "Улица Правды, 38",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "108b1a21-8b53-422e-94be-7ce673b07377",
+      "name": "Спортивная школа олимпийского резерва «Космос»",
+      "address": "Улица В. Дубинина, 3, 3А",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "66178bc5-2694-447e-8870-689cb371d62c",
+      "name": "Спортивная школа олимпийского резерва «Лидер»",
+      "address": "Улица Гайдара, 11А",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "dd8cfcec-4505-482d-9f1b-4b5db4397710",
+      "name": "Спортивный клуб «Раунд»",
+      "address": "Улица Карла Маркса, 29",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "536f4b7a-e433-4b57-81fb-9056c1b35f50",
+      "name": "Спортивный клуб «Стая снежных псов»",
+      "address": "Посёлок Быково, улица Луговая, рядом с домом 17",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "193109df-0294-463e-a813-e218320d66ab",
+      "name": "Спортивный комплекс «Труд»",
+      "address": "Улица Клемента Готвальда, 4, стр. 1",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "e18d6b6f-50a8-4fbd-b8aa-61d263a80eda",
+      "name": "Томоград — центр на Кирова",
+      "address": "Улица Кирова, 19",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "f9d53067-93d6-4bcb-ac15-6640cfa9df76",
+      "name": "Томоград — центр на Комсомольской",
+      "address": "Улица Комсомольская, 5",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "2cc73d7b-56dc-4aba-9239-f9f2cd6fcb90",
+      "name": "Томоград — центр на Фёдорова",
+      "address": "Улица Фёдорова, 19",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "0b697ac2-b811-4ef1-92a0-d83b22b13181",
+      "name": "ТРК «Кварц»",
+      "address": "Комсомольская улица, 24",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "10ad130f-398f-4396-a54e-f2ff0ab78828",
+      "name": "Умка — детский досуговый центр",
+      "address": "Улица Ленинградская, 7",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "365342f5-c6b8-4ec6-b5b8-6fe3178a36c7",
+      "name": "Фитнес-клуб Donsport Atlant",
+      "address": "Советская улица, 41/5",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "6bcc3c35-b96d-4da4-bc8c-591b254ae0b7",
+      "name": "Фитнес-клуб Donsport Atmosfera",
+      "address": "Ленинградская улица, 5",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "f22d2971-7fcc-4e3d-8009-bd6e94964034",
+      "name": "ФОК с бассейном",
+      "address": "Улица Орджоникидзе, 7Б",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "7c0ef529-5524-49bc-ad0a-7d171d3d314a",
+      "name": "Центр развития «Ступени»",
+      "address": "Народная улица, 11",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "d6d730fd-6c32-47ce-ba0d-2a7d5b33679f",
+      "name": "Чайхана «Бахор»",
+      "address": "Улица Лобачёва, 14",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "ed50b346-ddd6-4361-85c4-7d864b148322",
+      "name": "Чудо Остров",
+      "address": "Улица Профсоюзная, 13, ТЦ «Люкс», 2 этаж",
+      "reason": "Ошибка геокодера: HTTP Error 400: Bad Request"
+    }
+  ]
+}
