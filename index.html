@@ -1337,6 +1337,7 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
   <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
+<div class="admin-stay-bookings"><h3 style="margin:18px 0 8px">Заявки на посуточную аренду</h3><button class="secondary" type="button" id="adminStayRefresh">Обновить заявки</button><div id="adminStayQueue"><p class="note">Войдите как владелец сайта, чтобы просматривать заявки.</p></div></div>
 <div class="admin-support">
   <h3 style="margin:8px 0 0">Обращения пользователей</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2387,7 +2388,7 @@ function validateAdBeforeSubmit(){
   const title = document.getElementById('title').value.trim();
   const description = document.getElementById('description').value.trim();
   const contact = document.getElementById('contact').value.trim();
-  const allowedCategories = ['Услуги и мастера','Объявления','Недвижимость','Афиша'];
+  const allowedCategories = ['Услуги и мастера','Объявления','Продажа недвижимости','Посуточная аренда','Недвижимость','Афиша'];
   if(!allowedCategories.includes(category)) return 'Выберите раздел из списка.';
   if(title.length < 4) return 'Заголовок слишком короткий: укажите не менее 4 символов.';
   if(description.length < 10) return 'Добавьте описание подробнее — не менее 10 символов.';
@@ -2860,6 +2861,7 @@ if (searchInput) {
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
         ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
       </div>
+      ${((ad.deal_type === 'Посуточная аренда') || (ad.category || ad.cat) === 'Посуточная аренда') ? `<form class="stay-request-form" style="display:grid;gap:10px;margin:16px 0;padding:14px;border:1px solid #e8e2f4;border-radius:16px;background:#faf8fe"><strong>Запросить бронирование</strong><p style="margin:0;font-size:12px">Отправьте владельцу запрос. Бронь появится только после его подтверждения.</p><label>Ваше имя<input name="guest_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться"></label><label>Телефон<input name="guest_phone" required minlength="7" maxlength="40" autocomplete="tel" placeholder="+7 …"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Заезд<input name="check_in" type="date" required></label><label>Выезд<input name="check_out" type="date" required></label></div><label>Гостей<input name="guests" type="number" min="1" max="30" value="1" required></label><label>Комментарий (необязательно)<textarea name="message" rows="2" maxlength="500" placeholder="Вопрос владельцу"></textarea></label><button class="primary" type="submit">Отправить запрос владельцу</button><p class="stay-request-result" aria-live="polite" style="margin:0;font-size:12px"></p></form>` : ''}
       <div class="ad-dialog-contact"><button type="button" class="show-ad-contact">Показать контакт</button><div class="ad-contact-result" aria-live="polite"></div></div>
     </section>
   `;
@@ -2875,6 +2877,35 @@ if (searchInput) {
     if (event.key === 'Escape') closeModal();
   };
   document.body.appendChild(modal);
+  const stayForm = modal.querySelector('.stay-request-form');
+  if(stayForm){
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    stayForm.elements.check_in.min = localToday;
+    stayForm.elements.check_out.min = localToday;
+    stayForm.elements.check_in.addEventListener('change', () => { stayForm.elements.check_out.min = stayForm.elements.check_in.value || localToday; });
+    stayForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const result = form.querySelector('.stay-request-result');
+      const submit = form.querySelector('button[type="submit"]');
+      const data = Object.fromEntries(new FormData(form).entries());
+      if(data.check_out <= data.check_in){ result.textContent = 'Дата выезда должна быть позже даты заезда.'; return; }
+      const phoneDigits = data.guest_phone.replace(/\\D/g,'');
+      if(phoneDigits.length < 7 || phoneDigits.length > 15){ result.textContent = 'Проверьте номер телефона.'; return; }
+      submit.disabled = true; submit.textContent = 'Отправляем запрос…'; result.textContent = '';
+      try{
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/stay_booking_requests`, {
+          method:'POST', headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=minimal'},
+          body:JSON.stringify({ad_id:Number(ad.id),guest_name:data.guest_name.trim(),guest_phone:data.guest_phone.trim(),check_in:data.check_in,check_out:data.check_out,guests:Number(data.guests),message:data.message.trim() || null,status:'pending'})
+        });
+        if(!response.ok) throw new Error(await response.text());
+        form.reset(); stayForm.elements.check_in.min = localToday; stayForm.elements.check_out.min = localToday;
+        result.textContent = 'Запрос отправлен владельцу. Бронирование будет подтверждено отдельно.';
+      }catch(error){ result.textContent = 'Не удалось отправить запрос: ' + (error.message || 'ошибка сервера'); }
+      finally{ submit.disabled = false; submit.textContent = 'Отправить запрос владельцу'; }
+    });
+  }
   closeButton.addEventListener('click', closeModal);
   modal.addEventListener('click', event => {
     if (event.target === modal) closeModal();
@@ -2982,6 +3013,7 @@ adminLoginForm?.addEventListener('submit',async e=>{
     adminLoginForm.style.display='none';
     adminStatus.textContent='Вы вошли как владелец сайта.';
     await loadAdminQueue();
+    await loadAdminStayBookings();
     await loadAdminSupport();
   }catch(err){ryadomAdminToken=null;adminStatus.textContent=err.message;}
 });
@@ -3012,6 +3044,29 @@ async function loadAdminSupport(){
     adminSupportQueue.innerHTML=html.join('');
   }catch(error){adminSupportQueue.innerHTML='<p class="note">Не удалось загрузить обращения: '+esc(error.message)+'</p>';}
 }
+async function loadAdminStayBookings(){
+  if(!ryadomAdminToken||!adminStayQueue)return;
+  adminStayQueue.innerHTML='<p class="note">Загружаем заявки…</p>';
+  try{
+    const rows=await adminApi('stay_booking_requests?select=id,ad_id,guest_name,guest_phone,check_in,check_out,guests,message,status,created_at&order=created_at.desc&limit=100');
+    if(!rows.length){adminStayQueue.innerHTML='<p class="note">Заявок пока нет.</p>';return;}
+    adminStayQueue.innerHTML=rows.map(x=>`<article class="admin-item" data-stay-request="${esc(x.id)}"><strong>Объявление №${esc(x.ad_id)} · ${esc(x.guest_name)}</strong><p>📞 <a href="tel:${esc(x.guest_phone.replace(/[^+\\d]/g,''))}">${esc(x.guest_phone)}</a></p><p>📅 ${esc(x.check_in)} — ${esc(x.check_out)} · 👥 ${esc(x.guests)} гостей</p>${x.message?`<p>${esc(x.message)}</p>`:''}<p class="note">Статус: ${x.status==='pending'?'Ожидает':x.status==='accepted'?'Подтверждена':'Отклонена'} · ${esc(new Date(x.created_at).toLocaleString('ru-RU'))}</p>${x.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-stay-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-stay-action="rejected">Отклонить</button></div>':''}</article>`).join('');
+  }catch(error){adminStayQueue.innerHTML='<p class="note">Не удалось загрузить заявки: '+esc(error.message)+'</p>';}
+}
+const adminStayQueue=document.getElementById('adminStayQueue');
+document.getElementById('adminStayRefresh')?.addEventListener('click',loadAdminStayBookings);
+adminStayQueue?.addEventListener('click',async event=>{
+  const button=event.target.closest('button[data-stay-action]');if(!button||!ryadomAdminToken)return;
+  const item=button.closest('[data-stay-request]'),id=item?.dataset.stayRequest;if(!id)return;
+  const status=button.dataset.stayAction;
+  if(!confirm(status==='accepted'?'Подтвердить бронирование? Даты станут занятыми.':'Отклонить запрос на бронирование?'))return;
+  button.disabled=true;
+  try{
+    await adminApi('stay_booking_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status,reviewed_at:new Date().toISOString()})});
+    adminStatus.textContent=status==='accepted'?'Бронирование подтверждено.':'Запрос отклонён.';
+    await loadAdminStayBookings();
+  }catch(error){adminStatus.textContent='Не удалось изменить заявку: '+error.message;button.disabled=false;}
+});
 document.getElementById('adminSupportRefresh')?.addEventListener('click',loadAdminSupport);
 adminSupportFilter?.addEventListener('change',loadAdminSupport);
 adminSupportQueue?.addEventListener('submit',async event=>{
