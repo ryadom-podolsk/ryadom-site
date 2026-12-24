@@ -1106,6 +1106,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
       <button class="primary add-submit" id="submitButton" type="submit">Отправить на модерацию <span aria-hidden="true">→</span></button>
     </form>
     <div class="add-moderation"><span aria-hidden="true">🛡️</span><p><strong>Сначала проверка — потом публикация</strong><br>Объявление появится в каталоге после одобрения модератором.</p></div>
+    <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
   </section>
   <section id="profile" class="view">
     <div class="section-head"><h2>Мой профиль</h2><span class="hint">Личный кабинет</span></div>
@@ -1186,6 +1187,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
       <p>Городской сервис, который помогает жителям Подольска находить услуги, организации, события и полезные объявления поблизости.</p>
       <span class="profile-city">⌖ Подольск</span>
     </div>
+    <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
   </section>
   <section id="favorites" class="view">
     <div class="section-head"><h2>Избранное</h2><span class="hint">Ваши сохранения</span></div>
