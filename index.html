@@ -1106,6 +1106,13 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
   #mapControls>#mapNearbyButton,#mapControls>#mapAllButton{min-height:72px}
 }
 
+/* Компактные переключатели карты для мобильных экранов */
+.map-controls-compact{display:grid;gap:8px;margin:10px 0 12px}
+.map-city-row,.map-action-row{display:flex;gap:8px;align-items:center}
+.map-controls-compact button{min-height:38px;padding:8px 13px;border-radius:11px;font-size:13px;line-height:1.2;flex:1}
+.map-city-row button{min-height:36px;font-weight:800}
+.map-legend{display:flex;gap:14px;align-items:center;padding:1px 3px;color:#625b72;font-size:12px}
+@media(min-width:420px){.map-controls-compact{grid-template-columns:1fr 1fr;align-items:center}.map-city-row,.map-action-row{min-width:0}.map-legend{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -2826,8 +2833,8 @@ if (searchInput) {
   if(!controls){
     controls=document.createElement('div');
     controls.id='mapControls';
-    controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0';
-    controls.innerHTML='<button type="button" data-map-city="Подольск" class="primary">Подольск</button><button type="button" data-map-city="Климовск" class="secondary">Климовск</button><button type="button" id="mapNearbyButton" class="secondary">Показать организации рядом</button><button type="button" id="mapAllButton" class="secondary">Все организации</button><span style="display:flex;align-items:center;gap:10px;font-size:13px;color:#625b72"><span>🟣 Организации</span><span>🔵 Объявления</span></span>';
+    controls.className='map-controls-compact';
+    controls.innerHTML='<div class="map-city-row"><button type="button" data-map-city="Подольск" class="primary">Подольск</button><button type="button" data-map-city="Климовск" class="secondary">Климовск</button></div><div class="map-action-row"><button type="button" id="mapNearbyButton" class="secondary">⌖ Рядом</button><button type="button" id="mapAllButton" class="secondary">Все организации</button></div><div class="map-legend"><span>🟣 Организации</span><span>🔵 Объявления</span></div>';
     mapSection.insertBefore(controls,document.getElementById('mapBox'));
   }
 
