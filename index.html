@@ -1164,10 +1164,8 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
                 <option value="">Любой</option><option>Квартира</option><option>Апартаменты</option><option>Дом</option><option>Коттедж</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option>
               </select>
             </label>
-            <label>Предложение
-              <select id="filterDealType" onchange="renderCatalog()">
-                <option value="">Продажа и аренда</option><option>Продажа</option><option>Долгосрочная аренда</option><option>Посуточная аренда</option>
-              </select>
+            <label id="filterSellerTypeWrap">Продавец
+              <select id="filterSellerType" onchange="renderCatalog()"><option value="">Все</option><option>Собственник</option><option>Агентство</option></select>
             </label>
             <label>Комнат
               <select id="filterRooms" onchange="renderCatalog()">
@@ -1834,7 +1832,7 @@ function card(x){
       <div class="premium-content">
         <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
         <h3>${esc(x.title)}</h3>
-        ${x.property_type || x.deal_type || x.rooms || x.area ? `<div class="realty-specs">${x.property_type ? `<span>🏠 ${esc(x.property_type)}</span>` : ''}${x.deal_type ? `<span>↔ ${esc(x.deal_type)}</span>` : ''}${x.rooms ? `<span>▦ ${esc(x.rooms)} комн.</span>` : ''}${x.area ? `<span>▱ ${esc(String(x.area).replace('.',','))} м²</span>` : ''}</div>` : ''}
+        ${x.property_type || x.deal_type || x.rooms || x.area ? `<div class="realty-specs">${x.property_type ? `<span>🏠 ${esc(x.property_type)}</span>` : ''}${x.deal_type ? `<span>${x.deal_type === 'Посуточная аренда' ? '🔑 Посуточно' : '🏠 Продажа'}</span>` : ''}${x.rooms ? `<span>▦ ${esc(x.rooms)} комн.</span>` : ''}${x.area ? `<span>▱ ${esc(String(x.area).replace('.',','))} м²</span>` : ''}${x.seller_type ? `<span>${x.seller_type === 'Агентство' ? '🏢 Агентство' : '👤 Собственник'}</span>` : ''}${x.guests ? `<span>👥 ${esc(x.guests)} гостей</span>` : ''}${x.check_in && x.check_out ? `<span>📅 ${esc(x.check_in)} — ${esc(x.check_out)}</span>` : ''}</div>` : ''}
         <p class="premium-address">⌖ ${esc(x.address || x.city || 'Подольск')}</p>
       </div>
     </article>`;
@@ -1914,6 +1912,7 @@ function renderCatalog(){
   const sort = document.getElementById('filterSort')?.value || 'newest';
   const realtyFilters = {
     propertyType: document.getElementById('filterPropertyType')?.value || '',
+    sellerType: document.getElementById('filterSellerType')?.value || '',
     dealType: document.getElementById('filterDealType')?.value || '',
     rooms: document.getElementById('filterRooms')?.value || '',
     areaMin: document.getElementById('filterAreaMin')?.value || '',
@@ -1934,6 +1933,7 @@ function renderCatalog(){
   if(maxValue !== Infinity && maxValue >= 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p <= maxValue; });
   if(isRealtyCatalog){
     if(realtyFilters.propertyType) items = items.filter(x => x.property_type === realtyFilters.propertyType);
+    if(realtyFilters.sellerType && currentCategory === 'Продажа недвижимости') items = items.filter(x => (x.seller_type || 'Собственник') === realtyFilters.sellerType);
     if(currentCategory === 'Продажа недвижимости') items = items.filter(x => !x.deal_type || x.deal_type === 'Продажа');
     if(currentCategory === 'Посуточная аренда') items = items.filter(x => !x.deal_type || x.deal_type === 'Посуточная аренда');
     if(realtyFilters.dealType) items = items.filter(x => x.deal_type === realtyFilters.dealType);
@@ -1956,6 +1956,12 @@ function renderCatalog(){
   });
   const realtyFilterPanel = document.getElementById('realtyCatalogFilters');
   if(realtyFilterPanel) realtyFilterPanel.style.display = isRealtyCatalog ? 'grid' : 'none';
+  const sellerFilter=document.getElementById('filterSellerTypeWrap');
+  if(sellerFilter) sellerFilter.style.display=currentCategory==='Продажа недвижимости'?'':'none';
+  const priceMinLabel=document.querySelector('label:has(#filterPriceMin)');
+  const priceMaxLabel=document.querySelector('label:has(#filterPriceMax)');
+  if(priceMinLabel) priceMinLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки от, ₽':'Цена от, ₽';
+  if(priceMaxLabel) priceMaxLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки до, ₽':'Цена до, ₽';
   const filters = document.getElementById('catalogFilters');
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${cat === 'Услуги и мастера' ? ' catalog-filter-service' : ''}${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat === 'Услуги и мастера' ? '🛠️ ' : ''}${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
@@ -1977,7 +1983,7 @@ function resetCatalogFilters(){
   if(min) min.value='';
   if(max) max.value='';
   if(sort) sort.value='newest';
-  ['filterPropertyType','filterDealType','filterRooms','filterAreaMin','filterAreaMax'].forEach(id => {
+  ['filterPropertyType','filterSellerType','filterDealType','filterRooms','filterAreaMin','filterAreaMax'].forEach(id => {
     const field=document.getElementById(id);
     if(field) field.value='';
   });
@@ -2026,6 +2032,9 @@ function searchItems(){
 function openAdd(cat){
   navigate('add', document.querySelector('[data-view="add"]'));
   if(cat) document.getElementById('category').value = cat;
+  updateRealtyPhotoRules();
+  const price=document.getElementById('price');
+  if(price) price.placeholder=cat==='Посуточная аренда'?'Например, 3 500 ₽ за сутки':'Например, 8 500 000 ₽';
 }
 async function loadEvents(){
   const list=document.getElementById('eventsListings');
