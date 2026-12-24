@@ -1,0 +1,54 @@
+name: SEO pages preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read public Supabase configuration
+        run: |
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          source = Path("index.html").read_text(encoding="utf-8")
+          patterns = {
+              "SUPABASE_URL": r"const SUPABASE_URL = '([^']+)';",
+              "SUPABASE_PUBLISHABLE_KEY": r"const SUPABASE_PUBLISHABLE_KEY = '([^']+)';",
+          }
+          for key, pattern in patterns.items():
+              match = re.search(pattern, source)
+              if not match:
+                  raise SystemExit(f"Could not find {key} in index.html")
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                  env.write(key + "=" + match.group(1) + "\n")
+          PY
+
+      - name: Generate SEO preview
+        env:
+          SITE_BASE_URL: https://ryadom-podolsk.tuqo.app
+          SEO_OUTPUT_DIR: seo-preview
+        run: |
+          python scripts/generate_seo_pages.py
+          test -s seo-preview/sitemap-preview.xml
+          find seo-preview -name '*.html' -print
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ryadom-seo-preview
+          path: seo-preview/
+          if-no-files-found: error
+          retention-days: 7
