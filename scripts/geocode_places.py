@@ -21,7 +21,7 @@ def parse_address(addr):
     if not raw or re.search(r"рядом с домом|территория", raw, re.I):
         return None, None
     parts = [x.strip() for x in raw.split(",") if x.strip()]
-    house_re = re.compile(r"^(?:дом\\s*)?(\\d+[а-яa-z]?(?:/\\d+[а-яa-z]?)?(?:к\\d+)?)(?:\\s*(?:стр\\.?\\s*\\d+|корп\\.?\\s*\\d+))?$", re.I)
+    house_re = re.compile(r"^(?:дом\s*)?(\d+[а-яa-z]?(?:/\d+[а-яa-z]?)?(?:к\d+)?)(?:\s*(?:стр\.?\s*\d+|корп\.?\s*\d+))?$", re.I)
     matches = []
     for i, part in enumerate(parts):
         m = house_re.match(part)
@@ -33,7 +33,7 @@ def parse_address(addr):
     if i == 0:
         return None, None
     street = parts[i-1]
-    street = re.sub(r"^(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)\\s*", "", street, flags=re.I)
+    street = re.sub(r"^(улица|ул\.?|проспект|пр-т|шоссе|бульвар|проезд)\s*", "", street, flags=re.I)
     # Reject highway kilometre markers and non-street descriptions.
     if not street or re.search(r"километр|территория|рядом|тц", street, re.I):
         return None, None
