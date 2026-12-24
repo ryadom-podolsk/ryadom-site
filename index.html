@@ -968,6 +968,18 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
 #placesListings .place-card .place-phone-link,#placesListings .place-card .premium-contact{font-size:11px;white-space:normal}
 #placesListings .place-card .premium-more{font-size:11px}
 @media(max-width:380px){#placesListings .place-card{grid-template-columns:72px minmax(0,1fr)}#placesListings .place-card .place-photo,#placesListings .place-card .premium-visual{width:72px}}
+
+/* Единая ненавязчивая подсветка интерактивных кнопок */
+.primary,.secondary,.search button,.notification-bell,.notification-panel button,.ad-dialog button,.place-dialog button,.install-actions button,.admin-actions button,.nav button{
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .15s ease,color .18s ease;
+}
+.primary:hover,.search button:hover{background:#5b3dbd;box-shadow:0 7px 18px rgba(83,57,166,.24)}
+.secondary:hover{background:#f1edfb;border-color:#b9a8e8;box-shadow:0 4px 12px rgba(91,61,189,.10);color:#5538ae}
+.primary:active,.secondary:active,.search button:active,.notification-bell:active{transform:translateY(1px) scale(.985)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
+.home-return{display:block;width:100%;margin:16px 0 4px;padding:12px 15px;border-radius:13px;font-size:14px;font-weight:800;text-align:center}
+@media(hover:hover){.category:hover{border-color:#c8b8ee;box-shadow:0 10px 25px rgba(79,57,137,.13)}}
+@media(prefers-reduced-motion:reduce){.primary,.secondary,.search button,.notification-bell,.category{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1002,7 +1014,7 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
     <div class="section-head"><h2>Афиша Подольска</h2><span class="hint">Проверенные события</span></div>
     <p class="note">Здесь публикуются мероприятия, которые прошли проверку. Даты, время и условия участия указаны в карточках.</p>
     <div id="eventsListings" aria-live="polite"><div class="empty">Загружаем афишу...</div></div>
-    <button class="secondary" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
+    <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
   </section>
   <section id="catalog" class="view">
     <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
@@ -1056,6 +1068,7 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
 </div>
     <div id="catalogListings" aria-live="polite"></div>
     <button class="secondary" onclick="openAdd()">+ Добавить объявление</button>
+    <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
   </section>
   <section id="add" class="view add-view">
     <div class="add-intro">
@@ -1178,6 +1191,7 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
     <div class="section-head"><h2>Избранное</h2><span class="hint">Ваши сохранения</span></div>
     <p class="note">Сохраняйте понравившиеся объявления с помощью значка сердечка.</p>
     <div id="favoriteListings" aria-live="polite"></div>
+    <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
   </section>
  <section id="map" class="view">
   <h2>Карта Подольска</h2>
@@ -1185,6 +1199,7 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
   <div id="mapBox" style="height:420px;border-radius:16px;overflow:hidden"></div>
   <p id="mapStatus" class="map-status" role="status" aria-live="polite">Метки появятся здесь для объявлений с координатами.</p>
   <p class="map-note">Фиолетовые метки — организации, синие — объявления. Метки объявлений появляются после публикации с корректными координатами.</p>
+  <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
 <div class="admin-support">
