@@ -2897,7 +2897,7 @@ if (searchInput) {
       try{
         const response = await fetch(`${SUPABASE_URL}/rest/v1/stay_booking_requests`, {
           method:'POST', headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=minimal'},
-          body:JSON.stringify({ad_id:Number(ad.id),guest_name:data.guest_name.trim(),guest_phone:data.guest_phone.trim(),check_in:data.check_in,check_out:data.check_out,guests:Number(data.guests),message:data.message.trim() || null,status:'pending'})
+          body:JSON.stringify({ad_id:Number(ad.id),guest_name:data.guest_name.trim(),guest_phone:data.guest_phone.trim(),check_in:data.check_in,check_out:data.check_out,guests:Number(data.guests),message:data.message.trim() || null})
         });
         if(!response.ok) throw new Error(await response.text());
         form.reset(); stayForm.elements.check_in.min = localToday; stayForm.elements.check_out.min = localToday;
