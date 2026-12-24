@@ -34,24 +34,25 @@ def main():
             continue
         query = ", ".join(x for x in [p.get("address"), p.get("city"), "Подольск", "Московская область", "Россия"] if x)
         try:
-            data = get_json("https://photon.komoot.io/api/?" + urlencode({"q":query,"limit":5}), {"User-Agent":"RyadomPodolskCoordinateReview/1.0 (public directory coordinate verification)"})
+            data = get_json("https://nominatim.openstreetmap.org/search?" + urlencode({"q":query,"format":"jsonv2","addressdetails":1,"limit":5,"accept-language":"ru"}), {"User-Agent":"RyadomPodolskCoordinateReview/1.0 (one-time address review; contact via repository)"})
         except Exception as e:
             skipped.append({"id":p["id"],"name":p["name"],"address":p.get("address"),"reason":"Ошибка геокодера: "+str(e)[:180]})
             time.sleep(1.1); continue
         match = None
-        for f in data.get("features",[]):
-            props = f.get("properties",{})
-            coords = f.get("geometry",{}).get("coordinates",[])
-            got_house = norm(str(props.get("housenumber","")))
-            got_street = norm(props.get("street",""))
-            locality = norm(props.get("city") or props.get("locality") or props.get("district") or "")
+        for f in data:
+            props = f.get("address",{})
+            coords = [float(f.get("lon",0)), float(f.get("lat",0))]
+            got_house = norm(str(props.get("house_number","")))
+            got_street = norm(props.get("road") or props.get("pedestrian") or props.get("residential") or "")
+            locality_values = {norm(props.get(k,"")) for k in ("city","town","village","suburb","city_district","municipality")}
+            locality = next((v for v in locality_values if v in {norm("Подольск"), norm("Климовск")}), "")
             if len(coords)!=2 or got_house != norm(house) or got_street != norm(street):
                 continue
             if locality not in {norm("Подольск"), norm("Климовск")}:
                 continue
             lon,lat = coords
             if not (37.2 < lon < 37.9 and 55.2 < lat < 55.6): continue
-            match = {"latitude":lat,"longitude":lon,"matched_street":props.get("street"),"matched_house":props.get("housenumber"),"matched_locality":props.get("city") or props.get("locality") or props.get("district"),"osm_type":props.get("osm_type"),"osm_id":props.get("osm_id")}
+            match = {"latitude":lat,"longitude":lon,"matched_street":props.get("street"),"matched_house":props.get("housenumber"),"matched_locality":next((props.get(k) for k in ("city","town","village","suburb","city_district","municipality") if norm(props.get(k,"")) in {norm("Подольск"),norm("Климовск")}),None),"osm_type":f.get("osm_type"),"osm_id":f.get("osm_id")}
             break
         if match:
             accepted.append({"id":p["id"],"name":p["name"],"city":p.get("city"),"address":p.get("address"),**match})
