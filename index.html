@@ -1295,6 +1295,17 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
       </label>
       <p id="infoPreferenceStatus" class="note" aria-live="polite">Войдите в аккаунт, чтобы настроить подписку. По умолчанию она выключена.</p>
     </section>
+    <section class="panel" id="ownerDashboard" style="display:none;margin-top:14px">
+      <h2>Кабинет владельца</h2>
+      <p class="note" id="ownerDashboardStatus">Загружаем ваши объекты…</p>
+      <div id="ownerListings"></div>
+      <h3 class="profile-section-title">Заявки на бронирование</h3>
+      <div id="ownerBookingRequests"><p class="note">Заявки появятся здесь.</p></div>
+    </section>
+    <section class="panel" id="ownerAccessInfo" style="display:none;margin-top:14px">
+      <h2>Стать владельцем</h2>
+      <p class="note">Чтобы управлять объектами и подтверждать бронирования, обратитесь в администрацию РЯДОМ. После проверки администрация привяжет ваши объявления к аккаунту.</p>
+    </section>
     <button class="primary" type="button" onclick="openAdd()" style="width:100%;margin-top:14px">＋ Добавить объявление</button>
     <h3 class="profile-section-title">В личном кабинете</h3>
     <div class="profile-feature-list">
@@ -1539,8 +1550,69 @@ const userAuthStatus = document.getElementById('userAuthStatus');
 const userSignInButton = document.getElementById('userSignInButton');
 const userSignUpButton = document.getElementById('userSignUpButton');
 const userSignOutButton = document.getElementById('userSignOutButton');
+let ryadomProfileRole = null;
+const ownerDashboard = document.getElementById('ownerDashboard');
+async function loadOwnerDashboard(){
+  if(!ryadomUserSession?.user || !ryadomUserSession?.access_token) {
+    if(ownerDashboard) ownerDashboard.style.display='none';
+    const info=document.getElementById('ownerAccessInfo'); if(info) info.style.display='none';
+    return;
+  }
+  const token=ryadomUserSession.access_token;
+  const status=document.getElementById('ownerDashboardStatus');
+  try{
+    const profileResponse=await fetch(SUPABASE_URL+'/rest/v1/profiles?select=role,display_name,phone&id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
+    if(!profileResponse.ok) throw new Error('Не удалось загрузить профиль: HTTP '+profileResponse.status);
+    const profiles=await profileResponse.json();
+    const profile=profiles[0];
+    ryadomProfileRole=profile?.role||'user';
+    const isOwner=['owner','admin'].includes(ryadomProfileRole);
+    if(ownerDashboard) ownerDashboard.style.display=isOwner?'block':'none';
+    const info=document.getElementById('ownerAccessInfo'); if(info) info.style.display=isOwner?'none':'block';
+    if(!isOwner) return;
+    if(status) status.textContent='Загружаем ваши объекты…';
+    const ownersResponse=await fetch(SUPABASE_URL+'/rest/v1/ad_owners?select=ad_id'+(ryadomProfileRole==='admin'?'':'&owner_id=eq.'+encodeURIComponent(ryadomUserSession.user.id)),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
+    if(!ownersResponse.ok) throw new Error('Не удалось загрузить привязки объектов: HTTP '+ownersResponse.status);
+    const links=await ownersResponse.json();
+    const ids=links.map(x=>Number(x.ad_id)).filter(Number.isFinite);
+    const listings=document.getElementById('ownerListings');
+    if(!ids.length){
+      if(listings) listings.innerHTML='<p class="note">Пока к вашему аккаунту не привязаны объекты. Их может назначить администрация после проверки объявления.</p>';
+      document.getElementById('ownerBookingRequests').innerHTML='<p class="note">Нет объектов — заявок пока нет.</p>';
+      if(status) status.textContent='Объектов в кабинете: 0';
+      return;
+    }
+    const inFilter='in.('+ids.join(',')+')';
+    const adsResponse=await fetch(SUPABASE_URL+'/rest/v1/ads?select=id,title,category,price,address,is_active,moderation_status& id= '+encodeURIComponent(inFilter).replaceAll('%20',''),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
+    if(!adsResponse.ok) throw new Error('Не удалось загрузить объекты: HTTP '+adsResponse.status);
+    const ads=await adsResponse.json();
+    if(listings) listings.innerHTML=ads.length?ads.map(ad=>'<article class="admin-item"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+' · '+esc(ad.price||'Цена не указана')+'</p><p>'+esc(ad.address||'Адрес не указан')+'</p><p class="note">'+(ad.is_active?'Опубликовано':esc(ad.moderation_status||'На проверке'))+'</p></article>').join(''):'<p class="note">Объявления не найдены.</p>';
+    const bookingResponse=await fetch(SUPABASE_URL+'/rest/v1/stay_booking_requests?select=id,ad_id,guest_name,guest_phone,check_in,check_out,guests,message,status,created_at&ad_id='+encodeURIComponent(inFilter)+'&order=created_at.desc',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
+    if(!bookingResponse.ok) throw new Error('Не удалось загрузить заявки: HTTP '+bookingResponse.status);
+    const bookings=await bookingResponse.json();
+    const bookingBox=document.getElementById('ownerBookingRequests');
+    if(bookingBox) bookingBox.innerHTML=bookings.length?bookings.map(b=>'<article class="admin-item" data-owner-booking="'+esc(b.id)+'"><strong>'+esc(b.guest_name||'Гость')+'</strong><p>Объект №'+esc(b.ad_id)+' · '+esc(b.check_in)+' — '+esc(b.check_out)+' · гостей: '+esc(b.guests)+'</p><p>Телефон: '+esc(b.guest_phone||'не указан')+'</p><p>'+esc(b.message||'')+'</p><p class="note">Статус: '+esc(b.status)+'</p>'+(b.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-owner-booking-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-owner-booking-action="rejected">Отклонить</button></div>':'')+'</article>').join(''):'<p class="note">Заявок на бронирование пока нет.</p>';
+    if(status) status.textContent='Ваших объектов: '+ads.length+' · заявок на бронирование: '+bookings.length;
+  }catch(error){if(status)status.textContent=error.message||'Не удалось загрузить кабинет владельца.';}
+}
+document.getElementById('ownerBookingRequests')?.addEventListener('click',async event=>{
+  const button=event.target.closest('[data-owner-booking-action]');
+  if(!button || !ryadomUserSession?.access_token) return;
+  const card=button.closest('[data-owner-booking]');
+  const id=card?.dataset.ownerBooking;
+  const nextStatus=button.dataset.ownerBookingAction;
+  if(!id || !['accepted','rejected'].includes(nextStatus)) return;
+  button.disabled=true;
+  try{
+    const response=await fetch(SUPABASE_URL+'/rest/v1/stay_booking_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:nextStatus,reviewed_at:new Date().toISOString()})});
+    if(!response.ok) throw new Error('Не удалось изменить заявку: '+await response.text());
+    await loadOwnerDashboard();
+  }catch(error){alert(error.message||'Не удалось обработать заявку.');button.disabled=false;}
+});
 function renderUserAuth(session){
   ryadomUserSession = session || null;
+  ryadomProfileRole=null;
+  setTimeout(loadOwnerDashboard,0);
   const panel = document.getElementById('userAuthPanel');
   const profileName = document.querySelector('.profile-name');
   const profileStatus = document.querySelector('.profile-status');
