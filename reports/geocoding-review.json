@@ -10,10 +10,10 @@
       "address": "Московская улица, 19",
       "latitude": 55.3669724,
       "longitude": 37.530402,
-      "matched_street": "Московская улица",
-      "matched_house": "19",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "R",
+      "osm_type": "relation",
       "osm_id": 4580555
     },
     {
@@ -23,10 +23,10 @@
       "address": "Садовая улица, 4Б",
       "latitude": 55.3642911,
       "longitude": 37.5079959,
-      "matched_street": "Садовая улица",
-      "matched_house": "4Б",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 329539219
     },
     {
@@ -34,13 +34,13 @@
       "name": "Детский мир — Климовск",
       "city": "Климовск",
       "address": "Симферопольская улица, 37",
-      "latitude": 55.3702931,
-      "longitude": 37.5328253,
-      "matched_street": "Симферопольская улица",
-      "matched_house": "37",
+      "latitude": 55.3702213,
+      "longitude": 37.5329655,
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "N",
-      "osm_id": 7242403342
+      "osm_type": "way",
+      "osm_id": 698015529
     },
     {
       "id": "08fa9117-d79b-46b7-adda-f4f21b175602",
@@ -49,10 +49,10 @@
       "address": "Тепличная улица, 2",
       "latitude": 55.4697075,
       "longitude": 37.5532743,
-      "matched_street": "Тепличная улица",
-      "matched_house": "2",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 300230433
     },
     {
@@ -62,10 +62,10 @@
       "address": "Юбилейная улица, 7А",
       "latitude": 55.4224247,
       "longitude": 37.4960605,
-      "matched_street": "Юбилейная улица",
-      "matched_house": "7А",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 104800617
     },
     {
@@ -73,13 +73,13 @@
       "name": "Игровая Дети Подольск",
       "city": "Подольск",
       "address": "Комсомольская улица, 3",
-      "latitude": 55.4289249,
-      "longitude": 37.5506689,
-      "matched_street": "Комсомольская улица",
-      "matched_house": "3",
+      "latitude": 55.4290877,
+      "longitude": 37.5501817,
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "N",
-      "osm_id": 11007203747
+      "osm_type": "way",
+      "osm_id": 169490341
     },
     {
       "id": "0bc1fce0-7067-41ad-ba84-72221c12b801",
@@ -88,10 +88,10 @@
       "address": "Большая Серпуховская улица, 183",
       "latitude": 55.3934103,
       "longitude": 37.5461921,
-      "matched_street": "Большая Серпуховская улица",
-      "matched_house": "183",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 807115405
     },
     {
@@ -101,10 +101,10 @@
       "address": "Красногвардейский бульвар, 48Б",
       "latitude": 55.4319826,
       "longitude": 37.491511,
-      "matched_street": "Красногвардейский бульвар",
-      "matched_house": "48Б",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 980932159
     },
     {
@@ -114,10 +114,10 @@
       "address": "Литейная улица, 42А",
       "latitude": 55.4122017,
       "longitude": 37.5442282,
-      "matched_street": "Литейная улица",
-      "matched_house": "42А",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 104801238
     },
     {
@@ -125,26 +125,26 @@
       "name": "ТРК «Кварц»",
       "city": "Подольск",
       "address": "Комсомольская улица, 24",
-      "latitude": 55.4273484,
-      "longitude": 37.5592412,
-      "matched_street": "Комсомольская улица",
-      "matched_house": "24",
+      "latitude": 55.4274321,
+      "longitude": 37.5589399,
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "N",
-      "osm_id": 12799768450
+      "osm_type": "way",
+      "osm_id": 863742550
     },
     {
       "id": "365342f5-c6b8-4ec6-b5b8-6fe3178a36c7",
       "name": "Фитнес-клуб Donsport Atlant",
       "city": "Подольск",
       "address": "Советская улица, 41/5",
-      "latitude": 55.4340623,
-      "longitude": 37.5504628,
-      "matched_street": "Советская улица",
-      "matched_house": "41/5",
+      "latitude": 55.4336075,
+      "longitude": 37.5529562,
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
-      "osm_id": 353690399
+      "osm_type": "way",
+      "osm_id": 1292212384
     },
     {
       "id": "6bcc3c35-b96d-4da4-bc8c-591b254ae0b7",
@@ -153,10 +153,10 @@
       "address": "Ленинградская улица, 5",
       "latitude": 55.4272698,
       "longitude": 37.5036252,
-      "matched_street": "Ленинградская улица",
-      "matched_house": "5",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 234041843
     },
     {
@@ -166,10 +166,10 @@
       "address": "Народная улица, 11",
       "latitude": 55.4190899,
       "longitude": 37.5400697,
-      "matched_street": "Народная улица",
-      "matched_house": "11",
+      "matched_street": null,
+      "matched_house": null,
       "matched_locality": "Подольск",
-      "osm_type": "W",
+      "osm_type": "way",
       "osm_id": 330646602
     }
   ],
