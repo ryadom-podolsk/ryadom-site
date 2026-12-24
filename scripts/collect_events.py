@@ -148,8 +148,8 @@ def main():
 
     known = {str(item.get("id")) for item in existing if isinstance(item, dict)}
     def normalized_title(value):
-        value = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", str(value or ""))
-        value = re.sub(r"^(интерактивное занятие|мастер-класс|экскурсия)\\s+", "", value, flags=re.I)
+        value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
+        value = re.sub(r"^(интерактивное занятие|мастер-класс|экскурсия)\s+", "", value, flags=re.I)
         return re.sub(r"[^0-9a-zа-яё]+", "", value.casefold())
 
     known_keys = {(item.get("date"), item.get("time"), normalized_title(item.get("title"))) for item in existing if isinstance(item, dict)}
