@@ -1210,7 +1210,7 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
     <form id="addForm" class="add-form">
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">1</span><div><strong>Основная информация</strong><small>Что хотите разместить?</small></div></div>
-        <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Продажа недвижимости</option><option>Посуточная аренда</option><option>Афиша</option></select></label>
+        <label>Раздел<select id="category" onchange="updateRealtyPhotoRules()"><option>Услуги и мастера</option><option>Объявления</option><option>Продажа недвижимости</option><option>Посуточная аренда</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
         <div id="realtyFields" class="realty-fields" style="display:none">
@@ -1820,7 +1820,7 @@ function card(x){
   const itemId = String(x.id || '');
   const category = x.cat || x.category || 'Объявление';
   const value = String(category).toLowerCase();
-  const isRealty = /недвиж/.test(value);
+  const isRealty = /недвиж|аренд/.test(value);
   const isClassified = /объявлен/.test(value);
   const kind = isRealty ? 'realty' : /услуг|мастер/.test(value) ? 'service' : 'notice';
   if(isRealty || isClassified){
@@ -2087,6 +2087,10 @@ async function loadAds(){
   deal_type: x.deal_type || '',
   rooms: x.rooms,
   area: x.area,
+  seller_type: x.seller_type || '',
+  check_in: x.check_in || '',
+  check_out: x.check_out || '',
+  guests: x.guests,
   seller_type: x.seller_type || '',
   check_in: x.check_in || '',
   check_out: x.check_out || '',
@@ -2387,6 +2391,13 @@ function validateAdBeforeSubmit(){
     if(areaRaw !== ''){
       const area = Number(areaRaw);
       if(!Number.isFinite(area) || area <= 0 || area > 100000) return 'Площадь должна быть больше 0 и не превышать 100 000 м².';
+    }
+    if(category === 'Посуточная аренда'){
+      const start=document.getElementById('checkIn')?.value || '';
+      const end=document.getElementById('checkOut')?.value || '';
+      const guests=Number(document.getElementById('guestCount')?.value || 0);
+      if(start && end && end <= start) return 'Дата выезда должна быть позже даты заселения.';
+      if(!Number.isInteger(guests) || guests < 1 || guests > 30) return 'Укажите количество гостей от 1 до 30.';
     }
   }
   const combined = title + ' ' + description;
