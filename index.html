@@ -1602,7 +1602,7 @@ async function loadEvents(){
     if(!response.ok) throw new Error('HTTP '+response.status);
     const events=await response.json();
     const today=new Date(); today.setHours(0,0,0,0);
-    const officialEventHosts=['pkmuseum.ru','dkmol.ru','dklepse.ru','podolskofficial.ru','xn--d1agdgw.xn--p1ai'];
+    const officialEventHosts=['pkmuseum.ru','dkmol.ru','dklepse.ru','dubrovici.ru','podolskofficial.ru','xn--d1agdgw.xn--p1ai'];
     const isPublishableEvent=e=>{
       if(!e || e.approved!==true || e.cancelled===true || !e.title || !e.date || !e.time || !e.venue || !e.address || !e.price || !e.description || !e.source) return false;
       if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date) || Number.isNaN(new Date(e.date+'T00:00:00').getTime()) || new Date(e.date+'T00:00:00')<today) return false;
