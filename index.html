@@ -1398,6 +1398,74 @@ nav[aria-label="Основная навигация"] button small{
   nav[aria-label="Основная навигация"] button span{width:25px;height:24px;font-size:19px}
 }
 
+
+/* Карточки организаций и объявлений: единая адаптация для телефона */
+#placesListings,#catalogListings,#homeListings{min-width:0;width:100%}
+#placesListings .place-card,
+#catalogListings .ad-card,
+#homeListings .ad-card{
+  min-width:0;max-width:100%;overflow:hidden;
+  border-radius:17px;margin:12px 0;
+  box-shadow:0 4px 15px rgba(48,35,78,.07);
+}
+#placesListings .place-card .premium-content,
+#catalogListings .ad-card .premium-content,
+#homeListings .ad-card .premium-content{min-width:0;overflow-wrap:anywhere}
+#placesListings .place-card h3,
+#catalogListings .ad-card h3,
+#homeListings .ad-card h3{overflow-wrap:anywhere}
+#placesListings .place-card .premium-bottom,
+#catalogListings .ad-card .premium-bottom,
+#homeListings .ad-card .premium-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;min-width:0;
+}
+#placesListings .place-card .place-photo{display:block;max-width:100%;object-fit:cover}
+#catalogListings .ad-photo-card .ad-photo,
+#homeListings .ad-photo-card .ad-photo,
+#catalogListings .ad-photo-card .ad-photo-placeholder,
+#homeListings .ad-photo-card .ad-photo-placeholder{
+  display:flex;width:100%;aspect-ratio:16/10;max-height:240px;object-fit:cover;
+}
+#catalogListings .ad-photo-card .premium-content,
+#homeListings .ad-photo-card .premium-content{padding:14px 15px 16px}
+#catalogListings .ad-photo-card .ad-photo-price,
+#homeListings .ad-photo-card .ad-photo-price{font-size:19px;line-height:1.25}
+#placesListings .place-card .premium-more,
+#catalogListings .ad-card .premium-more,
+#homeListings .ad-card .premium-more{white-space:nowrap}
+@media(max-width:600px){
+  #placesListings .place-card{
+    grid-template-columns:92px minmax(0,1fr);
+    min-height:116px;
+  }
+  #placesListings .place-card .place-photo,
+  #placesListings .place-card .premium-visual{
+    width:92px;min-width:92px;height:100%;min-height:116px;max-height:160px;
+    border-radius:15px 0 0 15px;
+  }
+  #placesListings .place-card .premium-content{padding:12px 12px 11px}
+  #placesListings .place-card .premium-content h3{font-size:16px;line-height:1.3}
+  #placesListings .place-card .place-description{font-size:13px;line-height:1.4}
+  #placesListings .place-card .premium-address{font-size:12px;line-height:1.4}
+  #placesListings .place-card .premium-contact,
+  #placesListings .place-card .place-phone-link,
+  #placesListings .place-card .premium-more{font-size:12px}
+  #catalogListings .ad-card .premium-visual,
+  #homeListings .ad-card .premium-visual{min-height:112px}
+  #catalogListings .ad-card .premium-content,
+  #homeListings .ad-card .premium-content{padding:14px 15px}
+  #catalogListings .ad-card .premium-content h3,
+  #homeListings .ad-card .premium-content h3{font-size:17px;line-height:1.3}
+  #catalogListings .ad-card .premium-content p,
+  #homeListings .ad-card .premium-content p{font-size:14px;line-height:1.45}
+}
+@media(max-width:360px){
+  #placesListings .place-card{grid-template-columns:78px minmax(0,1fr)}
+  #placesListings .place-card .place-photo,
+  #placesListings .place-card .premium-visual{width:78px;min-width:78px}
+}
+
 </style>
 <footer class="site-footer">
   <div class="site-footer-brand"><span class="site-footer-mark" aria-hidden="true">⌖</span><span>РЯДОМ</span></div>
