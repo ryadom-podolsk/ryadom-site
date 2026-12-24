@@ -16,9 +16,9 @@ def norm(s):
     s = (s or "").lower().replace("ё", "е")
     return re.sub(r"[^a-zа-я0-9]+", "", s)
 def parse_address(addr):
-    m = re.search(r"(.+? улица|улица .+?|.+? проспект|проспект .+?|.+? шоссе|шоссе .+?|.+? бульвар|бульвар .+?|.+? проезд|проезд .+?),?\s*(?:дом\s*)?([0-9]+[а-яa-z]?(?:/[0-9]+[а-яa-z]?)?(?:к[0-9]+)?)(?:\\b|,|$)", addr or "", re.I)
+    m = re.search(r"(.+? улица|улица .+?|.+? проспект|проспект .+?|.+? шоссе|шоссе .+?|.+? бульвар|бульвар .+?|.+? проезд|проезд .+?),?\s*(?:дом\s*)?([0-9]+[а-яa-z]?(?:/[0-9]+[а-яa-z]?)?(?:к[0-9]+)?)(?:\b|,|$)", addr or "", re.I)
     if not m: return None, None
-    street = re.sub(r"^(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)\\s*", "", m.group(1), flags=re.I)
+    street = re.sub(r"^(улица|ул\.?|проспект|пр-т|шоссе|бульвар|проезд)\s*", "", m.group(1), flags=re.I)
     return street.strip(), m.group(2).lower()
 def get_json(url, headers=HEADERS):
     req = Request(url, headers=headers)
@@ -34,7 +34,7 @@ def main():
             continue
         query = ", ".join(x for x in [p.get("address"), p.get("city"), "Подольск", "Московская область", "Россия"] if x)
         try:
-            data = get_json("https://photon.komoot.io/api/?" + urlencode({"q":query,"limit":5,"lang":"ru"}), {"User-Agent":"RyadomPodolskCoordinateReview/1.0 (public directory coordinate verification)"})
+            data = get_json("https://photon.komoot.io/api/?" + urlencode({"q":query,"limit":5}), {"User-Agent":"RyadomPodolskCoordinateReview/1.0 (public directory coordinate verification)"})
         except Exception as e:
             skipped.append({"id":p["id"],"name":p["name"],"address":p.get("address"),"reason":"Ошибка геокодера: "+str(e)[:180]})
             time.sleep(1.1); continue
