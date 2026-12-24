@@ -2772,6 +2772,11 @@ if (!exactResult) {
 }
 
   }
+  if(!ryadomUserSession?.user?.id || !ryadomUserSession?.access_token){
+    alert('Чтобы объявление автоматически появилось в вашем кабинете, сначала войдите или зарегистрируйтесь в разделе «Профиль».');
+    navigate('profile',document.querySelector('[data-view="profile"]'));
+    return;
+  }
   const button = document.getElementById('submitButton');
   button.disabled = true;
   button.textContent = 'Отправляем…';
@@ -2838,6 +2843,7 @@ contact:document.getElementById('contact').value.trim(),
       method:'POST',
       headers:{
         apikey:SUPABASE_PUBLISHABLE_KEY,
+        Authorization:'Bearer '+ryadomUserSession.access_token,
         'Content-Profile':'public',
         'Content-Type':'application/json',
         Prefer:'return=minimal'
