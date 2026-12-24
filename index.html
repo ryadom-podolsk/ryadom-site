@@ -1133,6 +1133,19 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
 #catalog.service-mode #realtyCatalogFilters{display:none!important}
 #catalog.sale-mode #realtyCatalogFilters{display:grid!important}
 #catalog.rent-mode #realtyCatalogFilters{display:grid!important}
+/* Новогоднее оформление главной — только в период новогодней темы */
+body.new-year-mode header{position:relative;overflow:hidden;background:linear-gradient(135deg,#5944b4 0%,#7657d0 58%,#4c439f 100%)}
+body.new-year-mode header>*{position:relative;z-index:1}
+.new-year-decor{position:absolute!important;z-index:0!important;inset:0;overflow:hidden;pointer-events:none;color:rgba(255,255,255,.72);font-size:19px}
+.new-year-decor span{position:absolute;animation:newYearDrift 5s ease-in-out infinite}
+.new-year-decor span:nth-child(1){top:13%;right:13%;font-size:24px;animation-delay:-1s}
+.new-year-decor span:nth-child(2){top:54%;right:5%;font-size:15px;animation-delay:-3s}
+.new-year-decor span:nth-child(3){top:27%;left:44%;font-size:13px;animation-delay:-2s}
+.new-year-decor span:nth-child(4){top:72%;left:8%;font-size:17px;animation-delay:-4s}
+.new-year-decor span:nth-child(5){top:8%;left:72%;font-size:11px;animation-delay:-.5s}
+@keyframes newYearDrift{0%,100%{transform:translateY(-3px) rotate(0deg);opacity:.55}50%{transform:translateY(7px) rotate(18deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.new-year-decor span{animation:none}}
+
 </style>
 </head>
 <body>
@@ -3184,6 +3197,15 @@ if ('serviceWorker' in navigator) {
   root.style.setProperty('--holiday-a',theme.a);root.style.setProperty('--holiday-b',theme.b);
   root.style.setProperty('--holiday-bg',theme.bg);root.style.setProperty('--holiday-border',theme.border);root.style.setProperty('--holiday-text',theme.text);
   document.body.classList.add('holiday-mode');
+  if(theme.id==='new-year'){
+    document.body.classList.add('new-year-mode');
+    const header=document.querySelector('header');
+    if(header&&!header.querySelector('.new-year-decor')){
+      const decor=document.createElement('div');decor.className='new-year-decor';decor.setAttribute('aria-hidden','true');
+      decor.innerHTML='<span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span>';
+      header.prepend(decor);
+    }
+  }
   const section=document.querySelector('#events .section-head');
   if(section&&!document.getElementById('holidayBanner')){
     const banner=document.createElement('div');banner.id='holidayBanner';banner.className='holiday-banner';
