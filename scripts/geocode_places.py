@@ -15,6 +15,11 @@ ALLOWED_LOCALITIES = {"подольск", "климовск"}
 def norm(s):
     s = (s or "").lower().replace("ё", "е")
     return re.sub(r"[^a-zа-я0-9]+", "", s)
+def norm_street(s):
+    s = (s or "").lower().replace("ё", "е").strip()
+    s = re.sub(r"^(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)\\s*", "", s)
+    s = re.sub(r"\\s*(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)$", "", s)
+    return norm(s)
 def parse_address(addr):
     """Extract only an unambiguous street + house pair from comma-separated addresses."""
     raw = (addr or "").strip()
@@ -62,10 +67,10 @@ def main():
             props = f.get("address",{})
             coords = [float(f.get("lon",0)), float(f.get("lat",0))]
             got_house = norm(str(props.get("house_number","")))
-            got_street = norm(props.get("road") or props.get("pedestrian") or props.get("residential") or "")
+            got_street = norm_street(props.get("road") or props.get("pedestrian") or props.get("residential") or "")
             locality_values = {norm(props.get(k,"")) for k in ("city","town","village","suburb","city_district","municipality")}
             locality = next((v for v in locality_values if v in {norm("Подольск"), norm("Климовск")}), "")
-            if len(coords)!=2 or got_house != norm(house) or got_street != norm(street):
+            if len(coords)!=2 or got_house != norm(house) or got_street != norm_street(street):
                 continue
             if locality not in {norm("Подольск"), norm("Климовск")}:
                 continue
