@@ -1,0 +1,34 @@
+name: Проверка координат организаций РЯДОМ
+
+on:
+  push:
+    paths:
+      - 'scripts/geocode_places.py'
+      - '.github/workflows/geocode-places.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ryadom-geocode-review
+  cancel-in-progress: false
+
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+      - name: Подготовить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Проверить точные совпадения адресов
+        run: python scripts/geocode_places.py
+      - name: Сохранить отчёт для ручной проверки
+        uses: actions/upload-artifact@v4
+        with:
+          name: ryadom-geocoding-review
+          path: geocoding-review.json
+          retention-days: 14
