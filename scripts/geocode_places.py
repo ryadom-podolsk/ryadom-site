@@ -52,7 +52,7 @@ def main():
                 continue
             lon,lat = coords
             if not (37.2 < lon < 37.9 and 55.2 < lat < 55.6): continue
-            match = {"latitude":lat,"longitude":lon,"matched_street":props.get("street"),"matched_house":props.get("housenumber"),"matched_locality":next((props.get(k) for k in ("city","town","village","suburb","city_district","municipality") if norm(props.get(k,"")) in {norm("Подольск"),norm("Климовск")}),None),"osm_type":f.get("osm_type"),"osm_id":f.get("osm_id")}
+            match = {"latitude":lat,"longitude":lon,"matched_street":got_street,"matched_house":props.get("house_number"),"matched_locality":next((props.get(k) for k in ("city","town","village","suburb","city_district","municipality") if norm(props.get(k,"")) in {norm("Подольск"),norm("Климовск")}),None),"osm_type":f.get("osm_type"),"osm_id":f.get("osm_id")}
             break
         if match:
             accepted.append({"id":p["id"],"name":p["name"],"city":p.get("city"),"address":p.get("address"),**match})
