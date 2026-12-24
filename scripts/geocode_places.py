@@ -63,6 +63,7 @@ def main():
             skipped.append({"id":p["id"],"name":p["name"],"address":p.get("address"),"reason":"Ошибка геокодера: "+str(e)[:180]})
             time.sleep(1.1); continue
         match = None
+        alternatives = []
         for f in data:
             props = f.get("address",{})
             coords = [float(f.get("lon",0)), float(f.get("lat",0))]
@@ -70,9 +71,14 @@ def main():
             got_street = norm_street(props.get("road") or props.get("pedestrian") or props.get("residential") or "")
             locality_values = {norm(props.get(k,"")) for k in ("city","town","village","suburb","city_district","municipality")}
             locality = next((v for v in locality_values if v in {norm("Подольск"), norm("Климовск")}), "")
-            if len(coords)!=2 or got_house != norm(house) or got_street != norm_street(street):
+            if len(coords)!=2 or not (37.2 < coords[0] < 37.9 and 55.2 < coords[1] < 55.6):
                 continue
-            if locality not in {norm("Подольск"), norm("Климовск")}:
+            street_match = got_street == norm_street(street)
+            house_match = got_house == norm(house)
+            locality_match = locality in {norm("Подольск"), norm("Климовск")}
+            if street_match or house_match or locality_match:
+                alternatives.append({"latitude":coords[1],"longitude":coords[0],"street":props.get("road") or props.get("pedestrian") or props.get("residential"),"house":props.get("house_number"),"locality":next((props.get(k) for k in ("city","town","village","suburb","city_district","municipality") if norm(props.get(k,"")) in {norm("Подольск"),norm("Климовск")}),None),"display_name":f.get("display_name"),"street_match":street_match,"house_match":house_match,"locality_match":locality_match})
+            if not street_match or not house_match or not locality_match:
                 continue
             lon,lat = coords
             if not (37.2 < lon < 37.9 and 55.2 < lat < 55.6): continue
@@ -81,7 +87,7 @@ def main():
         if match:
             accepted.append({"id":p["id"],"name":p["name"],"city":p.get("city"),"address":p.get("address"),**match})
         else:
-            skipped.append({"id":p["id"],"name":p["name"],"address":p.get("address"),"reason":"Нет точного совпадения улицы, дома и населённого пункта"})
+            skipped.append({"id":p["id"],"name":p["name"],"address":p.get("address"),"reason":"Нет точного совпадения улицы, дома и населённого пункта","alternatives":alternatives[:5]})
         time.sleep(1.1)
     result = {"total_checked":len(places),"confirmed_candidates":len(accepted),"not_confirmed":len(skipped),"candidates":accepted,"skipped":skipped}
     with open("geocoding-review.json","w",encoding="utf-8") as f: json.dump(result,f,ensure_ascii=False,indent=2)
