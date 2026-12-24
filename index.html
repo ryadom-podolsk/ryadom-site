@@ -3106,7 +3106,7 @@ if (searchInput) {
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
         ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
       </div>
-      ${((ad.deal_type === 'Посуточная аренда') || (ad.category || ad.cat) === 'Посуточная аренда') ? `<form class="stay-request-form" style="display:grid;gap:10px;margin:16px 0;padding:14px;border:1px solid #e8e2f4;border-radius:16px;background:#faf8fe"><strong>Запросить бронирование</strong><p style="margin:0;font-size:12px">Отправьте владельцу запрос. Бронь появится только после его подтверждения.</p><label>Ваше имя<input name="guest_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться"></label><label>Телефон<input name="guest_phone" required minlength="7" maxlength="40" autocomplete="tel" placeholder="+7 …"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Заезд<input name="check_in" type="date" required></label><label>Выезд<input name="check_out" type="date" required></label></div><label>Гостей<input name="guests" type="number" min="1" max="30" value="1" required></label><label>Комментарий (необязательно)<textarea name="message" rows="2" maxlength="500" placeholder="Вопрос владельцу"></textarea></label><button class="primary" type="submit">Отправить запрос владельцу</button><p class="stay-request-result" aria-live="polite" style="margin:0;font-size:12px"></p></form>` : ''}
+      ${((ad.deal_type === 'Посуточная аренда') || (ad.category || ad.cat) === 'Посуточная аренда') ? `<form class="stay-request-form" style="display:grid;gap:10px;margin:16px 0;padding:14px;border:1px solid #e8e2f4;border-radius:16px;background:#faf8fe"><strong>Запросить бронирование</strong><p style="margin:0;font-size:12px">Выберите даты. Занятые подтверждёнными бронированиями дни будут показаны ниже. Бронь появится только после подтверждения владельцем.</p><div class="stay-availability-list" aria-live="polite" style="padding:10px;border-radius:12px;background:#f1edfa;color:#59438f;font-size:12px">Проверяем календарь…</div><label>Ваше имя<input name="guest_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться"></label><label>Телефон<input name="guest_phone" required minlength="7" maxlength="40" autocomplete="tel" placeholder="+7 …"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Заезд<input name="check_in" type="date" required></label><label>Выезд<input name="check_out" type="date" required></label></div><label>Гостей<input name="guests" type="number" min="1" max="30" value="1" required></label><label>Комментарий (необязательно)<textarea name="message" rows="2" maxlength="500" placeholder="Вопрос владельцу"></textarea></label><button class="primary" type="submit">Отправить запрос владельцу</button><p class="stay-request-result" aria-live="polite" style="margin:0;font-size:12px"></p></form>` : ''}
       <div class="ad-dialog-contact"><button type="button" class="show-ad-contact">Показать контакт</button><div class="ad-contact-result" aria-live="polite"></div></div>
     </section>
   `;
@@ -3126,9 +3126,42 @@ if (searchInput) {
   if(stayForm){
     const today = new Date();
     const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-    stayForm.elements.check_in.min = localToday;
-    stayForm.elements.check_out.min = localToday;
-    stayForm.elements.check_in.addEventListener('change', () => { stayForm.elements.check_out.min = stayForm.elements.check_in.value || localToday; });
+    const dateTo = new Date(today); dateTo.setDate(dateTo.getDate()+366);
+    const localDateTo = new Date(dateTo.getTime()-dateTo.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const checkIn = stayForm.elements.check_in;
+    const checkOut = stayForm.elements.check_out;
+    const availabilityBox = stayForm.querySelector('.stay-availability-list');
+    let occupiedRanges = [];
+    let availabilityLoaded = false;
+    checkIn.min = localToday; checkOut.min = localToday;
+    const formatDate = value => new Date(value+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    const overlapsBooked = (from,to) => occupiedRanges.some(range => range.check_in < to && range.check_out > from);
+    const showAvailability = () => {
+      if(!availabilityLoaded) return;
+      const from=checkIn.value, to=checkOut.value;
+      if(from && to && to>from && overlapsBooked(from,to)){
+        availabilityBox.textContent='Выбранные даты пересекаются с подтверждённым бронированием. Выберите другой период.';
+        availabilityBox.style.background='#fff0f0'; availabilityBox.style.color='#9b3030';
+      }else{
+        availabilityBox.style.background='#f1edfa'; availabilityBox.style.color='#59438f';
+        availabilityBox.textContent=occupiedRanges.length
+          ? 'Уже занято: '+occupiedRanges.map(x=>formatDate(x.check_in)+' — '+formatDate(x.check_out)+' (выезд)').join('; ')+'. Даты можно выбрать в календарях ниже.'
+          : 'На ближайшие 12 месяцев подтверждённых бронирований пока нет.';
+      }
+    };
+    const refreshAvailability = async () => {
+      availabilityBox.textContent='Проверяем календарь…';
+      const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_stay_availability',{
+        method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_ad_id:Number(ad.id),p_from:localToday,p_to:localDateTo})
+      });
+      if(!response.ok) throw new Error('Не удалось проверить доступность дат.');
+      occupiedRanges=await response.json();
+      availabilityLoaded=true; showAvailability();
+    };
+    checkIn.addEventListener('change',()=>{checkOut.min=checkIn.value||localToday;showAvailability();});
+    checkOut.addEventListener('change',showAvailability);
+    refreshAvailability().catch(error=>{availabilityBox.textContent=error.message+' Попробуйте открыть карточку позже.';availabilityBox.style.background='#fff0f0';availabilityBox.style.color='#9b3030';});
     stayForm.addEventListener('submit', async event => {
       event.preventDefault();
       const form = event.currentTarget;
@@ -3136,18 +3169,30 @@ if (searchInput) {
       const submit = form.querySelector('button[type="submit"]');
       const data = Object.fromEntries(new FormData(form).entries());
       if(data.check_out <= data.check_in){ result.textContent = 'Дата выезда должна быть позже даты заезда.'; return; }
+      if(!availabilityLoaded){ result.textContent='Пока не удалось проверить календарь. Закройте карточку и попробуйте ещё раз.'; return; }
+      if(overlapsBooked(data.check_in,data.check_out)){ result.textContent='Эти даты уже заняты. Выберите другой период.'; showAvailability(); return; }
       const phoneDigits = data.guest_phone.replace(/\D/g,'');
       if(phoneDigits.length < 7 || phoneDigits.length > 15){ result.textContent = 'Проверьте номер телефона.'; return; }
-      submit.disabled = true; submit.textContent = 'Отправляем запрос…'; result.textContent = '';
+      submit.disabled = true; submit.textContent = 'Проверяем даты…'; result.textContent = '';
       try{
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/stay_booking_requests`, {
+        const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_stay_availability',{
+          method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
+          body:JSON.stringify({p_ad_id:Number(ad.id),p_from:data.check_in,p_to:data.check_out})
+        });
+        if(!response.ok) throw new Error('Не удалось повторно проверить даты.');
+        const latestRanges=await response.json();
+        if(latestRanges.some(x=>x.check_in<data.check_out && x.check_out>data.check_in)){
+          occupiedRanges=latestRanges; showAvailability(); throw new Error('Эти даты уже заняты. Выберите другой период.');
+        }
+        submit.textContent='Отправляем запрос…';
+        const bookingResponse = await fetch(`${SUPABASE_URL}/rest/v1/stay_booking_requests`, {
           method:'POST', headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=minimal'},
           body:JSON.stringify({ad_id:Number(ad.id),guest_name:data.guest_name.trim(),guest_phone:data.guest_phone.trim(),check_in:data.check_in,check_out:data.check_out,guests:Number(data.guests),message:data.message.trim() || null})
         });
-        if(!response.ok) throw new Error(await response.text());
-        form.reset(); stayForm.elements.check_in.min = localToday; stayForm.elements.check_out.min = localToday;
+        if(!bookingResponse.ok) throw new Error(await bookingResponse.text());
+        form.reset(); checkIn.min=localToday; checkOut.min=localToday;
         result.textContent = 'Запрос отправлен владельцу. Бронирование будет подтверждено отдельно.';
-      }catch(error){ result.textContent = 'Не удалось отправить запрос: ' + (error.message || 'ошибка сервера'); }
+      }catch(error){ result.textContent = error.message || 'Не удалось отправить запрос.'; }
       finally{ submit.disabled = false; submit.textContent = 'Отправить запрос владельцу'; }
     });
   }
