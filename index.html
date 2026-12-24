@@ -864,6 +864,71 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
   nav button{font-size:11px}
 }
 
+
+
+/* Полноценная адаптивная версия для больших экранов */
+@media (min-width: 900px) {
+  body { padding: 0; background: #f3f0fa; }
+  .app {
+    width: 100%; max-width: 1440px; min-height: 100vh;
+    margin: 0 auto; padding-bottom: 96px; border-radius: 0;
+    overflow: visible; box-shadow: 0 0 48px rgba(42,28,75,.08);
+  }
+  header {
+    border-radius: 0 0 30px 30px;
+    padding: 26px clamp(36px,6vw,90px) 38px;
+  }
+  .top { max-width: 1260px; margin: 0 auto 34px; }
+  .logo { font-size: 32px; letter-spacing: .3px; }
+  .city { font-size: 15px; padding: 9px 16px; }
+  header h1 { max-width: 1260px; margin: 0 auto 12px; font-size: clamp(42px,4vw,58px); line-height: 1.08; }
+  header h1 br { display: none; }
+  header p { max-width: 1260px; margin: 0 auto 22px; font-size: 19px; }
+  .search { max-width: 850px; margin: 0 auto; padding: 8px; gap: 10px; border-radius: 18px; }
+  .search input { padding: 13px 16px; font-size: 18px; }
+  .search button { min-width: 130px; border-radius: 13px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 34px 42px 44px; }
+  .section-head { margin-bottom: 18px; }
+  .section-head h2, .panel h2 { font-size: 27px; }
+  .hint { font-size: 15px; }
+  #home .grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+  #home .category { min-height: 170px; padding: 24px; border-radius: 22px; }
+  #home .category .emoji { font-size: 38px; }
+  #home .category b { font-size: 19px; }
+  #home .category small { font-size: 15px; }
+  #home .panel { padding: 26px 30px; border-radius: 22px; }
+  #home .panel p { font-size: 17px; }
+  #homeLatestSection { margin-top: 30px; }
+  #homeListings, #eventsListings, #catalogListings, #placesListings {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: stretch; gap: 18px;
+  }
+  #homeListings > *, #eventsListings > *, #catalogListings > *, #placesListings > * { min-width: 0; margin: 0; }
+  #placesListings .place-card, .place-card { height: 100%; border-radius: 20px; }
+  .place-card .place-photo { aspect-ratio: 16/9; }
+  .place-card .premium-content { padding: 20px; }
+  .place-card .premium-content h3 { font-size: 21px; }
+  .place-card .place-description { font-size: 15px; }
+  .catalog-tools, .add-form, .add-intro, .profile-hero, .profile-section { max-width: 100%; }
+  .catalog-advanced-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .panel { padding: 24px; }
+  nav {
+    position: fixed; z-index: 1100; left: 50%; bottom: 20px; transform: translateX(-50%);
+    width: min(760px, calc(100% - 48px)); max-width: 760px;
+    display: flex; justify-content: space-around; gap: 8px;
+    padding: 10px 14px; border: 1px solid #e8e1f3; border-radius: 20px;
+    background: rgba(255,255,255,.96); box-shadow: 0 10px 36px rgba(35,24,61,.16);
+    backdrop-filter: blur(12px);
+  }
+  nav button { flex: 1; min-height: 48px; font-size: 14px; border-radius: 13px; }
+  .site-footer { max-width: 100%; padding: 30px 0; }
+}
+@media (min-width: 1200px) {
+  #homeListings, #eventsListings, #catalogListings, #placesListings {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
 </style>
 </head>
 <body>
