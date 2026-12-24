@@ -131,6 +131,10 @@ main{padding:19px 16px}
 .premium-more b{font-size:15px;margin-left:3px}
 .premium-contact{font-size:12px;color:#756b88;font-weight:700}
 .place-card .premium-content p{max-width:100%}
+.place-category-tag{display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 8px;padding:6px 10px;border:1px solid #e6ddf7;border-radius:999px;background:#f4f0fc;color:#6548ad;font-size:11px;font-weight:800;line-height:1.25}
+.place-card .place-phone-link{color:#6045b5;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.place-card .place-phone-link:focus-visible{outline:2px solid #b9a8f3;outline-offset:3px;border-radius:4px}
+
 
 /* Единый премиальный стиль объявлений */
 .ad-card .premium-visual{min-height:112px}
@@ -1799,11 +1803,12 @@ async function loadPlaces(){
     ${p.image_url && /^(https?:\/\/)/i.test(String(p.image_url)) ? `<img class="place-photo" src="${esc(p.image_url)}" alt="${esc(p.name || 'Фото организации')}" loading="lazy">` : `<div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || 'Организация')}</small></div>`}
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
+      <div class="place-category-tag">${esc(p.category || 'Организация')}</div>
       <h3>${esc(p.name || 'Организация')}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
       <div class="premium-bottom">
-        <span class="premium-contact">${p.phone ? '☎ Есть телефон' : p.website ? '↗ Есть сайт' : 'Информация об организации'}</span>
+        <span class="premium-contact">${p.phone ? `<a class="place-phone-link" href="tel:${esc(String(p.phone).replace(/[^0-9+*#,;]/g,''))}">☎ ${esc(p.phone)}</a>` : p.website ? '↗ Есть сайт' : 'Контакты уточняются'}</span>
         <span class="premium-more">Подробнее <b>→</b></span>
       </div>
     </div>
