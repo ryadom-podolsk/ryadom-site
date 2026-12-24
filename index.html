@@ -2224,13 +2224,17 @@ if (searchInput) {
 }).addTo(window.ryadomMap);
   const mapStatus = document.getElementById('mapStatus');
   if(mapStatus) mapStatus.textContent = 'Загружаем опубликованные объявления…';
+  const adsMapController = new AbortController();
+  const adsMapTimeout = setTimeout(() => adsMapController.abort(), 12000);
   fetch(`${SUPABASE_URL}/rest/v1/ads?select=id,title,description,category,price,address,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null`, {
+    signal: adsMapController.signal,
     headers: {
       apikey: SUPABASE_PUBLISHABLE_KEY,
       "Accept-Profile": "public"
     }
   })
   .then(response => {
+    clearTimeout(adsMapTimeout);
     if(!response.ok) throw new Error('HTTP ' + response.status + ': ' + response.statusText);
     return response.json();
   })
@@ -2294,8 +2298,11 @@ if (searchInput) {
     }
   })
   .catch(error => {
+    clearTimeout(adsMapTimeout);
     console.error('Ошибка загрузки объявлений:', error);
-    if(mapStatus) mapStatus.textContent = 'Не удалось загрузить объявления на карте. Попробуйте обновить страницу позже.';
+    if(mapStatus) mapStatus.textContent = error.name === 'AbortError'
+      ? 'Загрузка объявлений заняла слишком много времени. Организации на карте доступны; попробуйте обновить страницу.'
+      : 'Не удалось загрузить объявления на карте. Организации на карте доступны; попробуйте обновить страницу позже.';
   });
 
   // Отдельный слой организаций. Используются только сохранённые координаты,
