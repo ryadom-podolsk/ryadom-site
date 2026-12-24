@@ -1184,7 +1184,7 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
   <p class="map-caption">Опубликованные объявления с указанными координатами.</p>
   <div id="mapBox" style="height:420px;border-radius:16px;overflow:hidden"></div>
   <p id="mapStatus" class="map-status" role="status" aria-live="polite">Метки появятся здесь для объявлений с координатами.</p>
-  <p class="map-note">Организации пока отображаются в каталоге. Чтобы поставить метку на карте, объявлению нужны корректные координаты.</p>
+  <p class="map-note">Фиолетовые метки — организации, синие — объявления. Метки объявлений появляются после публикации с корректными координатами.</p>
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
 <div class="admin-support">
@@ -2375,7 +2375,7 @@ if (searchInput) {
   }
 
   // Кластеризация подключается отдельно; если библиотека недоступна, карта продолжает работать.
-  if(!window.L.markerClusterGroup && !window.ryadomClusterLoading){
+  if(!window.L.markerClusterGroup && !window.ryadomClusterLoading && !window.ryadomClusterFailed){
     window.ryadomClusterLoading=true;
     const clusterCss=document.createElement('link');
     clusterCss.rel='stylesheet';
@@ -2388,7 +2388,7 @@ if (searchInput) {
     const clusterJs=document.createElement('script');
     clusterJs.src='https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
     clusterJs.onload=()=>{window.ryadomClusterLoading=false;initMap();};
-    clusterJs.onerror=()=>{window.ryadomClusterLoading=false;initMap();};
+    clusterJs.onerror=()=>{window.ryadomClusterLoading=false;window.ryadomClusterFailed=true;initMap();};
     document.head.appendChild(clusterJs);
     return;
   }
