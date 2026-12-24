@@ -1127,7 +1127,8 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
     <div class="grid">
       <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
       <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
-      <button class="category" onclick="showCategory('Недвижимость')"><span class="emoji">🏠</span><b>Недвижимость</b><small>Аренда и жильё</small></button>
+      <button class="category" onclick="showCategory('Продажа недвижимости')"><span class="emoji">🏠</span><b>Продажа недвижимости</b><small>Квартиры, дома и участки</small></button>
+      <button class="category" onclick="showCategory('Посуточная аренда')"><span class="emoji">🔑</span><b>Посуточная аренда</b><small>Квартиры и дома на сутки</small></button>
       <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
@@ -1160,7 +1161,7 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
           <div id="realtyCatalogFilters" class="catalog-advanced-grid" style="display:none;grid-column:1/-1">
             <label>Тип объекта
               <select id="filterPropertyType" onchange="renderCatalog()">
-                <option value="">Любой</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option>
+                <option value="">Любой</option><option>Квартира</option><option>Апартаменты</option><option>Дом</option><option>Коттедж</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option>
               </select>
             </label>
             <label>Предложение
@@ -1209,13 +1210,14 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
     <form id="addForm" class="add-form">
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">1</span><div><strong>Основная информация</strong><small>Что хотите разместить?</small></div></div>
-        <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Недвижимость</option><option>Афиша</option></select></label>
+        <label>Раздел<select id="category"><option>Услуги и мастера</option><option>Объявления</option><option>Продажа недвижимости</option><option>Посуточная аренда</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
         <div id="realtyFields" class="realty-fields" style="display:none">
           <div class="add-section-title"><span class="add-step">⌂</span><div><strong>Характеристики недвижимости</strong><small>Заполните, чтобы покупателям и арендаторам было проще выбрать объект</small></div></div>
           <label>Тип объекта<select id="propertyType"><option value="">Не выбрано</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option></select></label>
-          <label>Тип предложения<select id="dealType"><option value="">Не выбрано</option><option value="Продажа">Продажа</option><option value="Долгосрочная аренда">Долгосрочная аренда</option><option value="Посуточная аренда">Посуточная аренда</option></select></label>
+          <div id="saleExtraFields" class="catalog-advanced-grid" style="display:none"><label>Кто размещает<select id="sellerType"><option>Собственник</option><option>Агентство</option></select></label></div>
+          <div id="stayExtraFields" class="catalog-advanced-grid" style="display:none"><label>Дата заселения<input id="checkIn" type="date"></label><label>Дата выезда<input id="checkOut" type="date"></label><label>Количество гостей<input id="guestCount" type="number" min="1" max="30" step="1" placeholder="Например, 2"></label></div>
           <div class="catalog-advanced-grid">
             <label>Комнат<input id="propertyRooms" type="number" min="0" max="50" step="1" inputmode="numeric" placeholder="Например, 2"></label>
             <label>Площадь, м²<input id="propertyArea" type="number" min="0" max="100000" step="0.1" inputmode="decimal" placeholder="Например, 54"></label>
@@ -1905,7 +1907,7 @@ function applyPlaceSearch(){
 }
 function renderCatalog(){
   const q = (document.getElementById('search').value || '').trim().toLowerCase();
-  const categories = ['Все объявления','Услуги и мастера','Объявления','Недвижимость','Афиша'];
+  const categories = ['Все объявления','Услуги и мастера','Объявления','Продажа недвижимости','Посуточная аренда','Афиша'];
   const minValue = Number(document.getElementById('filterPriceMin')?.value || 0);
   const maxRaw = document.getElementById('filterPriceMax')?.value || '';
   const maxValue = maxRaw === '' ? Infinity : Number(maxRaw);
@@ -1917,7 +1919,7 @@ function renderCatalog(){
     areaMin: document.getElementById('filterAreaMin')?.value || '',
     areaMax: document.getElementById('filterAreaMax')?.value || ''
   };
-  const isRealtyCatalog = currentCategory === 'Недвижимость';
+  const isRealtyCatalog = ['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(currentCategory);
   const areaMin = realtyFilters.areaMin === '' ? 0 : Number(realtyFilters.areaMin);
   const areaMax = realtyFilters.areaMax === '' ? Infinity : Number(realtyFilters.areaMax);
   const priceNumber = item => {
@@ -1926,12 +1928,14 @@ function renderCatalog(){
     return match ? Number(match[0]) : null;
   };
   let items = liveItems;
-  if(currentCategory !== 'Все объявления') items = items.filter(x => (x.cat || x.category) === currentCategory);
+  if(currentCategory !== 'Все объявления') items = items.filter(x => { const cat=x.cat || x.category; if(currentCategory === 'Продажа недвижимости') return cat === 'Продажа недвижимости' || (cat === 'Недвижимость' && x.deal_type === 'Продажа'); if(currentCategory === 'Посуточная аренда') return cat === 'Посуточная аренда' || (cat === 'Недвижимость' && x.deal_type === 'Посуточная аренда'); return cat === currentCategory; });
   if(q) items = items.filter(x => `${x.title} ${x.desc || x.description || ''} ${x.cat || x.category || ''} ${x.address || ''}`.toLowerCase().includes(q));
   if(minValue > 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p >= minValue; });
   if(maxValue !== Infinity && maxValue >= 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p <= maxValue; });
   if(isRealtyCatalog){
     if(realtyFilters.propertyType) items = items.filter(x => x.property_type === realtyFilters.propertyType);
+    if(currentCategory === 'Продажа недвижимости') items = items.filter(x => !x.deal_type || x.deal_type === 'Продажа');
+    if(currentCategory === 'Посуточная аренда') items = items.filter(x => !x.deal_type || x.deal_type === 'Посуточная аренда');
     if(realtyFilters.dealType) items = items.filter(x => x.deal_type === realtyFilters.dealType);
     if(realtyFilters.rooms){
       const wantedRooms = Number(realtyFilters.rooms);
@@ -2083,6 +2087,10 @@ async function loadAds(){
   deal_type: x.deal_type || '',
   rooms: x.rooms,
   area: x.area,
+  seller_type: x.seller_type || '',
+  check_in: x.check_in || '',
+  check_out: x.check_out || '',
+  guests: x.guests,
   icon: '📌'
 }));
       
@@ -2334,7 +2342,14 @@ async function inspectRealtyPhoto(file){
     : 'Метаданные камеры не найдены (' + dimensions + '). Фото отправлено на обязательную ручную проверку.';
 }
 function updateRealtyPhotoRules(){
-  const isRealty = document.getElementById('category').value === 'Недвижимость';
+  const selectedCategory=document.getElementById('category').value;
+  const isRealty=['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(selectedCategory);
+  const isSale=selectedCategory==='Продажа недвижимости';
+  const isShortStay=selectedCategory==='Посуточная аренда';
+  const saleFields=document.getElementById('saleExtraFields');
+  const stayFields=document.getElementById('stayExtraFields');
+  if(saleFields) saleFields.style.display=isSale?'grid':'none';
+  if(stayFields) stayFields.style.display=isShortStay?'grid':'none';
   const rules = document.getElementById('realtyPhotoRules');
   const fields = document.getElementById('realtyFields');
   if(rules) rules.style.display = isRealty ? 'block' : 'none';
@@ -2360,7 +2375,7 @@ function validateAdBeforeSubmit(){
   const handle = /^@[a-zа-я0-9_.-]{3,32}$/i.test(contact);
   const phone = digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(contact);
   if(!phone && !handle) return 'Проверьте контакт: укажите телефон или имя пользователя с @.';
-  if(category === 'Недвижимость'){
+  if(['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(category)){
     const roomsField = document.getElementById('propertyRooms');
     const areaField = document.getElementById('propertyArea');
     const roomsRaw = roomsField?.value.trim() || '';
@@ -2525,8 +2540,10 @@ if (!exactResult) {
   let imageUrls = [];
   const selectedPhotos = Array.from(document.getElementById('adPhoto')?.files || []);
   const selectedCategory = document.getElementById('category').value;
-  const photoCategory = selectedCategory === 'Объявления' || selectedCategory === 'Недвижимость';
-  const isRealty = selectedCategory === 'Недвижимость';
+  const isRealty=['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(selectedCategory);
+  const photoCategory=selectedCategory==='Объявления' || isRealty;
+  const isSale=selectedCategory==='Продажа недвижимости';
+  const isShortStay=selectedCategory==='Посуточная аренда';
   const photoOwnerConfirmed = !!document.getElementById('photoOwnerConfirmed')?.checked;
   let photoCheckNote = null;
   if(selectedPhotos.length > 10) throw new Error('Можно загрузить не более 10 фотографий.');
@@ -2568,9 +2585,13 @@ contact:document.getElementById('contact').value.trim(),
     photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
     photo_check_note:isRealty ? photoCheckNote : null,
     property_type:isRealty ? (document.getElementById('propertyType').value || null) : null,
-    deal_type:isRealty ? (document.getElementById('dealType').value || null) : null,
+    deal_type:isRealty ? (isShortStay ? 'Посуточная аренда' : 'Продажа') : null,
     rooms:isRealty && document.getElementById('propertyRooms').value !== '' ? Number(document.getElementById('propertyRooms').value) : null,
     area:isRealty && document.getElementById('propertyArea').value !== '' ? Number(document.getElementById('propertyArea').value) : null,
+    seller_type:isSale ? (document.getElementById('sellerType')?.value || 'Собственник') : null,
+    check_in:isShortStay ? (document.getElementById('checkIn')?.value || null) : null,
+    check_out:isShortStay ? (document.getElementById('checkOut')?.value || null) : null,
+    guests:isShortStay && document.getElementById('guestCount')?.value ? Number(document.getElementById('guestCount').value) : null,
     is_active:false
   };
     const response = await fetch(TABLE_URL, {
