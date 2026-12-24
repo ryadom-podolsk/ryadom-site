@@ -1583,7 +1583,7 @@ async function loadOwnerDashboard(){
       return;
     }
     const inFilter='in.('+ids.join(',')+')';
-    const adsResponse=await fetch(SUPABASE_URL+'/rest/v1/ads?select=id,title,category,price,address,is_active,moderation_status& id= '+encodeURIComponent(inFilter).replaceAll('%20',''),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
+    const adsResponse=await fetch(SUPABASE_URL+'/rest/v1/ads?select=id,title,category,price,address,is_active,moderation_status&id=in.('+ids.join(',')+')',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
     if(!adsResponse.ok) throw new Error('Не удалось загрузить объекты: HTTP '+adsResponse.status);
     const ads=await adsResponse.json();
     if(listings) listings.innerHTML=ads.length?ads.map(ad=>'<article class="admin-item"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+' · '+esc(ad.price||'Цена не указана')+'</p><p>'+esc(ad.address||'Адрес не указан')+'</p><p class="note">'+(ad.is_active?'Опубликовано':esc(ad.moderation_status||'На проверке'))+'</p></article>').join(''):'<p class="note">Объявления не найдены.</p>';
