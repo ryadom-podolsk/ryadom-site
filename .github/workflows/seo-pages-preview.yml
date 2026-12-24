@@ -10,8 +10,10 @@ jobs:
   build-preview:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout selected branch
+      - name: Checkout SEO preview branch
         uses: actions/checkout@v4
+        with:
+          ref: seo-pages-preview
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,7 +35,7 @@ jobs:
               if not match:
                   raise SystemExit(f"Could not find {key} in index.html")
               with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-                  env.write(key + "=" + match.group(1) + "\n")
+                  env.write(key + "=" + match.group(1) + "\\n")
           PY
 
       - name: Generate SEO preview
