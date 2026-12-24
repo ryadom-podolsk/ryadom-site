@@ -60,7 +60,7 @@ for city, city_slug in CITIES.items():
             addr = esc(p.get("address"))
             desc = esc(p.get("description"))
             cards.append(f"<article><h2>{name}</h2><p>{desc}</p><p>{addr}</p></article>")
-        canonical = f"{BASE_URL}/{city_slug}/{slug}.html"
+        canonical = f"{BASE_URL}/seo-preview/{city_slug}/{slug}.html"
         body = f"<h1>{esc(label)} — {esc(city)}</h1><p>Организации категории «{esc(label)}» в городе {esc(city)}.</p>{''.join(cards)}"
         (city_dir / f"{slug}.html").write_text(page(f"{label} — {city} | РЯДОМ", f"{label} в городе {city}: адреса и описания организаций.", body, canonical), encoding="utf-8")
         urls.append(canonical)
@@ -74,7 +74,7 @@ for p in places:
         continue
     out_dir = OUT / "organization"
     out_dir.mkdir(parents=True, exist_ok=True)
-    canonical = f"{BASE_URL}/organization/{pid}.html"
+    canonical = f"{BASE_URL}/seo-preview/organization/{pid}.html"
     name = esc(p.get("name"))
     body = f"<h1>{name}</h1><p>{esc(p.get('description'))}</p><p><strong>Город:</strong> {esc(p.get('city'))}</p><p><strong>Категория:</strong> {esc(p.get('category'))}</p><p><strong>Адрес:</strong> {esc(p.get('address'))}</p>"
     if p.get("phone"):
