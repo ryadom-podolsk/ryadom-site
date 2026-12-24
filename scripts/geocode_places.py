@@ -16,10 +16,29 @@ def norm(s):
     s = (s or "").lower().replace("ё", "е")
     return re.sub(r"[^a-zа-я0-9]+", "", s)
 def parse_address(addr):
-    m = re.search(r"(.+? улица|улица .+?|.+? проспект|проспект .+?|.+? шоссе|шоссе .+?|.+? бульвар|бульвар .+?|.+? проезд|проезд .+?),?\s*(?:дом\s*)?([0-9]+[а-яa-z]?(?:/[0-9]+[а-яa-z]?)?(?:к[0-9]+)?)(?:\b|,|$)", addr or "", re.I)
-    if not m: return None, None
-    street = re.sub(r"^(улица|ул\.?|проспект|пр-т|шоссе|бульвар|проезд)\s*", "", m.group(1), flags=re.I)
-    return street.strip(), m.group(2).lower()
+    """Extract only an unambiguous street + house pair from comma-separated addresses."""
+    raw = (addr or "").strip()
+    if not raw or re.search(r"рядом с домом|территория", raw, re.I):
+        return None, None
+    parts = [x.strip() for x in raw.split(",") if x.strip()]
+    house_re = re.compile(r"^(?:дом\\s*)?(\\d+[а-яa-z]?(?:/\\d+[а-яa-z]?)?(?:к\\d+)?)(?:\\s*(?:стр\\.?\\s*\\d+|корп\\.?\\s*\\d+))?$", re.I)
+    matches = []
+    for i, part in enumerate(parts):
+        m = house_re.match(part)
+        if m:
+            matches.append((i, m.group(1).lower()))
+    if len(matches) != 1:
+        return None, None
+    i, house = matches[0]
+    if i == 0:
+        return None, None
+    street = parts[i-1]
+    street = re.sub(r"^(улица|ул\\.?|проспект|пр-т|шоссе|бульвар|проезд)\\s*", "", street, flags=re.I)
+    # Reject highway kilometre markers and non-street descriptions.
+    if not street or re.search(r"километр|территория|рядом|тц", street, re.I):
+        return None, None
+    return street.strip(), house
+
 def get_json(url, headers=HEADERS):
     req = Request(url, headers=headers)
     with urlopen(req, timeout=30) as r: return json.loads(r.read().decode("utf-8"))
