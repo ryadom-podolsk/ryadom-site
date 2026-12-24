@@ -1099,7 +1099,20 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
   <div class="install-help" id="installHelp" aria-live="polite"></div>
 </section>
 
-<footer>РЯДОМ · Городской сервис<br><a href="https://max.ru/channel_mamypodolsk" target="_blank" rel="noopener noreferrer">Мамы Подольска и Климовска в MAX</a></footer>
+<style>
+.site-footer{position:relative;overflow:hidden;margin:26px 16px 18px;padding:22px 18px 19px;border:1px solid #e6def5;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f4f0fc 58%,#edf6fb 100%);box-shadow:0 8px 24px rgba(48,35,78,.07);text-align:left;color:#756b88}
+.site-footer:before{content:"";position:absolute;width:130px;height:130px;right:-48px;top:-62px;border-radius:50%;background:linear-gradient(135deg,rgba(109,75,209,.14),rgba(83,166,190,.12))}
+.site-footer-brand{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#33264f;font-size:20px;font-weight:900;letter-spacing:.04em}
+.site-footer-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#6d4bd1,#527fc5);color:#fff;font-size:18px;box-shadow:0 5px 13px #6d4bd133}
+.site-footer-tagline{position:relative;margin:0;color:#706780;font-size:13px;line-height:1.5}
+.site-footer-copy{position:relative;margin-top:15px;padding-top:12px;border-top:1px solid #e7e1f0;color:#958ca4;font-size:11px}
+@media(min-width:600px){.site-footer{max-width:488px;margin:30px auto 22px}}
+</style>
+<footer class="site-footer">
+  <div class="site-footer-brand"><span class="site-footer-mark" aria-hidden="true">⌖</span><span>РЯДОМ</span></div>
+  <p class="site-footer-tagline">Городской сервис, который помогает находить нужное рядом.</p>
+  <div class="site-footer-copy">© 2026 РЯДОМ · Подольск и Климовск</div>
+</footer>
 </main>
 <nav>
   <button class="active" data-view="home" onclick="navigate('home',this)"><span>⌂</span>Главная</button>
