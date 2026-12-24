@@ -1451,6 +1451,14 @@ function card(x){
 }
 function bindAdCards(root){
   if(!root) return;
+  root.querySelectorAll('.ad-card .ad-photo').forEach(photo=>{
+    photo.addEventListener('error',()=>{
+      const fallback=document.createElement('div');
+      fallback.className='ad-photo-placeholder';
+      fallback.innerHTML='<span aria-hidden="true">▧</span><small>Фото не загрузилось</small>';
+      photo.replaceWith(fallback);
+    },{once:true});
+  });
   root.querySelectorAll('.ad-card[data-ad-id]').forEach(cardElement=>{
     if(cardElement.dataset.bound === 'true') return;
     cardElement.dataset.bound = 'true';
