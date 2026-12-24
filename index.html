@@ -1124,6 +1124,15 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
 #catalog.realty-mode .catalog-tools-head strong{color:#4d369d}
 #catalog.realty-mode .catalog-add-cta{background:linear-gradient(115deg,#6848c7,#8060dc)}
 #catalog.realty-mode .catalog-advanced summary{color:#5d43ad}
+/* Отдельные экраны разделов каталога */
+#catalog.category-mode #catalogFilters{display:none}
+#catalog.category-mode #placesPanel{display:none}
+#catalog.category-mode .catalog-tools-head strong{color:#4d369d}
+#catalog.category-mode .catalog-add-cta{background:linear-gradient(115deg,#6848c7,#8060dc)}
+#catalog.service-mode #placesPanel{display:block}
+#catalog.service-mode #realtyCatalogFilters{display:none!important}
+#catalog.sale-mode #realtyCatalogFilters{display:grid!important}
+#catalog.rent-mode #realtyCatalogFilters{display:grid!important}
 </style>
 </head>
 <body>
@@ -2077,16 +2086,35 @@ function renderCatalog(){
   if(priceMinLabel) priceMinLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки от, ₽':'Цена от, ₽';
   if(priceMaxLabel) priceMaxLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки до, ₽':'Цена до, ₽';
   const isSaleCatalog = currentCategory === 'Продажа недвижимости';
+  const isRentCatalog = currentCategory === 'Посуточная аренда';
+  const isServiceCatalog = currentCategory === 'Услуги и мастера';
+  const isGoodsCatalog = currentCategory === 'Объявления';
+  const isSpecificCatalog = isSaleCatalog || isRentCatalog || isServiceCatalog || isGoodsCatalog;
   const catalogSection = document.getElementById('catalog');
-  if(catalogSection) catalogSection.classList.toggle('realty-mode', isSaleCatalog);
+  if(catalogSection){
+    catalogSection.classList.toggle('category-mode',isSpecificCatalog);
+    catalogSection.classList.toggle('realty-mode',isSaleCatalog);
+    catalogSection.classList.toggle('sale-mode',isSaleCatalog);
+    catalogSection.classList.toggle('rent-mode',isRentCatalog);
+    catalogSection.classList.toggle('service-mode',isServiceCatalog);
+  }
   const toolsHeading = document.getElementById('catalogToolsHeading');
-  if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : 'Подобрать рядом';
+  if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : isRentCatalog ? 'Жильё посуточно' : isServiceCatalog ? 'Услуги и специалисты' : isGoodsCatalog ? 'Товары и вещи' : 'Подобрать рядом';
   const addTitle = document.getElementById('catalogAddTitle');
   const addDescription = document.getElementById('catalogAddDescription');
   const addCta = document.getElementById('catalogAddCta');
-  if(addTitle) addTitle.textContent = isSaleCatalog ? 'Разместить объект недвижимости' : 'Разместить объявление';
-  if(addDescription) addDescription.textContent = isSaleCatalog ? 'Продать квартиру, дом, участок или коммерческий объект' : 'Предложить услугу, найти клиента или продать вещь';
-  if(addCta){addCta.setAttribute('aria-label', isSaleCatalog ? 'Добавить объект недвижимости' : 'Добавить объявление или услугу');addCta.setAttribute('onclick',isSaleCatalog ? "openAdd('Продажа недвижимости')" : 'openAdd()');}
+  const cta = isSaleCatalog
+    ? ['Разместить объект недвижимости','Продать квартиру, дом, участок или коммерческий объект',"openAdd('Продажа недвижимости')",'Добавить объект недвижимости']
+    : isRentCatalog
+    ? ['Сдать жильё посуточно','Разместить квартиру или дом для краткосрочной аренды',"openAdd('Посуточная аренда')",'Добавить жильё посуточно']
+    : isServiceCatalog
+    ? ['Разместить услугу','Предложить свою работу или найти клиентов',"openAdd('Услуги и мастера')",'Добавить услугу']
+    : isGoodsCatalog
+    ? ['Разместить объявление','Продать, купить или отдать ненужную вещь',"openAdd('Объявления')",'Добавить объявление']
+    : ['Разместить объявление','Предложить услугу, найти клиента или продать вещь','openAdd()','Добавить объявление или услугу'];
+  if(addTitle) addTitle.textContent=cta[0];
+  if(addDescription) addDescription.textContent=cta[1];
+  if(addCta){addCta.setAttribute('aria-label',cta[3]);addCta.setAttribute('onclick',cta[2]);}
   const filters = document.getElementById('catalogFilters');
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${cat === 'Услуги и мастера' ? ' catalog-filter-service' : ''}${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat === 'Услуги и мастера' ? '🛠️ ' : ''}${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
