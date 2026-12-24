@@ -1327,8 +1327,8 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
         <div aria-hidden="true" style="display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#6d4bd1,#8b6be7);color:#fff;font-size:23px">♧</div>
         <div style="min-width:0"><h2 style="margin:0 0 3px;font-size:17px">Уведомления в MAX</h2><p style="margin:0;color:#756b88;font-size:12px">Подключите бота «РЯДОМ», чтобы быть на связи.</p></div>
       </div>
-      <a href="https://max.ru/se1000001057_2_bot" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:13px;padding:12px 15px;border-radius:12px;background:#6d4bd1;color:#fff;text-decoration:none;font-weight:800">Открыть бота в MAX <span aria-hidden="true">↗</span></a>
-      <p style="margin:9px 0 0;color:#827991;font-size:11px">После открытия нажмите «Начать» в MAX. Автоматическая привязка аккаунта и отправка заявок будут подключены отдельно.</p>
+      <button type="button" id="ownerMaxConnectButton" style="display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:13px;padding:12px 15px;border:0;border-radius:12px;background:#6d4bd1;color:#fff;font-weight:800;cursor:pointer">Подключить MAX <span aria-hidden="true">↗</span></button>
+      <p id="ownerMaxConnectStatus" style="margin:9px 0 0;color:#827991;font-size:11px" aria-live="polite">Создадим защищённую одноразовую ссылку. Она действует 10 минут.</p>
     </section>
     <section class="panel" id="ownerDashboard" style="display:none;margin-top:14px">
       <h2>Кабинет владельца</h2>
@@ -1596,7 +1596,40 @@ const userSignInButton = document.getElementById('userSignInButton');
 const userSignUpButton = document.getElementById('userSignUpButton');
 const userSignOutButton = document.getElementById('userSignOutButton');
 let ryadomProfileRole = null;
+
 const ownerDashboard = document.getElementById('ownerDashboard');
+const ownerMaxConnectButton = document.getElementById('ownerMaxConnectButton');
+if(ownerMaxConnectButton){
+  ownerMaxConnectButton.addEventListener('click', async ()=>{
+    const status=document.getElementById('ownerMaxConnectStatus');
+    if(!ryadomUserSession?.access_token){
+      if(status) status.textContent='Сначала войдите в аккаунт РЯДОМ.';
+      return;
+    }
+    const popup=window.open('about:blank','_blank');
+    ownerMaxConnectButton.disabled=true;
+    ownerMaxConnectButton.textContent='Создаём ссылку…';
+    if(status) status.textContent='Готовим безопасное подключение к MAX…';
+    try{
+      const response=await fetch(SUPABASE_URL+'/functions/v1/max-link-start',{
+        method:'POST',
+        headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json'},
+        body:'{}'
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok || !result.url) throw new Error(result.error||'Не удалось создать ссылку.');
+      if(popup) popup.location.href=result.url;
+      else window.location.href=result.url;
+      if(status) status.textContent='В MAX нажмите «Начать». Ссылка действует 10 минут.';
+    }catch(error){
+      if(popup) popup.close();
+      if(status) status.textContent=error.message||'Ошибка подключения. Попробуйте ещё раз.';
+    }finally{
+      ownerMaxConnectButton.disabled=false;
+      ownerMaxConnectButton.innerHTML='Подключить MAX <span aria-hidden="true">↗</span>';
+    }
+  });
+}
 async function loadOwnerDashboard(){
   if(!ryadomUserSession?.user || !ryadomUserSession?.access_token) {
     if(ownerDashboard) ownerDashboard.style.display='none';
