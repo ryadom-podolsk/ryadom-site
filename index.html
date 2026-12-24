@@ -933,6 +933,24 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
   }
 }
 
+
+/* Компактный каталог организаций */
+.places-quick-filters{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.places-quick-filters select{flex:1;min-width:135px;max-width:100%;padding:10px 12px;border:1px solid #e6e0ef;border-radius:12px;background:#faf9fd;color:var(--ink);font:inherit;font-size:13px}
+#placesListings .place-card{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:stretch;gap:0;min-height:112px;margin:9px 0;border-radius:15px;box-shadow:0 2px 9px #33234a08}
+#placesListings .place-card .place-photo,#placesListings .place-card .premium-visual{width:88px;height:100%;min-height:112px;max-height:132px;aspect-ratio:auto;object-fit:cover;border-radius:14px 0 0 14px}
+#placesListings .place-card .premium-visual>span{font-size:27px}
+#placesListings .place-card .premium-visual small{display:none}
+#placesListings .place-card .premium-content{min-width:0;padding:11px 12px}
+#placesListings .place-card .premium-kicker{font-size:10px;margin-bottom:3px}
+#placesListings .place-card .place-category-tag{font-size:10px;padding:4px 8px;margin-bottom:5px}
+#placesListings .place-card .premium-content h3{font-size:15px;line-height:1.25;margin:0 0 5px}
+#placesListings .place-card .premium-content .place-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;margin:3px 0}
+#placesListings .place-card .premium-address{font-size:11px;margin:4px 0}
+#placesListings .place-card .premium-bottom{margin-top:7px;padding-top:7px;gap:6px;flex-wrap:wrap}
+#placesListings .place-card .place-phone-link,#placesListings .place-card .premium-contact{font-size:11px;white-space:normal}
+#placesListings .place-card .premium-more{font-size:11px}
+@media(max-width:380px){#placesListings .place-card{grid-template-columns:72px minmax(0,1fr)}#placesListings .place-card .place-photo,#placesListings .place-card .premium-visual{width:72px}}
 </style>
 </head>
 <body>
@@ -1011,6 +1029,10 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
     </div>
     <div class="panel" id="placesPanel">
   <h2>Организации рядом</h2>
+  <div class="places-quick-filters">
+    <select id="placesCityFilter" aria-label="Город организаций" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
+    <select id="placesCategoryFilter" aria-label="Категория организаций" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
+  </div>
   <div id="placesListings">
     <div class="empty">Загрузка организаций...</div>
   </div>
@@ -1551,11 +1573,15 @@ function renderHome(){
 }
 function applyPlaceSearch(){
   const query=(document.getElementById('search')?.value||'').trim().toLocaleLowerCase('ru');
+  const city=(document.getElementById('placesCityFilter')?.value||'').toLocaleLowerCase('ru');
+  const category=(document.getElementById('placesCategoryFilter')?.value||'').toLocaleLowerCase('ru');
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
     const haystack=(card.dataset.search||card.textContent).toLocaleLowerCase('ru');
-    const match=!query || haystack.includes(query);
+    const cityMatch=!city || (card.querySelector('.premium-kicker')?.textContent||'').toLocaleLowerCase('ru').includes(city);
+    const categoryMatch=!category || (card.querySelector('.place-category-tag')?.textContent||'').toLocaleLowerCase('ru')===category;
+    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
     card.hidden=!match;
     if(match) visible++;
   });
@@ -1784,6 +1810,13 @@ async function loadPlaces(){
     const places = await response.json();
     livePlaces = places;
 
+    const categorySelect=document.getElementById('placesCategoryFilter');
+    if(categorySelect){
+      const selectedCategory=categorySelect.value;
+      const categories=[...new Set(places.map(p=>String(p.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+      categorySelect.innerHTML='<option value="">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+      if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
+    }
     if(!places.length){
       list.innerHTML = '<div class="empty">Пока нет опубликованных организаций.</div>';
       return;
