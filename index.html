@@ -1021,6 +1021,52 @@ nav button:focus-visible{outline:2px solid #a88be9;outline-offset:1px}
   nav button{font-size:9px;min-height:55px}
   nav button span{width:27px;height:26px;font-size:19px}
 }
+
+/* Финальная проверка адаптивности: защита от смещения и переполнения */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;scrollbar-gutter:stable}
+body{width:100%;max-width:100%;overflow-x:clip}
+.app,header,main,.view,.panel,.catalog-tools,#catalogListings,#placesListings,#eventsListings,#homeListings{min-width:0;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+button,a,input,select,textarea{overflow-wrap:anywhere}
+h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
+.grid,.catalog-advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mapBox{width:100%;max-width:100%;height:clamp(340px,62svh,520px)!important;border-radius:16px;overflow:hidden}
+#mapControls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;min-width:0;margin:0 0 12px}
+#mapControls>*{min-width:0;max-width:100%}
+.leaflet-container{width:100%;max-width:100%;font:inherit}
+.leaflet-control-container{max-width:100%}
+@media(max-width:600px){
+  html,body{overflow-x:clip}
+  .app{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  header,.top,.top-actions,.search,.section-head,.panel,.profile-identity{min-width:0}
+  .top{flex-wrap:wrap}
+  .city{max-width:100%;overflow-wrap:normal}
+  main{width:100%;min-width:0}
+  .catalog-advanced-grid{grid-template-columns:minmax(0,1fr)}
+  .places-quick-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .places-quick-filters select{width:100%;min-width:0}
+  .place-card{grid-template-columns:minmax(76px,28%) minmax(0,1fr)}
+  .place-card>*{min-width:0}
+  .premium-content,.premium-bottom{min-width:0;overflow-wrap:anywhere}
+  #mapBox{height:clamp(330px,58svh,480px)!important}
+  #mapControls button{flex:1 1 calc(50% - 8px);min-height:44px}
+  nav{max-width:100%;left:50%;right:auto}
+  footer,.site-footer{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  main{padding-left:11px;padding-right:11px}
+  .grid{gap:8px}
+  .category{padding:10px;min-height:106px}
+  #mapBox{height:330px!important}
+  nav{width:calc(100% - 12px)}
+}
+@media(min-width:601px) and (max-width:899px){
+  .app{width:min(100%,720px)}
+  main{padding-left:clamp(18px,4vw,32px);padding-right:clamp(18px,4vw,32px)}
+  #mapBox{height:460px!important}
+}
+
 </style>
 </head>
 <body>
