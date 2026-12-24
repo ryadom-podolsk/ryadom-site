@@ -1992,7 +1992,7 @@ const streetQuery = normalizeStreet(
 const matchesExactAddress = item => {
   const foundHouse = String(item.address?.house_number || '')
     .toLowerCase()
-    .replace(/\\s/g, '');
+    .replace(/\s/g, '');
   const foundStreet = normalizeStreet(
     item.address?.road ||
     item.address?.pedestrian ||
