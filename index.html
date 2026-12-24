@@ -1989,39 +1989,69 @@ const streetQuery = normalizeStreet(
     .replace(/^[,\s]+|[,\s]+$/g, '')
 );
 
-const exactResult = results.find(item => {
+const matchesExactAddress = item => {
   const foundHouse = String(item.address?.house_number || '')
     .toLowerCase()
-    .replace(/\s/g, '');
-
+    .replace(/\\s/g, '');
   const foundStreet = normalizeStreet(
     item.address?.road ||
     item.address?.pedestrian ||
     item.address?.residential ||
     ''
   );
-
- const foundLocalities = [
-  item.address?.city,
-  item.address?.town,
-  item.address?.village,
-  item.address?.municipality,
-  item.address?.city_district,
-  item.address?.county
-].filter(Boolean).map(value => normalizeStreet(value));
-
-const wantedCity = normalizeStreet(city);
-  // Сверяем структурированные поля адреса, а не display_name:
-  // текстовое описание может содержать название города случайно.
+  const foundLocalities = [
+    item.address?.city,
+    item.address?.town,
+    item.address?.village,
+    item.address?.municipality,
+    item.address?.city_district,
+    item.address?.county
+  ].filter(Boolean).map(value => normalizeStreet(value));
+  const wantedCity = normalizeStreet(city);
   const cityMatches = foundLocalities.some(value =>
     value === wantedCity || value.includes(wantedCity)
   );
-
   return foundHouse === wantedHouse &&
-        foundStreet && streetQuery &&
-        foundStreet === streetQuery &&
-        cityMatches;
-});
+    foundStreet && streetQuery &&
+    foundStreet === streetQuery &&
+    cityMatches;
+};
+let exactResult = results.find(matchesExactAddress);
+
+// If Nominatim has no exact house match, try Photon as a second source.
+// Coordinates are accepted only when house, street and locality all match.
+if (!exactResult) {
+  const photonParams = new URLSearchParams({
+    q: `${address}, ${city}, Московская область, Россия`,
+    limit: '10',
+    lang: 'ru'
+  });
+  const photonResponse = await fetch(`https://photon.komoot.io/api/?${photonParams}`, {
+    headers: { Accept: 'application/json' }
+  });
+  if (photonResponse.ok) {
+    const photonData = await photonResponse.json();
+    const fallbackResults = (photonData.features || []).map(feature => {
+      const props = feature.properties || {};
+      const coords = feature.geometry?.coordinates || [];
+      return {
+        lat: coords[1],
+        lon: coords[0],
+        address: {
+          house_number: props.housenumber,
+          road: props.street,
+          city: props.city || props.locality,
+          town: props.town,
+          village: props.village,
+          municipality: props.municipality,
+          city_district: props.district,
+          county: props.county
+        }
+      };
+    });
+    exactResult = fallbackResults.find(matchesExactAddress);
+  }
+}
         if (!exactResult) {
             throw new Error('Точный адрес дома не найден');
         }
