@@ -980,6 +980,47 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .home-return{display:block;width:100%;margin:16px 0 4px;padding:12px 15px;border-radius:13px;font-size:14px;font-weight:800;text-align:center}
 @media(hover:hover){.category:hover{border-color:#c8b8ee;box-shadow:0 10px 25px rgba(79,57,137,.13)}}
 @media(prefers-reduced-motion:reduce){.primary,.secondary,.search button,.notification-bell,.category{transition:none!important}}
+
+/* Нижняя навигация — компактная плавающая панель */
+nav{
+  left:50%;bottom:max(10px,env(safe-area-inset-bottom));
+  width:min(496px,calc(100% - 24px));
+  padding:8px 9px;
+  border:1px solid rgba(218,207,242,.9);
+  border-radius:22px;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 10px 34px rgba(48,31,86,.16),0 2px 8px rgba(90,65,150,.06);
+  transform:translateX(-50%);
+  gap:5px;
+}
+nav button{
+  position:relative;min-height:58px;padding:5px 2px;
+  border-radius:16px;background:transparent;
+  color:#82798f;font-size:10px;font-weight:650;
+  gap:4px;align-content:center;
+}
+nav button span{
+  display:grid;place-items:center;width:30px;height:28px;
+  border-radius:10px;font-size:21px;line-height:1;
+  transition:background .18s ease,transform .18s ease,color .18s ease;
+}
+nav button.active{
+  color:#6244c2;background:linear-gradient(180deg,#f4f0ff,#faf8ff);
+  font-weight:800;
+}
+nav button.active span{
+  color:white;background:linear-gradient(135deg,#8159e4,#526fe0);
+  box-shadow:0 4px 11px rgba(103,75,196,.28);
+  transform:translateY(-1px);
+}
+nav button:active span{transform:scale(.92)}
+nav button:focus-visible{outline:2px solid #a88be9;outline-offset:1px}
+@media(max-width:380px){
+  nav{width:calc(100% - 16px);padding:6px 5px;bottom:max(7px,env(safe-area-inset-bottom))}
+  nav button{font-size:9px;min-height:55px}
+  nav button span{width:27px;height:26px;font-size:19px}
+}
 </style>
 </head>
 <body>
