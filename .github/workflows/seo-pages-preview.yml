@@ -18,19 +18,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate configuration
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      - name: Read public Supabase configuration
         run: |
-          test -n "$SUPABASE_URL" || (echo "Missing GitHub secret: SUPABASE_URL" && exit 1)
-          test -n "$SUPABASE_PUBLISHABLE_KEY" || (echo "Missing GitHub secret: SUPABASE_PUBLISHABLE_KEY" && exit 1)
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("index.html").read_text(encoding="utf-8")
+          for key, pattern in {
+              "SUPABASE_URL": r"const\\s+SUPABASE_URL\\s*=\\s*['\\"]([^'\\"]+)['\\"]",
+              "SUPABASE_PUBLISHABLE_KEY": r"const\\s+SUPABASE_PUBLISHABLE_KEY\\s*=\\s*['\\"]([^'\\"]+)['\\"]",
+          }.items():
+              match = re.search(pattern, source)
+              if not match:
+                  raise SystemExit(f"Could not find {key} in index.html")
+              with open(__import__("os").environ["GITHUB_ENV"], "a") as env:
+                  env.write(f"{key}={match.group(1)}\\n")
+          PY
 
       - name: Generate SEO preview
         env:
           SITE_BASE_URL: https://ryadom-podolsk.tuqo.app
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           SEO_OUTPUT_DIR: seo-preview
         run: |
           python scripts/generate_seo_pages.py
