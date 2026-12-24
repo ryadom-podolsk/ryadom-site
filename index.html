@@ -3559,7 +3559,22 @@ adminQueue?.addEventListener('click',async e=>{
     if(/поддерж|администрац|ошибк|проблем/.test(t))return 'Если вопрос касается работы сайта или нужна помощь человека, откройте раздел «Профиль» и форму «Обращения в администрацию».';
     return 'Я пока умею подсказывать по основным разделам сайта, но не хочу придумывать ответ. Уточните, что ищете: мастера, организацию, недвижимость, объявление или мероприятие. Если нужен ответ администрации, откройте «Профиль» → «Обращения в администрацию».';
   }
-  function ask(q){const clean=q.trim();if(!clean)return;add(clean,'user');input.value='';window.setTimeout(()=>add(answer(clean),'bot'),180);}
+  const assistantEndpoint='https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/ryadom-assistant';
+  const assistantPublicKey='sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
+  async function ask(q){
+    const clean=q.trim();if(!clean)return;
+    add(clean,'user');input.value='';
+    const waiting=document.createElement('div');waiting.className='ryadom-assistant-msg';waiting.textContent='Подбираю ответ…';messages.appendChild(waiting);messages.scrollTop=messages.scrollHeight;
+    try{
+      const response=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':assistantPublicKey},body:JSON.stringify({question:clean})});
+      const data=await response.json();
+      if(!response.ok||!data.answer)throw new Error(data.message||data.error||'Помощник пока не подключён');
+      waiting.textContent=data.answer;
+    }catch(error){
+      waiting.textContent=answer(clean);
+    }
+    messages.scrollTop=messages.scrollHeight;
+  }
   form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
   document.getElementById('ryadomAssistantQuick')?.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(b)ask(b.dataset.question);});
 })();
