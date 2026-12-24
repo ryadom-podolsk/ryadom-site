@@ -1119,7 +1119,12 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
 #home .grid>.category:last-child b{font-size:16px}
 #home .grid>.category:last-child small{font-size:13px}
 @media(max-width:380px){#home .grid>.category:last-child{min-height:92px;padding:14px 16px;gap:12px}}
-nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:none}</style>
+nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:none}/* Режим продажи недвижимости: скрываем общие категории и оставляем только профильные действия */
+#catalog.realty-mode #catalogFilters{display:none}
+#catalog.realty-mode .catalog-tools-head strong{color:#4d369d}
+#catalog.realty-mode .catalog-add-cta{background:linear-gradient(115deg,#6848c7,#8060dc)}
+#catalog.realty-mode .catalog-advanced summary{color:#5d43ad}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1159,11 +1164,11 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
   <section id="catalog" class="view">
     <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
     <div class="catalog-tools">
-      <div class="catalog-tools-head"><strong>Подобрать рядом</strong><span id="catalogCount" aria-live="polite">Загрузка объявлений</span></div>
+      <div class="catalog-tools-head"><strong id="catalogToolsHeading">Подобрать рядом</strong><span id="catalogCount" aria-live="polite">Загрузка объявлений</span></div>
       <div id="catalogFilters" class="catalog-filters" aria-label="Фильтр по разделам"></div>
-      <button type="button" class="catalog-add-cta" onclick="openAdd()" aria-label="Добавить объявление или услугу">
+      <button type="button" id="catalogAddCta" class="catalog-add-cta" onclick="openAdd()" aria-label="Добавить объявление или услугу">
         <span class="catalog-add-icon" aria-hidden="true">＋</span>
-        <span class="catalog-add-copy"><strong>Разместить объявление</strong><small>Предложить услугу, найти клиента или продать вещь</small></span>
+        <span class="catalog-add-copy"><strong id="catalogAddTitle">Разместить объявление</strong><small id="catalogAddDescription">Предложить услугу, найти клиента или продать вещь</small></span>
         <span class="catalog-add-arrow" aria-hidden="true">→</span>
       </button>
       <details class="catalog-advanced">
@@ -2071,6 +2076,17 @@ function renderCatalog(){
   const priceMaxLabel=document.querySelector('label:has(#filterPriceMax)');
   if(priceMinLabel) priceMinLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки от, ₽':'Цена от, ₽';
   if(priceMaxLabel) priceMaxLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки до, ₽':'Цена до, ₽';
+  const isSaleCatalog = currentCategory === 'Продажа недвижимости';
+  const catalogSection = document.getElementById('catalog');
+  if(catalogSection) catalogSection.classList.toggle('realty-mode', isSaleCatalog);
+  const toolsHeading = document.getElementById('catalogToolsHeading');
+  if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : 'Подобрать рядом';
+  const addTitle = document.getElementById('catalogAddTitle');
+  const addDescription = document.getElementById('catalogAddDescription');
+  const addCta = document.getElementById('catalogAddCta');
+  if(addTitle) addTitle.textContent = isSaleCatalog ? 'Разместить объект недвижимости' : 'Разместить объявление';
+  if(addDescription) addDescription.textContent = isSaleCatalog ? 'Продать квартиру, дом, участок или коммерческий объект' : 'Предложить услугу, найти клиента или продать вещь';
+  if(addCta){addCta.setAttribute('aria-label', isSaleCatalog ? 'Добавить объект недвижимости' : 'Добавить объявление или услугу');addCta.setAttribute('onclick',isSaleCatalog ? "openAdd('Продажа недвижимости')" : 'openAdd()');}
   const filters = document.getElementById('catalogFilters');
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${cat === 'Услуги и мастера' ? ' catalog-filter-service' : ''}${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat === 'Услуги и мастера' ? '🛠️ ' : ''}${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
