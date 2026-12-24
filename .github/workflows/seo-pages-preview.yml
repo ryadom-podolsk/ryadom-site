@@ -1,0 +1,38 @@
+name: SEO pages preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate SEO preview
+        env:
+          SITE_BASE_URL: https://ryadom-podolsk.tuqo.app
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SEO_OUTPUT_DIR: seo-preview
+        run: |
+          python scripts/generate_seo_pages.py
+          test -s seo-preview/sitemap-preview.xml
+          find seo-preview -name '*.html' -print
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ryadom-seo-preview
+          path: seo-preview/
+          if-no-files-found: error
+          retention-days: 7
