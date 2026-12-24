@@ -1147,6 +1147,11 @@ h1,h2,h3,p,strong,small,label{overflow-wrap:break-word}
     <div class="catalog-tools">
       <div class="catalog-tools-head"><strong>Подобрать рядом</strong><span id="catalogCount" aria-live="polite">Загрузка объявлений</span></div>
       <div id="catalogFilters" class="catalog-filters" aria-label="Фильтр по разделам"></div>
+      <button type="button" class="catalog-add-cta" onclick="openAdd()" aria-label="Добавить объявление или услугу">
+        <span class="catalog-add-icon" aria-hidden="true">＋</span>
+        <span class="catalog-add-copy"><strong>Разместить объявление</strong><small>Предложить услугу, найти клиента или продать вещь</small></span>
+        <span class="catalog-add-arrow" aria-hidden="true">→</span>
+      </button>
       <details class="catalog-advanced">
         <summary>⚙️ Фильтры поиска</summary>
         <div class="catalog-advanced-grid">
@@ -1464,6 +1469,41 @@ nav[aria-label="Основная навигация"] button small{
   #placesListings .place-card{grid-template-columns:78px minmax(0,1fr)}
   #placesListings .place-card .place-photo,
   #placesListings .place-card .premium-visual{width:78px;min-width:78px}
+}
+
+
+/* Каталог: заметный вход в услуги и понятное добавление объявления */
+.catalog-filter-service{
+  border:2px solid #7656c5;
+  background:#f1ebff;
+  color:#5f43ad;
+  font-weight:800;
+  box-shadow:0 3px 10px rgba(118,86,197,.12);
+}
+.catalog-filter-service.active{background:#6848c7;color:#fff;border-color:#6848c7}
+.catalog-add-cta{
+  display:flex;align-items:center;gap:12px;width:100%;min-width:0;
+  margin:9px 0 12px;padding:13px 15px;
+  border:1px solid #6848c7;border-radius:15px;
+  background:linear-gradient(110deg,#6848c7,#8061d8);
+  color:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 6px 16px rgba(104,72,199,.2);
+}
+.catalog-add-icon{
+  display:grid;place-items:center;flex:0 0 38px;height:38px;
+  border-radius:12px;background:rgba(255,255,255,.18);
+  font-size:26px;font-weight:500;
+}
+.catalog-add-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.catalog-add-copy strong{font-size:15px;line-height:1.2}
+.catalog-add-copy small{font-size:11px;line-height:1.35;color:rgba(255,255,255,.9)}
+.catalog-add-arrow{font-size:23px}
+.catalog-add-cta:focus-visible{outline:3px solid #b9a8f3;outline-offset:3px}
+@media(max-width:600px){
+  .catalog-filter-service{border-width:2px}
+  .catalog-add-cta{padding:12px;gap:10px}
+  .catalog-add-copy strong{font-size:14px}
+  .catalog-add-copy small{font-size:10px}
 }
 
 </style>
@@ -1913,7 +1953,7 @@ function renderCatalog(){
   const realtyFilterPanel = document.getElementById('realtyCatalogFilters');
   if(realtyFilterPanel) realtyFilterPanel.style.display = isRealtyCatalog ? 'grid' : 'none';
   const filters = document.getElementById('catalogFilters');
-  if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat}</button>`).join('');
+  if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${cat === 'Услуги и мастера' ? ' catalog-filter-service' : ''}${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat === 'Услуги и мастера' ? '🛠️ ' : ''}${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
   const placePanel = document.getElementById('placesPanel');
   const showPlaces = currentCategory === 'Услуги и мастера' || currentCategory === 'Все объявления';
