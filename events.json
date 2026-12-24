@@ -336,5 +336,18 @@
     "source": "https://www.dklepse.ru/events/?event=9381",
     "approved": true,
     "cancelled": false
+  },
+  {
+    "id": "kutuzovo-fairy-tales-20261225",
+    "title": "Сказки нашего двора",
+    "date": "2026-12-25",
+    "time": "15:00",
+    "venue": "Детская площадка у дома 19 на улице Курчатова, Кутузово",
+    "address": "Подольск, микрорайон Кутузово, улица Курчатова, у дома 19",
+    "price": "Бесплатно",
+    "description": "Новогодняя интерактивная сказка, танцевальные флешмобы, обучающие и развлекательные игры для детей и родителей.",
+    "source": "https://www2.podolskofficial.ru/articles/news/V-Kutuzovo-provedut-novogodnyuyu-aktsiyu-Skazki-na/",
+    "approved": true,
+    "cancelled": false
   }
 ]
