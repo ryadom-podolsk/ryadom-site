@@ -92,7 +92,8 @@ def parse_source(source):
             event_date = date(event_year, month, int(day))
         except ValueError:
             continue
-        if event_date < date.today() or event_date.year > date.today().year + 2:
+        moscow_today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+        if event_date < moscow_today or event_date.year > moscow_today.year + 2:
             continue
         # Reject headings, opening-hour notes, and non-event prose.
         if not re.search(r"мастер-класс|экскурс|занятие|концерт|спектакль|представлен|мероприят", title, re.I):
@@ -100,7 +101,7 @@ def parse_source(source):
         event_id = "museum-" + hashlib.sha1((source["url"] + event_date.isoformat() + time + title).encode()).hexdigest()[:12]
         if urlparse(source["url"]).hostname not in {"pkmuseum.ru", "www.pkmuseum.ru"}:
             continue
-        if not (title and time and current_venue and current_address and event_date >= date.today()):
+        if not (title and time and current_venue and current_address and event_date >= moscow_today):
             continue
         candidates.append({
             "id": event_id,
@@ -148,8 +149,16 @@ def main():
     known = {str(item.get("id")) for item in existing if isinstance(item, dict)}
     known_keys = {(item.get("date"), item.get("time"), item.get("title")) for item in existing if isinstance(item, dict)}
     added = []
+    failed_sources = []
     for source in SOURCES:
-        for event in parse_source(source):
+        try:
+            source_events = parse_source(source)
+        except Exception as error:
+            # Temporary outages at official sources must not break the scheduled workflow.
+            failed_sources.append((source["url"], str(error)[:300]))
+            print(f"WARNING: could not read {source['url']}: {error}")
+            continue
+        for event in source_events:
             key = (event["date"], event["time"], event["title"])
             if event["id"] not in known and key not in known_keys:
                 existing.append(event)
@@ -159,6 +168,8 @@ def main():
     EVENTS_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Removed {removed_expired} expired event(s) dated before {today.isoformat()} (Moscow time).")
     print(f"Found {len(added)} new candidate(s); all saved with approved=false for owner moderation.")
+    if failed_sources:
+        print(f"WARNING: {len(failed_sources)} source(s) could not be checked; existing events were preserved.")
     for event in added:
         print(f"- {event['date']} {event['time']} — {event['title']}")
 
