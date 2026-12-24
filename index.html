@@ -1638,6 +1638,12 @@ async function loadOwnerDashboard(){
     const bookings=await bookingResponse.json();
     const bookingBox=document.getElementById('ownerBookingRequests');
     if(bookingBox) bookingBox.innerHTML=bookings.length?bookings.map(b=>'<article class="admin-item" data-owner-booking="'+esc(b.id)+'"><strong>'+esc(b.guest_name||'Гость')+'</strong><p>Объект №'+esc(b.ad_id)+' · '+esc(b.check_in)+' — '+esc(b.check_out)+' · гостей: '+esc(b.guests)+'</p><p>Телефон: '+esc(b.guest_phone||'не указан')+'</p><p>'+esc(b.message||'')+'</p><p class="note">Статус: '+esc(b.status)+'</p>'+(b.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-owner-booking-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-owner-booking-action="rejected">Отклонить</button></div>':'')+'</article>').join(''):'<p class="note">Заявок на бронирование пока нет.</p>';
+    const requestedBookingId=new URLSearchParams(window.location.search).get('booking_id');
+    if(requestedBookingId){
+      const target=bookingBox?.querySelector('[data-owner-booking="'+CSS.escape(requestedBookingId)+'"]');
+      if(target){target.style.border='2px solid #7c5ce0';target.style.boxShadow='0 0 0 4px rgba(124,92,224,.13)';target.scrollIntoView({behavior:'smooth',block:'center'});}
+      else if(bookingBox) bookingBox.insertAdjacentHTML('afterbegin','<p class="note" role="status">Эта заявка не найдена или у вашего аккаунта нет доступа к ней.</p>');
+    }
     if(status) status.textContent='Ваших объектов: '+ads.length+' · заявок на бронирование: '+bookings.length;
   }catch(error){if(status)status.textContent=error.message||'Не удалось загрузить кабинет владельца.';}
 }
