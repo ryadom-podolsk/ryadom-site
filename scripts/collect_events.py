@@ -147,7 +147,11 @@ def main():
     existing = kept
 
     known = {str(item.get("id")) for item in existing if isinstance(item, dict)}
-    known_keys = {(item.get("date"), item.get("time"), item.get("title")) for item in existing if isinstance(item, dict)}
+    def normalized_title(value):
+        value = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", str(value or ""))
+        return re.sub(r"\\s+", " ", value).strip(" .;:–—-").casefold()
+
+    known_keys = {(item.get("date"), item.get("time"), normalized_title(item.get("title"))) for item in existing if isinstance(item, dict)}
     added = []
     failed_sources = []
     for source in SOURCES:
@@ -159,7 +163,7 @@ def main():
             print(f"WARNING: could not read {source['url']}: {error}")
             continue
         for event in source_events:
-            key = (event["date"], event["time"], event["title"])
+            key = (event["date"], event["time"], normalized_title(event["title"]))
             if event["id"] not in known and key not in known_keys:
                 existing.append(event)
                 added.append(event)
