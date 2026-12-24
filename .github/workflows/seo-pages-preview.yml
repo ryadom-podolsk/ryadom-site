@@ -30,12 +30,15 @@ jobs:
               "SUPABASE_URL": r"const SUPABASE_URL = '([^']+)';",
               "SUPABASE_PUBLISHABLE_KEY": r"const SUPABASE_PUBLISHABLE_KEY = '([^']+)';",
           }
+          values = {}
           for key, pattern in patterns.items():
               match = re.search(pattern, source)
               if not match:
                   raise SystemExit(f"Could not find {key} in index.html")
-              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-                  env.write(key + "=" + match.group(1) + "\\n")
+              values[key] = match.group(1)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              for key, value in values.items():
+                  env.write(f"{key}={value}\n")
           PY
 
       - name: Generate SEO preview
