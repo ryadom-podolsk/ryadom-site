@@ -3070,7 +3070,7 @@ if (searchInput) {
     controls=document.createElement('div');
     controls.id='mapControls';
     controls.className='map-controls-compact';
-    controls.innerHTML='<div class="map-city-row"><button type="button" data-map-city="Подольск" class="primary">Подольск</button><button type="button" data-map-city="Климовск" class="secondary">Климовск</button></div><div class="map-action-row"><button type="button" id="mapNearbyButton" class="secondary">⌖ Рядом</button><button type="button" id="mapAllButton" class="secondary">Все организации</button></div><div class="map-legend"><span>🟣 Организации</span><span>🔵 Объявления</span></div>';
+    controls.innerHTML='<div class="map-legend"><span>🟣 Организации</span><span>🔵 Объявления</span></div>';
     mapSection.insertBefore(controls,document.getElementById('mapBox'));
   }
 
@@ -3138,26 +3138,7 @@ if (searchInput) {
   ]).then(([places,ads])=>{allPlaces=Array.isArray(places)?places:[];allAds=Array.isArray(ads)?ads:[];refreshMap();})
    .catch(error=>{console.error('Ошибка карты:',error);if(mapStatus)mapStatus.textContent='Не удалось загрузить данные карты. Проверьте подключение и обновите страницу.';});
 
-  controls.querySelectorAll('[data-map-city]').forEach(button=>button.addEventListener('click',()=>{activeCity=button.dataset.mapCity;nearbyCenter=null;const center=activeCity==='Климовск'?[55.365,37.531]:[55.431,37.545];window.ryadomMap.setView(center,13);refreshMap();}));
-  document.getElementById('mapAllButton').addEventListener('click',()=>{nearbyCenter=null;window.ryadomMap.setView(activeCity==='Климовск'?[55.365,37.531]:[55.431,37.545],13);refreshMap();});
-  document.getElementById('mapNearbyButton').addEventListener('click',()=>{
-    if(!navigator.geolocation){if(mapStatus)mapStatus.textContent='Геолокация недоступна. Выберите город.';return;}
-    if(mapStatus)mapStatus.textContent='Определяем ваше местоположение…';
-    navigator.geolocation.getCurrentPosition(position=>{
-      const lat=position.coords.latitude,lon=position.coords.longitude;
-      nearbyCenter=L.latLng(lat,lon);window.ryadomMap.setView([lat,lon],14);
-      const nearby=allPlaces.filter(p=>validPoint(p)&&window.ryadomMap.distance([lat,lon],[Number(p.latitude),Number(p.longitude)])<=5000);
-      orgLayer.clearLayers();adLayer.clearLayers();
-      nearby.forEach(place=>{
-        const marker=L.circleMarker([Number(place.latitude),Number(place.longitude)],{radius:9,color:'#fff',weight:2,fillColor:'#704bd1',fillOpacity:1});
-        const popup=document.createElement('div');popup.appendChild(popupNode('b',place.name||'Организация'));
-        if(place.address)popup.appendChild(popupNode('p','⌖ '+place.address));
-        if(place.phone){const a=document.createElement('a');a.href='tel:'+String(place.phone).replace(/[^0-9+*#,;]/g,'');a.textContent='☎ '+place.phone;popup.appendChild(a);}
-        marker.bindPopup(popup);orgLayer.addLayer(marker);
-      });
-      if(mapStatus)mapStatus.textContent='Рядом с вами (в радиусе 5 км): '+nearby.length+' организаций. Для возврата нажмите «Все организации».';
-    },error=>{if(mapStatus)mapStatus.textContent=error.code===1?'Разрешите доступ к геолокации или выберите город.':'Не удалось определить местоположение. Выберите город.';},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
-  });
+
 }
   function openAd(id) {
   const ad = allItems().find(x => String(x.id) === String(id));
