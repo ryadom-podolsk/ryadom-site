@@ -3790,5 +3790,45 @@ adminQueue?.addEventListener('click',async e=>{
 })();
 </script>
 
+
+<!-- Сезонный новогодний декор: автоматически включается 1 декабря и выключается 15 января -->
+<style>
+  header{position:relative}
+  .ryadom-seasonal-garland{position:absolute;z-index:3;top:0;left:0;right:0;height:15px;pointer-events:none;opacity:.96;
+    background:
+      radial-gradient(circle at 5% 8px,#ffe7a0 0 2px,transparent 3px),
+      radial-gradient(circle at 15% 5px,#d8b66b 0 2px,transparent 3px),
+      radial-gradient(circle at 25% 9px,#fff0bd 0 2px,transparent 3px),
+      radial-gradient(circle at 35% 5px,#d8b66b 0 2px,transparent 3px),
+      radial-gradient(circle at 45% 9px,#ffe7a0 0 2px,transparent 3px),
+      radial-gradient(circle at 55% 5px,#d8b66b 0 2px,transparent 3px),
+      radial-gradient(circle at 65% 9px,#fff0bd 0 2px,transparent 3px),
+      radial-gradient(circle at 75% 5px,#d8b66b 0 2px,transparent 3px),
+      radial-gradient(circle at 85% 9px,#ffe7a0 0 2px,transparent 3px),
+      radial-gradient(circle at 95% 5px,#d8b66b 0 2px,transparent 3px);
+    filter:drop-shadow(0 0 3px rgba(255,218,139,.55));
+  }
+  .ryadom-seasonal-garland:before{content:"";position:absolute;left:0;right:0;top:2px;height:7px;border-top:1px solid rgba(238,202,130,.65);border-radius:50%}
+  .ryadom-seasonal-bauble{position:absolute;top:13px;width:9px;height:9px;border:1px solid #f5d58b;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff5cf,#c99b4d 70%);box-shadow:0 2px 5px #1c123544}
+  .ryadom-seasonal-bauble.one{left:12%}.ryadom-seasonal-bauble.two{right:13%;top:16px;width:7px;height:7px}
+  @media(prefers-reduced-motion:no-preference){.ryadom-seasonal-garland{animation:ryadomGoldGlow 4s ease-in-out infinite alternate}@keyframes ryadomGoldGlow{from{opacity:.72}to{opacity:1}}}
+</style>
+<script>
+(function(){
+  const now=new Date();
+  const month=now.getMonth();
+  const day=now.getDate();
+  const active=(month===11)||(month===0&&day<=14);
+  if(!active)return;
+  const header=document.querySelector('header');
+  if(!header)return;
+  const decor=document.createElement('div');
+  decor.className='ryadom-seasonal-garland';
+  decor.setAttribute('aria-hidden','true');
+  decor.innerHTML='<span class="ryadom-seasonal-bauble one"></span><span class="ryadom-seasonal-bauble two"></span>';
+  header.appendChild(decor);
+})();
+</script>
+
 </body>
 </html>
