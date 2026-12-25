@@ -1512,8 +1512,6 @@ body.ryadom-assistant-open{overflow:hidden}
       <h2>Кабинет владельца</h2>
       <p class="note" id="ownerDashboardStatus">Загружаем ваши объекты…</p>
       <div id="ownerListings"></div>
-      <h3 class="profile-section-title">Заявки на бронирование</h3>
-      <div id="ownerBookingRequests"><p class="note">Заявки появятся здесь.</p></div>
     </section>
     <section class="panel" id="ownerAccessInfo" style="display:none;margin-top:14px">
       <h2>Стать владельцем</h2>
@@ -1551,7 +1549,6 @@ body.ryadom-assistant-open{overflow:hidden}
   <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
-<div class="admin-stay-bookings"><h3 style="margin:18px 0 8px">Заявки на посуточную аренду</h3><button class="secondary" type="button" id="adminStayRefresh">Обновить заявки</button><div id="adminStayQueue"><p class="note">Войдите как владелец сайта, чтобы просматривать заявки.</p></div></div>
 <div class="admin-support">
   <h3 style="margin:8px 0 0">Обращения пользователей</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1905,34 +1902,9 @@ async function loadOwnerDashboard(){
     if(!adsResponse.ok) throw new Error('Не удалось загрузить объекты: HTTP '+adsResponse.status);
     const ads=await adsResponse.json();
     if(listings) listings.innerHTML=ads.length?ads.map(ad=>'<article class="admin-item"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+' · '+esc(ad.price||'Цена не указана')+'</p><p>'+esc(ad.address||'Адрес не указан')+'</p><p class="note">'+(ad.is_active?'Опубликовано':esc(ad.moderation_status||'На проверке'))+'</p></article>').join(''):'<p class="note">Объявления не найдены.</p>';
-    const bookingResponse=await fetch(SUPABASE_URL+'/rest/v1/stay_booking_requests?select=id,ad_id,guest_name,guest_phone,check_in,check_out,guests,message,status,created_at&ad_id='+encodeURIComponent(inFilter)+'&order=created_at.desc',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
-    if(!bookingResponse.ok) throw new Error('Не удалось загрузить заявки: HTTP '+bookingResponse.status);
-    const bookings=await bookingResponse.json();
-    const bookingBox=document.getElementById('ownerBookingRequests');
-    if(bookingBox) bookingBox.innerHTML=bookings.length?bookings.map(b=>'<article class="admin-item" data-owner-booking="'+esc(b.id)+'"><strong>'+esc(b.guest_name||'Гость')+'</strong><p>Объект №'+esc(b.ad_id)+' · '+esc(b.check_in)+' — '+esc(b.check_out)+' · гостей: '+esc(b.guests)+'</p><p>Телефон: '+esc(b.guest_phone||'не указан')+'</p><p>'+esc(b.message||'')+'</p><p class="note">Статус: '+esc(b.status)+'</p>'+(b.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-owner-booking-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-owner-booking-action="rejected">Отклонить</button></div>':'')+'</article>').join(''):'<p class="note">Заявок на бронирование пока нет.</p>';
-    const requestedBookingId=new URLSearchParams(window.location.search).get('booking_id');
-    if(requestedBookingId){
-      const target=bookingBox?.querySelector('[data-owner-booking="'+CSS.escape(requestedBookingId)+'"]');
-      if(target){target.style.border='2px solid #7c5ce0';target.style.boxShadow='0 0 0 4px rgba(124,92,224,.13)';target.scrollIntoView({behavior:'smooth',block:'center'});}
-      else if(bookingBox) bookingBox.insertAdjacentHTML('afterbegin','<p class="note" role="status">Эта заявка не найдена или у вашего аккаунта нет доступа к ней.</p>');
-    }
-    if(status) status.textContent='Ваших объектов: '+ads.length+' · заявок на бронирование: '+bookings.length;
+    if(status) status.textContent='Ваших объектов: '+ads.length;
   }catch(error){if(status)status.textContent=error.message||'Не удалось загрузить кабинет владельца.';}
 }
-document.getElementById('ownerBookingRequests')?.addEventListener('click',async event=>{
-  const button=event.target.closest('[data-owner-booking-action]');
-  if(!button || !ryadomUserSession?.access_token) return;
-  const card=button.closest('[data-owner-booking]');
-  const id=card?.dataset.ownerBooking;
-  const nextStatus=button.dataset.ownerBookingAction;
-  if(!id || !['accepted','rejected'].includes(nextStatus)) return;
-  button.disabled=true;
-  try{
-    const response=await fetch(SUPABASE_URL+'/rest/v1/stay_booking_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:nextStatus,reviewed_at:new Date().toISOString()})});
-    if(!response.ok) throw new Error('Не удалось изменить заявку: '+await response.text());
-    await loadOwnerDashboard();
-  }catch(error){alert(error.message||'Не удалось обработать заявку.');button.disabled=false;}
-});
 async function loadMyAds(){
   const status=document.getElementById('myAdsStatus');
   const list=document.getElementById('myAdsList');
@@ -3633,11 +3605,11 @@ async function loadAdminQueue(){
   if(!ryadomAdminToken) return;
   adminStatus.textContent='Загружаем заявки…';
   try{
-    const response=await fetch(`${TABLE_URL}?select=id,title,description,category,price,address,image_url,image_urls,property_type,deal_type,rooms,area,created_at,photo_owner_confirmed,photo_check_note,review_note,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
+    const response=await fetch(`${TABLE_URL}?select=id,title,description,category,subcategory,price,address,city,contact,image_url,image_urls,property_type,deal_type,rooms,area,seller_type,created_at,photo_owner_confirmed,photo_check_note,review_note,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
     if(!response.ok) throw new Error('Не удалось получить заявки: HTTP '+response.status);
     const rows=await response.json();
     adminStatus.textContent='Заявок на проверку: '+rows.length;
-    adminQueue.innerHTML=rows.length?rows.map(x=>`<article class="admin-item" data-admin-id="${esc(x.id)}"><strong>${esc(x.title)}</strong><p>${esc(x.category)} · ${esc(x.price||'Цена не указана')}</p><p>${esc(x.address||'Адрес не указан')}</p>${/недвиж/.test(String(x.category||'').toLowerCase()) && (x.property_type||x.deal_type||x.rooms||x.area) ? `<p>🏠 ${[x.property_type,x.deal_type,x.rooms ? (x.rooms+' комн.') : '',x.area ? (String(x.area).replace('.',',')+' м²') : ''].filter(Boolean).map(esc).join(' · ')}</p>` : ''}${(Array.isArray(x.image_urls)&&x.image_urls.length?x.image_urls:(x.image_url?[x.image_url]:[])).length?`<div class="admin-gallery">${(Array.isArray(x.image_urls)&&x.image_urls.length?x.image_urls:(x.image_url?[x.image_url]:[])).map((url,i)=>`<img src="${esc(url)}" alt="Фото объявления ${i+1}" loading="lazy">`).join('')}</div>`:'<p>Фотография не приложена</p>'}<p class="note">${x.photo_owner_confirmed?'☑ Автор подтвердил актуальность фото':'Фото без подтверждения'}<br>${x.photo_check_note?esc(x.photo_check_note):'Автоматическая проверка фото не проводилась'}${x.review_note?'<br>⚠️ '+esc(x.review_note):''} · ${esc(x.created_at||'')}</p><div class="admin-actions"><button class="primary" type="button" data-admin-action="approve">Одобрить</button><button class="admin-reject" type="button" data-admin-action="reject">Отклонить</button></div></article>`).join(''):'<p class="note">Новых заявок пока нет.</p>';
+    adminQueue.innerHTML=rows.length?rows.map(x=>`<article class="admin-item" data-admin-id="${esc(x.id)}"><strong>${esc(x.title||'Без названия')}</strong><p>${esc(x.category||'')} · ${esc(x.subcategory||'')} · ${esc(x.price||'Цена не указана')}</p><p>Город: ${esc(x.city||'не указан')} · Адрес: ${esc(x.address||'не указан')}</p><p>Контакт автора: ${esc(x.contact||'не указан')}</p><p>${esc(x.description||'Описание не заполнено')}</p>${/недвиж/.test(String(x.category||'').toLowerCase()) && (x.property_type||x.deal_type||x.rooms||x.area) ? `<p>🏠 ${[x.property_type,x.deal_type,x.rooms ? (x.rooms+' комн.') : '',x.area ? (String(x.area).replace('.',',')+' м²') : '',x.seller_type].filter(Boolean).map(esc).join(' · ')}</p>` : ''}${(Array.isArray(x.image_urls)&&x.image_urls.length?x.image_urls:(x.image_url?[x.image_url]:[])).length?`<div class="admin-gallery">${(Array.isArray(x.image_urls)&&x.image_urls.length?x.image_urls:(x.image_url?[x.image_url]:[])).map((url,i)=>`<img src="${esc(url)}" alt="Фото объявления ${i+1}" loading="lazy">`).join('')}</div>`:'<p>Фотография не приложена</p>'}<p class="note">${x.photo_owner_confirmed?'☑ Автор подтвердил актуальность фото':'Фото без подтверждения'}<br>${x.photo_check_note?esc(x.photo_check_note):'Автоматическая проверка фото не проводилась'} · ${esc(x.created_at||'')}</p><div class="admin-actions"><button class="primary" type="button" data-admin-action="approve">Одобрить и опубликовать</button><button class="admin-reject" type="button" data-admin-action="reject">Отклонить</button></div></article>`).join(''):'<p class="note">Новых заявок пока нет.</p>';
   }catch(e){adminStatus.textContent=e.message;}
 }
 adminLoginForm?.addEventListener('submit',async e=>{
@@ -3651,7 +3623,6 @@ adminLoginForm?.addEventListener('submit',async e=>{
     adminLoginForm.style.display='none';
     adminStatus.textContent='Вы вошли как владелец сайта.';
     await loadAdminQueue();
-    await loadAdminStayBookings();
     await loadAdminSupport();
   }catch(err){ryadomAdminToken=null;adminStatus.textContent=err.message;}
 });
@@ -3682,29 +3653,6 @@ async function loadAdminSupport(){
     adminSupportQueue.innerHTML=html.join('');
   }catch(error){adminSupportQueue.innerHTML='<p class="note">Не удалось загрузить обращения: '+esc(error.message)+'</p>';}
 }
-async function loadAdminStayBookings(){
-  if(!ryadomAdminToken||!adminStayQueue)return;
-  adminStayQueue.innerHTML='<p class="note">Загружаем заявки…</p>';
-  try{
-    const rows=await adminApi('stay_booking_requests?select=id,ad_id,guest_name,guest_phone,check_in,check_out,guests,message,status,created_at&order=created_at.desc&limit=100');
-    if(!rows.length){adminStayQueue.innerHTML='<p class="note">Заявок пока нет.</p>';return;}
-    adminStayQueue.innerHTML=rows.map(x=>`<article class="admin-item" data-stay-request="${esc(x.id)}"><strong>Объявление №${esc(x.ad_id)} · ${esc(x.guest_name)}</strong><p>📞 <a href="tel:${esc(x.guest_phone.replace(/[^+\d]/g,''))}">${esc(x.guest_phone)}</a></p><p>📅 ${esc(x.check_in)} — ${esc(x.check_out)} · 👥 ${esc(x.guests)} гостей</p>${x.message?`<p>${esc(x.message)}</p>`:''}<p class="note">Статус: ${x.status==='pending'?'Ожидает':x.status==='accepted'?'Подтверждена':'Отклонена'} · ${esc(new Date(x.created_at).toLocaleString('ru-RU'))}</p>${x.status==='pending'?'<div class="admin-actions"><button class="primary" type="button" data-stay-action="accepted">Подтвердить</button><button class="admin-reject" type="button" data-stay-action="rejected">Отклонить</button></div>':''}</article>`).join('');
-  }catch(error){adminStayQueue.innerHTML='<p class="note">Не удалось загрузить заявки: '+esc(error.message)+'</p>';}
-}
-const adminStayQueue=document.getElementById('adminStayQueue');
-document.getElementById('adminStayRefresh')?.addEventListener('click',loadAdminStayBookings);
-adminStayQueue?.addEventListener('click',async event=>{
-  const button=event.target.closest('button[data-stay-action]');if(!button||!ryadomAdminToken)return;
-  const item=button.closest('[data-stay-request]'),id=item?.dataset.stayRequest;if(!id)return;
-  const status=button.dataset.stayAction;
-  if(!confirm(status==='accepted'?'Подтвердить бронирование? Даты станут занятыми.':'Отклонить запрос на бронирование?'))return;
-  button.disabled=true;
-  try{
-    await adminApi('stay_booking_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status,reviewed_at:new Date().toISOString()})});
-    adminStatus.textContent=status==='accepted'?'Бронирование подтверждено.':'Запрос отклонён.';
-    await loadAdminStayBookings();
-  }catch(error){adminStatus.textContent='Не удалось изменить заявку: '+error.message;button.disabled=false;}
-});
 document.getElementById('adminSupportRefresh')?.addEventListener('click',loadAdminSupport);
 adminSupportFilter?.addEventListener('change',loadAdminSupport);
 adminSupportQueue?.addEventListener('submit',async event=>{
@@ -3743,15 +3691,24 @@ adminQueue?.addEventListener('click',async e=>{
   const item=btn.closest('[data-admin-id]');const id=item?.dataset.adminId;
   if(!id)return;
   const approved=btn.dataset.adminAction==='approve';
-  if(!confirm(approved?'Опубликовать это объявление?':'Отклонить это объявление?'))return;
+  let reviewNote=null;
+  if(approved){
+    if(!confirm('Опубликовать объявление? Оно станет доступно всем посетителям.'))return;
+  }else{
+    reviewNote=prompt('Укажите причину отклонения. Этот комментарий увидит автор объявления:','');
+    if(reviewNote===null)return;
+    reviewNote=reviewNote.trim();
+    if(reviewNote.length<5){alert('Напишите понятную причину отказа (не менее 5 символов).');return;}
+    if(reviewNote.length>500){alert('Комментарий не должен превышать 500 символов.');return;}
+  }
   btn.disabled=true;
   try{
-    const response=await fetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}&is_active=eq.false`,{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({is_active:approved,moderation_status:approved?'approved':'rejected'})});
+    const response=await fetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}&is_active=eq.false&moderation_status=eq.pending`,{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({is_active:approved,moderation_status:approved?'approved':'rejected',review_note:approved?null:reviewNote})});
     if(!response.ok)throw new Error('Не удалось сохранить решение: HTTP '+response.status+' '+await response.text());
     const changed=await response.json();
-    if(!changed.length)throw new Error('Заявка не обновлена. Проверьте права доступа.');
-    item.remove();adminStatus.textContent=approved?'Объявление опубликовано.':'Объявление отклонено.';
-    if(!adminQueue.querySelector('.admin-item'))adminQueue.innerHTML='<p class="note">Новых заявок пока нет.</p>';
+    if(!changed.length)throw new Error('Заявка уже обработана или у аккаунта нет прав на изменение.');
+    item.remove();adminStatus.textContent=approved?'Объявление одобрено и опубликовано.':'Объявление отклонено. Автор увидит причину в личном кабинете.';
+    if(!adminQueue.querySelector('.admin-item'))adminQueue.innerHTML='<p class="note">Новых заявок на проверку нет.</p>';
   }catch(err){adminStatus.textContent=err.message;btn.disabled=false;}
 });
 </script>
