@@ -1300,6 +1300,12 @@ body.ryadom-assistant-open{overflow:hidden}
 #eventsListings .event-card a{min-height:32px;margin-top:7px;padding:0 10px;font-size:11px}
 @media(max-width:380px){#eventsListings .event-card{grid-template-columns:56px minmax(0,1fr);gap:9px;padding:10px}#eventsListings .event-visual{width:56px;height:64px;font-size:26px}#eventsListings .event-card h3{font-size:15px}}
 
+
+#eventsListings .event-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#eventsListings .event-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin:0;padding:0 10px;border-radius:10px;font-size:11px;font-weight:800;text-decoration:none}
+#eventsListings .event-map-link{background:#e9f7f1!important;color:#187653!important;border:1px solid #ccebdd}
+#eventsListings .event-source-link{background:#f0ebfb!important;color:#6040b3!important}
+
 </style>
 
 </head>
@@ -2538,10 +2544,12 @@ async function loadEvents(){
     }
     list.innerHTML=valid.map(e=>{
       const date=new Date(e.date+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
-      const source=e.source?'<a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">Источник и подробности ↗</a>':'';
+      const source=e.source?'<a class="event-source-link" href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">Подробнее у организатора ↗</a>':'';
+      const mapQuery=[e.venue,e.address,'Подольск'].filter(Boolean).join(', ');
+      const mapLink=mapQuery?'<a class="event-map-link" href="https://yandex.ru/maps/?text='+encodeURIComponent(mapQuery)+'" target="_blank" rel="noopener noreferrer">📍 Показать на карте</a>':'';
       const titleText=String(e.title||'').toLowerCase();
       const visual=/театр|спектакл|представлен|сказк|дед мороз|снегуроч/.test(titleText)?'🎭':/мастер-класс|бисер|вяз|рисован|лепк|творч|поделк/.test(titleText)?'🎨':/концерт|музык|песн|оркестр/.test(titleText)?'🎵':/выставк|музей|экскурс|истори|археолог/.test(titleText)?'🏛️':/спорт|ледов|катан|соревн/.test(titleText)?'⛸️':/кино|мульт/.test(titleText)?'🎬':'🎄';
-      return '<article class="event-card"><div class="event-visual" aria-hidden="true">'+visual+'</div><div class="event-content"><div class="event-topline"><span class="event-date">📅 '+date+(e.time?' · '+esc(e.time):'')+'</span><span class="event-price">'+esc(e.price||'Условия уточняйте')+'</span></div><h3>'+esc(e.title)+'</h3><div class="event-meta">'+(e.venue?'<span>📍 '+esc(e.venue)+'</span>':'')+(e.address?'<span>⌖ '+esc(e.address)+'</span>':'')+'</div>'+(e.description?'<p class="event-description">'+esc(e.description)+'</p>':'')+source+'</div></article>';
+      return '<article class="event-card"><div class="event-visual" aria-hidden="true">'+visual+'</div><div class="event-content"><div class="event-topline"><span class="event-date">📅 '+date+(e.time?' · '+esc(e.time):'')+'</span><span class="event-price">'+esc(e.price||'Условия уточняйте')+'</span></div><h3>'+esc(e.title)+'</h3><div class="event-meta">'+(e.venue?'<span>📍 '+esc(e.venue)+'</span>':'')+(e.address?'<span>⌖ '+esc(e.address)+'</span>':'')+'</div>'+(e.description?'<p class="event-description">'+esc(e.description)+'</p>':'')+'<div class="event-actions">'+mapLink+source+'</div></div></article>';
     }).join('');
   }catch(error){
     console.error('Ошибка загрузки афиши:',error);
