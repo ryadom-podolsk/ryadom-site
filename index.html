@@ -1433,6 +1433,7 @@ body.ryadom-assistant-open{overflow:hidden}
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
         <label>Цена<input id="price" placeholder="Например, от 1 000 ₽ или бесплатно"><small class="add-help">Можно оставить поле пустым.</small></label>
         <label>Адрес или место<input id="address" placeholder="Подольск, улица Кирова, 10"><small class="add-help">Если адрес указан точно, объявление сможет получить метку на карте.</small></label>
+        <div id="adAddressMapConfirm" hidden style="margin-top:12px;padding:12px;border:1px solid #ded5f5;border-radius:16px;background:#faf8ff"><strong style="display:block;margin-bottom:6px">Проверьте место на карте</strong><p id="adAddressMapText" style="margin:0 0 10px;color:#625b70;font-size:13px">Проверьте, что метка стоит у нужного дома.</p><div id="adAddressPreviewMap" style="height:220px;border-radius:12px;overflow:hidden;background:#eee"></div><button id="confirmAdAddress" type="button" class="primary" style="width:100%;margin-top:10px">Да, адрес указан верно</button><button id="editAdAddress" type="button" class="secondary" style="width:100%;margin-top:7px">Изменить адрес</button></div>
       </div>
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">3</span><div><strong>Как с вами связаться</strong><small>Контакт нужен для связи с вами</small></div></div>
@@ -2986,6 +2987,8 @@ function validateAdBeforeSubmit(){
   if(title.toLocaleLowerCase().replace(/[^a-zа-я0-9]/gi,'') === description.toLocaleLowerCase().replace(/[^a-zа-я0-9]/gi,'')) return 'Заголовок и описание не должны полностью повторять друг друга.';
   return '';
 }
+  let confirmedAdAddress = '';
+  let adAddressPreviewMap = null;
   document.getElementById('addForm').addEventListener('submit', async event => {
   event.preventDefault();
  const validationError = validateAdBeforeSubmit();
@@ -3116,6 +3119,32 @@ if (!exactResult) {
 
         latitude = Number(exactResult.lat);
         longitude = Number(exactResult.lon);
+        if (confirmedAdAddress !== address) {
+          const preview = document.getElementById('adAddressMapConfirm');
+          const mapNode = document.getElementById('adAddressPreviewMap');
+          preview.hidden = false;
+          document.getElementById('adAddressMapText').textContent = `Найден адрес: ${city}, ${address}. Убедитесь, что метка стоит у нужного дома.`;
+          if (adAddressPreviewMap) { adAddressPreviewMap.remove(); adAddressPreviewMap = null; }
+          if (window.L && mapNode) {
+            adAddressPreviewMap = L.map(mapNode, { zoomControl: true, attributionControl: false }).setView([latitude, longitude], 17);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(adAddressPreviewMap);
+            L.marker([latitude, longitude]).addTo(adAddressPreviewMap);
+            setTimeout(() => adAddressPreviewMap && adAddressPreviewMap.invalidateSize(), 100);
+          } else {
+            mapNode.textContent = 'Карта недоступна. Откройте адрес на карте и проверьте его.';
+          }
+          document.getElementById('confirmAdAddress').onclick = () => {
+            confirmedAdAddress = address;
+            preview.hidden = true;
+            document.getElementById('addForm').requestSubmit();
+          };
+          document.getElementById('editAdAddress').onclick = () => {
+            confirmedAdAddress = '';
+            preview.hidden = true;
+            document.getElementById('address').focus();
+          };
+          return;
+        }
 
    } catch (error) {
   console.warn('Координаты не определены. Объявление будет опубликовано без метки на карте:', error);
