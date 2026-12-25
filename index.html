@@ -1386,9 +1386,10 @@ body.ryadom-assistant-open{overflow:hidden}
       </details>
     </div>
     <div class="panel" id="placesPanel">
-  <h2>Организации рядом</h2>
+  <h2>Компании и частные мастера рядом</h2>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город организаций" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
+    <select id="placesTypeFilter" aria-label="Тип исполнителя" onchange="applyPlaceSearch()"><option value="">Компании и мастера</option><option value="company">Только компании</option><option value="private_master">Только частные мастера</option></select>
     <select id="placesCategoryFilter" aria-label="Категория организаций" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
   </div>
   <div id="placesListings">
@@ -2407,6 +2408,7 @@ function applyPlaceSearch(){
   const query=normalizePlaceFilter(document.getElementById('search')?.value);
   const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
   const category=normalizePlaceFilter(document.getElementById('placesCategoryFilter')?.value);
+  const type=normalizePlaceFilter(document.getElementById('placesTypeFilter')?.value);
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
@@ -2415,7 +2417,9 @@ function applyPlaceSearch(){
     const cardCategory=normalizePlaceFilter(card.dataset.category||card.querySelector('.place-category-tag')?.textContent);
     const cityMatch=!city || cardCity.includes(city);
     const categoryMatch=!category || cardCategory===category;
-    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
+    const cardType=normalizePlaceFilter(card.dataset.type||'company');
+    const typeMatch=!type || cardType===type;
+    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch && typeMatch;
     card.hidden=!match;
     if(match) visible++;
   });
@@ -2687,7 +2691,7 @@ async function loadPlaces(){
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website,image_url&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website,image_url,provider_type&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -2726,6 +2730,7 @@ async function loadPlaces(){
   list.innerHTML = places.map(p => `
   <article class="premium-card place-card"
        data-place-id="${esc(p.id)}"
+       data-type="${esc(p.provider_type || 'company')}"
        data-city="${esc(p.city || 'Подольск')}"
        data-category="${esc(canonicalPlaceCategory(p.category))}"
        data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.phone,p.website].filter(Boolean).join(' '))}"
