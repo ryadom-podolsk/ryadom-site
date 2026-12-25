@@ -131,6 +131,7 @@ main{padding:19px 16px}
 .premium-more b{font-size:15px;margin-left:3px}
 .premium-contact{font-size:12px;color:#756b88;font-weight:700}
 .place-card .premium-content p{max-width:100%}
+.place-provider-type{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:0 0 6px;padding:4px 9px;border-radius:999px;background:rgba(125,82,220,.12);color:#7044bd;font-size:11px;font-weight:700;line-height:1.2}
 .place-category-tag{display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 8px;padding:6px 10px;border:1px solid #e6ddf7;border-radius:999px;background:#f4f0fc;color:#6548ad;font-size:11px;font-weight:800;line-height:1.25}
 .place-card .place-phone-link{color:#6045b5;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
 .place-card .place-phone-link:focus-visible{outline:2px solid #b9a8f3;outline-offset:3px;border-radius:4px}
@@ -2426,7 +2427,7 @@ function applyPlaceSearch(){
   const list=document.getElementById('placesListings');
   if(list){
     let note=list.querySelector('.place-search-empty');
-    const hasFilter=Boolean(query||city||category);
+    const hasFilter=Boolean(query||city||category||type);
     if(hasFilter && cards.length && visible===0){
       if(!note){note=document.createElement('p');note.className='empty place-search-empty';list.appendChild(note);}
       note.textContent='В этой категории пока нет организаций. Попробуйте выбрать другой раздел или город.';
@@ -2740,6 +2741,7 @@ async function loadPlaces(){
     ${p.image_url && /^(https?:\/\/)/i.test(String(p.image_url)) ? `<img class="place-photo" src="${esc(p.image_url)}" alt="${esc(p.name || 'Фото организации')}" loading="lazy">` : `<div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || 'Организация')}</small></div>`}
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
+       <div class="place-provider-type">${p.provider_type === 'private_master' ? 'Частный мастер' : 'Компания'}</div>
       <div class="place-category-tag">${esc(p.category || 'Организация')}</div>
       <h3>${esc(p.name || 'Организация')}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
