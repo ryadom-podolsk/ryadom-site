@@ -1199,6 +1199,79 @@ body.new-year-mode header>*{position:relative;z-index:1}
 body.ryadom-assistant-open{overflow:hidden}
 @media(min-width:700px){.ryadom-assistant-window{left:auto;right:24px;bottom:24px;width:min(430px,calc(100vw - 48px));height:min(680px,calc(100dvh - 48px));border:1px solid #e8e1f3;border-radius:26px}.ryadom-assistant-form{padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.ryadom-assistant-launcher,.ryadom-assistant-window,.ryadom-assistant-backdrop{transition:none}}
+
+/* Афиша — более наглядные мобильные карточки */
+#eventsListings .event-card{
+  position:relative;
+  padding:18px 16px 16px 19px;
+  margin:14px 0;
+  border:1px solid #e6def6;
+  border-left:4px solid #7654cf;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#fbf9ff 100%);
+  box-shadow:0 7px 20px rgba(63,43,105,.08);
+}
+#eventsListings .event-card h3{
+  margin:11px 0 12px;
+  color:#211b2e;
+  font-size:18px;
+  line-height:1.32;
+  font-weight:800;
+}
+#eventsListings .event-price{
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:6px 12px;
+  border:1px solid #e4dafb;
+  border-radius:10px;
+  background:#f2edff;
+  color:#6240b5;
+  font-size:13px;
+  font-weight:800;
+}
+#eventsListings .event-meta{
+  gap:8px;
+  margin:12px 0;
+  color:#514963;
+  font-size:13px;
+}
+#eventsListings .event-meta span{
+  display:block;
+  padding:9px 11px;
+  border-radius:11px;
+  background:#f5f2fb;
+  line-height:1.4;
+}
+#eventsListings .event-meta span:first-child{
+  background:#eee8ff;
+  color:#5737a6;
+  font-weight:800;
+}
+#eventsListings .event-card p{
+  margin:12px 0 5px;
+  color:#625b6e;
+  font-size:14px;
+  line-height:1.55;
+}
+#eventsListings .event-card a{
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  margin-top:10px;
+  padding:0 13px;
+  border-radius:11px;
+  background:#f1edfb;
+  color:#6344b5;
+  font-size:13px;
+  font-weight:800;
+}
+#eventsListings .event-card a:active{background:#e5dcfa}
+@media(min-width:521px){
+  #eventsListings .event-card{padding:20px 22px}
+  #eventsListings .event-card h3{font-size:19px}
+}
+
 </style>
 
 </head>
