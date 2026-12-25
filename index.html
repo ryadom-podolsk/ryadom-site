@@ -4065,5 +4065,41 @@ adminQueue?.addEventListener('click',async e=>{
 }
 </style>
 
+
+<!-- Акцентный стиль карточек услуг и мастеров -->
+<style id="ryadom-service-cards-refresh">
+@media(max-width:600px){
+  #catalogListings .ad-service,
+  #homeListings .ad-service{
+    border-color:#e4dcf2;
+    background:linear-gradient(135deg,#fff 0%,#fcfaff 100%);
+  }
+  #catalogListings .ad-service .premium-kicker,
+  #homeListings .ad-service .premium-kicker{
+    color:#7654b9;font-weight:750;
+  }
+  #catalogListings .ad-service .ad-photo-price,
+  #homeListings .ad-service .ad-photo-price{
+    display:inline-flex;align-self:flex-start;align-items:center;
+    max-width:100%;padding:4px 8px;margin:0 0 5px;
+    border-radius:8px;background:#f1ebfb;color:#6042a9;
+    font-size:12px;font-weight:800;line-height:1.25;
+  }
+  #catalogListings .ad-service .premium-content h3,
+  #homeListings .ad-service .premium-content h3{
+    margin-bottom:4px;
+  }
+  #catalogListings .ad-service .premium-content>p:not(.premium-address),
+  #homeListings .ad-service .premium-content>p:not(.premium-address){
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    overflow:hidden;color:#777181;
+  }
+  #catalogListings .ad-service .premium-more,
+  #homeListings .ad-service .premium-more{
+    color:#6948b5;font-weight:800;
+  }
+}
+</style>
+
 </body>
 </html>
