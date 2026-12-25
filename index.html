@@ -1314,6 +1314,48 @@ body.ryadom-assistant-open{overflow:hidden}
 #eventsListings .event-map-link{background:#e9f7f1!important;color:#187653!important;border:1px solid #ccebdd}
 #eventsListings .event-source-link{background:#f0ebfb!important;color:#6040b3!important}
 
+
+/* Финальная настройка нижнего меню: читаемость и удобные нажатия */
+.bottom-nav{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+  padding-left:max(8px,env(safe-area-inset-left));
+  padding-right:max(8px,env(safe-area-inset-right));
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+}
+.bottom-nav button{
+  min-width:0;
+  min-height:64px;
+  padding:7px 2px;
+  gap:5px;
+  justify-content:center;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom-nav button svg{width:26px;height:26px}
+.bottom-nav button small{
+  max-width:100%;
+  font-size:12px;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.bottom-nav button.active{
+  background:#f0ebfb;
+  color:#6042bd;
+  box-shadow:inset 0 0 0 1px #ded3f4;
+}
+.bottom-nav .nav-add{gap:4px}
+.bottom-nav .nav-add-icon{width:36px;height:36px;border-radius:12px}
+.bottom-nav button:focus-visible{outline:3px solid #b9a8f3;outline-offset:1px}
+@media(max-width:380px){
+ .bottom-nav{gap:2px;padding-left:5px;padding-right:5px}
+ .bottom-nav button{min-height:60px;padding-left:1px;padding-right:1px}
+ .bottom-nav button svg{width:24px;height:24px}
+ .bottom-nav button small{font-size:11px}
+ .bottom-nav .nav-add-icon{width:33px;height:33px}
+}
+@media(prefers-reduced-motion:reduce){.bottom-nav button{transition:none}}
 </style>
 
 </head>
