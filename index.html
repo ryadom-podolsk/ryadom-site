@@ -3811,7 +3811,7 @@ adminQueue?.addEventListener('click',async e=>{
   const dateKey=month*100+day;
   let theme=null;
   const inRange=(start,end)=>dateKey>=start&&dateKey<=end;
-  if(inRange(1201,115)) theme={name:'new-year',icons:['✦','🎄','✧'],label:'Новогоднее оформление'};
+  if(month===12||(month===1&&day<=15)) theme={name:'new-year',icons:['✦','🎄','✧'],label:'Новогоднее оформление'};
   else if(inRange(220,223)) theme={name:'defender',icons:['✦','🎖️','✦'],label:'Праздничное оформление ко Дню защитника Отечества'};
   else if(inRange(306,308)) theme={name:'spring',icons:['✿','🌷','✿'],label:'Весеннее оформление к 8 Марта'};
   else if(inRange(401,415)||inRange(420,505)) {
