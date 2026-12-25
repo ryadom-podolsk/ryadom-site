@@ -1448,11 +1448,9 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
     </div>
     <div class="panel" id="placesPanel">
   <h2>Организации рядом</h2>
-  <p>Каталог компаний и городских организаций Подольска и Климовска. Частные мастера и объявления жителей показываются отдельно после проверки.</p>
-  <div class="hint" id="placesCount" aria-live="polite">Загрузка организаций…</div>
+  <p>Компании и специалисты Подольска и Климовска.</p>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город организаций" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
-    <select id="placesTypeFilter" aria-label="Тип исполнителя" onchange="applyPlaceSearch()"><option value="company" selected>Только компании</option><option value="">Все типы</option><option value="private_master">Только частные мастера</option></select>
     <select id="placesCategoryFilter" aria-label="Категория организаций" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
   </div>
   <div id="placesListings">
@@ -1460,7 +1458,6 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
   </div>
 </div>
     <div id="catalogListings" aria-live="polite"></div>
-    <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
   </section>
   <section id="add" class="view add-view">
     <div class="add-intro">
@@ -2462,7 +2459,6 @@ function applyPlaceSearch(){
   const query=normalizePlaceFilter(document.getElementById('search')?.value);
   const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
   const category=normalizePlaceFilter(document.getElementById('placesCategoryFilter')?.value);
-  const type=normalizePlaceFilter(document.getElementById('placesTypeFilter')?.value);
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
@@ -2471,19 +2467,17 @@ function applyPlaceSearch(){
     const cardCategory=normalizePlaceFilter(card.dataset.category||card.querySelector('.place-category-tag')?.textContent);
     const cityMatch=!city || cardCity.includes(city);
     const categoryMatch=!category || cardCategory===category;
-    const cardType=normalizePlaceFilter(card.dataset.type||'company');
-    const typeMatch=!type || cardType===type;
-    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch && typeMatch;
+    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
     card.hidden=!match;
     if(match) visible++;
   });
   const list=document.getElementById('placesListings');
   if(list){
     let note=list.querySelector('.place-search-empty');
-    const hasFilter=Boolean(query||city||category||type);
+    const hasFilter=Boolean(query||city||category);
     if(hasFilter && cards.length && visible===0){
       if(!note){note=document.createElement('p');note.className='empty place-search-empty';list.appendChild(note);}
-      note.textContent='В этой категории пока нет организаций. Попробуйте выбрать другой раздел или город.';
+      note.textContent='Ничего не найдено. Попробуйте изменить фильтры.';
     }else if(note) note.remove();
   }
 }
@@ -2776,7 +2770,7 @@ async function loadPlaces(){
     const placesCount=document.getElementById('placesCount');
     if(placesCount) placesCount.textContent=`В каталоге: ${places.length} ${places.length === 1 ? 'организация' : places.length > 1 && places.length < 5 ? 'организации' : 'организаций'}`;
     if(!places.length){
-      list.innerHTML = '<div class="empty">Пока нет опубликованных организаций.</div>';
+      list.innerHTML = '<div class="empty">Пока нет организаций. Они появятся здесь после проверки.</div>';
       return;
     }
 
