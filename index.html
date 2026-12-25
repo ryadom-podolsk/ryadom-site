@@ -1976,7 +1976,7 @@ function openMyAdEditor(id,details){
   modal.querySelector('#myAdEditName').value=details.title||'';
   modal.querySelector('#myAdEditDescription').value=details.description||'';
   modal.querySelector('#myAdEditPrice').value=details.price||'';
-  const existing=Array.isArray(details.image_urls)?details.image_urls.filter(url=>/^https?:\\/\\//i.test(String(url))):(details.image_url? [details.image_url]:[]);
+  const existing=Array.isArray(details.image_urls)?details.image_urls.filter(url=>/^https?:\/\//i.test(String(url))):(details.image_url? [details.image_url]:[]);
   modal._existingPhotoUrls=existing.slice(0,10);
   const gallery=modal.querySelector('#myAdEditPhotos');
   gallery.innerHTML='';
