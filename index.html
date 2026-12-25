@@ -4413,5 +4413,52 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 </style>
 
+
+<style id="ryadom-four-main-cards-preview">
+/* Четыре главных раздела — спокойный визуальный стиль утверждённого макета */
+#home .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#home .grid .category{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  justify-content:flex-end;align-items:flex-start;min-width:0;min-height:190px;
+  padding:15px 14px 14px;overflow:hidden;text-align:left;
+  border:1px solid rgba(151,190,222,.38);border-radius:20px;
+  background:linear-gradient(155deg,#294b6b 0%,#18334e 54%,#10263d 100%);
+  box-shadow:0 6px 18px rgba(8,24,43,.16);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#home .grid .category:before{
+  content:"";position:absolute;z-index:-1;inset:0 0 34% 0;opacity:.72;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(131,183,219,.28),transparent 42%),
+    linear-gradient(145deg,rgba(132,177,207,.18),transparent 58%);
+}
+#home .grid .category:after{
+  content:"";position:absolute;z-index:-1;left:-18%;right:-18%;bottom:27%;
+  height:1px;background:rgba(184,216,239,.18);transform:rotate(-8deg);
+}
+#home .grid .category .emoji{
+  display:grid;place-items:center;width:49px;height:49px;margin:0 0 12px;
+  border:1px solid rgba(184,216,239,.3);border-radius:15px;
+  background:rgba(220,239,252,.10);color:#c6e5fa;font-size:27px;
+}
+#home .grid .category b{display:block;margin:0 0 5px;color:#fff;font-size:16px;line-height:1.25;font-weight:780}
+#home .grid .category small{display:block;color:#d0dfeb;font-size:11px;line-height:1.4}
+#home .grid .category .category-link{margin-top:8px;color:#a9d4f1;font-size:11px;font-weight:750}
+#home .grid .category:active{transform:scale(.985);box-shadow:0 3px 10px rgba(8,24,43,.16)}
+#home .grid .category:focus-visible{outline:3px solid #9dc9e8;outline-offset:3px}
+@media(min-width:700px){
+ #home .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ #home .grid .category{min-height:210px;padding:18px}
+}
+@media(max-width:380px){
+ #home .grid{gap:9px}
+ #home .grid .category{min-height:172px;padding:12px;border-radius:17px}
+ #home .grid .category b{font-size:14px}
+ #home .grid .category small{font-size:10px}
+ #home .grid .category .emoji{width:43px;height:43px;margin-bottom:9px}
+}
+@media(prefers-reduced-motion:reduce){#home .grid .category{transition:none}}
+</style>
+
 </body>
 </html>
