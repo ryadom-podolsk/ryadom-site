@@ -2994,6 +2994,9 @@ function validateAdBeforeSubmit(){
  const validationError = validateAdBeforeSubmit();
  if(validationError){ alert(validationError); return; }
  const address = document.getElementById('address').value.trim();
+ const selectedCategoryForGeo = document.getElementById('category').value;
+ const isRealtyForGeo = ['Продажа недвижимости','Недвижимость'].includes(selectedCategoryForGeo);
+ if (isRealtyForGeo && !address) { alert('Для объявления о недвижимости укажите точный адрес дома.'); document.getElementById('address').focus(); return; }
 const city = document.getElementById('city')?.value || 'Подольск';
 let latitude = null;
 let longitude = null;
@@ -3147,7 +3150,12 @@ if (!exactResult) {
         }
 
    } catch (error) {
-  console.warn('Координаты не определены. Объявление будет опубликовано без метки на карте:', error);
+  console.warn('Не удалось определить координаты адреса:', error);
+  if (isRealtyForGeo) {
+    alert('Не удалось найти точный адрес дома. Проверьте город, улицу и номер дома. Объявление о недвижимости пока не отправлено, чтобы не поставить неверную метку на карте.');
+    document.getElementById('address').focus();
+    return;
+  }
 }
 
   }
