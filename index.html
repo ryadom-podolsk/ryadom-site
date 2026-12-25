@@ -2283,12 +2283,12 @@ document.addEventListener('click',event=>{
 function esc(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function websiteLink(value){
+function websiteLink(value, label='Сайт организации'){
   if(!value) return '';
   try{
     const url = new URL(String(value).trim());
     if(!['http:','https:'].includes(url.protocol)) return '';
-    return `<p><a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">Сайт организации</a></p>`;
+    return `<p><a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></p>`;
   }catch(error){
     return '';
   }
@@ -2796,7 +2796,7 @@ list.querySelectorAll('.place-card').forEach(card => {
           ${p.phone ? `<a class="place-dialog-action" href="tel:${esc(String(p.phone).replace(/[^0-9+*#,;]/g,''))}">☎ Позвонить</a>` : ''}
           ${p.address ? `<a class="place-dialog-action place-dialog-route" href="https://yandex.ru/maps/?text=${encodeURIComponent([p.address,p.city].filter(Boolean).join(', '))}" target="_blank" rel="noopener noreferrer">⌖ Построить маршрут</a>` : ''}
         </div>
-        ${websiteLink(p.website)}
+        ${websiteLink(p.website, p.provider_type === 'private_master' ? 'Связаться с мастером' : 'Сайт организации')}
                 ${!p.city && !p.address && !p.phone && !p.description && !p.website ? '<p>Подробная информация пока не добавлена.</p>' : ''}
       </section>
     `;
