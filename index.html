@@ -3127,7 +3127,7 @@ if (!exactResult) {
           if (adAddressPreviewMap) { adAddressPreviewMap.remove(); adAddressPreviewMap = null; }
           if (window.L && mapNode) {
             adAddressPreviewMap = L.map(mapNode, { zoomControl: true, attributionControl: false }).setView([latitude, longitude], 17);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(adAddressPreviewMap);
+            L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&projection=web_mercator&apikey=3e29a31e-897b-4a52-b230-8f8028e1dbf8', { maxZoom: 19, attribution: '© Яндекс' }).addTo(adAddressPreviewMap);
             L.marker([latitude, longitude]).addTo(adAddressPreviewMap);
             setTimeout(() => adAddressPreviewMap && adAddressPreviewMap.invalidateSize(), 100);
           } else {
