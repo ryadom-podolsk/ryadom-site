@@ -1440,8 +1440,8 @@ body.ryadom-assistant-open{overflow:hidden}
   <section id="add" class="view add-view">
     <div class="add-intro">
       <span class="add-eyebrow">РЯДОМ • ПОДОЛЬСК</span>
-      <h2>Добавить объявление</h2>
-      <p class="hint">Расскажите соседям, что предлагаете или ищете. Это займёт всего пару минут.</p>
+      <h2>Разместить объявление</h2>
+      <p class="hint">Расскажите соседям, что предлагаете или ищете. Это займёт всего пару минут. Для публикации потребуется аккаунт РЯДОМ.</p>
     </div>
     <p id="addAuthReturnNotice" class="note" role="status" style="display:none"></p>
     <form id="addForm" class="add-form">
@@ -1491,11 +1491,12 @@ body.ryadom-assistant-open{overflow:hidden}
       <p class="profile-intro">Сейчас вы просматриваете «РЯДОМ» без входа в аккаунт. Основные разделы сервиса доступны для знакомства.</p>
     </div>
     <div class="panel" id="userAuthPanel">
-      <h2>Аккаунт РЯДОМ</h2>
-      <p id="userAuthStatus" class="note" aria-live="polite">Войдите или зарегистрируйтесь, чтобы загружать фотографии к объявлениям.</p>
+      <h2>Вход и регистрация</h2>
+      <p id="userAuthStatus" class="note" aria-live="polite">Чтобы разместить объявление и управлять своими публикациями, войдите или создайте аккаунт. Просматривать сайт можно без регистрации.</p>
       <form id="userAuthForm">
         <label>Email<input id="userAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-        <label>Пароль<input id="userAuthPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов"></label>
+        <label>Пароль<input id="userAuthPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов"></label>
+        <p class="note" style="margin:0">При регистрации мы отправим письмо для подтверждения email. Перейдите по ссылке в письме, затем вернитесь на сайт и войдите.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap">
           <button class="primary" type="submit" id="userSignInButton">Войти</button>
           <button class="secondary" type="button" id="userSignUpButton">Регистрация</button>
@@ -1821,7 +1822,7 @@ nav[aria-label="Основная навигация"] button small{
 <nav class="bottom-nav" aria-label="Основная навигация">
   <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная" title="Главная" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Главная</small></button>
   <button data-view="catalog" onclick="navigate('catalog',this)" aria-label="Каталог" title="Каталог"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/></svg><small>Каталог</small></button>
-  <button class="nav-add" data-view="add" onclick="openAdd()" aria-label="Добавить объявление" title="Добавить объявление"><span class="nav-add-icon" aria-hidden="true">＋</span><small>Добавить</small></button>
+  <button class="nav-add" data-view="add" onclick="openAdd()" aria-label="Разместить объявление" title="Разместить объявление"><span class="nav-add-icon" aria-hidden="true">＋</span><small>Разместить</small></button>
   <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/><circle cx="12" cy="10" r="2"/></svg><small>Карта</small></button>
   <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><small>Профиль</small></button>
 </nav>
@@ -1834,6 +1835,7 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS
 const ryadomAuthClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let ryadomUserSession = null;
 let pendingAddAuth = false;
+let pendingAddStart = false;
 let passwordRecoveryMode = false;
 const userAuthForm = document.getElementById('userAuthForm');
 const userAuthStatus = document.getElementById('userAuthStatus');
@@ -2085,6 +2087,13 @@ function renderUserAuth(session){
     if(profileName) profileName.textContent = email;
     if(profileStatus) profileStatus.textContent = 'Аккаунт подтверждён';
     if(profileIntro) profileIntro.textContent = 'Вы вошли в аккаунт РЯДОМ. Теперь можно размещать объявления и управлять ими.';
+    if(pendingAddStart){
+      pendingAddStart=false;
+      navigate('add',document.querySelector('[data-view="add"]'));
+      const notice=document.getElementById('addAuthReturnNotice');
+      if(notice){notice.style.display='block';notice.textContent='Вы вошли в аккаунт. Теперь заполните форму и отправьте объявление на проверку.';}
+      setTimeout(()=>document.getElementById('addForm')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+    }
     if(pendingAddAuth){
       pendingAddAuth=false;
       navigate('add',document.querySelector('[data-view="add"]'));
@@ -2615,6 +2624,13 @@ function searchItems(){
   navigate('catalog', document.querySelector('[data-view="catalog"]'));
 }
 function openAdd(cat){
+  if(!ryadomUserSession?.user){
+    pendingAddStart=true;
+    if(userAuthStatus) userAuthStatus.textContent='Чтобы разместить объявление, войдите или зарегистрируйтесь. После входа вы автоматически вернётесь к форме.';
+    navigate('profile',document.querySelector('[data-view="profile"]'));
+    setTimeout(()=>document.getElementById('userAuthPanel')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+    return;
+  }
   navigate('add', document.querySelector('[data-view="add"]'));
   const categorySelect=document.getElementById('category');
   const availableCategories=['Услуги и мастера','Объявления','Продажа недвижимости','Афиша'];
