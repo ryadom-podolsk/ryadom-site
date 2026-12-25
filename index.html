@@ -1962,7 +1962,7 @@ function openMyAdEditor(id,details){
           added.push(SUPABASE_URL+'/storage/v1/object/public/ad-photos/'+filePath);
         }
         const allPhotos=existing.concat(added);
-        const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(modal.dataset.adId)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title,description:description||null,price:price||null,image_url:allPhotos[0]||null,image_urls:allPhotos,moderation_status:'pending',is_active:false,review_note:null})});
+        const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(modal.dataset.adId)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title,description:description||null,price:price||null,image_url:allPhotos[0]||null,image_urls:allPhotos})});
         if(!response.ok)throw new Error('Фото загружены, но не удалось сохранить объявление: '+await response.text());
         status.textContent='Сохранено. Объявление отправлено на повторную модерацию.';
         await loadMyAds();
