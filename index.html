@@ -1977,13 +1977,16 @@ document.getElementById('myAdsList')?.addEventListener('click',async event=>{
       await loadMyAds();
       return;
     }
-    const currentTitle=card.querySelector('strong')?.textContent||'';
-    const title=prompt('Название объявления:',currentTitle);
+    const detailResponse=await fetch(TABLE_URL+'?select=title,description,price&id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Accept-Profile':'public'}});
+    if(!detailResponse.ok) throw new Error('Не удалось загрузить объявление: '+await detailResponse.text());
+    const details=(await detailResponse.json())[0];
+    if(!details) throw new Error('Объявление не найдено.');
+    const title=prompt('Название объявления:',details.title||'');
     if(title===null){button.disabled=false;return;}
     if(title.trim().length<4){alert('Название должно содержать не менее 4 символов.');button.disabled=false;return;}
-    const description=prompt('Новое описание (оставьте пустым, если не хотите менять):','');
+    const description=prompt('Описание объявления:',details.description||'');
     if(description===null){button.disabled=false;return;}
-    const price=prompt('Цена (оставьте пустым, если не хотите менять):','');
+    const price=prompt('Цена:',details.price||'');
     if(price===null){button.disabled=false;return;}
     const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title:title.trim(),description:description.trim()||null,price:price.trim()||null})});
     if(!response.ok) throw new Error('Не удалось сохранить изменения: '+await response.text());
