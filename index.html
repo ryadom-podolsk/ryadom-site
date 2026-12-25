@@ -2173,16 +2173,21 @@ function renderHome(){
   if(section) section.style.display = items.length ? '' : 'none';
   if(list){ list.innerHTML = items.map(card).join(''); bindAdCards(list); }
 }
+function normalizePlaceFilter(value){
+  return String(value||'').normalize('NFKC').replace(/[\\s\\u00a0]+/g,' ').trim().toLocaleLowerCase('ru');
+}
 function applyPlaceSearch(){
-  const query=(document.getElementById('search')?.value||'').trim().toLocaleLowerCase('ru');
-  const city=(document.getElementById('placesCityFilter')?.value||'').toLocaleLowerCase('ru');
-  const category=(document.getElementById('placesCategoryFilter')?.value||'').toLocaleLowerCase('ru');
+  const query=normalizePlaceFilter(document.getElementById('search')?.value);
+  const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
+  const category=normalizePlaceFilter(document.getElementById('placesCategoryFilter')?.value);
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
-    const haystack=(card.dataset.search||card.textContent).toLocaleLowerCase('ru');
-    const cityMatch=!city || (card.querySelector('.premium-kicker')?.textContent||'').toLocaleLowerCase('ru').includes(city);
-    const categoryMatch=!category || (card.querySelector('.place-category-tag')?.textContent||'').toLocaleLowerCase('ru')===category;
+    const haystack=normalizePlaceFilter(card.dataset.search||card.textContent);
+    const cardCity=normalizePlaceFilter(card.dataset.city||card.querySelector('.premium-kicker')?.textContent);
+    const cardCategory=normalizePlaceFilter(card.dataset.category||card.querySelector('.place-category-tag')?.textContent);
+    const cityMatch=!city || cardCity.includes(city);
+    const categoryMatch=!category || cardCategory===category;
     const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
     card.hidden=!match;
     if(match) visible++;
@@ -2190,9 +2195,10 @@ function applyPlaceSearch(){
   const list=document.getElementById('placesListings');
   if(list){
     let note=list.querySelector('.place-search-empty');
-    if(query && cards.length && visible===0){
+    const hasFilter=Boolean(query||city||category);
+    if(hasFilter && cards.length && visible===0){
       if(!note){note=document.createElement('p');note.className='empty place-search-empty';list.appendChild(note);}
-      note.textContent='Среди организаций по запросу ничего не найдено.';
+      note.textContent='В этой категории пока нет организаций. Попробуйте выбрать другой раздел или город.';
     }else if(note) note.remove();
   }
 }
@@ -2501,6 +2507,8 @@ async function loadPlaces(){
   list.innerHTML = places.map(p => `
   <article class="premium-card place-card"
        data-place-id="${esc(p.id)}"
+       data-city="${esc(p.city || 'Подольск')}"
+       data-category="${esc(String(p.category || '').trim())}"
        data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.phone,p.website].filter(Boolean).join(' '))}"
        role="button"
        tabindex="0"
