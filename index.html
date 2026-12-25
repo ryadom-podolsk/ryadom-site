@@ -3676,7 +3676,7 @@ async function loadAdminQueue(){
   if(!ryadomAdminToken) return;
   adminStatus.textContent='Загружаем заявки…';
   try{
-    const response=await fetch(`${TABLE_URL}?select=id,title,description,category,subcategory,price,address,city,contact,image_url,image_urls,property_type,deal_type,rooms,area,seller_type,created_at,photo_owner_confirmed,photo_check_note,review_note,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
+    const response=await fetch(`${TABLE_URL}?select=id,user_id,title,description,category,subcategory,price,address,city,contact,image_url,image_urls,property_type,deal_type,rooms,area,seller_type,created_at,photo_owner_confirmed,photo_check_note,review_note,moderation_status&is_active=eq.false&moderation_status=eq.pending&order=created_at.asc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Accept-Profile':'public'}});
     if(!response.ok) throw new Error('Не удалось получить заявки: HTTP '+response.status);
     const rows=await response.json();
     adminStatus.textContent='Заявок на проверку: '+rows.length;
@@ -3794,7 +3794,15 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
     if(!response.ok)throw new Error('Не удалось сохранить решение: HTTP '+response.status+' '+await response.text());
     const changed=await response.json();
     if(!changed.length)throw new Error('Заявка уже обработана или у аккаунта нет прав на изменение.');
-    item.remove();adminStatus.textContent=approved?'Объявление одобрено и опубликовано.':'Объявление отклонено. Автор увидит причину в личном кабинете.';
+    item.remove();
+    let noticeMessage=approved?'Ваше объявление «'+(changed[0].title||'')+'» прошло модерацию и опубликовано.':'Ваше объявление «'+(changed[0].title||'')+'» отклонено. Причина: '+reviewNote;
+    try{
+      if(!changed[0].user_id)throw new Error('В заявке не указан автор.');
+      await adminApi('user_notifications',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:changed[0].user_id,notification_type:'moderation',title:approved?'Объявление опубликовано':'Нужно исправить объявление',body:noticeMessage})});
+      adminStatus.textContent=approved?'Объявление опубликовано. Автору отправлено уведомление.':'Объявление отклонено. Автору отправлена причина отказа.';
+    }catch(notificationError){
+      adminStatus.textContent=(approved?'Объявление опубликовано.':'Решение по объявлению сохранено.')+' Но уведомление автору не создано: '+notificationError.message;
+    }
     if(!adminQueue.querySelector('.admin-item'))adminQueue.innerHTML='<p class="note">Новых заявок на проверку нет.</p>';
   }catch(err){adminStatus.textContent=err.message;btn.disabled=false;}
 }
