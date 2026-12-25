@@ -1422,7 +1422,9 @@ body.ryadom-assistant-open{overflow:hidden}
       </details>
     </div>
     <div class="panel" id="placesPanel">
-  <h2>Компании и частные мастера рядом</h2>
+  <h2>Организации рядом</h2>
+  <p>Каталог компаний и городских организаций Подольска и Климовска. Частные мастера и объявления жителей показываются отдельно после проверки.</p>
+  <div class="hint" id="placesCount" aria-live="polite">Загрузка организаций…</div>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город организаций" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
     <select id="placesTypeFilter" aria-label="Тип исполнителя" onchange="applyPlaceSearch()"><option value="">Компании и мастера</option><option value="company">Только компании</option><option value="private_master">Только частные мастера</option></select>
@@ -2557,7 +2559,7 @@ function renderCatalog(){
   const placePanel = document.getElementById('placesPanel');
   const showPlaces = currentCategory === 'Услуги и мастера' || currentCategory === 'Все объявления';
   if(placePanel) placePanel.style.display = showPlaces ? '' : 'none';
-  const totalCount = items.length + (currentCategory === 'Услуги и мастера' ? livePlaces.length : 0);
+  const totalCount = items.length;
   if(count) count.textContent = `${totalCount} ${totalCount === 1 ? 'объявление' : totalCount > 1 && totalCount < 5 ? 'объявления' : 'объявлений'}`;
   document.getElementById('catalogListings').innerHTML = items.length
     ? items.map(card).join('')
@@ -2748,6 +2750,8 @@ async function loadPlaces(){
       categorySelect.innerHTML='<option value="">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
+    const placesCount=document.getElementById('placesCount');
+    if(placesCount) placesCount.textContent=`В каталоге: ${places.length} ${places.length === 1 ? 'организация' : places.length > 1 && places.length < 5 ? 'организации' : 'организаций'}`;
     if(!places.length){
       list.innerHTML = '<div class="empty">Пока нет опубликованных организаций.</div>';
       return;
