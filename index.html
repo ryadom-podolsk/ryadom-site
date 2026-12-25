@@ -1417,8 +1417,8 @@ body.ryadom-assistant-open{overflow:hidden}
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
         <div id="realtyFields" class="realty-fields" style="display:none">
           <div class="add-section-title"><span class="add-step">⌂</span><div><strong>Характеристики недвижимости</strong><small>Заполните, чтобы покупателям и арендаторам было проще выбрать объект</small></div></div>
-          <label>Тип объекта<select id="propertyType"><option value="">Не выбрано</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Участок</option><option>Коммерческая недвижимость</option></select></label>
-          <div id="saleExtraFields" class="catalog-advanced-grid" style="display:none"><label>Кто размещает<select id="sellerType"><option>Собственник</option><option>Агентство</option></select></label></div>
+          <label>Тип объекта<select id="propertyType"><option value="">Выберите тип объекта</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Земельный участок</option><option>Коммерческая недвижимость</option></select></label>
+          <div id="saleExtraFields" class="catalog-advanced-grid" style="display:none"><label>Что хотите сделать?<select id="realtyDealType"><option value="Продажа">Продать</option><option value="Долгосрочная аренда">Сдать в долгосрочную аренду</option></select></label><label>Кто размещает<select id="sellerType"><option>Собственник</option><option>Агентство</option></select></label></div>
           <div id="stayExtraFields" class="catalog-advanced-grid" style="display:none"><label>Дата заселения<input id="checkIn" type="date"></label><label>Дата выезда<input id="checkOut" type="date"></label><label>Количество гостей<input id="guestCount" type="number" min="1" max="30" step="1" placeholder="Например, 2"></label></div>
           <div class="catalog-advanced-grid">
             <label>Комнат<input id="propertyRooms" type="number" min="0" max="50" step="1" inputmode="numeric" placeholder="Например, 2"></label>
@@ -2239,7 +2239,7 @@ function card(x){
       <div class="premium-content">
         <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
         <h3>${esc(x.title)}</h3>
-        ${x.property_type || x.deal_type || x.rooms || x.area ? `<div class="realty-specs">${x.property_type ? `<span>🏠 ${esc(x.property_type)}</span>` : ''}${x.deal_type ? `<span>${x.deal_type === 'Посуточная аренда' ? '🔑 Посуточно' : '🏠 Продажа'}</span>` : ''}${x.rooms ? `<span>▦ ${esc(x.rooms)} комн.</span>` : ''}${x.area ? `<span>▱ ${esc(String(x.area).replace('.',','))} м²</span>` : ''}${x.seller_type ? `<span>${x.seller_type === 'Агентство' ? '🏢 Агентство' : '👤 Собственник'}</span>` : ''}${x.guests ? `<span>👥 ${esc(x.guests)} гостей</span>` : ''}${x.check_in && x.check_out ? `<span>📅 ${esc(x.check_in)} — ${esc(x.check_out)}</span>` : ''}</div>` : ''}
+        ${x.property_type || x.deal_type || x.rooms || x.area ? `<div class="realty-specs">${x.property_type ? `<span>🏠 ${esc(x.property_type)}</span>` : ''}${x.deal_type ? `<span>${x.deal_type === 'Посуточная аренда' ? '🔑 Посуточно' : x.deal_type === 'Долгосрочная аренда' ? '🔑 Долгосрочная аренда' : '🏠 Продажа'}</span>` : ''}${x.rooms ? `<span>▦ ${esc(x.rooms)} комн.</span>` : ''}${x.area ? `<span>▱ ${esc(String(x.area).replace('.',','))} м²</span>` : ''}${x.seller_type ? `<span>${x.seller_type === 'Агентство' ? '🏢 Агентство' : '👤 Собственник'}</span>` : ''}${x.guests ? `<span>👥 ${esc(x.guests)} гостей</span>` : ''}${x.check_in && x.check_out ? `<span>📅 ${esc(x.check_in)} — ${esc(x.check_out)}</span>` : ''}</div>` : ''}
         <p class="premium-address">⌖ ${esc(x.address || x.city || 'Подольск')}</p>
       </div>
     </article>`;
@@ -2371,7 +2371,7 @@ function renderCatalog(){
       if(realtyFilters.checkOut) items = items.filter(x => !x.check_out || x.check_out >= realtyFilters.checkOut);
       if(realtyFilters.guests) items = items.filter(x => Number(x.guests || 0) >= Number(realtyFilters.guests));
     }
-    if(currentCategory === 'Продажа недвижимости') items = items.filter(x => !x.deal_type || x.deal_type === 'Продажа');
+    if(currentCategory === 'Продажа недвижимости') items = items.filter(x => !x.deal_type || ['Продажа','Долгосрочная аренда'].includes(x.deal_type));
     if(currentCategory === 'Посуточная аренда') items = items.filter(x => !x.deal_type || x.deal_type === 'Посуточная аренда');
     if(realtyFilters.dealType) items = items.filter(x => x.deal_type === realtyFilters.dealType);
     if(realtyFilters.rooms){
@@ -2871,6 +2871,8 @@ function updateRealtyPhotoRules(){
   const fields = document.getElementById('realtyFields');
   if(rules) rules.style.display = isRealty ? 'block' : 'none';
   if(fields) fields.style.display = isRealty ? 'grid' : 'none';
+  const propertyType=document.getElementById('propertyType');
+  if(propertyType) propertyType.required=isRealty;
   const confirm = document.getElementById('photoOwnerConfirmed');
   if(confirm && !isRealty) confirm.checked = false;
 }
@@ -2886,6 +2888,7 @@ function validateAdBeforeSubmit(){
   if(!allowedCategories.includes(category)) return 'Выберите раздел из списка.';
   if(listingSubcategories[category] && !document.getElementById('subcategory')?.value) return 'Выберите категорию объявления.';
   if(title.length < 4) return 'Заголовок слишком короткий: укажите не менее 4 символов.';
+  if(['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(category) && !document.getElementById('propertyType')?.value) return 'Выберите тип объекта недвижимости.';
   if(description.length < 10) return 'Добавьте описание подробнее — не менее 10 символов.';
   if(title.length > 65 || description.length > 400) return 'Проверьте длину заголовка и описания.';
   if(!contact) return 'Укажите телефон или имя в мессенджере.';
@@ -3116,7 +3119,7 @@ contact:document.getElementById('contact').value.trim(),
     photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
     photo_check_note:isRealty ? photoCheckNote : null,
     property_type:isRealty ? (document.getElementById('propertyType').value || null) : null,
-    deal_type:isRealty ? (isShortStay ? 'Посуточная аренда' : 'Продажа') : null,
+    deal_type:isRealty ? (isShortStay ? 'Посуточная аренда' : (document.getElementById('realtyDealType')?.value || 'Продажа')) : null,
     rooms:isRealty && document.getElementById('propertyRooms').value !== '' ? Number(document.getElementById('propertyRooms').value) : null,
     area:isRealty && document.getElementById('propertyArea').value !== '' ? Number(document.getElementById('propertyArea').value) : null,
     seller_type:isSale ? (document.getElementById('sellerType')?.value || 'Собственник') : null,
