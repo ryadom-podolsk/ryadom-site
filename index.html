@@ -3791,41 +3791,52 @@ adminQueue?.addEventListener('click',async e=>{
 </script>
 
 
-<!-- Сезонный новогодний декор: автоматически включается 1 декабря и выключается 15 января -->
+<!-- Автоматическое праздничное оформление РЯДОМ: только декоративные элементы, фирменные цвета не меняются -->
 <style>
   header{position:relative}
-  .ryadom-seasonal-garland{position:absolute;z-index:3;top:0;left:0;right:0;height:15px;pointer-events:none;opacity:.96;
-    background:
-      radial-gradient(circle at 5% 8px,#ffe7a0 0 2px,transparent 3px),
-      radial-gradient(circle at 15% 5px,#d8b66b 0 2px,transparent 3px),
-      radial-gradient(circle at 25% 9px,#fff0bd 0 2px,transparent 3px),
-      radial-gradient(circle at 35% 5px,#d8b66b 0 2px,transparent 3px),
-      radial-gradient(circle at 45% 9px,#ffe7a0 0 2px,transparent 3px),
-      radial-gradient(circle at 55% 5px,#d8b66b 0 2px,transparent 3px),
-      radial-gradient(circle at 65% 9px,#fff0bd 0 2px,transparent 3px),
-      radial-gradient(circle at 75% 5px,#d8b66b 0 2px,transparent 3px),
-      radial-gradient(circle at 85% 9px,#ffe7a0 0 2px,transparent 3px),
-      radial-gradient(circle at 95% 5px,#d8b66b 0 2px,transparent 3px);
-    filter:drop-shadow(0 0 3px rgba(255,218,139,.55));
-  }
-  .ryadom-seasonal-garland:before{content:"";position:absolute;left:0;right:0;top:2px;height:7px;border-top:1px solid rgba(238,202,130,.65);border-radius:50%}
-  .ryadom-seasonal-bauble{position:absolute;top:13px;width:9px;height:9px;border:1px solid #f5d58b;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff5cf,#c99b4d 70%);box-shadow:0 2px 5px #1c123544}
-  .ryadom-seasonal-bauble.one{left:12%}.ryadom-seasonal-bauble.two{right:13%;top:16px;width:7px;height:7px}
-  @media(prefers-reduced-motion:no-preference){.ryadom-seasonal-garland{animation:ryadomGoldGlow 4s ease-in-out infinite alternate}@keyframes ryadomGoldGlow{from{opacity:.72}to{opacity:1}}}
+  .ryadom-seasonal-decor{position:absolute;z-index:3;top:7px;right:14px;display:flex;align-items:center;gap:7px;pointer-events:none;font-size:17px;line-height:1;opacity:.96;filter:drop-shadow(0 2px 3px #24163a30)}
+  .ryadom-seasonal-decor span{display:inline-block;animation:ryadomSeasonFloat 3.8s ease-in-out infinite}
+  .ryadom-seasonal-decor span:nth-child(2){animation-delay:.45s}
+  .ryadom-seasonal-decor span:nth-child(3){animation-delay:.9s}
+  .ryadom-seasonal-decor.new-year{left:0;right:0;top:0;height:18px;justify-content:space-around;gap:0;font-size:13px;
+    background:radial-gradient(circle at 5% 8px,#ffe7a0 0 2px,transparent 3px),radial-gradient(circle at 15% 5px,#d8b66b 0 2px,transparent 3px),radial-gradient(circle at 25% 9px,#fff0bd 0 2px,transparent 3px),radial-gradient(circle at 35% 5px,#d8b66b 0 2px,transparent 3px),radial-gradient(circle at 45% 9px,#ffe7a0 0 2px,transparent 3px),radial-gradient(circle at 55% 5px,#d8b66b 0 2px,transparent 3px),radial-gradient(circle at 65% 9px,#fff0bd 0 2px,transparent 3px),radial-gradient(circle at 75% 5px,#d8b66b 0 2px,transparent 3px),radial-gradient(circle at 85% 9px,#ffe7a0 0 2px,transparent 3px),radial-gradient(circle at 95% 5px,#d8b66b 0 2px,transparent 3px)}
+  .ryadom-seasonal-decor.new-year:before{content:"";position:absolute;left:0;right:0;top:2px;height:7px;border-top:1px solid rgba(238,202,130,.65);border-radius:50%}
+  @keyframes ryadomSeasonFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(3px) rotate(4deg)}}
+  @media(prefers-reduced-motion:reduce){.ryadom-seasonal-decor span{animation:none}}
 </style>
 <script>
 (function(){
-  const now=new Date();
-  const month=now.getMonth();
-  const day=now.getDate();
-  const active=(month===11)||(month===0&&day<=14);
-  if(!active)return;
+  const today=new Date();
+  const year=today.getFullYear(), month=today.getMonth()+1, day=today.getDate();
+  const dateKey=month*100+day;
+  let theme=null;
+  const inRange=(start,end)=>dateKey>=start&&dateKey<=end;
+  if(inRange(1201,115)) theme={name:'new-year',icons:['✦','🎄','✧'],label:'Новогоднее оформление'};
+  else if(inRange(220,223)) theme={name:'defender',icons:['✦','🎖️','✦'],label:'Праздничное оформление ко Дню защитника Отечества'};
+  else if(inRange(306,308)) theme={name:'spring',icons:['✿','🌷','✿'],label:'Весеннее оформление к 8 Марта'};
+  else if(inRange(401,415)||inRange(420,505)) {
+    // Православная Пасха: дата вычисляется для текущего года.
+    const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+    const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+    const easterMonth=Math.floor((h+l-7*m+114)/31),easterDay=((h+l-7*m+114)%31)+1;
+    const easterDate=new Date(year,easterMonth-1,easterDay);
+    const orthodoxOffset=Math.round((easterDate-new Date(year,easterMonth-1,easterDay))/86400000);
+    const easterKey=easterMonth*100+easterDay;
+    if(Math.abs((new Date(year,month-1,day)-new Date(year,easterMonth-1,easterDay))/86400000)<=7)
+      theme={name:'easter',icons:['✿','🥚','✿'],label:'Пасхальное оформление'};
+  }
+  if(!theme&&inRange(508,509)) theme={name:'victory',icons:['✦','🎗️','✦'],label:'Памятное оформление ко Дню Победы'};
+  if(!theme&&inRange(526,601)) theme={name:'children',icons:['☀️','🎈','✦'],label:'Праздничное оформление ко Дню защиты детей'};
+  if(!theme&&inRange(825,901)) theme={name:'school',icons:['✦','📚','✦'],label:'Оформление ко Дню знаний'};
+  if(!theme&&inRange(1001,1130)) theme={name:'autumn',icons:['🍂','✦','🍁'],label:'Осеннее оформление'};
+  if(!theme)return;
   const header=document.querySelector('header');
   if(!header)return;
   const decor=document.createElement('div');
-  decor.className='ryadom-seasonal-garland';
+  decor.className='ryadom-seasonal-decor '+theme.name;
   decor.setAttribute('aria-hidden','true');
-  decor.innerHTML='<span class="ryadom-seasonal-bauble one"></span><span class="ryadom-seasonal-bauble two"></span>';
+  decor.setAttribute('title',theme.label);
+  decor.innerHTML=theme.icons.map(icon=>'<span>'+icon+'</span>').join('');
   header.appendChild(decor);
 })();
 </script>
