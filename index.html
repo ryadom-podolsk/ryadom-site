@@ -4100,5 +4100,60 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 </style>
 
 <style id="ryadom-my-ad-editor-style">#myAdEditModal{display:none;position:fixed;inset:0;z-index:10050;background:rgba(24,18,38,.58);padding:16px;align-items:center;justify-content:center}#myAdEditModal input,#myAdEditModal textarea{box-sizing:border-box;border:1px solid #ded6ec;border-radius:11px;padding:12px;font:inherit;background:#fff;color:#292344}#myAdEditModal label{font-size:13px;font-weight:700;color:#51456a}#myAdEditModal .button-row{display:flex;gap:9px;flex-wrap:wrap}#myAdEditModal .button-row button{flex:1;min-width:120px}@media(max-width:420px){#myAdEditModal{padding:10px}#myAdEditModal .panel{padding:16px!important}}</style>
+
+<!-- РЯДОМ: финальная аккуратная компоновка карточек организаций -->
+<style id="ryadom-organization-cards-final">
+#placesListings .place-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;min-width:0;max-width:100%;margin:13px 0!important;padding:0!important;
+  overflow:hidden;border:1px solid #e8e2f2!important;border-radius:20px!important;
+  background:#fff!important;box-shadow:0 5px 18px rgba(48,35,78,.07)!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+#placesListings .place-card:hover{border-color:#d4c8ed!important;box-shadow:0 10px 26px rgba(48,35,78,.11)!important;transform:translateY(-1px)}
+#placesListings .place-card>.place-photo,
+#placesListings .place-card>.place-visual{
+  display:flex;width:100%!important;min-width:0;height:auto!important;min-height:0!important;
+  max-height:none!important;aspect-ratio:16/7!important;object-fit:cover;border-radius:0!important;
+}
+#placesListings .place-card>.place-visual{
+  position:relative;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#f1edfb,#e5def5)!important;
+}
+#placesListings .place-card>.place-visual>span{
+  display:grid;place-items:center;width:58px;height:58px;border:1px solid #e4daf8;
+  border-radius:18px;background:#fff;color:#6d4bd1;font-size:30px;
+  box-shadow:0 5px 16px rgba(109,75,209,.10);
+}
+#placesListings .place-card>.place-visual small{
+  left:auto;right:12px;bottom:10px;padding:5px 9px;border-radius:20px;
+  background:#ffffffdf;color:#6548ad;font-size:10px;
+}
+#placesListings .place-card>.premium-content{
+  display:flex;flex-direction:column;justify-content:flex-start;min-width:0;
+  padding:15px 16px 14px!important;
+}
+#placesListings .place-card .premium-kicker{margin:0 0 7px;font-size:11px;letter-spacing:.04em}
+#placesListings .place-card .place-provider-type{align-self:flex-start;margin:0 0 7px}
+#placesListings .place-card .place-category-tag{align-self:flex-start;margin:0 0 8px;font-size:11px}
+#placesListings .place-card .premium-content h3{margin:0 0 7px;font-size:18px;line-height:1.28;overflow-wrap:anywhere}
+#placesListings .place-card .place-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px;font-size:13px;line-height:1.48}
+#placesListings .place-card .premium-address{margin:4px 0 0;padding:8px 10px;border-radius:11px;background:#f8f6fc;font-size:12px;line-height:1.4}
+#placesListings .place-card .premium-bottom{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:9px;margin-top:12px;padding-top:11px;border-top:1px solid #f0edf5;
+}
+#placesListings .place-card .premium-contact{min-width:0;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+#placesListings .place-card .place-phone-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:normal}
+#placesListings .place-card .premium-more{font-size:12px;white-space:nowrap}
+#placesListings .place-card-master{border-color:#cfe8df!important;background:#fff!important}
+#placesListings .place-card-master .premium-content{background:linear-gradient(180deg,#fff,#fbfffd)}
+@media(max-width:380px){
+  #placesListings .place-card>.place-photo,#placesListings .place-card>.place-visual{aspect-ratio:16/8!important}
+  #placesListings .place-card>.premium-content{padding:13px!important}
+  #placesListings .place-card .premium-content h3{font-size:17px}
+}
+</style>
+
 </body>
 </html>
