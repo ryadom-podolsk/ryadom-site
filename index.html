@@ -3972,5 +3972,98 @@ adminQueue?.addEventListener('click',async e=>{
 }
 </style>
 
+
+<!-- Компактные карточки объявлений для мобильного каталога -->
+<style id="ryadom-ad-cards-mobile-refresh">
+@media(max-width:600px){
+  #catalogListings .ad-photo-card,
+  #homeListings .ad-photo-card{
+    display:grid;grid-template-columns:108px minmax(0,1fr);
+    grid-template-rows:minmax(146px,auto);align-items:stretch;
+    position:relative;overflow:hidden;margin:11px 0;
+    border:1px solid #e8e1f3;border-radius:17px;
+    background:#fff;box-shadow:0 3px 13px rgba(48,35,78,.055);
+  }
+  #catalogListings .ad-photo-card>.ad-photo,
+  #homeListings .ad-photo-card>.ad-photo,
+  #catalogListings .ad-photo-card>.ad-photo-placeholder,
+  #homeListings .ad-photo-card>.ad-photo-placeholder{
+    grid-column:1;grid-row:1;width:108px;height:100%;min-height:146px;
+    max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:0;
+  }
+  #catalogListings .ad-photo-card>.ad-photo-placeholder,
+  #homeListings .ad-photo-card>.ad-photo-placeholder{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px;background:linear-gradient(145deg,#f3effb,#e8e1f7);
+    color:#7656bd;text-align:center
+  }
+  #catalogListings .ad-photo-card .ad-photo-placeholder span,
+  #homeListings .ad-photo-card .ad-photo-placeholder span{font-size:30px}
+  #catalogListings .ad-photo-card .ad-photo-placeholder small,
+  #homeListings .ad-photo-card .ad-photo-placeholder small{font-size:9px}
+  #catalogListings .ad-photo-card>.premium-content,
+  #homeListings .ad-photo-card>.premium-content{
+    grid-column:2;grid-row:1;min-width:0;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:11px 11px 10px;
+  }
+  #catalogListings .ad-photo-card .premium-kicker,
+  #homeListings .ad-photo-card .premium-kicker{
+    margin:0 0 5px;font-size:9px;line-height:1.3;
+    letter-spacing:.025em;color:#8069a8;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  #catalogListings .ad-photo-card .ad-photo-price,
+  #homeListings .ad-photo-card .ad-photo-price{
+    margin:0 0 5px;font-size:16px;line-height:1.2;
+    color:#6346b4;font-weight:900
+  }
+  #catalogListings .ad-photo-card .premium-content h3,
+  #homeListings .ad-photo-card .premium-content h3{
+    margin:0 0 5px;font-size:14px;line-height:1.28;
+    color:#292344;display:-webkit-box;-webkit-box-orient:vertical;
+    -webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere
+  }
+  #catalogListings .ad-photo-card .realty-specs,
+  #homeListings .ad-photo-card .realty-specs{
+    gap:4px;margin:4px 0 5px
+  }
+  #catalogListings .ad-photo-card .realty-specs span,
+  #homeListings .ad-photo-card .realty-specs span{
+    padding:4px 6px;border-radius:7px;font-size:9px;line-height:1.2
+  }
+  #catalogListings .ad-photo-card .premium-content>p:not(.premium-address),
+  #homeListings .ad-photo-card .premium-content>p:not(.premium-address){
+    margin:2px 0 5px;font-size:10px;line-height:1.35;
+    -webkit-line-clamp:2
+  }
+  #catalogListings .ad-photo-card .premium-address,
+  #homeListings .ad-photo-card .premium-address{
+    margin:3px 0 0;font-size:10px;line-height:1.3;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  #catalogListings .ad-photo-card .premium-more,
+  #homeListings .ad-photo-card .premium-more{
+    align-self:flex-start;margin-top:6px;font-size:10px
+  }
+  #catalogListings .ad-photo-card .favorite-toggle,
+  #homeListings .ad-photo-card .favorite-toggle{
+    top:7px;left:7px;right:auto;width:31px;height:31px;
+    border:1px solid #ffffffd9;background:#ffffffed;
+    color:#704fc2;font-size:18px
+  }
+}
+@media(max-width:380px){
+  #catalogListings .ad-photo-card,
+  #homeListings .ad-photo-card{grid-template-columns:92px minmax(0,1fr);grid-template-rows:minmax(136px,auto)}
+  #catalogListings .ad-photo-card>.ad-photo,
+  #homeListings .ad-photo-card>.ad-photo,
+  #catalogListings .ad-photo-card>.ad-photo-placeholder,
+  #homeListings .ad-photo-card>.ad-photo-placeholder{width:92px;min-height:136px}
+  #catalogListings .ad-photo-card>.premium-content,
+  #homeListings .ad-photo-card>.premium-content{padding:9px}
+}
+</style>
+
 </body>
 </html>
