@@ -1272,6 +1272,19 @@ body.ryadom-assistant-open{overflow:hidden}
   #eventsListings .event-card h3{font-size:19px}
 }
 
+
+/* Афиша РЯДОМ — компактная карточка с приоритетом даты, цены и места */
+#eventsListings .event-card{padding:15px 15px 14px;border-left:4px solid #7654cf;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#fbf9ff 100%);box-shadow:0 6px 18px rgba(63,43,105,.07)}
+#eventsListings .event-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+#eventsListings .event-date{display:inline-flex;align-items:center;min-height:34px;padding:7px 10px;border-radius:11px;background:#eee8ff;color:#5635a8;font-size:13px;font-weight:800;line-height:1.3}
+#eventsListings .event-price{display:inline-flex;align-items:center;min-height:34px;padding:7px 11px;border:1px solid #dfd3fa;border-radius:11px;background:#f4efff;color:#5d3bb2;font-size:13px;font-weight:850}
+#eventsListings .event-card h3{margin:0 0 10px;color:#211b2e;font-size:18px;line-height:1.3;font-weight:800}
+#eventsListings .event-meta{display:grid;gap:6px;margin:0 0 9px;color:#514963;font-size:13px}
+#eventsListings .event-meta span{padding:7px 9px;border-radius:10px;background:#f6f3fb;line-height:1.35}
+#eventsListings .event-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:8px 0 2px;color:#625b6e;font-size:13px;line-height:1.45}
+#eventsListings .event-card a{display:inline-flex;align-items:center;min-height:36px;margin-top:9px;padding:0 12px;border-radius:10px;background:#f0ebfb;color:#6040b3;font-size:12px;font-weight:800}
+@media(max-width:390px){#eventsListings .event-card{padding:13px}#eventsListings .event-card h3{font-size:17px}#eventsListings .event-date,#eventsListings .event-price{font-size:12px}}
+
 </style>
 
 </head>
@@ -2511,7 +2524,7 @@ async function loadEvents(){
     list.innerHTML=valid.map(e=>{
       const date=new Date(e.date+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
       const source=e.source?'<a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">Источник и подробности ↗</a>':'';
-      return '<article class="event-card"><span class="event-price">'+esc(e.price||'Условия уточняйте')+'</span><h3>'+esc(e.title)+'</h3><div class="event-meta"><span>📅 '+date+(e.time?' · '+esc(e.time):'')+'</span>'+(e.venue?'<span>📍 '+esc(e.venue)+'</span>':'')+(e.address?'<span>⌖ '+esc(e.address)+'</span>':'')+'</div>'+(e.description?'<p>'+esc(e.description)+'</p>':'')+source+'</article>';
+      return '<article class="event-card"><div class="event-topline"><span class="event-date">📅 '+date+(e.time?' · '+esc(e.time):'')+'</span><span class="event-price">'+esc(e.price||'Условия уточняйте')+'</span></div><h3>'+esc(e.title)+'</h3><div class="event-meta">'+(e.venue?'<span>📍 '+esc(e.venue)+'</span>':'')+(e.address?'<span>⌖ '+esc(e.address)+'</span>':'')+'</div>'+(e.description?'<p class="event-description">'+esc(e.description)+'</p>':'')+source+'</article>';
     }).join('');
   }catch(error){
     console.error('Ошибка загрузки афиши:',error);
