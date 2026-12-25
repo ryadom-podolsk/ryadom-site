@@ -1412,6 +1412,7 @@ body.ryadom-assistant-open{overflow:hidden}
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">1</span><div><strong>Основная информация</strong><small>Что хотите разместить?</small></div></div>
         <label>Раздел<select id="category" onchange="updateRealtyPhotoRules()"><option>Услуги и мастера</option><option>Объявления</option><option>Продажа недвижимости</option><option>Афиша</option></select></label>
+        <label id="subcategoryField">Категория<select id="subcategory" required><option value="">Сначала выберите категорию</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
         <div id="realtyFields" class="realty-fields" style="display:none">
@@ -2839,8 +2840,26 @@ async function inspectRealtyPhoto(file){
     ? 'Метаданные камеры обнаружены (' + dimensions + '). Это не подтверждает подлинность — проверить вручную.'
     : 'Метаданные камеры не найдены (' + dimensions + '). Фото отправлено на обязательную ручную проверку.';
 }
+const listingSubcategories = {
+  'Объявления':['Детские товары','Одежда и обувь','Мебель','Электроника','Для дома и дачи','Авто и запчасти','Животные','Отдам даром','Ищу / куплю','Другое'],
+  'Услуги и мастера':['Ремонт и строительство','Электрика и сантехника','Красота и уход','Здоровье и массаж','Обучение и занятия','Детские услуги','Автоуслуги','Уборка и помощь по дому','Фото и мероприятия','Другое'],
+  'Афиша':['Детям','Мастер-классы','Концерты и спектакли','Выставки и музеи','Спорт и активный отдых','Городские праздники','Другое']
+};
+function updateSubcategoryOptions(){
+  const section=document.getElementById('category')?.value || '';
+  const field=document.getElementById('subcategoryField');
+  const select=document.getElementById('subcategory');
+  if(!field || !select) return;
+  const options=listingSubcategories[section] || [];
+  field.style.display=options.length?'grid':'none';
+  select.required=options.length>0;
+  select.innerHTML=options.length
+    ? '<option value="">Выберите категорию</option>'+options.map(x=>'<option value="'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'">'+x+'</option>').join('')
+    : '<option value="">Не требуется</option>';
+}
 function updateRealtyPhotoRules(){
   const selectedCategory=document.getElementById('category').value;
+  updateSubcategoryOptions();
   const isRealty=['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(selectedCategory);
   const isSale=selectedCategory==='Продажа недвижимости';
   const isShortStay=selectedCategory==='Посуточная аренда';
@@ -2865,6 +2884,7 @@ function validateAdBeforeSubmit(){
   const contact = document.getElementById('contact').value.trim();
   const allowedCategories = ['Услуги и мастера','Объявления','Продажа недвижимости','Посуточная аренда','Недвижимость','Афиша'];
   if(!allowedCategories.includes(category)) return 'Выберите раздел из списка.';
+  if(listingSubcategories[category] && !document.getElementById('subcategory')?.value) return 'Выберите категорию объявления.';
   if(title.length < 4) return 'Заголовок слишком короткий: укажите не менее 4 символов.';
   if(description.length < 10) return 'Добавьте описание подробнее — не менее 10 символов.';
   if(title.length > 65 || description.length > 400) return 'Проверьте длину заголовка и описания.';
@@ -3080,6 +3100,7 @@ if (!exactResult) {
   }
   const payload = {
     category:document.getElementById('category').value,
+    subcategory:document.getElementById('subcategory')?.value || null,
     title:document.getElementById('title').value.trim(),
     description:document.getElementById('description').value.trim(),
     price:document.getElementById('price').value.trim() || 'Не указана',
@@ -3135,7 +3156,8 @@ const photoField = document.getElementById('photoField');
 function updatePhotoField(){
   if(photoField) photoField.style.display = 'block';
 }
-categorySelect?.addEventListener('change', () => { updatePhotoField(); updateRealtyPhotoRules(); });
+categorySelect?.addEventListener('change', () => { updatePhotoField(); updateSubcategoryOptions(); updateRealtyPhotoRules(); });
+updateSubcategoryOptions();
 const photoInput = document.getElementById('adPhoto');
 const photoSelection = document.getElementById('photoSelection');
 const photoPreview = document.getElementById('photoPreview');
