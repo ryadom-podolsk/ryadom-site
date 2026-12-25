@@ -1985,7 +1985,7 @@ document.getElementById('myAdsList')?.addEventListener('click',async event=>{
     if(description===null){button.disabled=false;return;}
     const price=prompt('Цена (оставьте пустым, если не хотите менять):','');
     if(price===null){button.disabled=false;return;}
-    const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title:title.trim(),description:description.trim()||null,price:price.trim()||null,is_active:false,moderation_status:'pending',review_note:null})});
+    const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title:title.trim(),description:description.trim()||null,price:price.trim()||null})});
     if(!response.ok) throw new Error('Не удалось сохранить изменения: '+await response.text());
     alert('Изменения сохранены. Объявление отправлено на повторную модерацию.');
     await loadMyAds();
