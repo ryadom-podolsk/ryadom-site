@@ -1912,24 +1912,54 @@ function openMyAdEditor(id,details){
     modal=document.createElement('div');
     modal.id='myAdEditModal';
     modal.className='modal-overlay';
-    modal.innerHTML='<section class="panel" role="dialog" aria-modal="true" aria-labelledby="myAdEditTitle" style="width:min(100%,520px);max-height:88vh;overflow:auto;margin:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="myAdEditTitle" style="margin:0">Редактировать объявление</h2><button type="button" class="secondary" id="myAdEditClose" aria-label="Закрыть">✕</button></div><form id="myAdEditForm" style="display:grid;gap:12px;margin-top:16px"><label>Название<input id="myAdEditName" name="title" type="text" minlength="4" maxlength="120" required style="width:100%;margin-top:6px"></label><label>Описание<textarea id="myAdEditDescription" name="description" rows="5" maxlength="5000" style="width:100%;margin-top:6px;resize:vertical"></textarea></label><label>Цена<input id="myAdEditPrice" name="price" type="text" maxlength="80" style="width:100%;margin-top:6px"></label><p class="note" style="margin:0">После сохранения объявление снова поступит на проверку модератору.</p><p id="myAdEditStatus" class="note" aria-live="polite"></p><div class="button-row"><button type="submit" class="primary" id="myAdEditSave">Сохранить изменения</button><button type="button" class="secondary" id="myAdEditCancel">Отмена</button></div></form></section>';
+    modal.innerHTML='<section class="panel" role="dialog" aria-modal="true" aria-labelledby="myAdEditTitle" style="width:min(100%,520px);max-height:88vh;overflow:auto;margin:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="myAdEditTitle" style="margin:0">Редактировать объявление</h2><button type="button" class="secondary" id="myAdEditClose" aria-label="Закрыть">✕</button></div><form id="myAdEditForm" style="display:grid;gap:12px;margin-top:16px"><label>Название<input id="myAdEditName" name="title" type="text" minlength="4" maxlength="120" required style="width:100%;margin-top:6px"></label><label>Описание<textarea id="myAdEditDescription" name="description" rows="5" maxlength="5000" style="width:100%;margin-top:6px;resize:vertical"></textarea></label><label>Цена<input id="myAdEditPrice" name="price" type="text" maxlength="80" style="width:100%;margin-top:6px"></label><div><strong>Фотографии объявления</strong><div id="myAdEditPhotos" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0"></div><label>Добавить фотографии<input id="myAdEditPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:block;width:100%;margin-top:6px"></label><small id="myAdEditPhotoHint" class="note">Существующие фотографии сохранятся. Можно добавить ещё, всего до 10. JPG, PNG или WebP, до 5 МБ каждая.</small></div><p class="note" style="margin:0">После сохранения объявление снова поступит на проверку модератору.</p><p id="myAdEditStatus" class="note" aria-live="polite"></p><div class="button-row"><button type="submit" class="primary" id="myAdEditSave">Сохранить изменения</button><button type="button" class="secondary" id="myAdEditCancel">Отмена</button></div></form></section>';
     document.body.appendChild(modal);
     const close=()=>{modal.style.display='none';};
     modal.addEventListener('click',e=>{if(e.target===modal)close();});
     modal.querySelector('#myAdEditClose').addEventListener('click',close);
     modal.querySelector('#myAdEditCancel').addEventListener('click',close);
+    modal.querySelector('#myAdEditPhotoInput').addEventListener('change',()=>{
+      const files=Array.from(modal.querySelector('#myAdEditPhotoInput').files||[]);
+      const hint=modal.querySelector('#myAdEditPhotoHint');
+      const current=Array.isArray(modal._existingPhotoUrls)?modal._existingPhotoUrls.length:0;
+      if(current+files.length>10){hint.textContent='Всего может быть не более 10 фотографий. Выбрано лишнее — уменьшите количество.';return;}
+      const invalid=files.find(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024);
+      if(invalid){hint.textContent='Подходят JPG, PNG или WebP размером до 5 МБ каждый.';return;}
+      hint.textContent=files.length?'Добавлено новых фотографий: '+files.length+'. Старые фото сохранятся.':'Можно добавить фотографии, всего до 10.';
+    });
     modal.querySelector('#myAdEditForm').addEventListener('submit',async e=>{
       e.preventDefault();
-      const form=e.currentTarget,save=modal.querySelector('#myAdEditSave'),status=modal.querySelector('#myAdEditStatus');
+      const save=modal.querySelector('#myAdEditSave'),status=modal.querySelector('#myAdEditStatus');
       const title=modal.querySelector('#myAdEditName').value.trim();
       const description=modal.querySelector('#myAdEditDescription').value.trim();
       const price=modal.querySelector('#myAdEditPrice').value.trim();
+      const files=Array.from(modal.querySelector('#myAdEditPhotoInput').files||[]);
+      const existing=Array.isArray(modal._existingPhotoUrls)?modal._existingPhotoUrls:[];
       if(title.length<4){status.textContent='Название должно содержать не менее 4 символов.';return;}
+      if(existing.length+files.length>10){status.textContent='Всего можно разместить не более 10 фотографий.';return;}
+      const invalid=files.find(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024);
+      if(invalid){status.textContent='Проверьте формат и размер новых фотографий: JPG, PNG или WebP, до 5 МБ.';return;}
       if(!ryadomUserSession?.user?.id||!ryadomUserSession?.access_token){status.textContent='Сессия завершена. Войдите снова.';return;}
       save.disabled=true;status.textContent='Сохраняем изменения…';
       try{
-        const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(modal.dataset.adId)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title,description:description||null,price:price||null,moderation_status:'pending',is_active:false,review_note:null})});
-        if(!response.ok)throw new Error('Не удалось сохранить: '+await response.text());
+        const added=[];
+        for(let index=0;index<files.length;index++){
+          const file=files[index];
+          const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+          const isRealty=/недвиж/i.test(String(modal.dataset.category||''));
+          let uploadPhoto=file;
+          if(isRealty){
+            if(typeof inspectRealtyPhoto==='function'){const note=await inspectRealtyPhoto(file);if(note)status.textContent='Проверка фото: '+note;}
+            if(typeof addRyadomWatermark==='function')uploadPhoto=await addRyadomWatermark(file);
+          }
+          const filePath='users/'+ryadomUserSession.user.id+'/ads/'+Date.now()+'-edit-'+index+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+          const upload=await fetch(SUPABASE_URL+'/storage/v1/object/ad-photos/'+filePath,{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':file.type,'x-upsert':'false'},body:uploadPhoto});
+          if(!upload.ok)throw new Error('Не удалось загрузить фото «'+file.name+'»: '+await upload.text());
+          added.push(SUPABASE_URL+'/storage/v1/object/public/ad-photos/'+filePath);
+        }
+        const allPhotos=existing.concat(added);
+        const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(modal.dataset.adId)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title,description:description||null,price:price||null,image_url:allPhotos[0]||null,image_urls:allPhotos,moderation_status:'pending',is_active:false,review_note:null})});
+        if(!response.ok)throw new Error('Фото загружены, но не удалось сохранить объявление: '+await response.text());
         status.textContent='Сохранено. Объявление отправлено на повторную модерацию.';
         await loadMyAds();
         setTimeout(close,900);
@@ -1938,13 +1968,22 @@ function openMyAdEditor(id,details){
     });
   }
   modal.dataset.adId=id;
+  modal.dataset.category=details.category||'';
   modal.querySelector('#myAdEditName').value=details.title||'';
   modal.querySelector('#myAdEditDescription').value=details.description||'';
   modal.querySelector('#myAdEditPrice').value=details.price||'';
+  const existing=Array.isArray(details.image_urls)?details.image_urls.filter(url=>/^https?:\\/\\//i.test(String(url))):(details.image_url? [details.image_url]:[]);
+  modal._existingPhotoUrls=existing.slice(0,10);
+  const gallery=modal.querySelector('#myAdEditPhotos');
+  gallery.innerHTML='';
+  if(modal._existingPhotoUrls.length){
+    modal._existingPhotoUrls.forEach((url,index)=>{const img=document.createElement('img');img.src=url;img.alt='Фото объявления '+(index+1);img.style.cssText='width:100%;height:90px;object-fit:cover;border-radius:9px';gallery.appendChild(img);});
+  }else{gallery.textContent='Фотографии пока не добавлены.';}
+  modal.querySelector('#myAdEditPhotoInput').value='';
+  modal.querySelector('#myAdEditPhotoHint').textContent='Существующие фотографии сохранятся. Можно добавить ещё '+(10-modal._existingPhotoUrls.length)+', всего до 10.';
   modal.querySelector('#myAdEditStatus').textContent='';
   modal.style.display='flex';
 }
-
 async function loadMyAds(){
   const status=document.getElementById('myAdsStatus');
   const list=document.getElementById('myAdsList');
@@ -1990,7 +2029,7 @@ document.getElementById('myAdsList')?.addEventListener('click',async event=>{
       await loadMyAds();
       return;
     }
-    const detailResponse=await fetch(TABLE_URL+'?select=title,description,price&id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Accept-Profile':'public'}});
+    const detailResponse=await fetch(TABLE_URL+'?select=title,description,price,category,image_url,image_urls&id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Accept-Profile':'public'}});
     if(!detailResponse.ok) throw new Error('Не удалось загрузить объявление: '+await detailResponse.text());
     const details=(await detailResponse.json())[0];
     if(!details) throw new Error('Объявление не найдено.');
