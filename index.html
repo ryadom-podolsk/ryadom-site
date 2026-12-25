@@ -3761,18 +3761,34 @@ adminQueue?.addEventListener('click',async e=>{
   if(!btn||!ryadomAdminToken)return;
   const item=btn.closest('[data-admin-id]');const id=item?.dataset.adminId;
   if(!id)return;
-  const approved=btn.dataset.adminAction==='approve';
-  let reviewNote=null;
-  if(approved){
-    if(!confirm('Опубликовать объявление? Оно станет доступно всем посетителям.'))return;
-  }else{
-    reviewNote=prompt('Укажите причину отклонения. Этот комментарий увидит автор объявления:','');
-    if(reviewNote===null)return;
-    reviewNote=reviewNote.trim();
-    if(reviewNote.length<5){alert('Напишите понятную причину отказа (не менее 5 символов).');return;}
-    if(reviewNote.length>500){alert('Комментарий не должен превышать 500 символов.');return;}
+  const action=btn.dataset.adminAction;
+  if(action==='reject'){
+    let panel=item.querySelector('.admin-reject-panel');
+    if(!panel){
+      panel=document.createElement('div');
+      panel.className='admin-reject-panel';
+      panel.style.cssText='display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #ead8d8;border-radius:12px;background:#fff8f8';
+      panel.innerHTML='<label style="font-weight:700">Причина отказа<textarea class="admin-reject-reason" rows="3" maxlength="500" minlength="5" required placeholder="Например: добавьте реальные фотографии и уточните адрес" style="width:100%;box-sizing:border-box;margin-top:6px"></textarea></label><small class="note">Автор увидит этот комментарий в личном кабинете. Не менее 5 символов, максимум 500.</small><div class="admin-actions"><button type="button" class="admin-reject-confirm">Подтвердить отказ</button><button type="button" class="secondary admin-reject-cancel">Отмена</button></div>';
+      item.querySelector('.admin-actions')?.insertAdjacentElement('afterend',panel);
+      panel.querySelector('.admin-reject-cancel').addEventListener('click',()=>panel.remove());
+      panel.querySelector('.admin-reject-confirm').addEventListener('click',async()=>{
+        const reason=panel.querySelector('.admin-reject-reason').value.trim();
+        if(reason.length<5||reason.length>500){adminStatus.textContent='Причина должна содержать от 5 до 500 символов.';return;}
+        await submitModerationDecision(item,id,false,reason,panel.querySelector('.admin-reject-confirm'));
+      });
+    }
+    panel.querySelector('textarea')?.focus();
+    return;
   }
+  if(action==='approve'){
+    if(!confirm('Опубликовать объявление? Оно станет доступно всем посетителям.'))return;
+    await submitModerationDecision(item,id,true,null,btn);
+  }
+});
+async function submitModerationDecision(item,id,approved,reviewNote,btn){
+  if(!ryadomAdminToken||!item)return;
   btn.disabled=true;
+  adminStatus.textContent=approved?'Публикуем объявление…':'Сохраняем причину отказа…';
   try{
     const response=await fetch(`${TABLE_URL}?id=eq.${encodeURIComponent(id)}&is_active=eq.false&moderation_status=eq.pending`,{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({is_active:approved,moderation_status:approved?'approved':'rejected',review_note:approved?null:reviewNote})});
     if(!response.ok)throw new Error('Не удалось сохранить решение: HTTP '+response.status+' '+await response.text());
@@ -3781,7 +3797,7 @@ adminQueue?.addEventListener('click',async e=>{
     item.remove();adminStatus.textContent=approved?'Объявление одобрено и опубликовано.':'Объявление отклонено. Автор увидит причину в личном кабинете.';
     if(!adminQueue.querySelector('.admin-item'))adminQueue.innerHTML='<p class="note">Новых заявок на проверку нет.</p>';
   }catch(err){adminStatus.textContent=err.message;btn.disabled=false;}
-});
+}
 </script>
 
 
