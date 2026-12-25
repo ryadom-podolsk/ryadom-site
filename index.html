@@ -2740,7 +2740,7 @@ async function loadPlaces(){
     for(const candidate of [p.website,p.source_url]){
       try{
         const url = new URL(String(candidate || '').trim());
-        if(['http:','https:'].includes(url.protocol) && /\\/profile\\/[^/?#]+/i.test(url.pathname)) return url.href;
+        if(['http:','https:'].includes(url.protocol) && /\/profile\/[^/?#]+/i.test(url.pathname)) return url.href;
       }catch(error){}
     }
     return '';
