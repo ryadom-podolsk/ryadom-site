@@ -1905,6 +1905,46 @@ async function loadOwnerDashboard(){
     if(status) status.textContent='Ваших объектов: '+ads.length;
   }catch(error){if(status)status.textContent=error.message||'Не удалось загрузить кабинет владельца.';}
 }
+
+function openMyAdEditor(id,details){
+  let modal=document.getElementById('myAdEditModal');
+  if(!modal){
+    modal=document.createElement('div');
+    modal.id='myAdEditModal';
+    modal.className='modal-overlay';
+    modal.innerHTML='<section class="panel" role="dialog" aria-modal="true" aria-labelledby="myAdEditTitle" style="width:min(100%,520px);max-height:88vh;overflow:auto;margin:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="myAdEditTitle" style="margin:0">Редактировать объявление</h2><button type="button" class="secondary" id="myAdEditClose" aria-label="Закрыть">✕</button></div><form id="myAdEditForm" style="display:grid;gap:12px;margin-top:16px"><label>Название<input id="myAdEditName" name="title" type="text" minlength="4" maxlength="120" required style="width:100%;margin-top:6px"></label><label>Описание<textarea id="myAdEditDescription" name="description" rows="5" maxlength="5000" style="width:100%;margin-top:6px;resize:vertical"></textarea></label><label>Цена<input id="myAdEditPrice" name="price" type="text" maxlength="80" style="width:100%;margin-top:6px"></label><p class="note" style="margin:0">После сохранения объявление снова поступит на проверку модератору.</p><p id="myAdEditStatus" class="note" aria-live="polite"></p><div class="button-row"><button type="submit" class="primary" id="myAdEditSave">Сохранить изменения</button><button type="button" class="secondary" id="myAdEditCancel">Отмена</button></div></form></section>';
+    document.body.appendChild(modal);
+    const close=()=>{modal.style.display='none';};
+    modal.addEventListener('click',e=>{if(e.target===modal)close();});
+    modal.querySelector('#myAdEditClose').addEventListener('click',close);
+    modal.querySelector('#myAdEditCancel').addEventListener('click',close);
+    modal.querySelector('#myAdEditForm').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const form=e.currentTarget,save=modal.querySelector('#myAdEditSave'),status=modal.querySelector('#myAdEditStatus');
+      const title=modal.querySelector('#myAdEditName').value.trim();
+      const description=modal.querySelector('#myAdEditDescription').value.trim();
+      const price=modal.querySelector('#myAdEditPrice').value.trim();
+      if(title.length<4){status.textContent='Название должно содержать не менее 4 символов.';return;}
+      if(!ryadomUserSession?.user?.id||!ryadomUserSession?.access_token){status.textContent='Сессия завершена. Войдите снова.';return;}
+      save.disabled=true;status.textContent='Сохраняем изменения…';
+      try{
+        const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(modal.dataset.adId)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title,description:description||null,price:price||null,moderation_status:'pending',is_active:false,review_note:null})});
+        if(!response.ok)throw new Error('Не удалось сохранить: '+await response.text());
+        status.textContent='Сохранено. Объявление отправлено на повторную модерацию.';
+        await loadMyAds();
+        setTimeout(close,900);
+      }catch(error){status.textContent=error.message||'Ошибка сохранения.';}
+      finally{save.disabled=false;}
+    });
+  }
+  modal.dataset.adId=id;
+  modal.querySelector('#myAdEditName').value=details.title||'';
+  modal.querySelector('#myAdEditDescription').value=details.description||'';
+  modal.querySelector('#myAdEditPrice').value=details.price||'';
+  modal.querySelector('#myAdEditStatus').textContent='';
+  modal.style.display='flex';
+}
+
 async function loadMyAds(){
   const status=document.getElementById('myAdsStatus');
   const list=document.getElementById('myAdsList');
@@ -1954,17 +1994,9 @@ document.getElementById('myAdsList')?.addEventListener('click',async event=>{
     if(!detailResponse.ok) throw new Error('Не удалось загрузить объявление: '+await detailResponse.text());
     const details=(await detailResponse.json())[0];
     if(!details) throw new Error('Объявление не найдено.');
-    const title=prompt('Название объявления:',details.title||'');
-    if(title===null){button.disabled=false;return;}
-    if(title.trim().length<4){alert('Название должно содержать не менее 4 символов.');button.disabled=false;return;}
-    const description=prompt('Описание объявления:',details.description||'');
-    if(description===null){button.disabled=false;return;}
-    const price=prompt('Цена:',details.price||'');
-    if(price===null){button.disabled=false;return;}
-    const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title:title.trim(),description:description.trim()||null,price:price.trim()||null})});
-    if(!response.ok) throw new Error('Не удалось сохранить изменения: '+await response.text());
-    alert('Изменения сохранены. Объявление отправлено на повторную модерацию.');
-    await loadMyAds();
+    openMyAdEditor(id,details);
+    button.disabled=false;
+    return;
   }catch(error){alert(error.message||'Не удалось выполнить действие.');button.disabled=false;}
 });
 function renderUserAuth(session){
@@ -4101,5 +4133,6 @@ adminQueue?.addEventListener('click',async e=>{
 }
 </style>
 
+<style id="ryadom-my-ad-editor-style">#myAdEditModal{display:none;position:fixed;inset:0;z-index:10050;background:rgba(24,18,38,.58);padding:16px;align-items:center;justify-content:center}#myAdEditModal input,#myAdEditModal textarea{box-sizing:border-box;border:1px solid #ded6ec;border-radius:11px;padding:12px;font:inherit;background:#fff;color:#292344}#myAdEditModal label{font-size:13px;font-weight:700;color:#51456a}#myAdEditModal .button-row{display:flex;gap:9px;flex-wrap:wrap}#myAdEditModal .button-row button{flex:1;min-width:120px}@media(max-width:420px){#myAdEditModal{padding:10px}#myAdEditModal .panel{padding:16px!important}}</style>
 </body>
 </html>
