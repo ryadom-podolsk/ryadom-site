@@ -1432,7 +1432,7 @@ body.ryadom-assistant-open{overflow:hidden}
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
         <label>Цена<input id="price" placeholder="Например, от 1 000 ₽ или бесплатно"><small class="add-help">Можно оставить поле пустым.</small></label>
-        <label>Адрес или место<input id="address" placeholder="Подольск, улица Кирова, 10"><small class="add-help">Если адрес указан точно, объявление сможет получить метку на карте.</small></label>
+        <label>Адрес или место<input id="address" placeholder="Подольск, улица Кирова, 10"><small class="add-help">Укажите адрес текстом. Если карта не найдёт дом, объявление всё равно можно будет отправить — без метки на карте.</small></label>
         <div id="adAddressMapConfirm" hidden style="margin-top:12px;padding:12px;border:1px solid #ded5f5;border-radius:16px;background:#faf8ff"><strong style="display:block;margin-bottom:6px">Проверьте место на карте</strong><p id="adAddressMapText" style="margin:0 0 10px;color:#625b70;font-size:13px">Проверьте, что метка стоит у нужного дома.</p><div id="adAddressPreviewMap" style="height:220px;border-radius:12px;overflow:hidden;background:#eee"></div><button id="confirmAdAddress" type="button" class="primary" style="width:100%;margin-top:10px">Да, адрес указан верно</button><button id="editAdAddress" type="button" class="secondary" style="width:100%;margin-top:7px">Изменить адрес</button></div>
       </div>
       <div class="add-form-section">
@@ -3146,12 +3146,11 @@ if (!exactResult) {
         }
 
    } catch (error) {
-  console.warn('Не удалось определить координаты адреса:', error);
-  if (isRealtyForGeo) {
-    alert('Не удалось найти точный адрес дома. Проверьте город, улицу и номер дома. Объявление о недвижимости пока не отправлено, чтобы не поставить неверную метку на карте.');
-    document.getElementById('address').focus();
-    return;
-  }
+  // Геокодирование необязательно: сохраняем адрес текстом и публикуем без метки.
+  // Координаты остаются null, если точное совпадение не найдено.
+  console.warn('Не удалось определить координаты адреса; объявление будет без метки:', error);
+  latitude = null;
+  longitude = null;
 }
 
   }
