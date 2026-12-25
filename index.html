@@ -3585,7 +3585,6 @@ if ('serviceWorker' in navigator) {
 /* Тема выбирается автоматически по местной календарной дате устройства */
 (function(){
   const themes=[
-    {id:'new-year',name:'С Новым годом!',icon:'🎄',from:'12-25',to:'01-08',a:'#5140a8',b:'#258b87',bg:'#eaf7f4',border:'#cce9e2',text:'#28776e',caption:'Пусть новый год принесёт тёплые встречи и добрые события.'},
     {id:'defender',name:'С 23 февраля!',icon:'⭐',from:'02-20',to:'02-24',a:'#315b79',b:'#548c82',bg:'#edf5f2',border:'#d2e5df',text:'#386e61',caption:'Идеи событий и встреч для всей семьи.'},
     {id:'women',name:'С 8 Марта!',icon:'🌷',from:'03-05',to:'03-09',a:'#a94d83',b:'#d77ca1',bg:'#fff0f5',border:'#f4d5e2',text:'#a34872',caption:'Весна, улыбки и красивые поводы провести время вместе.'},
     {id:'cosmonautics',name:'С Днём космонавтики!',icon:'🚀',from:'04-10',to:'04-13',a:'#273c83',b:'#6554bb',bg:'#eef0ff',border:'#d9dcfa',text:'#4e55a0',caption:'Открываем новые места и впечатления.'},
@@ -3938,7 +3937,6 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   const dateKey=month*100+day;
   let theme=null;
   const inRange=(start,end)=>dateKey>=start&&dateKey<=end;
-  if(month===12||(month===1&&day<=15)) theme={name:'new-year',icons:['✦','🎄','✧'],label:'Новогоднее оформление'};
   else if(inRange(220,223)) theme={name:'defender',icons:['✦','🎖️','✦'],label:'Праздничное оформление ко Дню защитника Отечества'};
   else if(inRange(306,308)) theme={name:'spring',icons:['✿','🌷','✿'],label:'Весеннее оформление к 8 Марта'};
   else if(inRange(401,415)||inRange(420,505)) {
