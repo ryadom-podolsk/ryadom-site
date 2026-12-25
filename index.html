@@ -1163,8 +1163,13 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
 #catalog.service-mode #placesPanel{display:block}
 #catalog.service-mode #realtyCatalogFilters{display:none!important}
 #catalog.sale-mode #realtyCatalogFilters{display:grid!important}
+/* Снегопад без изменения фирменных цветов сайта */
+#ryadomSnowfall{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+#ryadomSnowfall span{position:absolute;top:-12px;left:var(--snow-left);color:rgba(255,255,255,.82);text-shadow:0 1px 4px rgba(65,55,120,.28);font-size:var(--snow-size);animation:ryadomSnowFall var(--snow-time) linear infinite;animation-delay:var(--snow-delay)}
+@keyframes ryadomSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.75}100%{transform:translate3d(var(--snow-drift),110vh,0) rotate(240deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#ryadomSnowfall{display:none}}
 /* Новогоднее оформление главной — только в период новогодней темы */
-body.new-year-mode header{position:relative;overflow:hidden;background:linear-gradient(135deg,#5944b4 0%,#7657d0 58%,#4c439f 100%)}
+body.new-year-mode header{position:relative;overflow:hidden}
 body.new-year-mode header>*{position:relative;z-index:1}
 .new-year-decor{position:absolute!important;z-index:0!important;inset:0;overflow:hidden;pointer-events:none;color:rgba(255,255,255,.72);font-size:19px}
 .new-year-decor span{position:absolute;animation:newYearDrift 5s ease-in-out infinite}
@@ -3603,6 +3608,11 @@ if ('serviceWorker' in navigator) {
   root.style.setProperty('--holiday-bg',theme.bg);root.style.setProperty('--holiday-border',theme.border);root.style.setProperty('--holiday-text',theme.text);
   document.body.classList.add('holiday-mode');
   if(theme.id==='new-year'){
+    if(!document.getElementById('ryadomSnowfall')){
+      const snow=document.createElement('div');snow.id='ryadomSnowfall';snow.setAttribute('aria-hidden','true');
+      snow.innerHTML=Array.from({length:34},(_,i)=>'<span style="--snow-left:'+((i*37)%100)+'%;--snow-size:'+(7+(i%5)*2)+'px;--snow-time:'+(9+(i%8)*1.7)+'s;--snow-delay:-'+(i%13)+'s;--snow-drift:'+((i%2?1:-1)*(12+(i%6)*7))+'px">❄</span>').join('');
+      document.body.appendChild(snow);
+    }
     document.body.classList.add('new-year-mode');
     const header=document.querySelector('header');
     if(header&&!header.querySelector('.new-year-decor')){
