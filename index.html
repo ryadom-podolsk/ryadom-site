@@ -2700,7 +2700,7 @@ async function loadPlaces(){
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website,image_url,provider_type&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website,source_url,image_url,provider_type&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -2757,7 +2757,7 @@ async function loadPlaces(){
       ${p.provider_type === 'private_master' ? '<div class="master-card-note"><span>✓</span> Контакты и подробности в профиле</div>' : ''}
       <div class="premium-bottom">
         <span class="premium-contact">${p.phone ? `<a class="place-phone-link" href="tel:${esc(String(p.phone).replace(/[^0-9+*#,;]/g,''))}">☎ ${esc(p.phone)}</a>` : p.website ? '↗ Есть сайт' : 'Контакты уточняются'}</span>
-        <span class="premium-more">${p.provider_type === 'private_master' ? 'Профиль мастера' : 'Подробнее'} <b>→</b></span>
+        <span class="premium-more">${p.provider_type === 'private_master' && p.source_url ? `<a class="place-phone-link" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Открыть профиль и контакты →</a>` : (p.provider_type === 'private_master' ? 'Контакты уточняются' : 'Подробнее')} <b>→</b></span>
       </div>
     </div>
   </article>
