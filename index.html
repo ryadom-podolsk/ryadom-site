@@ -1547,10 +1547,6 @@ body.ryadom-assistant-open{overflow:hidden}
       <p class="note" id="ownerDashboardStatus">Загружаем ваши объекты…</p>
       <div id="ownerListings"></div>
     </section>
-    <section class="panel" id="ownerAccessInfo" style="display:none;margin-top:14px">
-      <h2>Стать владельцем</h2>
-      <p class="note">Чтобы управлять объектами и подтверждать бронирования, обратитесь в администрацию РЯДОМ. После проверки администрация привяжет ваши объявления к аккаунту.</p>
-    </section>
     <button class="primary" type="button" onclick="openAdd()" style="width:100%;margin-top:14px">＋ Добавить объявление</button>
     <section class="panel" id="myAdsPanel" style="margin-top:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
@@ -1903,7 +1899,6 @@ if(ownerMaxConnectButton){
 async function loadOwnerDashboard(){
   if(!ryadomUserSession?.user || !ryadomUserSession?.access_token) {
     if(ownerDashboard) ownerDashboard.style.display='none';
-    const info=document.getElementById('ownerAccessInfo'); if(info) info.style.display='none';
     return;
   }
   const token=ryadomUserSession.access_token;
@@ -1917,7 +1912,6 @@ async function loadOwnerDashboard(){
     const isOwner=['owner','admin'].includes(ryadomProfileRole);
     if(ownerDashboard) ownerDashboard.style.display=isOwner?'block':'none';
     const maxBotPanel=document.getElementById('ownerMaxBotConnect');if(maxBotPanel)maxBotPanel.style.display=isOwner?'block':'none';if(ownerMaxRegisterWebhookButton){ownerMaxRegisterWebhookButton.style.display=ryadomProfileRole==='admin'?'block':'none';}
-    const info=document.getElementById('ownerAccessInfo'); if(info) info.style.display=isOwner?'none':'block';
     if(!isOwner) return;
     if(status) status.textContent='Загружаем ваши объекты…';
     const ownersResponse=await fetch(SUPABASE_URL+'/rest/v1/ad_owners?select=ad_id'+(ryadomProfileRole==='admin'?'':'&owner_id=eq.'+encodeURIComponent(ryadomUserSession.user.id)),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Accept-Profile':'public'}});
