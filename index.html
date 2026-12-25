@@ -1408,6 +1408,7 @@ body.ryadom-assistant-open{overflow:hidden}
       <h2>Добавить объявление</h2>
       <p class="hint">Расскажите соседям, что предлагаете или ищете. Это займёт всего пару минут.</p>
     </div>
+    <p id="addAuthReturnNotice" class="note" role="status" style="display:none"></p>
     <form id="addForm" class="add-form">
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">1</span><div><strong>Основная информация</strong><small>Что хотите разместить?</small></div></div>
@@ -1814,6 +1815,7 @@ const SUPABASE_URL = 'https://abwqkyvlcdnbpaslghma.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
 const ryadomAuthClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let ryadomUserSession = null;
+let pendingAddAuth = false;
 let passwordRecoveryMode = false;
 const userAuthForm = document.getElementById('userAuthForm');
 const userAuthStatus = document.getElementById('userAuthStatus');
@@ -1957,7 +1959,14 @@ function renderUserAuth(session){
     if(infoNotificationsEnabled)infoNotificationsEnabled.disabled=false;
     if(profileName) profileName.textContent = email;
     if(profileStatus) profileStatus.textContent = 'Аккаунт подтверждён';
-    if(profileIntro) profileIntro.textContent = 'Вы вошли в аккаунт РЯДОМ. Теперь можно загружать фотографии к объявлениям.';
+    if(profileIntro) profileIntro.textContent = 'Вы вошли в аккаунт РЯДОМ. Теперь можно размещать объявления и управлять ими.';
+    if(pendingAddAuth){
+      pendingAddAuth=false;
+      navigate('add',document.querySelector('[data-view="add"]'));
+      const notice=document.getElementById('addAuthReturnNotice');
+      if(notice){notice.style.display='block';notice.textContent='Вы вошли в аккаунт. Ваша заполненная форма сохранена — проверьте её и отправьте объявление.';}
+      setTimeout(()=>document.getElementById('addForm')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+    }
   } else {
     userAuthStatus.textContent = 'Войдите или зарегистрируйтесь, чтобы загружать фотографии к объявлениям.';
     if(userAuthForm) userAuthForm.style.display = 'grid';
@@ -3061,7 +3070,8 @@ if (!exactResult) {
 
   }
   if(!ryadomUserSession?.user?.id || !ryadomUserSession?.access_token){
-    alert('Чтобы объявление автоматически появилось в вашем кабинете, сначала войдите или зарегистрируйтесь в разделе «Профиль».');
+    pendingAddAuth=true;
+    if(userAuthStatus) userAuthStatus.textContent='Войдите или зарегистрируйтесь. Заполненная форма объявления останется на месте, после входа вы вернётесь к ней.';
     navigate('profile',document.querySelector('[data-view="profile"]'));
     return;
   }
