@@ -1154,7 +1154,6 @@ nav button .nav-profile-icon svg{display:block;width:22px;height:22px;max-width:
 #catalog.service-mode #placesPanel{display:block}
 #catalog.service-mode #realtyCatalogFilters{display:none!important}
 #catalog.sale-mode #realtyCatalogFilters{display:grid!important}
-#catalog.rent-mode #realtyCatalogFilters{display:grid!important}
 /* Новогоднее оформление главной — только в период новогодней темы */
 body.new-year-mode header{position:relative;overflow:hidden;background:linear-gradient(135deg,#5944b4 0%,#7657d0 58%,#4c439f 100%)}
 body.new-year-mode header>*{position:relative;z-index:1}
@@ -2533,7 +2532,7 @@ function resetCatalogFilters(){
   if(min) min.value='';
   if(max) max.value='';
   if(sort) sort.value='newest';
-  ['filterPropertyType','filterSellerType','filterDealType','filterRooms','filterAreaMin','filterAreaMax','filterCheckIn','filterCheckOut','filterGuests'].forEach(id => {
+  ['filterPropertyType','filterSellerType','filterDealType','filterRooms','filterAreaMin','filterAreaMax'].forEach(id => {
     const field=document.getElementById(id);
     if(field) field.value='';
   });
