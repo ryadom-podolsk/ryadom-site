@@ -1314,6 +1314,27 @@ body.ryadom-assistant-open{overflow:hidden}
 #eventsListings .event-map-link{background:#e9f7f1!important;color:#187653!important;border:1px solid #ccebdd}
 #eventsListings .event-source-link{background:#f0ebfb!important;color:#6040b3!important}
 
+
+/* Обновлённая главная РЯДОМ: чистая шапка и фотокарточки разделов */
+header{position:relative;padding:16px 18px 18px;background:linear-gradient(135deg,#6848c7 0%,#7958d7 58%,#8b70df 100%);border-radius:0 0 24px 24px}
+header h1{margin:17px 0 6px;font-size:25px;line-height:1.16}
+header p{margin:0 0 13px;font-size:14px;line-height:1.45;color:#f2edff}
+header .search{border-radius:15px;padding:5px;box-shadow:0 5px 16px rgba(37,23,75,.12)}
+header .search input{padding:10px 11px;font-size:15px}
+header .search button{min-height:44px;padding:0 17px;border-radius:11px}
+.ryadom-seasonal-decor{display:none!important}
+#home .section-head{margin:0 0 12px;align-items:baseline}
+#home .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#home .grid>.category{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;width:100%;height:174px;min-height:174px;padding:0;overflow:hidden;border:1px solid #e8e2f4;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(48,42,90,.08);text-align:left}
+#home .grid>.category .category-photo{position:absolute;inset:0 0 65px;display:block;overflow:hidden;background:linear-gradient(135deg,#e9e5fb,#dce8f8)}
+#home .grid>.category .category-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#home .grid>.category .category-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(24,28,57,.16))}
+#home .grid>.category .category-copy{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:67px;padding:9px 11px 10px;background:linear-gradient(180deg,#fff,#fcfbff)}
+#home .grid>.category b{display:block;margin:0;color:#292344;font-size:14px;line-height:1.22}
+#home .grid>.category small{display:block;color:#716b80;font-size:11px;line-height:1.3}
+#home .grid>.category:active{transform:scale(.985);box-shadow:0 3px 10px rgba(48,42,90,.1)}
+@media(max-width:380px){#home .grid{gap:9px}#home .grid>.category{height:158px;min-height:158px}#home .grid>.category .category-photo{inset-bottom:61px}#home .grid>.category .category-copy{min-height:63px;padding:8px 9px}#home .grid>.category b{font-size:13px}#home .grid>.category small{font-size:10px}}
+
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -1361,10 +1382,10 @@ body.ryadom-assistant-open{overflow:hidden}
   <section id="home" class="view active">
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
     <div class="grid">
-      <button class="category" onclick="showCategory('Услуги и мастера')"><span class="emoji">🛠️</span><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></button>
-      <button class="category" onclick="showCategory('Объявления')"><span class="emoji">🛍️</span><b>Объявления</b><small>Купить, продать, отдать</small></button>
-      <button class="category" onclick="showCategory('Продажа недвижимости')"><span class="emoji">🏠</span><b>Недвижимость</b><small>Продажа и долгосрочная аренда</small></button>
-      <button class="category" onclick="showCategory('Афиша')"><span class="emoji">🎟️</span><b>Афиша</b><small>События и досуг</small></button>
+      <button class="category" onclick="showCategory('Услуги и мастера')"><span class="category-photo"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=720&q=82" alt="" loading="lazy"></span><span class="category-copy"><b>Услуги и мастера</b><small>Ремонт, помощь, быт</small></span></button>
+      <button class="category" onclick="showCategory('Объявления')"><span class="category-photo"><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=720&q=82" alt="" loading="lazy"></span><span class="category-copy"><b>Объявления</b><small>Купить, продать, отдать</small></span></button>
+      <button class="category" onclick="showCategory('Продажа недвижимости')"><span class="category-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=720&q=82" alt="" loading="lazy"></span><span class="category-copy"><b>Недвижимость</b><small>Продажа и долгосрочная аренда</small></span></button>
+      <button class="category" onclick="showCategory('Афиша')"><span class="category-photo"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=720&q=82" alt="" loading="lazy"></span><span class="category-copy"><b>Афиша</b><small>События и досуг</small></span></button>
     </div>
     <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
     <div id="homeLatestSection">
