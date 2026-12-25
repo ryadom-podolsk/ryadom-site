@@ -1170,49 +1170,35 @@ body.new-year-mode header>*{position:relative;z-index:1}
 
 
 
-/* Помощник РЯДОМ — компактный чат */
-.ryadom-assistant-launcher{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:8500;display:flex;align-items:center;gap:9px;padding:12px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#6d4bd1,#8b6be7);color:#fff;font:700 14px/1.2 inherit;box-shadow:0 8px 26px #49308b45;cursor:pointer}
-.ryadom-assistant-launcher svg{width:21px;height:21px;flex:none}
-.ryadom-assistant-window{position:fixed;right:14px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:8501;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 190px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #e8e1f3;border-radius:22px;background:#fff;box-shadow:0 18px 55px #25183d35}
+/* Помощник РЯДОМ — нижняя выдвижная панель */
+.ryadom-assistant-launcher{position:fixed;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:8500;width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(145deg,#6745c7,#9270ec);color:#fff;box-shadow:0 7px 24px #49308b45;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.ryadom-assistant-launcher:active{transform:scale(.94)}
+.ryadom-assistant-launcher svg{width:25px;height:25px}
+.ryadom-assistant-backdrop{position:fixed;inset:0;z-index:8590;background:rgba(26,18,44,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .22s ease}
+.ryadom-assistant-backdrop[hidden]{display:none}
+.ryadom-assistant-window{position:fixed;z-index:8600;left:0;right:0;bottom:0;width:100%;height:min( min(720px, 88dvh), calc(100dvh - env(safe-area-inset-top) - 12px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #e8e1f3;border-bottom:0;border-radius:26px 26px 0 0;background:#fff;box-shadow:0 -12px 50px #25183d30;transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
 .ryadom-assistant-window[hidden]{display:none}
-.ryadom-assistant-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:linear-gradient(135deg,#6d4bd1,#8b6be7);color:#fff}
-.ryadom-assistant-brand{display:flex;align-items:center;gap:10px}
-.ryadom-assistant-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#ffffff25;font-size:21px}
-.ryadom-assistant-head strong{display:block;font-size:15px}
-.ryadom-assistant-head small{display:block;margin-top:2px;color:#eee8ff;font-size:11px}
-.ryadom-assistant-close{width:34px;height:34px;border:0;border-radius:11px;background:#ffffff22;color:#fff;font-size:21px;cursor:pointer}
-.ryadom-assistant-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:#faf9fd}
-.ryadom-assistant-msg{max-width:88%;padding:11px 13px;border-radius:15px;background:#fff;border:1px solid #ece7f4;color:#302943;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
-.ryadom-assistant-msg.user{align-self:flex-end;background:#eee9fb;border-color:#e4daf8}
-.ryadom-assistant-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 11px;background:#faf9fd}
-.ryadom-assistant-quick button{border:1px solid #e4daf8;border-radius:999px;background:#fff;color:#6045b5;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
-.ryadom-assistant-form{display:flex;gap:8px;padding:11px;border-top:1px solid #eee9f5;background:#fff}
-.ryadom-assistant-form input{flex:1;min-width:0;border:1px solid #e7e1ef;border-radius:12px;padding:11px 12px;font:inherit;font-size:13px;outline:none}
+.ryadom-assistant-window.is-open{transform:translateY(0);visibility:visible}
+.ryadom-assistant-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px 15px;background:linear-gradient(125deg,#6542c4,#8c68e4);color:#fff;flex:none}
+.ryadom-assistant-brand{display:flex;align-items:center;gap:11px}
+.ryadom-assistant-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#ffffff25;font-size:23px}
+.ryadom-assistant-head strong{display:block;font-size:16px}
+.ryadom-assistant-head small{display:block;margin-top:3px;color:#eee8ff;font-size:12px}
+.ryadom-assistant-close{width:40px;height:40px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff20;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.ryadom-assistant-messages{flex:1;min-height:110px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:11px;padding:17px 15px;background:#faf9fd}
+.ryadom-assistant-msg{max-width:88%;padding:12px 14px;border-radius:17px 17px 17px 5px;background:#fff;border:1px solid #ece7f4;color:#302943;font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 2px 8px #2c1a0808}
+.ryadom-assistant-msg.user{align-self:flex-end;border-radius:17px 17px 5px 17px;background:#eee9fb;border-color:#e4daf8}
+.ryadom-assistant-quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:#faf9fd;border-top:1px solid #f0edf5;flex:none}
+.ryadom-assistant-quick button{min-height:38px;border:1px solid #e4daf8;border-radius:999px;background:#fff;color:#6045b5;padding:8px 13px;font-size:13px;font-weight:650;cursor:pointer}
+.ryadom-assistant-form{display:flex;align-items:center;gap:9px;padding:12px 13px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eee9f5;background:#fff;flex:none}
+.ryadom-assistant-form input{flex:1;width:0;min-width:0;min-height:48px;border:1px solid #e1dbea;border-radius:15px;padding:12px 14px;font:inherit;font-size:16px;outline:none;background:#fff;color:#292334}
 .ryadom-assistant-form input:focus{border-color:#9c85df;box-shadow:0 0 0 3px #eee9fb}
-.ryadom-assistant-form button{width:43px;flex:none;border:0;border-radius:12px;background:#6d4bd1;color:#fff;font-size:18px;cursor:pointer}
-.ryadom-assistant-note{padding:0 12px 9px;background:#fff;color:#8a8297;font-size:10px;line-height:1.35}
-@media(max-width:420px){.ryadom-assistant-launcher{right:12px;bottom:calc(88px + env(safe-area-inset-bottom));padding:11px 14px}.ryadom-assistant-window{right:8px;bottom:calc(142px + env(safe-area-inset-bottom));width:calc(100vw - 16px);height:min(500px,calc(100dvh - 178px))}}
-@media(prefers-reduced-motion:reduce){.ryadom-assistant-launcher,.ryadom-assistant-window{scroll-behavior:auto}}
-
-/* Финальная мобильная компоновка: нижнее меню и помощник не перекрывают контент */
-@media(max-width:600px){
-  .app{padding-bottom:calc(154px + env(safe-area-inset-bottom))!important}
-  .bottom-nav{bottom:0;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-  .ryadom-assistant-launcher{
-    right:12px;
-    bottom:calc(112px + env(safe-area-inset-bottom));
-    max-width:calc(100vw - 24px);
-  }
-  .ryadom-assistant-window{
-    right:8px;
-    bottom:calc(174px + env(safe-area-inset-bottom));
-    width:calc(100vw - 16px);
-    max-height:calc(100dvh - 230px - env(safe-area-inset-bottom));
-  }
-}
-@media(max-width:370px){
-  .ryadom-assistant-launcher{padding:10px 12px;font-size:13px}
-}
+.ryadom-assistant-form button{width:48px;height:48px;flex:none;border:0;border-radius:15px;background:#704dcc;color:#fff;font-size:21px;cursor:pointer}
+.ryadom-assistant-form button:disabled{opacity:.55;cursor:wait}
+.ryadom-assistant-note{padding:0 14px 8px;background:#fff;color:#8a8297;font-size:11px;line-height:1.35;flex:none}
+body.ryadom-assistant-open{overflow:hidden}
+@media(min-width:700px){.ryadom-assistant-window{left:auto;right:24px;bottom:24px;width:min(430px,calc(100vw - 48px));height:min(680px,calc(100dvh - 48px));border:1px solid #e8e1f3;border-radius:26px}.ryadom-assistant-form{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.ryadom-assistant-launcher,.ryadom-assistant-window,.ryadom-assistant-backdrop{transition:none}}
 </style>
 
 </head>
@@ -3592,11 +3578,11 @@ adminQueue?.addEventListener('click',async e=>{
 
 
 
-<button class="ryadom-assistant-launcher" id="ryadomAssistantLauncher" type="button" aria-controls="ryadomAssistantWindow" aria-expanded="false">
+<button class="ryadom-assistant-launcher" id="ryadomAssistantLauncher" type="button" aria-controls="ryadomAssistantWindow" aria-expanded="false" aria-label="Открыть помощника РЯДОМ" title="Помощник РЯДОМ">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
-  Помощник РЯДОМ
 </button>
-<section class="ryadom-assistant-window" id="ryadomAssistantWindow" role="dialog" aria-label="Помощник РЯДОМ" aria-modal="false" hidden>
+<div class="ryadom-assistant-backdrop" id="ryadomAssistantBackdrop" hidden></div>
+<section class="ryadom-assistant-window" id="ryadomAssistantWindow" role="dialog" aria-label="Помощник РЯДОМ" aria-modal="true" aria-hidden="true" hidden>
   <div class="ryadom-assistant-head"><div class="ryadom-assistant-brand"><span class="ryadom-assistant-mark" aria-hidden="true">⌖</span><span><strong>Помощник РЯДОМ</strong><small>Подольск · Климовск</small></span></div><button class="ryadom-assistant-close" id="ryadomAssistantClose" type="button" aria-label="Закрыть чат">×</button></div>
   <div class="ryadom-assistant-messages" id="ryadomAssistantMessages" aria-live="polite"><div class="ryadom-assistant-msg">Здравствуйте! Я помощник сайта РЯДОМ. Помогу сориентироваться по разделам и найти нужную информацию. Что вас интересует?</div></div>
   <div class="ryadom-assistant-quick" id="ryadomAssistantQuick"><button type="button" data-question="Как найти мастера?">Найти мастера</button><button type="button" data-question="Где посмотреть афишу?">Афиша</button><button type="button" data-question="Как разместить объявление?">Разместить объявление</button></div>
@@ -3607,45 +3593,79 @@ adminQueue?.addEventListener('click',async e=>{
 (function(){
   const launcher=document.getElementById('ryadomAssistantLauncher');
   const panel=document.getElementById('ryadomAssistantWindow');
+  const backdrop=document.getElementById('ryadomAssistantBackdrop');
   const close=document.getElementById('ryadomAssistantClose');
   const form=document.getElementById('ryadomAssistantForm');
   const input=document.getElementById('ryadomAssistantInput');
+  const send=form?.querySelector('button[type="submit"]');
   const messages=document.getElementById('ryadomAssistantMessages');
-  if(!launcher||!panel||!form||!input||!messages)return;
-  function toggle(open){panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));if(open)input.focus();}
-  launcher.addEventListener('click',()=>toggle(panel.hidden));
+  if(!launcher||!panel||!backdrop||!close||!form||!input||!messages||!send)return;
+  let busy=false;
+  let previousFocus=null;
+  function toggle(open){
+    if(open){
+      previousFocus=document.activeElement;
+      panel.hidden=false;backdrop.hidden=false;
+      requestAnimationFrame(()=>{panel.classList.add('is-open');backdrop.style.opacity='1';});
+      document.body.classList.add('ryadom-assistant-open');
+      panel.setAttribute('aria-hidden','false');
+      launcher.setAttribute('aria-expanded','true');
+      window.setTimeout(()=>{if(!panel.hidden)input.focus({preventScroll:true});},120);
+    }else{
+      panel.classList.remove('is-open');backdrop.style.opacity='0';
+      panel.setAttribute('aria-hidden','true');
+      launcher.setAttribute('aria-expanded','false');
+      document.body.classList.remove('ryadom-assistant-open');
+      window.setTimeout(()=>{if(panel.getAttribute('aria-hidden')==='true'){panel.hidden=true;backdrop.hidden=true;}},300);
+      if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus({preventScroll:true});
+    }
+  }
+  launcher.addEventListener('click',()=>toggle(panel.hidden||panel.getAttribute('aria-hidden')==='true'));
   close.addEventListener('click',()=>toggle(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-  function add(text,who){const node=document.createElement('div');node.className='ryadom-assistant-msg'+(who==='user'?' user':'');node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;}
+  backdrop.addEventListener('click',()=>toggle(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.getAttribute('aria-hidden')==='false')toggle(false);});
+  function scrollMessages(){messages.scrollTop=messages.scrollHeight;}
+  function add(text,who){const node=document.createElement('div');node.className='ryadom-assistant-msg'+(who==='user'?' user':'');node.textContent=text;messages.appendChild(node);scrollMessages();return node;}
   function answer(q){
     const t=q.toLowerCase();
     if(/мастер|услуг|сантех|электрик|ремонт/.test(t))return 'Чтобы найти специалиста, откройте раздел «Услуги и мастера» в каталоге. Там можно посмотреть предложения и контакты исполнителей.';
     if(/афиш|меропр|куда сход|выходн|дет[её]й|реб[её]нк|концерт|выставк/.test(t))return 'События и идеи для досуга собраны в разделе «Афиша». Выберите его в меню сайта, чтобы посмотреть доступные мероприятия.';
     if(/объявлен|продать|купить|разместить|добавить/.test(t))return 'Для публикации нажмите «Добавить» в нижнем меню, выберите подходящую категорию и заполните форму. Объявление появится после проверки.';
-    if(/недвиж|квартир|дом|участ|аренд/.test(t))return 'Объявления о продаже и долгосрочной аренде находятся в разделе «Недвижимость». Выберите тип объекта и просмотрите предложения.';
+    if(/недвиж|квартир|дом|участ|аренд/.test(t))return 'Объекты недвижимости находятся в разделе «Недвижимость». Выберите тип объекта и просмотрите предложения.';
     if(/организац|магазин|кафе|адрес|телефон|рядом/.test(t))return 'Организации можно искать через «Каталог» и строку поиска на главной странице. Откройте карточку, чтобы посмотреть адрес и контакты.';
     if(/карта|как добрат|маршрут/.test(t))return 'Откройте раздел «Карта» в нижнем меню. На карте можно посмотреть расположение отмеченных мест.';
     if(/поддерж|администрац|ошибк|проблем/.test(t))return 'Если вопрос касается работы сайта или нужна помощь человека, откройте раздел «Профиль» и форму «Обращения в администрацию».';
-    return 'Я пока умею подсказывать по основным разделам сайта, но не хочу придумывать ответ. Уточните, что ищете: мастера, организацию, недвижимость, объявление или мероприятие. Если нужен ответ администрации, откройте «Профиль» → «Обращения в администрацию».';
+    return 'Я пока подсказываю по основным разделам сайта. Уточните, что ищете: мастера, организацию, недвижимость, объявление или мероприятие. Если нужна помощь администрации, откройте «Профиль» → «Обращения в администрацию».';
   }
   const assistantEndpoint='https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/ryadom-assistant';
   const assistantPublicKey='sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
   async function ask(q){
-    const clean=q.trim();if(!clean)return;
+    const clean=String(q||'').trim();if(!clean||busy)return;
+    busy=true;send.disabled=true;send.textContent='…';
     add(clean,'user');input.value='';
-    const waiting=document.createElement('div');waiting.className='ryadom-assistant-msg';waiting.textContent='Подбираю ответ…';messages.appendChild(waiting);messages.scrollTop=messages.scrollHeight;
+    const waiting=add('Подбираю ответ…','assistant');
+    const controller=new AbortController();
+    const timeout=window.setTimeout(()=>controller.abort(),20000);
     try{
-      const response=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':assistantPublicKey},body:JSON.stringify({question:clean})});
+      const response=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':assistantPublicKey},body:JSON.stringify({question:clean}),signal:controller.signal});
       const data=await response.json();
       if(!response.ok||!data.answer)throw new Error(data.message||data.error||'Помощник пока не подключён');
       waiting.textContent=data.answer;
     }catch(error){
-      waiting.textContent=answer(clean);
+      waiting.textContent=error.name==='AbortError'?'Ответ задерживается. Попробуйте ещё раз или воспользуйтесь подсказками ниже.':answer(clean);
+    }finally{
+      window.clearTimeout(timeout);busy=false;send.disabled=false;send.textContent='➤';scrollMessages();
     }
-    messages.scrollTop=messages.scrollHeight;
   }
   form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
   document.getElementById('ryadomAssistantQuick')?.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(b)ask(b.dataset.question);});
+  if(window.visualViewport){
+    const adjustForKeyboard=()=>{if(panel.getAttribute('aria-hidden')==='false'&&window.innerWidth<700){panel.style.height=Math.max(280,window.visualViewport.height)+'px';}};
+    window.visualViewport.addEventListener('resize',adjustForKeyboard);
+    window.visualViewport.addEventListener('scroll',adjustForKeyboard);
+    input.addEventListener('focus',adjustForKeyboard);
+    input.addEventListener('blur',()=>{panel.style.height='';});
+  }
 })();
 </script>
 
