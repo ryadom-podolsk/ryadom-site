@@ -1374,9 +1374,6 @@ body.ryadom-assistant-open{overflow:hidden}
             </label>
             <label id="filterAreaMinWrap">Площадь от, м²<input id="filterAreaMin" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
             <label id="filterAreaMaxWrap">Площадь до, м²<input id="filterAreaMax" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Не важно" oninput="renderCatalog()"></label>
-            <label id="filterCheckInWrap">Заезд с<input id="filterCheckIn" type="date" onchange="renderCatalog()"></label>
-            <label id="filterCheckOutWrap">Выезд до<input id="filterCheckOut" type="date" onchange="renderCatalog()"></label>
-            <label id="filterGuestsWrap">Гостей от<input id="filterGuests" type="number" min="1" max="30" step="1" placeholder="Любое" oninput="renderCatalog()"></label>
           </div>
           <label class="catalog-sort-label">Сортировка
             <select id="filterSort" onchange="renderCatalog()">
@@ -1420,8 +1417,7 @@ body.ryadom-assistant-open{overflow:hidden}
           <div class="add-section-title"><span class="add-step">⌂</span><div><strong>Характеристики недвижимости</strong><small>Заполните, чтобы покупателям и арендаторам было проще выбрать объект</small></div></div>
           <label>Тип объекта<select id="propertyType"><option value="">Выберите тип объекта</option><option>Квартира</option><option>Дом</option><option>Комната</option><option>Земельный участок</option><option>Коммерческая недвижимость</option></select></label>
           <div id="saleExtraFields" class="catalog-advanced-grid" style="display:none"><label>Что хотите сделать?<select id="realtyDealType"><option value="Продажа">Продать</option><option value="Долгосрочная аренда">Сдать в долгосрочную аренду</option></select></label><label>Кто размещает<select id="sellerType"><option>Собственник</option><option>Агентство</option></select></label></div>
-          <div id="stayExtraFields" class="catalog-advanced-grid" style="display:none"><label>Дата заселения<input id="checkIn" type="date"></label><label>Дата выезда<input id="checkOut" type="date"></label><label>Количество гостей<input id="guestCount" type="number" min="1" max="30" step="1" placeholder="Например, 2"></label></div>
-          <div class="catalog-advanced-grid">
+                    <div class="catalog-advanced-grid">
             <label>Комнат<input id="propertyRooms" type="number" min="0" max="50" step="1" inputmode="numeric" placeholder="Например, 2"></label>
             <label>Площадь, м²<input id="propertyArea" type="number" min="0" max="100000" step="0.1" inputmode="decimal" placeholder="Например, 54"></label>
           </div>
@@ -2444,15 +2440,12 @@ function renderCatalog(){
   const realtyFilters = {
     propertyType: document.getElementById('filterPropertyType')?.value || '',
     sellerType: document.getElementById('filterSellerType')?.value || '',
-    checkIn: document.getElementById('filterCheckIn')?.value || '',
-    checkOut: document.getElementById('filterCheckOut')?.value || '',
-    guests: document.getElementById('filterGuests')?.value || '',
     dealType: document.getElementById('filterDealType')?.value || '',
     rooms: document.getElementById('filterRooms')?.value || '',
     areaMin: document.getElementById('filterAreaMin')?.value || '',
     areaMax: document.getElementById('filterAreaMax')?.value || ''
   };
-  const isRealtyCatalog = ['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(currentCategory);
+  const isRealtyCatalog = ['Продажа недвижимости','Недвижимость'].includes(currentCategory);
   const areaMin = realtyFilters.areaMin === '' ? 0 : Number(realtyFilters.areaMin);
   const areaMax = realtyFilters.areaMax === '' ? Infinity : Number(realtyFilters.areaMax);
   const priceNumber = item => {
@@ -2461,20 +2454,14 @@ function renderCatalog(){
     return match ? Number(match[0]) : null;
   };
   let items = liveItems;
-  if(currentCategory !== 'Все объявления') items = items.filter(x => { const cat=x.cat || x.category; if(currentCategory === 'Продажа недвижимости') return cat === 'Продажа недвижимости' || (cat === 'Недвижимость' && x.deal_type === 'Продажа'); if(currentCategory === 'Посуточная аренда') return cat === 'Посуточная аренда' || (cat === 'Недвижимость' && x.deal_type === 'Посуточная аренда'); return cat === currentCategory; });
+  if(currentCategory !== 'Все объявления') items = items.filter(x => { const cat=x.cat || x.category; if(currentCategory === 'Продажа недвижимости') return cat === 'Продажа недвижимости' || (cat === 'Недвижимость' && x.deal_type === 'Продажа'); return cat === currentCategory; });
   if(q) items = items.filter(x => `${x.title} ${x.desc || x.description || ''} ${x.cat || x.category || ''} ${x.address || ''}`.toLowerCase().includes(q));
   if(minValue > 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p >= minValue; });
   if(maxValue !== Infinity && maxValue >= 0) items = items.filter(x => { const p=priceNumber(x); return p !== null && p <= maxValue; });
   if(isRealtyCatalog){
     if(realtyFilters.propertyType) items = items.filter(x => x.property_type === realtyFilters.propertyType);
     if(realtyFilters.sellerType && currentCategory === 'Продажа недвижимости') items = items.filter(x => (x.seller_type || 'Собственник') === realtyFilters.sellerType);
-    if(currentCategory === 'Посуточная аренда'){
-      if(realtyFilters.checkIn) items = items.filter(x => !x.check_in || x.check_in <= realtyFilters.checkIn);
-      if(realtyFilters.checkOut) items = items.filter(x => !x.check_out || x.check_out >= realtyFilters.checkOut);
-      if(realtyFilters.guests) items = items.filter(x => Number(x.guests || 0) >= Number(realtyFilters.guests));
-    }
     if(currentCategory === 'Продажа недвижимости') items = items.filter(x => !x.deal_type || ['Продажа','Долгосрочная аренда'].includes(x.deal_type));
-    if(currentCategory === 'Посуточная аренда') items = items.filter(x => !x.deal_type || x.deal_type === 'Посуточная аренда');
     if(realtyFilters.dealType) items = items.filter(x => x.deal_type === realtyFilters.dealType);
     if(realtyFilters.rooms){
       const wantedRooms = Number(realtyFilters.rooms);
@@ -2497,34 +2484,26 @@ function renderCatalog(){
   if(realtyFilterPanel) realtyFilterPanel.style.display = isRealtyCatalog ? 'grid' : 'none';
   const sellerFilter=document.getElementById('filterSellerTypeWrap');
   if(sellerFilter) sellerFilter.style.display=currentCategory==='Продажа недвижимости'?'':'none';
-  ['filterRoomsWrap','filterAreaMinWrap','filterAreaMaxWrap'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=currentCategory==='Посуточная аренда'?'none':'';});
-  ['filterCheckInWrap','filterCheckOutWrap','filterGuestsWrap'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=currentCategory==='Посуточная аренда'?'':'none';});
   const priceMinLabel=document.querySelector('label:has(#filterPriceMin)');
   const priceMaxLabel=document.querySelector('label:has(#filterPriceMax)');
-  if(priceMinLabel) priceMinLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки от, ₽':'Цена от, ₽';
-  if(priceMaxLabel) priceMaxLabel.firstChild.textContent=currentCategory==='Посуточная аренда'?'Цена за сутки до, ₽':'Цена до, ₽';
   const isSaleCatalog = currentCategory === 'Продажа недвижимости';
-  const isRentCatalog = currentCategory === 'Посуточная аренда';
   const isServiceCatalog = currentCategory === 'Услуги и мастера';
   const isGoodsCatalog = currentCategory === 'Объявления';
-  const isSpecificCatalog = isSaleCatalog || isRentCatalog || isServiceCatalog || isGoodsCatalog;
+  const isSpecificCatalog = isSaleCatalog || isServiceCatalog || isGoodsCatalog;
   const catalogSection = document.getElementById('catalog');
   if(catalogSection){
     catalogSection.classList.toggle('category-mode',isSpecificCatalog);
     catalogSection.classList.toggle('realty-mode',isSaleCatalog);
     catalogSection.classList.toggle('sale-mode',isSaleCatalog);
-    catalogSection.classList.toggle('rent-mode',isRentCatalog);
     catalogSection.classList.toggle('service-mode',isServiceCatalog);
   }
   const toolsHeading = document.getElementById('catalogToolsHeading');
-  if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : isRentCatalog ? 'Жильё посуточно' : isServiceCatalog ? 'Услуги и специалисты' : isGoodsCatalog ? 'Товары и вещи' : 'Подобрать рядом';
+  if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : isServiceCatalog ? 'Услуги и специалисты' : isGoodsCatalog ? 'Товары и вещи' : 'Подобрать рядом';
   const addTitle = document.getElementById('catalogAddTitle');
   const addDescription = document.getElementById('catalogAddDescription');
   const addCta = document.getElementById('catalogAddCta');
   const cta = isSaleCatalog
     ? ['Разместить объект недвижимости','Продать квартиру, дом, участок или коммерческий объект',"openAdd('Продажа недвижимости')",'Добавить объект недвижимости']
-    : isRentCatalog
-    ? ['Сдать жильё посуточно','Разместить квартиру или дом для краткосрочной аренды',"openAdd('Посуточная аренда')",'Добавить жильё посуточно']
     : isServiceCatalog
     ? ['Разместить услугу','Предложить свою работу или найти клиентов',"openAdd('Услуги и мастера')",'Добавить услугу']
     : isGoodsCatalog
@@ -2663,7 +2642,7 @@ async function loadEvents(){
 }
 async function loadAds(){
   try{
-    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,property_type,deal_type,rooms,area,seller_type,check_in,check_out,guests,created_at&is_active=eq.true&order=created_at.desc`, {
+    const response = await fetch(`${TABLE_URL}?select=id,title,description,category,city,price,address,image_url,image_urls,latitude,longitude,property_type,deal_type,rooms,area,seller_type,created_at&is_active=eq.true&order=created_at.desc`, {
       headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}
     });
     if(!response.ok) throw new Error(`Supabase ответил HTTP ${response.status}: ${await response.text()}`);
@@ -2687,9 +2666,6 @@ async function loadAds(){
   rooms: x.rooms,
   area: x.area,
   seller_type: x.seller_type || '',
-  check_in: x.check_in || '',
-  check_out: x.check_out || '',
-  guests: x.guests,
   icon: '📌'
 }));
       
@@ -2962,13 +2938,10 @@ function updateSubcategoryOptions(){
 function updateRealtyPhotoRules(){
   const selectedCategory=document.getElementById('category').value;
   updateSubcategoryOptions();
-  const isRealty=['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(selectedCategory);
+  const isRealty=['Продажа недвижимости','Недвижимость'].includes(selectedCategory);
   const isSale=selectedCategory==='Продажа недвижимости';
-  const isShortStay=selectedCategory==='Посуточная аренда';
   const saleFields=document.getElementById('saleExtraFields');
-  const stayFields=document.getElementById('stayExtraFields');
   if(saleFields) saleFields.style.display=isSale?'grid':'none';
-  if(stayFields) stayFields.style.display=isShortStay?'grid':'none';
   const rules = document.getElementById('realtyPhotoRules');
   const fields = document.getElementById('realtyFields');
   if(rules) rules.style.display = isRealty ? 'block' : 'none';
@@ -2986,11 +2959,11 @@ function validateAdBeforeSubmit(){
   const title = document.getElementById('title').value.trim();
   const description = document.getElementById('description').value.trim();
   const contact = document.getElementById('contact').value.trim();
-  const allowedCategories = ['Услуги и мастера','Объявления','Продажа недвижимости','Посуточная аренда','Недвижимость','Афиша'];
+  const allowedCategories = ['Услуги и мастера','Объявления','Продажа недвижимости','Недвижимость','Афиша'];
   if(!allowedCategories.includes(category)) return 'Выберите раздел из списка.';
   if(listingSubcategories[category] && !document.getElementById('subcategory')?.value) return 'Выберите категорию объявления.';
   if(title.length < 4) return 'Заголовок слишком короткий: укажите не менее 4 символов.';
-  if(['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(category) && !document.getElementById('propertyType')?.value) return 'Выберите тип объекта недвижимости.';
+  if(['Продажа недвижимости','Недвижимость'].includes(category) && !document.getElementById('propertyType')?.value) return 'Выберите тип объекта недвижимости.';
   if(description.length < 10) return 'Добавьте описание подробнее — не менее 10 символов.';
   if(title.length > 65 || description.length > 400) return 'Проверьте длину заголовка и описания.';
   if(!contact) return 'Укажите телефон или имя в мессенджере.';
@@ -2998,7 +2971,7 @@ function validateAdBeforeSubmit(){
   const handle = /^@[a-zа-я0-9_.-]{3,32}$/i.test(contact);
   const phone = digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(contact);
   if(!phone && !handle) return 'Проверьте контакт: укажите телефон или имя пользователя с @.';
-  if(['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(category)){
+  if(['Продажа недвижимости','Недвижимость'].includes(category)){
     const roomsField = document.getElementById('propertyRooms');
     const areaField = document.getElementById('propertyArea');
     const roomsRaw = roomsField?.value.trim() || '';
@@ -3010,13 +2983,6 @@ function validateAdBeforeSubmit(){
     if(areaRaw !== ''){
       const area = Number(areaRaw);
       if(!Number.isFinite(area) || area <= 0 || area > 100000) return 'Площадь должна быть больше 0 и не превышать 100 000 м².';
-    }
-    if(category === 'Посуточная аренда'){
-      const start=document.getElementById('checkIn')?.value || '';
-      const end=document.getElementById('checkOut')?.value || '';
-      const guests=Number(document.getElementById('guestCount')?.value || 0);
-      if(start && end && end <= start) return 'Дата выезда должна быть позже даты заселения.';
-      if(!Number.isInteger(guests) || guests < 1 || guests > 30) return 'Укажите количество гостей от 1 до 30.';
     }
   }
   const combined = title + ' ' + description;
@@ -3211,10 +3177,9 @@ if (!exactResult) {
   let imageUrls = [];
   const selectedPhotos = Array.from(document.getElementById('adPhoto')?.files || []);
   const selectedCategory = document.getElementById('category').value;
-  const isRealty=['Продажа недвижимости','Посуточная аренда','Недвижимость'].includes(selectedCategory);
+  const isRealty=['Продажа недвижимости','Недвижимость'].includes(selectedCategory);
   const photoCategory=selectedCategory==='Объявления' || isRealty;
   const isSale=selectedCategory==='Продажа недвижимости';
-  const isShortStay=selectedCategory==='Посуточная аренда';
   const photoOwnerConfirmed = !!document.getElementById('photoOwnerConfirmed')?.checked;
   let photoCheckNote = null;
   if(selectedPhotos.length > 10) throw new Error('Можно загрузить не более 10 фотографий.');
@@ -3258,13 +3223,10 @@ contact:document.getElementById('contact').value.trim(),
     photo_owner_confirmed:isRealty ? photoOwnerConfirmed : false,
     photo_check_note:isRealty ? photoCheckNote : null,
     property_type:isRealty ? (document.getElementById('propertyType').value || null) : null,
-    deal_type:isRealty ? (isShortStay ? 'Посуточная аренда' : (document.getElementById('realtyDealType')?.value || 'Продажа')) : null,
+    deal_type:isRealty ? (document.getElementById('realtyDealType')?.value || 'Продажа') : null,
     rooms:isRealty && document.getElementById('propertyRooms').value !== '' ? Number(document.getElementById('propertyRooms').value) : null,
     area:isRealty && document.getElementById('propertyArea').value !== '' ? Number(document.getElementById('propertyArea').value) : null,
     seller_type:isSale ? (document.getElementById('sellerType')?.value || 'Собственник') : null,
-    check_in:isShortStay ? (document.getElementById('checkIn')?.value || null) : null,
-    check_out:isShortStay ? (document.getElementById('checkOut')?.value || null) : null,
-    guests:isShortStay && document.getElementById('guestCount')?.value ? Number(document.getElementById('guestCount').value) : null,
     is_active:false
   };
     const response = await fetch(TABLE_URL, {
@@ -3488,7 +3450,7 @@ if (searchInput) {
         <p>📍 ${esc(ad.city || 'Подольск')}</p>
         ${ad.address ? `<p>⌖ ${esc(ad.address)}</p>` : ''}
       </div>
-      ${((ad.deal_type === 'Посуточная аренда') || (ad.category || ad.cat) === 'Посуточная аренда') ? `<form class="stay-request-form" style="display:grid;gap:10px;margin:16px 0;padding:14px;border:1px solid #e8e2f4;border-radius:16px;background:#faf8fe"><strong>Запросить бронирование</strong><p style="margin:0;font-size:12px">Выберите даты. Занятые подтверждёнными бронированиями дни будут показаны ниже. Бронь появится только после подтверждения владельцем.</p><div class="stay-availability-list" aria-live="polite" style="padding:10px;border-radius:12px;background:#f1edfa;color:#59438f;font-size:12px">Проверяем календарь…</div><label>Ваше имя<input name="guest_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться"></label><label>Телефон<input name="guest_phone" required minlength="7" maxlength="40" autocomplete="tel" placeholder="+7 …"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Заезд<input name="check_in" type="date" required></label><label>Выезд<input name="check_out" type="date" required></label></div><label>Гостей<input name="guests" type="number" min="1" max="30" value="1" required></label><label>Комментарий (необязательно)<textarea name="message" rows="2" maxlength="500" placeholder="Вопрос владельцу"></textarea></label><button class="primary" type="submit">Отправить запрос владельцу</button><p class="stay-request-result" aria-live="polite" style="margin:0;font-size:12px"></p></form>` : ''}
+}
       <div class="ad-dialog-contact"><button type="button" class="show-ad-contact">Показать контакт</button><div class="ad-contact-result" aria-live="polite"></div></div>
     </section>
   `;
@@ -3504,80 +3466,6 @@ if (searchInput) {
     if (event.key === 'Escape') closeModal();
   };
   document.body.appendChild(modal);
-  const stayForm = modal.querySelector('.stay-request-form');
-  if(stayForm){
-    const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-    const dateTo = new Date(today); dateTo.setDate(dateTo.getDate()+366);
-    const localDateTo = new Date(dateTo.getTime()-dateTo.getTimezoneOffset()*60000).toISOString().slice(0,10);
-    const checkIn = stayForm.elements.check_in;
-    const checkOut = stayForm.elements.check_out;
-    const availabilityBox = stayForm.querySelector('.stay-availability-list');
-    let occupiedRanges = [];
-    let availabilityLoaded = false;
-    checkIn.min = localToday; checkOut.min = localToday;
-    const formatDate = value => new Date(value+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
-    const overlapsBooked = (from,to) => occupiedRanges.some(range => range.check_in < to && range.check_out > from);
-    const showAvailability = () => {
-      if(!availabilityLoaded) return;
-      const from=checkIn.value, to=checkOut.value;
-      if(from && to && to>from && overlapsBooked(from,to)){
-        availabilityBox.textContent='Выбранные даты пересекаются с подтверждённым бронированием. Выберите другой период.';
-        availabilityBox.style.background='#fff0f0'; availabilityBox.style.color='#9b3030';
-      }else{
-        availabilityBox.style.background='#f1edfa'; availabilityBox.style.color='#59438f';
-        availabilityBox.textContent=occupiedRanges.length
-          ? 'Уже занято: '+occupiedRanges.map(x=>formatDate(x.check_in)+' — '+formatDate(x.check_out)+' (выезд)').join('; ')+'. Даты можно выбрать в календарях ниже.'
-          : 'На ближайшие 12 месяцев подтверждённых бронирований пока нет.';
-      }
-    };
-    const refreshAvailability = async () => {
-      availabilityBox.textContent='Проверяем календарь…';
-      const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_stay_availability',{
-        method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
-        body:JSON.stringify({p_ad_id:Number(ad.id),p_from:localToday,p_to:localDateTo})
-      });
-      if(!response.ok) throw new Error('Не удалось проверить доступность дат.');
-      occupiedRanges=await response.json();
-      availabilityLoaded=true; showAvailability();
-    };
-    checkIn.addEventListener('change',()=>{checkOut.min=checkIn.value||localToday;showAvailability();});
-    checkOut.addEventListener('change',showAvailability);
-    refreshAvailability().catch(error=>{availabilityBox.textContent=error.message+' Попробуйте открыть карточку позже.';availabilityBox.style.background='#fff0f0';availabilityBox.style.color='#9b3030';});
-    stayForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const result = form.querySelector('.stay-request-result');
-      const submit = form.querySelector('button[type="submit"]');
-      const data = Object.fromEntries(new FormData(form).entries());
-      if(data.check_out <= data.check_in){ result.textContent = 'Дата выезда должна быть позже даты заезда.'; return; }
-      if(!availabilityLoaded){ result.textContent='Пока не удалось проверить календарь. Закройте карточку и попробуйте ещё раз.'; return; }
-      if(overlapsBooked(data.check_in,data.check_out)){ result.textContent='Эти даты уже заняты. Выберите другой период.'; showAvailability(); return; }
-      const phoneDigits = data.guest_phone.replace(/\D/g,'');
-      if(phoneDigits.length < 7 || phoneDigits.length > 15){ result.textContent = 'Проверьте номер телефона.'; return; }
-      submit.disabled = true; submit.textContent = 'Проверяем даты…'; result.textContent = '';
-      try{
-        const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_stay_availability',{
-          method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
-          body:JSON.stringify({p_ad_id:Number(ad.id),p_from:data.check_in,p_to:data.check_out})
-        });
-        if(!response.ok) throw new Error('Не удалось повторно проверить даты.');
-        const latestRanges=await response.json();
-        if(latestRanges.some(x=>x.check_in<data.check_out && x.check_out>data.check_in)){
-          occupiedRanges=latestRanges; showAvailability(); throw new Error('Эти даты уже заняты. Выберите другой период.');
-        }
-        submit.textContent='Отправляем запрос…';
-        const bookingResponse = await fetch(`${SUPABASE_URL}/rest/v1/stay_booking_requests`, {
-          method:'POST', headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Profile':'public','Content-Type':'application/json',Prefer:'return=minimal'},
-          body:JSON.stringify({ad_id:Number(ad.id),guest_name:data.guest_name.trim(),guest_phone:data.guest_phone.trim(),check_in:data.check_in,check_out:data.check_out,guests:Number(data.guests),message:data.message.trim() || null})
-        });
-        if(!bookingResponse.ok) throw new Error(await bookingResponse.text());
-        form.reset(); checkIn.min=localToday; checkOut.min=localToday;
-        result.textContent = 'Запрос отправлен владельцу. Бронирование будет подтверждено отдельно.';
-      }catch(error){ result.textContent = error.message || 'Не удалось отправить запрос.'; }
-      finally{ submit.disabled = false; submit.textContent = 'Отправить запрос владельцу'; }
-    });
-  }
   closeButton.addEventListener('click', closeModal);
   modal.addEventListener('click', event => {
     if (event.target === modal) closeModal();
