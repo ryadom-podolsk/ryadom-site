@@ -2289,34 +2289,30 @@ function card(x){
   const category = x.cat || x.category || 'Объявление';
   const value = String(category).toLowerCase();
   const isRealty = /недвиж|аренд/.test(value);
-  const isClassified = /объявлен/.test(value);
-  const kind = isRealty ? 'realty' : /услуг|мастер/.test(value) ? 'service' : 'notice';
-  if(isRealty || isClassified){
-    const cardPhoto = x.image_url || (Array.isArray(x.image_urls) ? x.image_urls[0] : '');
-    const photo = cardPhoto
-      ? `<img class="ad-photo" src="${esc(cardPhoto)}" alt="${esc(x.title)}" loading="lazy" decoding="async">`
-      : `<div class="ad-photo-placeholder"><span>${isRealty ? '⌂' : '▧'}</span><small>Фото не добавлено</small></div>`;
-    return `<article class="premium-card ad-card ad-photo-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
-      <button type="button" class="favorite-toggle${isFavorite(itemId)?' is-saved':''}" data-favorite-id="${esc(itemId)}" aria-label="${isFavorite(itemId)?'Убрать из избранного':'Добавить в избранное'}" aria-pressed="${isFavorite(itemId)}" onclick="toggleFavorite('${esc(itemId)}',event)">${isFavorite(itemId)?'♥':'♡'}</button>
-      ${photo}
-      <div class="premium-content">
-        <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
-        <h3>${esc(x.title)}</h3>
-        ${x.property_type || x.deal_type || x.rooms || x.area ? `<div class="realty-specs">${x.property_type ? `<span>🏠 ${esc(x.property_type)}</span>` : ''}${x.deal_type ? `<span>${x.deal_type === 'Посуточная аренда' ? '🔑 Посуточно' : x.deal_type === 'Долгосрочная аренда' ? '🔑 Долгосрочная аренда' : '🏠 Продажа'}</span>` : ''}${x.rooms ? `<span>▦ ${esc(x.rooms)} комн.</span>` : ''}${x.area ? `<span>▱ ${esc(String(x.area).replace('.',','))} м²</span>` : ''}${x.seller_type ? `<span>${x.seller_type === 'Агентство' ? '🏢 Агентство' : '👤 Собственник'}</span>` : ''}${x.guests ? `<span>👥 ${esc(x.guests)} гостей</span>` : ''}${x.check_in && x.check_out ? `<span>📅 ${esc(x.check_in)} — ${esc(x.check_out)}</span>` : ''}</div>` : ''}
-        <p class="premium-address">⌖ ${esc(x.address || x.city || 'Подольск')}</p>
-      </div>
-    </article>`;
-  }
-  const icon = /услуг|мастер/.test(value) ? '⚒' : '✦';
-  return `<article class="premium-card ad-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
+  const isService = /услуг|мастер/.test(value);
+  const kind = isRealty ? 'realty' : isService ? 'service' : 'notice';
+  // В карточках используем только фотографии, загруженные автором объявления.
+  const photos = Array.isArray(x.image_urls) ? x.image_urls.filter(Boolean) : [];
+  const cardPhoto = x.image_url || photos[0] || '';
+  const photo = cardPhoto
+    ? `<img class="ad-photo" src="${esc(cardPhoto)}" alt="${esc(x.title)}" loading="lazy" decoding="async">`
+    : `<div class="ad-photo-placeholder"><span>${isRealty ? '⌂' : isService ? '⚒' : '▧'}</span><small>Фото не добавлено</small></div>`;
+  const specs = isRealty && (x.property_type || x.deal_type || x.rooms || x.area)
+    ? `<div class="realty-specs">${x.property_type ? `<span>🏠 ${esc(x.property_type)}</span>` : ''}${x.deal_type ? `<span>${x.deal_type === 'Долгосрочная аренда' ? '🔑 Долгосрочная аренда' : '🏠 Продажа'}</span>` : ''}${x.rooms ? `<span>▦ ${esc(x.rooms)} комн.</span>` : ''}${x.area ? `<span>▱ ${esc(String(x.area).replace('.',','))} м²</span>` : ''}${x.seller_type ? `<span>${x.seller_type === 'Агентство' ? '🏢 Агентство' : '👤 Собственник'}</span>` : ''}</div>`
+    : '';
+  const description = !isRealty ? `<p>${esc(x.desc || x.description || '')}</p>` : '';
+  const address = x.address || x.city || 'Подольск';
+  return `<article class="premium-card ad-card ad-photo-card ad-${kind}" data-ad-id="${esc(itemId)}" tabindex="0" role="button" aria-label="Подробнее: ${esc(x.title)}">
     <button type="button" class="favorite-toggle${isFavorite(itemId)?' is-saved':''}" data-favorite-id="${esc(itemId)}" aria-label="${isFavorite(itemId)?'Убрать из избранного':'Добавить в избранное'}" aria-pressed="${isFavorite(itemId)}" onclick="toggleFavorite('${esc(itemId)}',event)">${isFavorite(itemId)?'♥':'♡'}</button>
-    <div class="premium-visual ad-visual"><span aria-hidden="true">${icon}</span><small>${esc(category)}</small></div>
+    ${photo}
     <div class="premium-content">
-      <div class="premium-kicker">📍 ${esc(x.city || 'Подольск')}</div>
+      <div class="premium-kicker">${esc(category)} · 📍 ${esc(x.city || 'Подольск')}</div>
+      <div class="ad-photo-price">${esc(x.price || 'Цена не указана')}</div>
       <h3>${esc(x.title)}</h3>
-      <p>${esc(x.desc || x.description || '')}</p>
-      ${x.address ? `<p class="premium-address">⌖ ${esc(x.address)}</p>` : ''}
-      <div class="premium-bottom"><strong class="price">${esc(x.price || 'Цена не указана')}</strong><span class="premium-more">Подробнее <b>→</b></span></div>
+      ${specs}
+      ${description}
+      <p class="premium-address">⌖ ${esc(address)}</p>
+      <span class="premium-more">Подробнее <b>→</b></span>
     </div>
   </article>`;
 }
