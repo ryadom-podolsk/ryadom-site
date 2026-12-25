@@ -1509,18 +1509,6 @@ body.ryadom-assistant-open{overflow:hidden}
       </form>
       <button class="secondary" type="button" id="userSignOutButton" style="display:none;margin-top:10px">Выйти из аккаунта</button>
     </div>
-    <section class="panel" id="supportPanel" style="margin-top:14px">
-      <h2>Обращения в администрацию</h2>
-      <p class="note">Задайте вопрос или сообщите о проблеме. Ответ появится здесь.</p>
-      <form id="supportForm" style="display:grid;gap:9px">
-        <label>Тема обращения<select id="supportCategory" required><option value="site_issue">Проблема на сайте</option><option value="ad">Объявление</option><option value="real_estate">Недвижимость</option><option value="suggestion">Предложение</option><option value="other">Другое</option></select></label>
-        <label>Краткая тема<input id="supportSubject" maxlength="160" required placeholder="О чём обращение?"></label>
-        <label>Сообщение<textarea id="supportBody" maxlength="5000" required rows="4" placeholder="Опишите вопрос или проблему"></textarea></label>
-        <button class="primary" type="submit" id="supportSubmit">Отправить обращение</button>
-      </form>
-      <p id="supportStatus" class="note" aria-live="polite"></p>
-      <div id="supportThreads" aria-live="polite"><p class="note">Войдите в аккаунт, чтобы увидеть обращения.</p></div>
-    </section>
     <section class="panel" id="userNotificationsPanel" style="margin-top:14px">
       <h2>Уведомления</h2>
       <div id="userNotifications" aria-live="polite"><p class="note">Уведомления появятся после входа в аккаунт.</p></div>
@@ -3873,8 +3861,8 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
     if(/недвиж|квартир|дом|участ|аренд/.test(t))return 'Объекты недвижимости находятся в разделе «Недвижимость». Выберите тип объекта и просмотрите предложения.';
     if(/организац|магазин|кафе|адрес|телефон|рядом/.test(t))return 'Организации можно искать через «Каталог» и строку поиска на главной странице. Откройте карточку, чтобы посмотреть адрес и контакты.';
     if(/карта|как добрат|маршрут/.test(t))return 'Откройте раздел «Карта» в нижнем меню. На карте можно посмотреть расположение отмеченных мест.';
-    if(/поддерж|администрац|ошибк|проблем/.test(t))return 'Если вопрос касается работы сайта или нужна помощь человека, откройте раздел «Профиль» и форму «Обращения в администрацию».';
-    return 'Я пока подсказываю по основным разделам сайта. Уточните, что ищете: мастера, организацию, недвижимость, объявление или мероприятие. Если нужна помощь администрации, откройте «Профиль» → «Обращения в администрацию».';
+    if(/поддерж|администрац|ошибк|проблем/.test(t))return 'Опишите, что произошло, и я постараюсь подсказать, как решить вопрос.';
+    return 'Я пока подсказываю по основным разделам сайта. Уточните, что ищете: мастера, организацию, недвижимость, объявление или мероприятие.';
   }
   const assistantEndpoint='https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/ryadom-assistant';
   const assistantPublicKey='sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
