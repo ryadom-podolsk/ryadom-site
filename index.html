@@ -2305,7 +2305,7 @@ function renderCatalog(){
   if(count) count.textContent = `${totalCount} ${totalCount === 1 ? 'объявление' : totalCount > 1 && totalCount < 5 ? 'объявления' : 'объявлений'}`;
   document.getElementById('catalogListings').innerHTML = items.length
     ? items.map(card).join('')
-    : (currentCategory === 'Услуги и мастера' && livePlaces.length ? '' : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p><button class="primary" type="button" onclick="openAdd('${currentCategory === 'Все объявления' ? '' : currentCategory}')">Добавить объявление</button></div>`);
+    : (currentCategory === 'Услуги и мастера' && livePlaces.length ? '' : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p></div>`);
   bindAdCards(document.getElementById('catalogListings'));
   applyPlaceSearch();
 }
