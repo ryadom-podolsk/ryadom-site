@@ -3198,7 +3198,7 @@ if (!exactResult) {
   }
   const payload = {
     user_id:ryadomUserSession.user.id,
-    category:document.getElementById('category').value,
+    category:document.getElementById('category').value === 'Продажа недвижимости' ? 'Недвижимость' : document.getElementById('category').value,
     subcategory:document.getElementById('subcategory')?.value || null,
     title:document.getElementById('title').value.trim(),
     description:document.getElementById('description').value.trim(),
