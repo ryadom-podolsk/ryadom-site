@@ -1480,14 +1480,14 @@ body.new-year-mode header>*{position:relative;z-index:1}
 .site-footer-copy{position:relative;margin-top:15px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.76);font-size:11px}
 @media(min-width:600px){.site-footer{max-width:488px;margin:30px auto 22px}}
 
-/* Единая понятная навигация: все главные разделы доступны сразу */
+/* Нижняя навигация: пять равных и компактных кнопок */
 nav[aria-label="Основная навигация"]{
   display:grid!important;
-  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   align-items:stretch;
-  gap:2px;
-  width:min(520px,calc(100% - 16px));
-  padding:6px 6px max(6px,env(safe-area-inset-bottom));
+  gap:4px;
+  width:min(520px,100%);
+  padding:7px 8px max(8px,env(safe-area-inset-bottom));
 }
 nav[aria-label="Основная навигация"] button{
   display:flex;
@@ -1495,15 +1495,19 @@ nav[aria-label="Основная навигация"] button{
   align-items:center;
   justify-content:center;
   min-width:0;
-  min-height:58px;
-  padding:5px 1px;
+  min-height:54px;
+  padding:5px 2px;
   gap:3px;
+  border-radius:10px;
   font-size:10px;
   line-height:1.1;
   white-space:nowrap;
 }
+nav[aria-label="Основная навигация"] button svg{
+  width:22px;height:22px;
+}
 nav[aria-label="Основная навигация"] button span{
-  width:28px;height:26px;
+  width:26px;height:26px;
   font-size:20px;
 }
 nav[aria-label="Основная навигация"] button small{
@@ -1514,10 +1518,10 @@ nav[aria-label="Основная навигация"] button small{
   letter-spacing:-.02em;
 }
 @media(max-width:380px){
-  nav[aria-label="Основная навигация"]{width:calc(100% - 10px);padding-left:3px;padding-right:3px;gap:0}
-  nav[aria-label="Основная навигация"] button{min-height:54px}
+  nav[aria-label="Основная навигация"]{width:100%;padding-left:5px;padding-right:5px;gap:2px}
+  nav[aria-label="Основная навигация"] button{min-height:52px;padding-left:1px;padding-right:1px}
   nav[aria-label="Основная навигация"] button small{font-size:9px}
-  nav[aria-label="Основная навигация"] button span{width:25px;height:24px;font-size:19px}
+  nav[aria-label="Основная навигация"] button svg{width:21px;height:21px}
 }
 
 
