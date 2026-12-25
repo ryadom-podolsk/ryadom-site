@@ -2422,7 +2422,15 @@ async function loadEvents(){
         return url.protocol==='https:' && officialEventHosts.some(domain=>host===domain || host.endsWith('.'+domain));
       }catch(_){return false;}
     };
-    const valid=(Array.isArray(events)?events:[]).filter(isPublishableEvent);
+    const valid=(Array.isArray(events)?events:[]).filter(isPublishableEvent).sort((a,b)=>{
+      const dateOrder=a.date.localeCompare(b.date);
+      if(dateOrder) return dateOrder;
+      const minutes=value=>{
+        const match=String(value).match(/^(\\d{1,2}):(\\d{2})/);
+        return match?Number(match[1])*60+Number(match[2]):0;
+      };
+      return minutes(a.time)-minutes(b.time);
+    });
     if(!valid.length){
       list.innerHTML='<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🎟️</div><strong>Скоро здесь появятся события</strong><p>Афиша обновляется после проверки организаторов и первоисточников. Неподтверждённые мероприятия не публикуются.</p></div>';
       return;
