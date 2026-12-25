@@ -1952,7 +1952,7 @@ async function loadMyAds(){
     list.innerHTML=ads.length?ads.map(ad=>{
       const state=ad.moderation_status|| (ad.is_active?'approved':'pending');
       const label=statusNames[state]||'На модерации';
-      return '<article class="admin-item" style="margin-top:10px"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+(ad.subcategory?' · '+esc(ad.subcategory):'')+' · '+esc(ad.price||'Цена не указана')+'</p><p style="font-weight:800;color:'+statusColors[state]+'">Статус: '+label+'</p>'+(ad.review_note?'<p class="note">Комментарий: '+esc(ad.review_note)+'</p>':'')+'<p class="note">Добавлено: '+new Date(ad.created_at).toLocaleDateString('ru-RU')+'</p></article>';
+      return '<article class="admin-item" data-my-ad="'+ad.id+'" style="margin-top:10px"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+(ad.subcategory?' · '+esc(ad.subcategory):'')+' · '+esc(ad.price||'Цена не указана')+'</p><p style="font-weight:800;color:'+statusColors[state]+'">Статус: '+label+'</p>'+(ad.review_note?'<p class="note">Комментарий: '+esc(ad.review_note)+'</p>':'')+'<p class="note">Добавлено: '+new Date(ad.created_at).toLocaleDateString('ru-RU')+'</p><div class="button-row"><button type="button" class="secondary" data-my-ad-edit="'+ad.id+'">Редактировать</button><button type="button" class="secondary" data-my-ad-delete="'+ad.id+'">Удалить</button></div></article>';
     }).join(''):'<p class="note">У вас пока нет объявлений. Нажмите «Добавить объявление», чтобы разместить первое.</p>';
     status.textContent='Всего объявлений: '+ads.length;
   }catch(error){
@@ -1960,6 +1960,37 @@ async function loadMyAds(){
   }
 }
 document.getElementById('refreshMyAdsButton')?.addEventListener('click',loadMyAds);
+document.getElementById('myAdsList')?.addEventListener('click',async event=>{
+  const edit=event.target.closest('[data-my-ad-edit]');
+  const remove=event.target.closest('[data-my-ad-delete]');
+  const button=edit||remove;
+  if(!button||!ryadomUserSession?.access_token) return;
+  const id=button.dataset.myAdEdit||button.dataset.myAdDelete;
+  const card=button.closest('[data-my-ad]');
+  if(!id||!card) return;
+  button.disabled=true;
+  try{
+    if(remove){
+      if(!confirm('Удалить это объявление? Восстановить его будет нельзя.')){button.disabled=false;return;}
+      const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'DELETE',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,Prefer:'return=minimal'}});
+      if(!response.ok) throw new Error('Не удалось удалить объявление: '+await response.text());
+      await loadMyAds();
+      return;
+    }
+    const currentTitle=card.querySelector('strong')?.textContent||'';
+    const title=prompt('Название объявления:',currentTitle);
+    if(title===null){button.disabled=false;return;}
+    if(title.trim().length<4){alert('Название должно содержать не менее 4 символов.');button.disabled=false;return;}
+    const description=prompt('Новое описание (оставьте пустым, если не хотите менять):','');
+    if(description===null){button.disabled=false;return;}
+    const price=prompt('Цена (оставьте пустым, если не хотите менять):','');
+    if(price===null){button.disabled=false;return;}
+    const response=await fetch(TABLE_URL+'?id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id),{method:'PATCH',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title:title.trim(),description:description.trim()||null,price:price.trim()||null,is_active:false,moderation_status:'pending',review_note:null})});
+    if(!response.ok) throw new Error('Не удалось сохранить изменения: '+await response.text());
+    alert('Изменения сохранены. Объявление отправлено на повторную модерацию.');
+    await loadMyAds();
+  }catch(error){alert(error.message||'Не удалось выполнить действие.');button.disabled=false;}
+});
 function renderUserAuth(session){
   ryadomUserSession = session || null;
   ryadomProfileRole=null;
