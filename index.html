@@ -1427,7 +1427,7 @@ body.ryadom-assistant-open{overflow:hidden}
   <div class="hint" id="placesCount" aria-live="polite">Загрузка организаций…</div>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город организаций" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
-    <select id="placesTypeFilter" aria-label="Тип исполнителя" onchange="applyPlaceSearch()"><option value="">Компании и мастера</option><option value="company">Только компании</option><option value="private_master">Только частные мастера</option></select>
+    <select id="placesTypeFilter" aria-label="Тип исполнителя" onchange="applyPlaceSearch()"><option value="company" selected>Только компании</option><option value="">Все типы</option><option value="private_master">Только частные мастера</option></select>
     <select id="placesCategoryFilter" aria-label="Категория организаций" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
   </div>
   <div id="placesListings">
@@ -4129,5 +4129,31 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 </style>
 
 <style id="ryadom-my-ad-editor-style">#myAdEditModal{display:none;position:fixed;inset:0;z-index:10050;background:rgba(24,18,38,.58);padding:16px;align-items:center;justify-content:center}#myAdEditModal input,#myAdEditModal textarea{box-sizing:border-box;border:1px solid #ded6ec;border-radius:11px;padding:12px;font:inherit;background:#fff;color:#292344}#myAdEditModal label{font-size:13px;font-weight:700;color:#51456a}#myAdEditModal .button-row{display:flex;gap:9px;flex-wrap:wrap}#myAdEditModal .button-row button{flex:1;min-width:120px}@media(max-width:420px){#myAdEditModal{padding:10px}#myAdEditModal .panel{padding:16px!important}}</style>
+
+
+<!-- Финальная настройка каталога: компании по умолчанию, мастера отдельно, компактные карточки -->
+<style id="ryadom-catalog-final-polish">
+#placesPanel>p{max-width:680px;line-height:1.55}
+#placesListings .place-card{grid-template-columns:88px minmax(0,1fr);min-height:0;align-items:stretch}
+#placesListings .place-card>.place-visual,
+#placesListings .place-card>.place-photo{width:88px;min-width:88px;min-height:100%;height:auto;max-height:none;align-self:stretch;border-radius:0;object-fit:cover}
+#placesListings .place-card>.place-visual{display:grid;place-items:center;align-content:center;background:linear-gradient(145deg,#f4f0fc,#eae3f8)}
+#placesListings .place-card>.place-visual>span{display:grid;place-items:center;width:46px;height:46px;border:1px solid #e8def8;border-radius:15px;background:#fff;color:#7453c8;font-size:25px;box-shadow:0 4px 12px rgba(67,44,119,.08)}
+#placesListings .place-card>.premium-content{padding:12px 13px;gap:0}
+#placesListings .place-card .premium-content h3{font-size:15px;line-height:1.28;margin:0 0 5px}
+#placesListings .place-card .place-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;line-height:1.4;margin:0 0 6px}
+#placesListings .place-card .premium-address{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 0 6px;padding:6px 8px;border-radius:9px;background:#f7f5fa;font-size:11px}
+#placesListings .place-card .premium-bottom{margin:0;padding-top:7px;gap:7px;flex-wrap:wrap}
+#placesListings .place-card .place-provider-type{margin:0 0 5px}
+#placesListings .place-card-master{border-color:#cfe8df;background:#fbfffd}
+#placesPanel .places-quick-filters select{min-height:42px}
+@media(max-width:380px){
+ #placesListings .place-card{grid-template-columns:78px minmax(0,1fr)}
+ #placesListings .place-card>.place-visual,#placesListings .place-card>.place-photo{width:78px;min-width:78px}
+ #placesListings .place-card>.premium-content{padding:10px}
+ #placesListings .place-card .premium-content h3{font-size:14px}
+}
+</style>
+
 </body>
 </html>
