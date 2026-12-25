@@ -1298,7 +1298,7 @@ body.new-year-mode header>*{position:relative;z-index:1}
     <form id="addForm" class="add-form">
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">1</span><div><strong>Основная информация</strong><small>Что хотите разместить?</small></div></div>
-        <label>Раздел<select id="category" onchange="updateRealtyPhotoRules()"><option>Услуги и мастера</option><option>Объявления</option><option>Продажа недвижимости</option><option>Посуточная аренда</option><option>Афиша</option></select></label>
+        <label>Раздел<select id="category" onchange="updateRealtyPhotoRules()"><option>Услуги и мастера</option><option>Объявления</option><option>Продажа недвижимости</option><option>Афиша</option></select></label>
         <label>Заголовок <span class="add-required">Обязательно</span><input id="title" required maxlength="65" placeholder="Например, Услуги электрика"></label>
         <label>Описание <span class="add-required">Обязательно</span><textarea id="description" required maxlength="400" placeholder="Коротко расскажите, что предлагаете или ищете"></textarea><small class="add-help">До 400 символов. Укажите важные детали.</small></label>
         <div id="realtyFields" class="realty-fields" style="display:none">
@@ -1688,7 +1688,7 @@ nav[aria-label="Основная навигация"] button small{
 <nav class="bottom-nav" aria-label="Основная навигация">
   <button class="active" data-view="home" onclick="navigate('home',this)" aria-label="Главная" title="Главная" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Главная</small></button>
   <button data-view="catalog" onclick="navigate('catalog',this)" aria-label="Каталог" title="Каталог"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/></svg><small>Каталог</small></button>
-  <button class="nav-add" data-view="add" onclick="navigate('add',this)" aria-label="Добавить объявление" title="Добавить объявление"><span class="nav-add-icon" aria-hidden="true">＋</span><small>Добавить</small></button>
+  <button class="nav-add" data-view="add" onclick="openAdd()" aria-label="Добавить объявление" title="Добавить объявление"><span class="nav-add-icon" aria-hidden="true">＋</span><small>Добавить</small></button>
   <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/><circle cx="12" cy="10" r="2"/></svg><small>Карта</small></button>
   <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><small>Профиль</small></button>
 </nav>
@@ -2198,7 +2198,7 @@ function applyPlaceSearch(){
 }
 function renderCatalog(){
   const q = (document.getElementById('search').value || '').trim().toLowerCase();
-  const categories = ['Все объявления','Услуги и мастера','Объявления','Продажа недвижимости','Посуточная аренда','Афиша'];
+  const categories = ['Все объявления','Услуги и мастера','Объявления','Продажа недвижимости','Афиша'];
   const minValue = Number(document.getElementById('filterPriceMin')?.value || 0);
   const maxRaw = document.getElementById('filterPriceMax')?.value || '';
   const maxValue = maxRaw === '' ? Infinity : Number(maxRaw);
@@ -2364,10 +2364,17 @@ function searchItems(){
 }
 function openAdd(cat){
   navigate('add', document.querySelector('[data-view="add"]'));
-  if(cat) document.getElementById('category').value = cat;
+  const categorySelect=document.getElementById('category');
+  const availableCategories=['Услуги и мастера','Объявления','Продажа недвижимости','Афиша'];
+  if(categorySelect){
+    categorySelect.innerHTML=(cat && availableCategories.includes(cat))
+      ? '<option value="'+cat+'">'+cat+'</option>'
+      : availableCategories.map(value=>'<option value="'+value+'">'+value+'</option>').join('');
+    categorySelect.value=cat && availableCategories.includes(cat) ? cat : 'Услуги и мастера';
+  }
   updateRealtyPhotoRules();
   const price=document.getElementById('price');
-  if(price) price.placeholder=cat==='Посуточная аренда'?'Например, 3 500 ₽ за сутки':'Например, 8 500 000 ₽';
+  if(price) price.placeholder='Например, укажите цену';
 }
 async function loadEvents(){
   const list=document.getElementById('eventsListings');
