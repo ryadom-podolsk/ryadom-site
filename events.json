@@ -1,18 +1,5 @@
 [
   {
-    "id": "museum24",
-    "title": "История игрушки. Бабенская игрушка",
-    "date": "2026-12-24",
-    "time": "14:00",
-    "venue": "Подольский краеведческий музей, Главный дом",
-    "address": "Подольск, Советская площадь, 7",
-    "price": "Бесплатно",
-    "description": "Интерактивное занятие для детей 5–8 лет. Дети до 15 лет посещают музей в сопровождении взрослых.",
-    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": true,
-    "cancelled": false
-  },
-  {
     "id": "museum26",
     "title": "История игрушки. Ёлочная игрушка",
     "date": "2026-12-26",
@@ -140,19 +127,6 @@
     "description": "Экскурсия о предметах старины для детей 6–16 лет. Дети до 15 лет посещают музей в сопровождении взрослых.",
     "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
     "approved": true,
-    "cancelled": false
-  },
-  {
-    "id": "lullabies-20261224",
-    "title": "Выездная программа «Колыбельные»",
-    "date": "2026-12-24",
-    "time": "14:00",
-    "venue": "Подольский родильный дом",
-    "address": "Подольск, ул. Кирова, 38",
-    "price": "Бесплатно",
-    "description": "Выездная музыкальная программа для мам и малышей в Подольском родильном доме. Публичный доступ и правила посещения роддома не подтверждены; оставлено на проверке.",
-    "source": "https://dkmol.ru/events/13275/",
-    "approved": false,
     "cancelled": false
   },
   {
@@ -347,19 +321,6 @@
     "price": "Бесплатно",
     "description": "Новогодняя интерактивная сказка, танцевальные флешмобы, обучающие и развлекательные игры для детей и родителей.",
     "source": "https://www2.podolskofficial.ru/articles/news/V-Kutuzovo-provedut-novogodnyuyu-aktsiyu-Skazki-na/",
-    "approved": true,
-    "cancelled": false
-  },
-  {
-    "id": "dubrovitsy-snegurochka-20261224",
-    "title": "Как спасти Снегурочку",
-    "date": "2026-12-24",
-    "time": "18:00",
-    "venue": "КПЦ «Дубровицы»",
-    "address": "Подольск, посёлок Дубровицы, 65А",
-    "price": "1 000–1 200 ₽ (без подарка)",
-    "description": "Новогодняя сказка с интерактивом, играми и мастер-классами. Возраст 0+, продолжительность 1 час 30 минут. Детям до 3 лет — один билет со взрослым.",
-    "source": "https://dubrovici.ru/afisha/1577",
     "approved": true,
     "cancelled": false
   },
