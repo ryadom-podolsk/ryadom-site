@@ -10,18 +10,18 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <link rel="apple-touch-icon" href="./icons/icon.svg">
-<meta name="description" content="РЯДОМ — городской справочник Подольска и Климовска: организации, услуги, объявления, недвижимость и афиша мероприятий. Найдите нужное рядом.">
-<link rel="canonical" href="https://ryadom-podolsk.tuqo.app/">
+<meta name="description" content="РЯДОМ — местный сервис Подольска и Климовска: найти мастера и услуги, купить или продать, снять или сдать недвижимость, посмотреть афишу и объявления рядом.">
+<link rel="canonical" href="https://ryadomonline.ru/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="РЯДОМ">
-<meta property="og:title" content="РЯДОМ — организации, услуги и события Подольска и Климовска">
-<meta property="og:description" content="Городской справочник: организации, услуги, объявления, недвижимость и афиша рядом с вами.">
-<meta property="og:url" content="https://ryadom-podolsk.tuqo.app/">
+<meta property="og:title" content="РЯДОМ — мастера, услуги, объявления и недвижимость в Подольске">
+<meta property="og:description" content="Найдите мастера, услугу, объявление или недвижимость в Подольске и Климовске. Афиша и полезное рядом.">
+<meta property="og:url" content="https://ryadomonline.ru/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="РЯДОМ — Подольск и Климовск">
-<meta name="twitter:description" content="Организации, услуги, объявления, недвижимость и афиша городских событий.">
+<meta name="twitter:title" content="РЯДОМ — мастера, услуги и объявления Подольска">
+<meta name="twitter:description" content="Мастера, услуги, объявления, недвижимость и афиша Подольска и Климовска.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,14 +29,14 @@
     {
       "@type": "WebSite",
       "name": "РЯДОМ",
-      "url": "https://ryadom-podolsk.tuqo.app/",
+      "url": "https://ryadomonline.ru/",
       "inLanguage": "ru-RU",
       "description": "Городской справочник организаций, услуг, объявлений, недвижимости и мероприятий Подольска и Климовска."
     },
     {
       "@type": "Organization",
       "name": "РЯДОМ",
-      "url": "https://ryadom-podolsk.tuqo.app/",
+      "url": "https://ryadomonline.ru/",
       "areaServed": [
         {"@type": "City", "name": "Подольск"},
         {"@type": "City", "name": "Климовск"}
@@ -48,7 +48,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>РЯДОМ — Подольск и Климовск</title>
+<title>РЯДОМ — мастера, услуги, объявления и недвижимость в Подольске</title>
 <style>
 :root{--purple:#6d4bd1;--ink:#211d2d;--muted:#777184;--bg:#f6f4fb;--line:#e9e5f1;--white:#fff}
 *{box-sizing:border-box}
@@ -2125,7 +2125,7 @@ userSignUpButton?.addEventListener('click',async()=>{
   userSignInButton.disabled=true;
   userSignUpButton.disabled=true;
   try{
-    const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:'https://ryadom-podolsk.tuqo.app/'}});
+    const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:'https://ryadomonline.ru/'}});
     if(error) throw error;
     if(data.session) renderUserAuth(data.session);
     else userAuthStatus.textContent='Аккаунт создан. Проверьте почту, подтвердите email по ссылке, затем вернитесь на сайт и войдите.';
@@ -2141,7 +2141,7 @@ userResetRequestButton?.addEventListener('click',async()=>{
   userResetRequestButton.disabled=true;
   userAuthStatus.textContent='Отправляем письмо для восстановления пароля…';
   try{
-    const {error}=await ryadomAuthClient.auth.resetPasswordForEmail(email,{redirectTo:'https://ryadom-podolsk.tuqo.app/'});
+    const {error}=await ryadomAuthClient.auth.resetPasswordForEmail(email,{redirectTo:'https://ryadomonline.ru/'});
     if(error) throw error;
     userAuthStatus.textContent='Если аккаунт с таким email существует, письмо для восстановления отправлено. Проверьте входящие и папку «Спам».';
   }catch(error){userAuthStatus.textContent=error.message||'Не удалось отправить письмо.';}
