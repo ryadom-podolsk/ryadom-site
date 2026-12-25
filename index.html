@@ -2176,6 +2176,20 @@ function renderHome(){
 function normalizePlaceFilter(value){
   return String(value||'').normalize('NFKC').replace(/[\\s\\u00a0]+/g,' ').trim().toLocaleLowerCase('ru');
 }
+function canonicalPlaceCategory(value){
+  const v=normalizePlaceFilter(value);
+  if(!v) return 'Другое';
+  if(/автосервис|автоцентр|автомастер/.test(v)) return 'Автосервис';
+  if(/детск.*товар|товар.*дет/.test(v)) return 'Детские товары';
+  if(/дет|игров|детск.*отдых/.test(v)) return 'Детские центры';
+  if(/мед|больниц|поликлиник|стомат|врач|клиник/.test(v)) return 'Медицина';
+  if(/кафе|кофейн|ресторан|пекарн/.test(v)) return 'Кафе и кофейни';
+  if(/спорт|фитнес/.test(v)) return 'Спорт и отдых';
+  if(/развлеч/.test(v)) return 'Развлечения';
+  if(/красот|салон/.test(v)) return 'Салоны красоты';
+  if(/торгов|магазин|тц/.test(v)) return 'Магазины и торговые центры';
+  return 'Другое';
+}
 function applyPlaceSearch(){
   const query=normalizePlaceFilter(document.getElementById('search')?.value);
   const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
@@ -2485,7 +2499,7 @@ async function loadPlaces(){
     const categorySelect=document.getElementById('placesCategoryFilter');
     if(categorySelect){
       const selectedCategory=categorySelect.value;
-      const categories=[...new Set(places.map(p=>String(p.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+      const categories=[...new Set(places.map(p=>canonicalPlaceCategory(p.category)))].sort((a,b)=>a.localeCompare(b,'ru'));
       categorySelect.innerHTML='<option value="">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
@@ -2508,7 +2522,7 @@ async function loadPlaces(){
   <article class="premium-card place-card"
        data-place-id="${esc(p.id)}"
        data-city="${esc(p.city || 'Подольск')}"
-       data-category="${esc(String(p.category || '').trim())}"
+       data-category="${esc(canonicalPlaceCategory(p.category))}"
        data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.phone,p.website].filter(Boolean).join(' '))}"
        role="button"
        tabindex="0"
