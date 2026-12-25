@@ -1519,24 +1519,14 @@ body.ryadom-assistant-open{overflow:hidden}
       <p class="note">Чтобы управлять объектами и подтверждать бронирования, обратитесь в администрацию РЯДОМ. После проверки администрация привяжет ваши объявления к аккаунту.</p>
     </section>
     <button class="primary" type="button" onclick="openAdd()" style="width:100%;margin-top:14px">＋ Добавить объявление</button>
-    <h3 class="profile-section-title">В личном кабинете</h3>
-    <div class="profile-feature-list">
-      <div class="profile-feature">
-        <div class="profile-feature-icon" aria-hidden="true">📋</div>
-        <div class="profile-feature-copy"><b>Мои объявления</b><small>Ваши публикации и их статус модерации</small></div>
-        <span class="profile-feature-tag">Позже</span>
+    <section class="panel" id="myAdsPanel" style="margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <h3 class="profile-section-title" style="margin:0">Мои объявления</h3>
+        <button class="secondary" type="button" id="refreshMyAdsButton">Обновить</button>
       </div>
-      <div class="profile-feature">
-        <div class="profile-feature-icon" aria-hidden="true">♡</div>
-        <div class="profile-feature-copy"><b>Избранное</b><small>Сохранённые организации и объявления</small></div>
-        <span class="profile-feature-tag">Позже</span>
-      </div>
-      <div class="profile-feature">
-        <div class="profile-feature-icon" aria-hidden="true">⚙</div>
-        <div class="profile-feature-copy"><b>Настройки</b><small>Контактные данные и параметры профиля</small></div>
-        <span class="profile-feature-tag">Позже</span>
-      </div>
-    </div>
+      <p id="myAdsStatus" class="note" aria-live="polite">Войдите в аккаунт, чтобы видеть свои объявления.</p>
+      <div id="myAdsList"></div>
+    </section>
     <h3 class="profile-section-title">О проекте</h3>
     <div class="profile-about">
       <h3>📍 РЯДОМ</h3>
@@ -1942,10 +1932,39 @@ document.getElementById('ownerBookingRequests')?.addEventListener('click',async 
     await loadOwnerDashboard();
   }catch(error){alert(error.message||'Не удалось обработать заявку.');button.disabled=false;}
 });
+async function loadMyAds(){
+  const status=document.getElementById('myAdsStatus');
+  const list=document.getElementById('myAdsList');
+  if(!status||!list) return;
+  if(!ryadomUserSession?.user?.id||!ryadomUserSession?.access_token){
+    status.textContent='Войдите в аккаунт, чтобы видеть свои объявления.';
+    list.innerHTML='';
+    return;
+  }
+  status.textContent='Загружаем ваши объявления…';
+  try{
+    const url=TABLE_URL+'?select=id,title,category,subcategory,price,created_at,is_active,moderation_status,review_note&user_id=eq.'+encodeURIComponent(ryadomUserSession.user.id)+'&order=created_at.desc';
+    const response=await fetch(url,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Accept-Profile':'public'}});
+    if(!response.ok) throw new Error('HTTP '+response.status+': '+await response.text());
+    const ads=await response.json();
+    const statusNames={pending:'На проверке',approved:'Опубликовано',rejected:'Отклонено'};
+    const statusColors={pending:'#8a6a22',approved:'#28734d',rejected:'#b34242'};
+    list.innerHTML=ads.length?ads.map(ad=>{
+      const state=ad.moderation_status|| (ad.is_active?'approved':'pending');
+      const label=statusNames[state]||'На модерации';
+      return '<article class="admin-item" style="margin-top:10px"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+(ad.subcategory?' · '+esc(ad.subcategory):'')+' · '+esc(ad.price||'Цена не указана')+'</p><p style="font-weight:800;color:'+statusColors[state]+'">Статус: '+label+'</p>'+(ad.review_note?'<p class="note">Комментарий: '+esc(ad.review_note)+'</p>':'')+'<p class="note">Добавлено: '+new Date(ad.created_at).toLocaleDateString('ru-RU')+'</p></article>';
+    }).join(''):'<p class="note">У вас пока нет объявлений. Нажмите «Добавить объявление», чтобы разместить первое.</p>';
+    status.textContent='Всего объявлений: '+ads.length;
+  }catch(error){
+    status.textContent='Не удалось загрузить объявления: '+(error.message||'ошибка запроса');
+  }
+}
+document.getElementById('refreshMyAdsButton')?.addEventListener('click',loadMyAds);
 function renderUserAuth(session){
   ryadomUserSession = session || null;
   ryadomProfileRole=null;
   setTimeout(loadOwnerDashboard,0);
+  setTimeout(loadMyAds,0);
   const panel = document.getElementById('userAuthPanel');
   const profileName = document.querySelector('.profile-name');
   const profileStatus = document.querySelector('.profile-status');
@@ -3112,6 +3131,7 @@ if (!exactResult) {
     imageUrl = imageUrls[0] || null;
   }
   const payload = {
+    user_id:ryadomUserSession.user.id,
     category:document.getElementById('category').value,
     subcategory:document.getElementById('subcategory')?.value || null,
     title:document.getElementById('title').value.trim(),
@@ -3154,7 +3174,8 @@ contact:document.getElementById('contact').value.trim(),
       throw new Error(`HTTP ${response.status}: ${detail}`);
     }
     event.target.reset();
-    alert('Объявление принято и отправлено на модерацию. После одобрения оно появится в каталоге.');
+    alert('Объявление принято и отправлено на модерацию. Его статус можно посмотреть в разделе «Мои объявления».');
+    loadMyAds();
     navigate('home', document.querySelector('[data-view="home"]'));
   }catch(error){
     console.error('Не удалось отправить объявление:', error);
