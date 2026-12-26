@@ -1623,6 +1623,10 @@ header.map-view-header-hidden{display:none!important}
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list"></div>
     </section>
+    <section id="homeMastersSection" class="home-organizations-section" hidden>
+      <div class="section-head"><h2>Недавно добавленные мастера</h2><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button></div>
+      <div id="homeMastersListings" class="home-organizations-list"></div>
+    </section>
     <div class="panel home-master-cta">
       <div class="home-master-icon" aria-hidden="true">
         <svg viewBox="0 0 48 48" role="img" focusable="false">
@@ -3069,6 +3073,31 @@ async function loadHomeOrganizations(){
   }
 }
 
+async function loadHomeMasters(){
+  const section=document.getElementById('homeMastersSection');
+  const list=document.getElementById('homeMastersListings');
+  if(!section || !list) return;
+  try{
+    const response=await fetch(
+      `${PLACES_URL}?select=id,name,description,category,city,image_url,provider_type&provider_type=eq.private_master&is_active=eq.true&order=created_at.desc&limit=3`,
+      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}
+    );
+    if(!response.ok) throw new Error('Не удалось загрузить мастеров');
+    const masters=await response.json();
+    if(!masters.length){section.hidden=true;return;}
+    list.innerHTML=masters.map(master=>`
+      <button class="home-organization-card" type="button" onclick="showCategory('Услуги и мастера')">
+        ${master.image_url && /^(https?:\\/\\/)/i.test(String(master.image_url)) ? `<img src="${esc(master.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⚒</span>'}
+        <span class="home-organization-copy"><strong>${esc(master.name || 'Частный мастер')}</strong><small>${esc([master.category,master.city].filter(Boolean).join(' · ') || 'Услуги и мастера')}</small></span>
+        <span class="home-organization-arrow" aria-hidden="true">›</span>
+      </button>`).join('');
+    section.hidden=false;
+  }catch(error){
+    section.hidden=true;
+    console.error('Не удалось загрузить мастеров на главной:',error);
+  }
+}
+
 async function loadPlaces(providerType='private_master'){
   const list = document.getElementById('placesListings');
   if(!list) return;
@@ -3943,6 +3972,7 @@ if (searchInput) {
 }
   loadPlaces();
   loadHomeOrganizations();
+  loadHomeMasters();
   loadAds();
 </script>
 <script>
