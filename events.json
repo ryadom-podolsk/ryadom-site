@@ -130,19 +130,6 @@
     "cancelled": false
   },
   {
-    "id": "wise-stone-20261225",
-    "title": "Театрализованное представление «Тайна Мудрого камня»",
-    "date": "2026-12-25",
-    "time": "12:00",
-    "venue": "СДК «Молодёжный»",
-    "address": "Подольск, посёлок Молодёжный, 30",
-    "price": "150 ₽",
-    "description": "Новогодняя сказка о хранителях волшебного камня. Возрастное ограничение на странице организатора не указано.",
-    "source": "https://dkmol.ru/events/teatralizovannoe-predstavlenie-tajna-mudrogo-kamnya/",
-    "approved": true,
-    "cancelled": false
-  },
-  {
     "id": "eastern-calendar-20261226",
     "title": "Новогодний спектакль «Тайна восточного календаря»",
     "date": "2026-12-26",
@@ -308,32 +295,6 @@
     "price": "1 600–2 800 ₽",
     "description": "Комедия о случайной встрече нескольких людей на заброшенной станции. Возраст 16+, продолжительность 2 часа 10 минут с антрактом.",
     "source": "https://www.dklepse.ru/events/?event=9381",
-    "approved": true,
-    "cancelled": false
-  },
-  {
-    "id": "kutuzovo-fairy-tales-20261225",
-    "title": "Сказки нашего двора",
-    "date": "2026-12-25",
-    "time": "15:00",
-    "venue": "Детская площадка у дома 19 на улице Курчатова, Кутузово",
-    "address": "Подольск, микрорайон Кутузово, улица Курчатова, у дома 19",
-    "price": "Бесплатно",
-    "description": "Новогодняя интерактивная сказка, танцевальные флешмобы, обучающие и развлекательные игры для детей и родителей.",
-    "source": "https://www2.podolskofficial.ru/articles/news/V-Kutuzovo-provedut-novogodnyuyu-aktsiyu-Skazki-na/",
-    "approved": true,
-    "cancelled": false
-  },
-  {
-    "id": "dubrovitsy-snegurochka-20261225",
-    "title": "Как спасти Снегурочку",
-    "date": "2026-12-25",
-    "time": "18:00",
-    "venue": "КПЦ «Дубровицы»",
-    "address": "Подольск, посёлок Дубровицы, 65А",
-    "price": "1 000–1 200 ₽ (без подарка)",
-    "description": "Новогодняя сказка с интерактивом, играми и мастер-классами. Возраст 0+, продолжительность 1 час 30 минут. Детям до 3 лет — один билет со взрослым.",
-    "source": "https://dubrovici.ru/afisha/1578",
     "approved": true,
     "cancelled": false
   },
