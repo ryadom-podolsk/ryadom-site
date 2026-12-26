@@ -4509,6 +4509,53 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
  #home .home-category-art{height:90px!important;width:45%!important}
 }
 
+
+/* Полноценные фотобаннеры главных разделов */
+#home .home-category-menu{gap:12px!important}
+#home .home-category-row{
+  position:relative!important;
+  display:flex!important;align-items:center!important;
+  height:112px!important;min-height:112px!important;
+  padding:12px 48px 12px 18px!important;
+  border:1px solid rgba(123,83,190,.16)!important;
+  border-radius:20px!important;overflow:hidden!important;
+  background-color:#eee3fa!important;
+  background-image:linear-gradient(90deg,rgba(248,244,253,.98) 0%,rgba(248,244,253,.92) 36%,rgba(248,244,253,.52) 58%,rgba(248,244,253,.04) 100%),url("assets/home-category-banners.webp")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-size:100% 100%,400% 100%!important;
+  box-shadow:0 4px 14px rgba(58,39,96,.09)!important;
+  text-align:left!important;
+}
+#home .home-category-master{background-position:left top,0% 50%!important}
+#home .home-category-ads{background-position:left top,33.333% 50%!important}
+#home .home-category-realty{background-position:left top,66.667% 50%!important}
+#home .home-category-events{background-position:left top,100% 50%!important}
+#home .home-category-copy{
+  position:relative!important;z-index:3!important;
+  display:flex!important;flex-direction:column!important;
+  width:62%!important;max-width:62%!important;flex:0 0 62%!important;
+  gap:5px!important;text-align:left!important;
+  padding:8px 10px!important;border-radius:12px!important;
+  background:rgba(250,247,255,.66)!important;
+  backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+}
+#home .home-category-copy b{font-size:16px!important;line-height:1.16!important;color:#211832!important}
+#home .home-category-copy small{font-size:11px!important;line-height:1.25!important;color:#5f566b!important}
+#home .home-category-art{display:none!important}
+#home .home-category-arrow{z-index:4!important;right:9px!important}
+@media(max-width:420px){
+ #home .home-category-row{height:104px!important;min-height:104px!important;padding:9px 42px 9px 12px!important;border-radius:18px!important}
+ #home .home-category-copy{width:63%!important;max-width:63%!important;flex-basis:63%!important;padding:6px 8px!important;gap:4px!important}
+ #home .home-category-copy b{font-size:14px!important}
+ #home .home-category-copy small{font-size:10px!important}
+ #home .home-category-arrow{right:7px!important;width:25px!important;height:25px!important}
+}
+@media(min-width:700px){
+ #home .home-category-row{height:128px!important;min-height:128px!important;padding-left:22px!important}
+ #home .home-category-copy b{font-size:19px!important}
+ #home .home-category-copy small{font-size:13px!important}
+}
+
 </style>
 
 </body>
