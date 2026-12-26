@@ -1343,6 +1343,51 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
 
 /* На экране карты скрываем только верхний баннер главной страницы. */
 header.map-view-header-hidden{display:none!important}
+
+/* Единая мобильная компоновка на всех устройствах */
+@media (min-width: 601px) {
+  html, body { width:100%; min-width:0; background:var(--bg); }
+  body { padding:0; }
+  .app {
+    width:100%; max-width:520px; min-height:100vh;
+    margin:0 auto; padding-bottom:82px;
+    border-radius:0; overflow:hidden; box-shadow:none;
+  }
+  header { padding:22px 18px 24px; border-radius:0 0 26px 26px; }
+  .top { max-width:none; margin:0; }
+  .logo { font-size:21px; }
+  .city { font-size:13px; padding:7px 11px; }
+  header h1 { max-width:none; margin:initial; font-size:initial; line-height:initial; }
+  header p { max-width:none; margin:initial; font-size:initial; }
+  .search { max-width:none; margin:initial; padding:initial; gap:initial; border-radius:initial; }
+  .search input { padding:10px; font-size:15px; }
+  .search button { min-width:68px; border-radius:initial; }
+  main { width:100%; max-width:none; margin:0; padding:20px 16px 30px; }
+  .section-head { margin-bottom:14px; }
+  .section-head h2, .panel h2 { font-size:20px; }
+  .hint { font-size:13px; }
+  #home .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #home .category { min-height:112px; padding:13px; border-radius:16px; }
+  #home .category .emoji { font-size:22px; }
+  #home .category b { font-size:15px; }
+  #home .category small { font-size:13px; }
+  #home .panel { padding:16px; border-radius:16px; }
+  #home .panel p { font-size:14px; }
+  #homeListings, #eventsListings, #catalogListings, #placesListings {
+    display:flex; flex-direction:column; gap:12px;
+  }
+  #homeListings > *, #eventsListings > *, #catalogListings > *, #placesListings > * { min-width:0; margin:0; }
+  #placesListings .place-card, .place-card { height:auto; border-radius:16px; }
+  .place-card .place-photo { aspect-ratio:auto; }
+  .place-card .premium-content { padding:13px 14px; }
+  .place-card .premium-content h3 { font-size:17px; }
+  .place-card .place-description { font-size:13px; }
+  .catalog-advanced-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .panel { padding:16px; }
+  nav { position:fixed; }
+  .site-footer { max-width:100%; padding:20px 0; }
+}
+
 </style>
 
 <!-- Yandex.Metrika counter -->
