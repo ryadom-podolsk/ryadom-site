@@ -4390,6 +4390,65 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 #home .home-category-events{background:linear-gradient(105deg,#fbf9ff 0%,#f0e8fc 56%,#ddcafa 100%)}
 @media(max-width:380px){#home .home-category-row{height:96px;min-height:96px;padding-left:13px;padding-right:105px;border-radius:17px}#home .home-category-copy{max-width:68%}#home .home-category-copy b{font-size:14px}#home .home-category-copy small{font-size:10px}#home .home-category-art{right:22px;width:126px;height:94px}#home .home-category-arrow{right:7px;width:24px;height:24px;font-size:21px}}
 @media(min-width:700px){#home .home-category-menu{max-width:760px}#home .home-category-row{height:116px;min-height:116px;padding-left:22px}#home .home-category-copy b{font-size:18px}#home .home-category-copy small{font-size:13px}#home .home-category-art{width:170px;height:116px}}
+
+/* Полноразмерные баннеры главных разделов */
+#home .home-category-menu{gap:12px!important}
+#home .home-category-row{
+  height:126px!important;min-height:126px!important;
+  padding:13px 158px 13px 76px!important;
+  border:1px solid #e4d8f4!important;border-radius:20px!important;
+  background:linear-gradient(105deg,#fbf8ff 0%,#f0e6fc 53%,#d9c2f5 100%)!important;
+  box-shadow:0 5px 16px rgba(58,39,96,.10)!important;
+}
+#home .home-category-row:before{
+  content:"";position:absolute;z-index:2;left:14px;top:50%;
+  width:48px;height:48px;transform:translateY(-50%);
+  display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(145deg,#9b31d5,#6524b5);
+  box-shadow:0 4px 10px rgba(89,42,153,.2);
+}
+#home .home-category-row:after{
+  position:absolute;z-index:3;left:14px;top:50%;width:48px;height:48px;
+  transform:translateY(-50%);display:grid;place-items:center;
+  color:#fff;font-size:27px;font-weight:700;line-height:1;pointer-events:none;
+}
+#home .home-category-master:after{content:"⚒"}
+#home .home-category-ads:after{content:"🛒";font-size:23px}
+#home .home-category-realty:after{content:"⌂";font-size:36px}
+#home .home-category-events:after{content:"▦";font-size:32px}
+#home .home-category-copy{max-width:100%!important;gap:5px!important}
+#home .home-category-copy b{font-size:16px!important;line-height:1.15!important}
+#home .home-category-copy small{font-size:11px!important;line-height:1.3!important}
+#home .home-category-art{
+  right:29px!important;bottom:0!important;
+  width:180px!important;height:126px!important;
+  object-fit:contain!important;object-position:center bottom!important;
+}
+#home .home-category-arrow{
+  right:9px!important;width:29px!important;height:29px!important;
+  font-size:25px!important;background:#fff!important;
+  box-shadow:0 2px 8px rgba(58,39,96,.12)!important;
+}
+#home .home-category-master{background:linear-gradient(105deg,#fbf8ff 0%,#f0e6fc 52%,#d7baf4 100%)!important}
+#home .home-category-ads{background:linear-gradient(105deg,#fbf8ff 0%,#f0e6fc 52%,#dec8f6 100%)!important}
+#home .home-category-realty{background:linear-gradient(105deg,#fbf8ff 0%,#f0e6fc 52%,#d9c6f2 100%)!important}
+#home .home-category-events{background:linear-gradient(105deg,#fbf8ff 0%,#f0e6fc 52%,#d8bdf3 100%)!important}
+@media(max-width:380px){
+ #home .home-category-row{height:116px!important;min-height:116px!important;padding:10px 126px 10px 67px!important;border-radius:18px!important}
+ #home .home-category-row:before,#home .home-category-row:after{left:11px;width:44px;height:44px}
+ #home .home-category-art{right:23px!important;width:142px!important;height:116px!important}
+ #home .home-category-copy b{font-size:14px!important}
+ #home .home-category-copy small{font-size:10px!important}
+ #home .home-category-arrow{right:6px!important;width:25px!important;height:25px!important;font-size:22px!important}
+}
+@media(min-width:700px){
+ #home .home-category-row{height:140px!important;min-height:140px!important;padding-left:86px!important;padding-right:185px!important}
+ #home .home-category-row:before,#home .home-category-row:after{left:18px;width:54px;height:54px}
+ #home .home-category-art{width:205px!important;height:140px!important}
+ #home .home-category-copy b{font-size:19px!important}
+ #home .home-category-copy small{font-size:13px!important}
+}
+
 </style>
 
 </body>
