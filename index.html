@@ -2084,11 +2084,25 @@ nav[aria-label="Основная навигация"] button small{
   .bottom-nav button{transition:none}
 }
 
+
+.site-footer-compact{max-width:760px;margin:26px auto 8px;padding:16px 14px 12px;text-align:center;border-top:1px solid #eee9f4}
+.site-footer-compact .site-footer-brand{margin:0 auto 5px}
+.site-footer-compact .site-footer-logo{width:118px;height:auto;max-height:30px;object-fit:contain}
+.site-footer-compact .site-footer-tagline{margin:4px 0 9px;font-size:12px;color:#777184}
+.site-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;margin:0 auto 10px}
+.site-footer-links button{border:0;background:transparent;padding:4px 2px;color:#6550a0;font:inherit;font-size:12px;cursor:pointer}
+.site-footer-compact .site-footer-copy{font-size:11px;color:#96909e}
 </style>
-<footer class="site-footer">
-  <div class="site-footer-brand"><img class="site-footer-logo" src="./assets/ryadom-footer-logo.svg" alt="РЯДОМ — Услуги • Мастера • Объявления • Афиша" width="800" height="180"></div>
-  <p class="site-footer-tagline">Городской сервис, который помогает находить нужное рядом.</p>
-  <div class="site-footer-copy">© 2027 РЯДОМ · Подольск и Климовск</div>
+<footer class="site-footer site-footer-compact">
+  <div class="site-footer-brand"><img class="site-footer-logo" src="./assets/ryadom-footer-logo.svg" alt="РЯДОМ" width="800" height="180"></div>
+  <p class="site-footer-tagline">Городской сервис Подольска и Климовска</p>
+  <div class="site-footer-links">
+    <button type="button" onclick="navigate('home')">Главная</button>
+    <button type="button" onclick="navigate('organizations')">Организации</button>
+    <button type="button" onclick="showCategory('Услуги и мастера')">Мастера</button>
+    <button type="button" onclick="openAdd()">Разместить объявление</button>
+  </div>
+  <div class="site-footer-copy">© 2026 РЯДОМ</div>
 </footer>
 </main>
 <nav class="bottom-nav" aria-label="Основная навигация">
