@@ -2580,6 +2580,7 @@ const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
 const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
 let liveItems = [];
 let livePlaces = [];
+let loadedPlaceType = '';
 let currentCategory = 'Все объявления';
 
 function toggleNotifications(force){
@@ -2916,7 +2917,7 @@ function navigate(id, btn){
     const panel=document.getElementById('placesPanel');
     const host=document.getElementById('organizationsPanelHost');
     if(panel && host && panel.parentElement!==host) host.appendChild(panel);
-    if(!livePlaces.length) loadPlaces();
+    if(loadedPlaceType !== 'company') loadPlaces('company');
     else applyPlaceSearch();
   }
   if(id === 'favorites') renderFavorites();
@@ -3046,15 +3047,15 @@ async function loadAds(){
     }
   }
 }
-async function loadPlaces(){
+async function loadPlaces(providerType='private_master'){
   const list = document.getElementById('placesListings');
   if(!list) return;
 
-  list.innerHTML = '<div class="empty">Загрузка частных мастеров...</div>';
+  list.innerHTML = `<div class="empty">Загрузка ${providerType === 'private_master' ? 'частных мастеров' : 'организаций'}...</div>`;
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&provider_type=eq.private_master&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&provider_type=eq.${encodeURIComponent(providerType)}&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -3067,6 +3068,11 @@ async function loadPlaces(){
 
     const places = await response.json();
     livePlaces = places;
+    loadedPlaceType = providerType;
+    const panelTitle=document.querySelector('#placesPanel>h2');
+    const panelDescription=document.querySelector('#placesPanel>p');
+    if(panelTitle) panelTitle.textContent=providerType === 'private_master' ? 'Частные мастера' : 'Организации города';
+    if(panelDescription) panelDescription.textContent=providerType === 'private_master' ? 'Специалисты Подольска и Климовска для дома, ремонта и других задач.' : 'Компании и организации Подольска и Климовска. Выберите организацию, чтобы посмотреть информацию и контакты.';
 
     const categorySelect=document.getElementById('placesCategoryFilter');
     if(categorySelect){
@@ -3076,9 +3082,9 @@ async function loadPlaces(){
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
     const placesCount=document.getElementById('placesCount');
-    if(placesCount) placesCount.textContent=`В каталоге: ${places.length} ${places.length === 1 ? 'частный мастер' : places.length > 1 && places.length < 5 ? 'частных мастера' : 'частных мастеров'}`;
+    if(placesCount) placesCount.textContent=providerType === 'private_master' ? `В каталоге: ${places.length} ${places.length === 1 ? 'частный мастер' : places.length > 1 && places.length < 5 ? 'частных мастера' : 'частных мастеров'}` : `В каталоге организаций: ${places.length}`;
     if(!places.length){
-      list.innerHTML = '<div class="empty">Пока нет частных мастеров. Они появятся здесь после проверки.</div>';
+      list.innerHTML = providerType === 'private_master' ? '<div class="empty">Пока нет частных мастеров. Они появятся здесь после проверки.</div>' : '<div class="empty">Пока нет опубликованных организаций. Они появятся здесь после проверки.</div>';
       return;
     }
 
