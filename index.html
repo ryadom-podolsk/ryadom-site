@@ -3078,7 +3078,7 @@ async function loadPlaces(){
        data-type="${esc(p.provider_type || 'company')}"
        data-city="${esc(p.city || 'Подольск')}"
        data-category="${esc(canonicalPlaceCategory(p.category))}"
-       data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.phone,p.website].filter(Boolean).join(' '))}"
+       data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.website].filter(Boolean).join(' '))}"
        role="button"
        tabindex="0"
        aria-label="${p.provider_type === 'private_master' ? 'Профиль частного мастера' : 'Подробнее об организации'}: ${esc(p.name || '')}">
@@ -3154,7 +3154,8 @@ list.querySelectorAll('.place-card').forEach(card => {
     revealPhoneButton?.addEventListener('click', async () => {
       const result = modal.querySelector('.place-phone-result');
       if(!ryadomUserSession?.access_token){
-        if(result) result.textContent = ' Войдите или зарегистрируйтесь в разделе «Профиль».';
+        if(result) result.textContent = ' Войдите или зарегистрируйтесь в разделе «Профиль». После входа откройте карточку снова.';
+        modal.querySelector('.place-dialog-close')?.click();
         const profileTab=document.querySelector('[data-view="profile"]');
         if(profileTab) navigate('profile',profileTab);
         return;
