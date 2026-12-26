@@ -5109,19 +5109,27 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 
 
-/* Компактные баннеры: описание остаётся на светлой читаемой части */
+/* Баннеры: фото сдвинуто визуально вправо, тексту выделено отдельное место */
 #home .home-category-menu{gap:8px!important}
 #home .home-category-row{
- height:72px!important;min-height:72px!important;
+ height:76px!important;min-height:76px!important;
  padding:6px 40px 6px 66px!important;
  border-radius:15px!important;
- background-image:linear-gradient(90deg,rgba(248,246,251,1) 0%,rgba(248,246,251,.99) 43%,rgba(248,246,251,.94) 56%,rgba(248,246,251,.48) 72%,rgba(248,246,251,0) 88%),url("assets/home-category-banners.webp")!important;
- background-repeat:no-repeat!important;background-size:100% 100%,400% 100%!important;
+ background-image:linear-gradient(90deg,
+   rgba(248,246,251,1) 0%,
+   rgba(248,246,251,1) 48%,
+   rgba(248,246,251,.98) 59%,
+   rgba(248,246,251,.82) 67%,
+   rgba(248,246,251,.22) 80%,
+   rgba(248,246,251,0) 92%),
+   url("assets/home-category-banners.webp")!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%,400% 100%!important;
 }
 #home .home-category-copy{
  position:relative!important;z-index:2!important;
- display:flex!important;flex:0 1 68%!important;
- width:68%!important;max-width:68%!important;min-width:0!important;
+ display:flex!important;flex:0 1 59%!important;
+ width:59%!important;max-width:59%!important;min-width:0!important;
  gap:3px!important;overflow:visible!important;
 }
 #home .home-category-copy b{
@@ -5135,7 +5143,8 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 #home .home-category-arrow{z-index:3!important;right:7px!important;width:23px!important;height:23px!important}
 @media(min-width:700px){
- #home .home-category-row{height:82px!important;min-height:82px!important}
+ #home .home-category-row{height:86px!important;min-height:86px!important}
+ #home .home-category-copy{flex-basis:60%!important;width:60%!important;max-width:60%!important}
  #home .home-category-copy b{font-size:15px!important}
  #home .home-category-copy small{font-size:12px!important}
 }
