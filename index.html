@@ -4465,6 +4465,50 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 @media(max-width:380px){#home .home-category-art{right:22px!important;width:150px!important}}
 @media(min-width:700px){#home .home-category-art{width:215px!important}}
 
+
+/* Финальная настройка баннеров: чистая сетка, без наложения текста на фото */
+#home .home-category-menu{gap:12px!important}
+#home .home-category-row{
+  height:118px!important;min-height:118px!important;
+  padding:12px 0 12px 76px!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+  background:linear-gradient(105deg,#fbf9ff 0%,#f3edfc 62%,#e9ddf8 100%)!important;
+  box-shadow:0 4px 14px rgba(58,39,96,.075)!important;
+}
+#home .home-category-copy{
+  position:relative!important;z-index:4!important;
+  width:43%!important;max-width:43%!important;
+  flex:0 0 43%!important;gap:5px!important;
+}
+#home .home-category-copy b{font-size:16px!important;line-height:1.16!important}
+#home .home-category-copy small{font-size:11px!important;line-height:1.28!important}
+#home .home-category-art{
+  right:0!important;top:50%!important;bottom:auto!important;
+  transform:translateY(-50%)!important;
+  width:48%!important;height:76px!important;
+  background-size:400% 100%!important;
+  background-repeat:no-repeat!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 100%)!important;
+  mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 100%)!important;
+}
+#home .home-category-arrow{z-index:5!important;right:9px!important}
+#home .home-category-row:before,#home .home-category-row:after{z-index:5!important}
+@media(max-width:420px){
+ #home .home-category-row{height:116px!important;min-height:116px!important;padding-left:66px!important}
+ #home .home-category-copy{width:45%!important;max-width:45%!important;flex-basis:45%!important}
+ #home .home-category-copy b{font-size:14px!important}
+ #home .home-category-copy small{font-size:10px!important}
+ #home .home-category-art{width:46%!important;height:72px!important}
+ #home .home-category-arrow{right:7px!important;width:25px!important;height:25px!important}
+}
+@media(min-width:700px){
+ #home .home-category-row{height:132px!important;min-height:132px!important;padding-left:86px!important}
+ #home .home-category-copy b{font-size:19px!important}
+ #home .home-category-copy small{font-size:13px!important}
+ #home .home-category-art{height:90px!important;width:45%!important}
+}
+
 </style>
 
 </body>
