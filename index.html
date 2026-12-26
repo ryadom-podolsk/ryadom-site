@@ -2022,6 +2022,7 @@ const ryadomAuthClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PU
 let ryadomUserSession = null;
 let pendingAddAuth = false;
 let pendingAddStart = false;
+let pendingAddCategory = ''; // Категория, выбранная до авторизации
 let passwordRecoveryMode = false;
 const userAuthForm = document.getElementById('userAuthForm');
 const userAuthStatus = document.getElementById('userAuthStatus');
@@ -2275,9 +2276,11 @@ function renderUserAuth(session){
     if(profileIntro) profileIntro.textContent = 'Вы вошли в аккаунт РЯДОМ. Теперь можно размещать объявления и управлять ими.';
     if(pendingAddStart){
       pendingAddStart=false;
-      navigate('add',document.querySelector('[data-view="add"]'));
+      const requestedCategory=pendingAddCategory;
+      pendingAddCategory='';
+      openAdd(requestedCategory);
       const notice=document.getElementById('addAuthReturnNotice');
-      if(notice){notice.style.display='block';notice.textContent='Вы вошли в аккаунт. Теперь заполните форму и отправьте объявление на проверку.';}
+      if(notice){notice.style.display='block';notice.textContent='Вы вошли в аккаунт. Выбранный раздел сохранён — заполните форму и отправьте объявление на проверку.';}
       setTimeout(()=>document.getElementById('addForm')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
     }
     if(pendingAddAuth){
@@ -2811,6 +2814,7 @@ function searchItems(){
 function openAdd(cat){
   if(!ryadomUserSession?.user){
     pendingAddStart=true;
+    pendingAddCategory=cat || '';
     if(userAuthStatus) userAuthStatus.textContent='Чтобы разместить объявление, войдите или зарегистрируйтесь. После входа вы автоматически вернётесь к форме.';
     navigate('profile',document.querySelector('[data-view="profile"]'));
     setTimeout(()=>document.getElementById('userAuthPanel')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
