@@ -3134,7 +3134,7 @@ async function loadHomeOrganizations(){
     if(!companies.length){section.hidden=true;return;}
     list.innerHTML=companies.map(company=>`
       <button class="home-organization-card" type="button" onclick="navigate('organizations')">
-        ${company.image_url && /^(https?:\\/\\/)/i.test(String(company.image_url)) ? `<img src="${esc(company.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⌂</span>'}
+        ${company.image_url && /^(https?:\/\/)/i.test(String(company.image_url)) ? `<img src="${esc(company.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⌂</span>'}
         <span class="home-organization-copy"><strong>${esc(company.name || 'Организация')}</strong><small>${esc([company.category,company.city].filter(Boolean).join(' · ') || 'Подольск и Климовск')}</small></span>
         <span class="home-organization-arrow" aria-hidden="true">›</span>
       </button>`).join('');
@@ -3159,7 +3159,7 @@ async function loadHomeMasters(){
     if(!masters.length){section.hidden=true;return;}
     list.innerHTML=masters.map(master=>`
       <button class="home-organization-card" type="button" onclick="showCategory('Услуги и мастера')">
-        ${master.image_url && /^(https?:\\/\\/)/i.test(String(master.image_url)) ? `<img src="${esc(master.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⚒</span>'}
+        ${master.image_url && /^(https?:\/\/)/i.test(String(master.image_url)) ? `<img src="${esc(master.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⚒</span>'}
         <span class="home-organization-copy"><strong>${esc(master.name || 'Частный мастер')}</strong><small>${esc([master.category,master.city].filter(Boolean).join(' · ') || 'Услуги и мастера')}</small></span>
         <span class="home-organization-arrow" aria-hidden="true">›</span>
       </button>`).join('');
