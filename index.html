@@ -1355,30 +1355,40 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
 <noscript><div><img src="https://mc.yandex.ru/watch/115744185" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <style id="ryadom-home-final-clean">
-/* Единственный финальный слой оформления карточек главной */
+/* Four independent category photos; preserve existing category buttons and handlers */
 #home .home-category-menu{display:flex!important;flex-direction:column!important;gap:9px!important}
 #home .home-category-row{
  position:relative!important;display:flex!important;align-items:center!important;
  height:88px!important;min-height:88px!important;width:100%!important;
- padding:9px 39% 9px 16px!important;box-sizing:border-box!important;
- overflow:hidden!important;border:1px solid #e7e1ef!important;border-radius:15px!important;
- background-color:#f8f6fb!important;
- background-image:linear-gradient(90deg,rgba(248,246,251,.98) 0%,rgba(248,246,251,.91) 42%,rgba(248,246,251,.22) 66%,rgba(248,246,251,0) 100%),url("assets/home-category-banners.webp")!important;
- background-repeat:no-repeat!important;background-size:100% 100%,400% 100%!important;
+ padding:9px 38% 9px 82px!important;box-sizing:border-box!important;overflow:hidden!important;
+ border:1px solid #e7e1ef!important;border-radius:17px!important;
+ background-color:#f8f6fb!important;background-repeat:no-repeat!important;
+ background-size:100% 100%,auto 100%!important;
+ background-position:center,right center!important;
  box-shadow:0 2px 7px rgba(48,35,70,.06)!important;text-align:left!important
 }
-#home .home-category-master{background-position:left top,0% 50%!important}
-#home .home-category-ads{background-position:left top,33.333% 50%!important}
-#home .home-category-realty{background-position:left top,66.667% 50%!important}
-#home .home-category-events{background-position:left top,100% 50%!important}
+#home .home-category-master{background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.98) 42%,rgba(248,246,251,.55) 60%,rgba(248,246,251,0) 78%),url("assets/ryadom-photo-1.webp")!important}
+#home .home-category-ads{background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.98) 42%,rgba(248,246,251,.55) 60%,rgba(248,246,251,0) 78%),url("assets/ryadom-photo-2.webp")!important}
+#home .home-category-realty{background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.98) 42%,rgba(248,246,251,.55) 60%,rgba(248,246,251,0) 78%),url("assets/ryadom-photo-3.webp")!important}
+#home .home-category-events{background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.98) 42%,rgba(248,246,251,.55) 60%,rgba(248,246,251,0) 78%),url("assets/ryadom-photo-4.webp")!important}
 #home .home-category-row:before,#home .home-category-row:after{display:none!important;content:none!important}
+#home .home-category-art{
+ position:absolute!important;left:13px!important;top:50%!important;transform:translateY(-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:54px!important;height:54px!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#9632d5,#6524b7)!important;
+ box-shadow:0 4px 10px rgba(99,36,183,.18)!important;z-index:3!important
+}
+#home .home-category-master .home-category-art:before{content:"⚒";font-size:27px;color:#fff}
+#home .home-category-ads .home-category-art:before{content:"🛒";font-size:25px}
+#home .home-category-realty .home-category-art:before{content:"⌂";font-size:34px;color:#fff}
+#home .home-category-events .home-category-art:before{content:"▦";font-size:31px;color:#fff}
 #home .home-category-copy{position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;gap:3px!important;width:auto!important;max-width:100%!important;margin:0!important;padding:0!important}
 #home .home-category-copy b{font-size:14px!important;line-height:1.18!important;font-weight:700!important;color:#292238!important}
 #home .home-category-copy small{font-size:10px!important;line-height:1.25!important;color:#686171!important}
-#home .home-category-art{display:none!important}
 #home .home-category-arrow{z-index:4!important;right:7px!important;width:24px!important;height:24px!important;background:#fff!important;color:#66508d!important}
 #ryadomSnowfall,.new-year-decor{display:none!important}
-@media(min-width:700px){#home .home-category-row{height:104px!important;min-height:104px!important}}
+@media(min-width:700px){#home .home-category-row{height:104px!important;min-height:104px!important;padding-left:88px!important}}
 </style>
 </head>
 <body>
