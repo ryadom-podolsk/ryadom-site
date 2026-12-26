@@ -5799,12 +5799,33 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 </style>
 
 <style id="ryadom-search-quick-tags">
-.search-quick{display:flex;align-items:center;gap:7px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:9px 0 0;padding:1px 1px 5px;-webkit-overflow-scrolling:touch}
-.search-quick::-webkit-scrollbar{display:none}
-.search-quick-label{flex:none;color:#716783;font-size:11px;font-weight:650}
-.search-quick button{flex:none;min-height:31px;padding:6px 11px;border:1px solid #e5def2;border-radius:999px;background:#fff;color:#5f478e;font-size:12px;font-weight:650;white-space:nowrap;touch-action:manipulation}
-.search-quick button:active{background:#f0eafb;border-color:#cdbdf0;transform:scale(.97)}
-@media(max-width:600px){header .search-quick{margin-top:8px;gap:6px}.search-quick button{min-height:34px;font-size:12px}}
+/* Компактная и контрастная быстрая навигация под поиском */
+header .search-quick{
+ display:flex;align-items:center;gap:7px;flex-wrap:nowrap;
+ overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+ margin:11px 0 0;padding:2px 1px 5px;
+ -webkit-overflow-scrolling:touch;position:relative;z-index:2;
+}
+header .search-quick::-webkit-scrollbar{display:none}
+header .search-quick-label{
+ flex:none;color:#fff;font-size:12px;font-weight:700;
+ text-shadow:0 1px 3px rgba(35,20,75,.3);white-space:nowrap;
+}
+header .search-quick button{
+ flex:none;min-height:32px;padding:6px 12px;
+ border:1px solid rgba(255,255,255,.82);border-radius:999px;
+ background:#fff;color:#514078;font-size:12px;font-weight:700;
+ white-space:nowrap;box-shadow:0 2px 7px rgba(39,20,79,.10);
+ touch-action:manipulation;
+}
+header .search-quick button:active{
+ background:#eee8fb;border-color:#fff;transform:scale(.97)
+}
+header .search-quick:before,header .search-quick:after{display:none!important;content:none!important}
+@media(max-width:600px){
+ header .search-quick{margin-top:10px;gap:6px}
+ header .search-quick button{min-height:32px;font-size:11px;padding:6px 11px}
+}
 </style>
 <script>
 function quickSearch(value){
