@@ -1584,6 +1584,14 @@ header.map-view-header-hidden{display:none!important}
   <h1>Всё нужное<br>в твоём городе</h1>
   <p>Найди мастера, услугу или нужную вещь рядом.</p>
   <div class="search"><input id="search" placeholder="Например, сантехник" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
+  <div class="search-quick" aria-label="Популярные запросы">
+    <span class="search-quick-label">Популярное:</span>
+    <button type="button" onclick="quickSearch('Сантехник')">Сантехник</button>
+    <button type="button" onclick="quickSearch('Электрик')">Электрик</button>
+    <button type="button" onclick="quickSearch('Ремонт')">Ремонт</button>
+    <button type="button" onclick="quickSearch('Квартиры')">Квартиры</button>
+    <button type="button" onclick="quickSearch('Детские вещи')">Детские вещи</button>
+  </div>
 </header>
 <main>
   <section id="home" class="view active">
@@ -5789,5 +5797,22 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   .site-footer{margin-left:11px!important;margin-right:11px!important}
 }
 </style>
+
+<style id="ryadom-search-quick-tags">
+.search-quick{display:flex;align-items:center;gap:7px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:9px 0 0;padding:1px 1px 5px;-webkit-overflow-scrolling:touch}
+.search-quick::-webkit-scrollbar{display:none}
+.search-quick-label{flex:none;color:#716783;font-size:11px;font-weight:650}
+.search-quick button{flex:none;min-height:31px;padding:6px 11px;border:1px solid #e5def2;border-radius:999px;background:#fff;color:#5f478e;font-size:12px;font-weight:650;white-space:nowrap;touch-action:manipulation}
+.search-quick button:active{background:#f0eafb;border-color:#cdbdf0;transform:scale(.97)}
+@media(max-width:600px){header .search-quick{margin-top:8px;gap:6px}.search-quick button{min-height:34px;font-size:12px}}
+</style>
+<script>
+function quickSearch(value){
+ const input=document.getElementById('search');
+ if(!input) return;
+ input.value=value;
+ searchItems();
+}
+</script>
 </body>
 </html>
