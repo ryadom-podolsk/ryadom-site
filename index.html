@@ -1577,6 +1577,10 @@ header.map-view-header-hidden{display:none!important}
   </section>
   <section id="catalog" class="view">
     <div class="section-head"><h2 id="catalogTitle">Каталог</h2><span class="hint">Подольск</span></div>
+    <div id="catalogPostAction" class="catalog-post-action" style="display:none">
+      <div class="catalog-post-action-copy"><strong id="catalogPostActionTitle">Предложите свою услугу</strong><small id="catalogPostActionDescription">Расскажите о своей работе жителям города</small></div>
+      <button type="button" class="primary" id="catalogPostActionButton" onclick="openAdd('Услуги и мастера')">＋ Разместить услугу</button>
+    </div>
     <div class="catalog-tools">
       <div class="catalog-tools-head"><strong id="catalogToolsHeading">Подобрать рядом</strong><span id="catalogCount" aria-live="polite">Загрузка объявлений</span></div>
       <div id="catalogFilters" class="catalog-filters" aria-label="Фильтр по разделам"></div>
@@ -2726,6 +2730,23 @@ function renderCatalog(){
     catalogSection.classList.toggle('realty-mode',isSaleCatalog);
     catalogSection.classList.toggle('sale-mode',isSaleCatalog);
     catalogSection.classList.toggle('service-mode',isServiceCatalog);
+  }
+
+  const postAction=document.getElementById('catalogPostAction');
+  const postActionTitle=document.getElementById('catalogPostActionTitle');
+  const postActionDescription=document.getElementById('catalogPostActionDescription');
+  const postActionButton=document.getElementById('catalogPostActionButton');
+  const postActionConfig={
+    'Услуги и мастера':['Предложите свою услугу','Расскажите о своей работе жителям города','Услуги и мастера','＋ Разместить услугу'],
+    'Объявления':['Есть что продать или отдать?','Добавьте товар или вещь в каталог','Объявления','＋ Подать объявление'],
+    'Продажа недвижимости':['Хотите продать или сдать объект?','Добавьте квартиру, дом или участок','Продажа недвижимости','＋ Разместить объект']
+  };
+  const postConfig=postActionConfig[currentCategory];
+  if(postAction) postAction.style.display=postConfig?'flex':'none';
+  if(postConfig){
+    if(postActionTitle) postActionTitle.textContent=postConfig[0];
+    if(postActionDescription) postActionDescription.textContent=postConfig[1];
+    if(postActionButton){postActionButton.textContent=postConfig[3];postActionButton.setAttribute('onclick',"openAdd('"+postConfig[2]+"')");}
   }
   const toolsHeading = document.getElementById('catalogToolsHeading');
   if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : isServiceCatalog ? 'Услуги и специалисты' : isGoodsCatalog ? 'Товары и вещи' : 'Подобрать рядом';
@@ -5624,6 +5645,14 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 @keyframes installPinDot{0%,100%{opacity:1}50%{opacity:.72}}
 @keyframes installScreenGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.045)}}
 @media(prefers-reduced-motion:reduce){.install-phone svg,.install-phone .install-pin,.install-phone .install-pin-center,.install-phone svg rect:first-child{animation:none!important}}
+
+/* Компактная кнопка размещения в выбранном каталоге */
+.catalog-post-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px;padding:13px 14px;border:1px solid #e6def4;border-radius:14px;background:#f8f6fc}
+.catalog-post-action-copy{display:grid;gap:3px;min-width:0}
+.catalog-post-action-copy strong{font-size:14px;color:#33264d}
+.catalog-post-action-copy small{font-size:12px;line-height:1.35;color:#756b83}
+.catalog-post-action button{flex:0 0 auto;min-height:38px;padding:8px 13px;border-radius:10px;white-space:nowrap}
+@media(max-width:380px){.catalog-post-action{align-items:flex-start;flex-direction:column}.catalog-post-action button{width:100%}}
 </style>
 </body>
 </html>
