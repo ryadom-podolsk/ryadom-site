@@ -1391,7 +1391,20 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
       <button class="home-category-row" type="button" onclick="showCategory('Продажа недвижимости')"><span class="home-category-icon" aria-hidden="true">🏠</span><span class="home-category-copy"><b>Недвижимость</b><small>Продажа и долгосрочная аренда</small></span><span class="home-category-arrow" aria-hidden="true">›</span></button>
       <button class="home-category-row" type="button" onclick="showCategory('Афиша')"><span class="home-category-icon" aria-hidden="true">🎭</span><span class="home-category-copy"><b>Афиша</b><small>События и досуг</small></span><span class="home-category-arrow" aria-hidden="true">›</span></button>
     </div>
-    <div class="panel"><h2>Нужен мастер?</h2><p>Опиши задачу — добавь заявку, чтобы местные исполнители могли с тобой связаться.</p><button class="primary" onclick="openAdd('Услуги и мастера')">Оставить заявку</button></div>
+    <div class="panel home-master-cta">
+      <div class="home-master-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <path d="M8 29a16 16 0 0 1 32 0v3H8z"/>
+          <path d="M5 31h38v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>
+          <path d="M24 13v16M15 18l-3 11M33 18l3 11"/>
+        </svg>
+      </div>
+      <div class="home-master-copy">
+        <h2>Нужен мастер?</h2>
+        <p>Оставьте заявку — поможем найти исполнителя.</p>
+      </div>
+      <button class="primary home-master-button" type="button" onclick="openAdd('Услуги и мастера')">Отправить заявку <span aria-hidden="true">›</span></button>
+    </div>
     <div id="homeLatestSection">
       <div class="section-head" style="margin-top:22px"><h2>Последние объявления</h2><span class="hint">От жителей города</span></div>
       <div id="homeListings"></div>
@@ -4261,6 +4274,48 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 @media(max-width:380px){
   #home .home-category-row{min-height:68px;padding:10px 14px;gap:12px}
   #home .home-category-copy b{font-size:15px}
+}
+</style>
+
+
+<style id="ryadom-home-master-compact">
+/* Компактный блок заявки «Нужен мастер?» на главной */
+#home .home-master-cta{
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) auto;
+  align-items:center;
+  gap:11px;
+  margin-top:15px;
+  padding:12px 13px;
+  border:1px solid #e3daf4;
+  border-radius:18px;
+  background:linear-gradient(110deg,#fff 0%,#fbf9ff 100%);
+  box-shadow:0 4px 14px rgba(76,55,130,.055);
+}
+#home .home-master-icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:15px;background:#f1ebfc;color:var(--purple);
+}
+#home .home-master-icon svg{
+  width:31px;height:31px;fill:none;stroke:currentColor;
+  stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
+}
+#home .home-master-copy{min-width:0}
+#home .home-master-copy h2{margin:0 0 3px;font-size:16px;line-height:1.2;color:#33264f}
+#home .home-master-copy p{margin:0;font-size:12px;line-height:1.35;color:var(--muted)}
+#home .home-master-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:9px 11px;border-radius:11px;
+  font-size:12px;line-height:1.2;white-space:nowrap;
+}
+#home .home-master-button span{font-size:19px;line-height:10px}
+@media(max-width:380px){
+  #home .home-master-cta{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:10px}
+  #home .home-master-icon{width:40px;height:40px;border-radius:13px}
+  #home .home-master-icon svg{width:27px;height:27px}
+  #home .home-master-copy h2{font-size:14px}
+  #home .home-master-copy p{font-size:11px}
+  #home .home-master-button{min-height:38px;padding:8px 9px;font-size:11px}
 }
 </style>
 
