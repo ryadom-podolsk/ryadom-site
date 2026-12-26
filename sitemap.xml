@@ -5,4 +5,8 @@
   <url><loc>https://ryadomonline.ru/podolsk/obyavleniya/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://ryadomonline.ru/podolsk/nedvizhimost/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ryadomonline.ru/podolsk/afisha/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ryadomonline.ru/podolsk/santehnik/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ryadomonline.ru/podolsk/elektrik/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ryadomonline.ru/podolsk/remont-stiralnyh-mashin/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ryadomonline.ru/podolsk/master-na-chas/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
