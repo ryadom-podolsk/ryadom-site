@@ -5109,5 +5109,17 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 
 
+/* Финальная компактная высота карточек на телефоне */
+#home .home-category-menu{gap:8px!important}
+#home .home-category-row{
+ height:68px!important;min-height:68px!important;
+ padding:6px 40px 6px 66px!important;
+ border-radius:15px!important;background-size:100% 100%,400% 100%!important;
+}
+#home .home-category-copy{max-width:100%!important;gap:2px!important}
+#home .home-category-copy b{font-size:13px!important;line-height:1.15!important}
+#home .home-category-copy small{font-size:10px!important;line-height:1.2!important}
+#home .home-category-arrow{right:7px!important;width:23px!important;height:23px!important}
+@media(min-width:700px){#home .home-category-row{height:82px!important;min-height:82px!important}}
 /* Снег и новогодний декор отключены по просьбе пользователя */
 #ryadomSnowfall,.new-year-decor{display:none!important}
