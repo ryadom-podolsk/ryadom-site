@@ -2746,7 +2746,7 @@ function renderCatalog(){
   if(filters) filters.innerHTML = categories.map(cat => `<button type="button" class="catalog-filter${cat === 'Услуги и мастера' ? ' catalog-filter-service' : ''}${currentCategory === cat ? ' active' : ''}" aria-pressed="${currentCategory === cat}" onclick="setCatalogCategory('${cat}')">${cat === 'Услуги и мастера' ? '🛠️ ' : ''}${cat}</button>`).join('');
   const count = document.getElementById('catalogCount');
   const placePanel = document.getElementById('placesPanel');
-  const showPlaces = currentCategory === 'Услуги и мастера' || currentCategory === 'Все объявления';
+  const showPlaces = currentCategory === 'Все объявления';
   if(placePanel) placePanel.style.display = showPlaces ? '' : 'none';
   const totalCount = items.length;
   if(count) count.textContent = `${totalCount} ${totalCount === 1 ? 'объявление' : totalCount > 1 && totalCount < 5 ? 'объявления' : 'объявлений'}`;
