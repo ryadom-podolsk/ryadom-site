@@ -4319,5 +4319,43 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 </style>
 
+
+<style id="ryadom-install-panel-and-footer-mini">
+/* Небольшой блок установки — без крупной рекламной карточки */
+.install-panel{
+  margin:12px 0 6px!important;
+  padding:11px 13px!important;
+  border:1px solid #e8e1f3!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 2px 9px rgba(76,55,130,.045)!important;
+}
+.install-panel h2{font-size:14px!important;margin:0 0 3px!important;color:#49358a!important}
+.install-panel p{font-size:11px!important;line-height:1.35!important;margin:0 0 8px!important;color:#777184!important}
+.install-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+.install-actions button{min-height:34px!important;padding:7px 9px!important;border-radius:10px!important;font-size:11px!important}
+.install-help{font-size:11px!important;line-height:1.4!important;margin-top:7px!important}
+/* Подвал — тонкая спокойная строка в фирменной гамме */
+.site-footer{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:5px 9px!important;
+  margin:10px 12px 8px!important;padding:8px 10px!important;
+  border:0!important;border-top:1px solid #e8e1f3!important;
+  border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;text-align:center!important;color:#81798f!important;
+}
+.site-footer:before,.site-footer:after{display:none!important}
+.site-footer-brand{display:inline-flex!important;gap:5px!important;margin:0!important;color:#6548ad!important;font-size:13px!important;letter-spacing:.02em!important}
+.site-footer-mark{display:none!important}
+.site-footer-tagline{display:none!important}
+.site-footer-copy{margin:0!important;padding:0!important;border:0!important;color:#81798f!important;font-size:10px!important}
+@media(max-width:420px){
+  .install-panel{margin:10px 0 5px!important;padding:10px 11px!important}
+  .install-actions{grid-template-columns:1fr 1fr!important}
+  .install-actions button{min-height:33px!important;font-size:10px!important;padding:7px 6px!important}
+  .site-footer{margin:8px 8px 6px!important;padding:7px 8px!important}
+}
+</style>
+
 </body>
 </html>
