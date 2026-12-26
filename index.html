@@ -1626,36 +1626,7 @@ header.map-view-header-hidden{display:none!important}
   #home .home-master-fade-card{transition:none!important;transform:none!important}
 }
 </style>
-<style id="ryadom-organizations-category-fade">
-/* Организации города: отдельный фотослой справа, текст всегда поверх */
-#home .home-category-menu .home-category-organizations{
- padding-left:18px!important;padding-right:42px!important;isolation:isolate!important;
-}
-#home .home-category-menu .home-category-organizations:before,
-#home .home-category-menu .home-category-organizations:after{
- display:none!important;content:none!important;
-}
-#home .home-category-menu .home-category-organizations .home-category-art{
- position:absolute!important;left:auto!important;right:0!important;top:0!important;bottom:0!important;
- transform:none!important;display:block!important;width:58%!important;height:100%!important;
- border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;
- background-position:center!important;background-size:cover!important;box-shadow:none!important;
- z-index:1!important;opacity:1!important;transition:opacity .55s ease!important;
-}
-#home .home-category-menu .home-category-organizations .home-category-art:before,
-#home .home-category-menu .home-category-organizations .home-category-art:after{display:none!important;content:none!important}
-#home .home-category-menu .home-category-organizations .home-category-copy{
- position:relative!important;z-index:3!important;max-width:57%!important;
-}
-#home .home-category-menu .home-category-organizations .home-category-arrow{z-index:4!important}
-@media(max-width:390px){
- #home .home-category-menu .home-category-organizations .home-category-art{width:55%!important}
- #home .home-category-menu .home-category-organizations .home-category-copy{max-width:61%!important}
-}
-@media(prefers-reduced-motion:reduce){
- #home .home-category-menu .home-category-organizations .home-category-art{transition:none!important}
-}
-</style>
+
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -1708,11 +1679,7 @@ header.map-view-header-hidden{display:none!important}
         <span class="home-category-art" aria-hidden="true"></span>
         <span class="home-category-arrow" aria-hidden="true">›</span>
       </button>
-      <button class="home-category-row home-category-organizations" type="button" onclick="navigate('organizations')">
-        <span class="home-category-copy"><b>Организации города</b><small>Магазины, компании и местные организации</small></span>
-        <span class="home-category-art" aria-hidden="true"></span>
-        <span class="home-category-arrow" aria-hidden="true">›</span>
-      </button>
+
     </div>
     <section id="homeOrganizationsSection" class="home-organizations-section" hidden>
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
@@ -6104,33 +6071,6 @@ function quickSearch(value){
   }
 })();
 </script>
-<script id="ryadom-organizations-category-rotation">
-(function(){
- const photos=['assets/ryadom-photo-1.webp','assets/ryadom-photo-2.webp','assets/ryadom-photo-3.webp','assets/ryadom-photo-4.webp'];
- let timer=null,index=0;
- function start(){
-  const home=document.getElementById('home');
-  const row=home?.querySelector('.home-category-menu .home-category-organizations');
-  const art=row?.querySelector('.home-category-art');
-  if(!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const showPhoto=()=>{
-   art.style.setProperty('background-image','linear-gradient(90deg,rgba(248,246,251,0) 0%,rgba(248,246,251,.08) 18%,rgba(248,246,251,.3) 52%,rgba(248,246,251,.02) 100%),url("'+photos[index]+'")','important');
-   art.style.setProperty('background-size','100% 100%,cover','important');
-   art.style.setProperty('background-position','center,center','important');
-   art.style.setProperty('background-repeat','no-repeat','important');
-  };
-  showPhoto();
-  if(timer)clearInterval(timer);
-  timer=setInterval(()=>{
-   if(document.hidden||!home.classList.contains('active'))return;
-   art.style.opacity='0';
-   setTimeout(()=>{
-    index=(index+1)%photos.length;showPhoto();art.style.opacity='1';
-   },400);
-  },5000);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
-</script>
+
 </body>
 </html>
