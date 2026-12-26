@@ -1561,6 +1561,55 @@ header.map-view-header-hidden{display:none!important}
  #home .home-category-menu .home-category-copy small{font-size:11.5px!important;max-width:60%!important}
 }
 </style>
+
+<style id="ryadom-home-lively-motion">
+/* Ненавязчивая динамика главной: не меняет размеры и фирменную палитру */
+@keyframes ryadomHomeEnter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#home .home-category-menu .home-category-row{
+  animation:ryadomHomeEnter .42s ease both;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#home .home-category-menu .home-category-row:nth-child(2){animation-delay:.045s}
+#home .home-category-menu .home-category-row:nth-child(3){animation-delay:.09s}
+#home .home-category-menu .home-category-row:nth-child(4){animation-delay:.135s}
+#home .home-category-menu .home-category-row:active{
+  transform:scale(.988);
+}
+#home .home-organizations-section,
+#home .home-masters-section{
+  animation:ryadomHomeEnter .38s ease both;
+}
+#home .home-organization-card{
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#home .home-organization-card:active{
+  transform:scale(.99);
+}
+@media(hover:hover) and (pointer:fine){
+  #home .home-category-menu .home-category-row:hover{
+    transform:translateY(-2px);
+    border-color:#c9b8ec!important;
+  }
+  #home .home-organization-card:hover{
+    transform:translateY(-2px);
+    border-color:#c9b8ec;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #home .home-category-menu .home-category-row,
+  #home .home-organizations-section,
+  #home .home-masters-section,
+  #home .home-organization-card{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -1587,15 +1636,7 @@ header.map-view-header-hidden{display:none!important}
   </div>
   <h1>Всё нужное<br>в твоём городе</h1>
   <p>Найди мастера, услугу или нужную вещь рядом.</p>
-  <div class="search"><input id="search" placeholder="Например, сантехник" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
-  <div class="search-quick" aria-label="Популярные запросы">
-    <span class="search-quick-label">Популярное:</span>
-    <button type="button" onclick="quickSearch('Сантехник')">Сантехник</button>
-    <button type="button" onclick="quickSearch('Электрик')">Электрик</button>
-    <button type="button" onclick="quickSearch('Ремонт')">Ремонт</button>
-    <button type="button" onclick="quickSearch('Квартиры')">Квартиры</button>
-    <button type="button" onclick="quickSearch('Детские вещи')">Детские вещи</button>
-  </div>
+  <div class="search"><input id="search" placeholder="Что вы ищете?" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
 </header>
 <main>
   <section id="home" class="view active">
@@ -1621,12 +1662,20 @@ header.map-view-header-hidden{display:none!important}
         <span class="home-category-art" aria-hidden="true"></span>
         <span class="home-category-arrow" aria-hidden="true">›</span>
       </button>
+      <button class="home-category-row home-category-organizations" type="button" onclick="navigate('organizations')">
+        <span class="home-category-copy"><b>Организации города</b><small>Магазины, компании и местные организации</small></span>
+        <span class="home-category-art" aria-hidden="true"></span>
+        <span class="home-category-arrow" aria-hidden="true">›</span>
+      </button>
     </div>
-    <button class="home-organizations-link" type="button" onclick="navigate('organizations')">
-      <span class="home-organizations-icon" aria-hidden="true">⌂</span>
-      <span><b>Организации города</b><small>Магазины, услуги и компании Подольска и Климовска</small></span>
-      <span class="home-organizations-arrow" aria-hidden="true">›</span>
-    </button>
+    <section id="homeOrganizationsSection" class="home-organizations-section" hidden>
+      <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
+      <div id="homeOrganizationsListings" class="home-organizations-list"></div>
+    </section>
+    <section id="homeMastersSection" class="home-organizations-section" hidden>
+      <div class="section-head"><h2>Недавно добавленные мастера</h2><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button></div>
+      <div id="homeMastersListings" class="home-organizations-list"></div>
+    </section>
     <div class="panel home-master-cta">
       <div class="home-master-icon" aria-hidden="true">
         <svg viewBox="0 0 48 48" role="img" focusable="false">
@@ -2084,11 +2133,34 @@ nav[aria-label="Основная навигация"] button small{
   .bottom-nav button{transition:none}
 }
 
+
+.home-organizations-section{margin-top:20px}
+.home-organizations-list{display:grid;gap:9px}
+.home-organization-card{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(48,42,90,.05)}
+.home-organization-card img,.home-organization-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:11px;object-fit:cover;background:#f0ecfa;color:var(--purple);font-size:22px}
+.home-organization-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.home-organization-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.home-organization-copy small{color:var(--muted);font-size:11px}
+.home-organization-arrow{color:var(--purple);font-size:23px}
+.site-footer-links button{color:var(--purple)}
+.site-footer-compact{max-width:760px;margin:26px auto 8px;padding:16px 14px 12px;text-align:center;border-top:1px solid #eee9f4}
+.site-footer-compact .site-footer-brand{margin:0 auto 5px}
+.site-footer-compact .site-footer-logo{width:118px;height:auto;max-height:30px;object-fit:contain}
+.site-footer-compact .site-footer-tagline{margin:4px 0 9px;font-size:12px;color:#777184}
+.site-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;margin:0 auto 10px}
+.site-footer-links button{border:0;background:transparent;padding:4px 2px;color:#6550a0;font:inherit;font-size:12px;cursor:pointer}
+.site-footer-compact .site-footer-copy{font-size:11px;color:#96909e}
 </style>
-<footer class="site-footer">
-  <div class="site-footer-brand"><img class="site-footer-logo" src="./assets/ryadom-footer-logo.svg" alt="РЯДОМ — Услуги • Мастера • Объявления • Афиша" width="800" height="180"></div>
-  <p class="site-footer-tagline">Городской сервис, который помогает находить нужное рядом.</p>
-  <div class="site-footer-copy">© 2027 РЯДОМ · Подольск и Климовск</div>
+<footer class="site-footer site-footer-compact">
+  <div class="site-footer-brand"><img class="site-footer-logo" src="./assets/ryadom-footer-logo.svg" alt="РЯДОМ" width="800" height="180"></div>
+  <p class="site-footer-tagline">Городской сервис Подольска и Климовска</p>
+  <div class="site-footer-links">
+    <button type="button" onclick="navigate('home')">Главная</button>
+    <button type="button" onclick="navigate('organizations')">Организации</button>
+    <button type="button" onclick="showCategory('Услуги и мастера')">Мастера</button>
+    <button type="button" onclick="openAdd()">Разместить объявление</button>
+  </div>
+  <div class="site-footer-copy">© 2026 РЯДОМ</div>
 </footer>
 </main>
 <nav class="bottom-nav" aria-label="Основная навигация">
@@ -2580,6 +2652,7 @@ const TABLE_URL = `${SUPABASE_URL}/rest/v1/ads`;
 const samples = []; // Демонстрационные объявления отключены: показываем только реальные публикации.
 let liveItems = [];
 let livePlaces = [];
+let loadedPlaceType = '';
 let currentCategory = 'Все объявления';
 
 function toggleNotifications(force){
@@ -2916,7 +2989,7 @@ function navigate(id, btn){
     const panel=document.getElementById('placesPanel');
     const host=document.getElementById('organizationsPanelHost');
     if(panel && host && panel.parentElement!==host) host.appendChild(panel);
-    if(!livePlaces.length) loadPlaces();
+    if(loadedPlaceType !== 'company') loadPlaces('company');
     else applyPlaceSearch();
   }
   if(id === 'favorites') renderFavorites();
@@ -3046,15 +3119,66 @@ async function loadAds(){
     }
   }
 }
-async function loadPlaces(){
+
+async function loadHomeOrganizations(){
+  const section=document.getElementById('homeOrganizationsSection');
+  const list=document.getElementById('homeOrganizationsListings');
+  if(!section || !list) return;
+  try{
+    const response=await fetch(
+      `${PLACES_URL}?select=id,name,description,category,city,image_url,provider_type&provider_type=eq.company&is_active=eq.true&order=created_at.desc&limit=3`,
+      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}
+    );
+    if(!response.ok) throw new Error('Не удалось загрузить организации');
+    const companies=await response.json();
+    if(!companies.length){section.hidden=true;return;}
+    list.innerHTML=companies.map(company=>`
+      <button class="home-organization-card" type="button" onclick="navigate('organizations')">
+        ${company.image_url && /^(https?:\/\/)/i.test(String(company.image_url)) ? `<img src="${esc(company.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⌂</span>'}
+        <span class="home-organization-copy"><strong>${esc(company.name || 'Организация')}</strong><small>${esc([company.category,company.city].filter(Boolean).join(' · ') || 'Подольск и Климовск')}</small></span>
+        <span class="home-organization-arrow" aria-hidden="true">›</span>
+      </button>`).join('');
+    section.hidden=false;
+  }catch(error){
+    section.hidden=true;
+    console.error('Не удалось загрузить организации на главной:',error);
+  }
+}
+
+async function loadHomeMasters(){
+  const section=document.getElementById('homeMastersSection');
+  const list=document.getElementById('homeMastersListings');
+  if(!section || !list) return;
+  try{
+    const response=await fetch(
+      `${PLACES_URL}?select=id,name,description,category,city,image_url,provider_type&provider_type=eq.private_master&is_active=eq.true&order=created_at.desc&limit=3`,
+      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}
+    );
+    if(!response.ok) throw new Error('Не удалось загрузить мастеров');
+    const masters=await response.json();
+    if(!masters.length){section.hidden=true;return;}
+    list.innerHTML=masters.map(master=>`
+      <button class="home-organization-card" type="button" onclick="showCategory('Услуги и мастера')">
+        ${master.image_url && /^(https?:\/\/)/i.test(String(master.image_url)) ? `<img src="${esc(master.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⚒</span>'}
+        <span class="home-organization-copy"><strong>${esc(master.name || 'Частный мастер')}</strong><small>${esc([master.category,master.city].filter(Boolean).join(' · ') || 'Услуги и мастера')}</small></span>
+        <span class="home-organization-arrow" aria-hidden="true">›</span>
+      </button>`).join('');
+    section.hidden=false;
+  }catch(error){
+    section.hidden=true;
+    console.error('Не удалось загрузить мастеров на главной:',error);
+  }
+}
+
+async function loadPlaces(providerType='private_master'){
   const list = document.getElementById('placesListings');
   if(!list) return;
 
-  list.innerHTML = '<div class="empty">Загрузка частных мастеров...</div>';
+  list.innerHTML = `<div class="empty">Загрузка ${providerType === 'private_master' ? 'частных мастеров' : 'организаций'}...</div>`;
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&provider_type=eq.private_master&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&provider_type=eq.${encodeURIComponent(providerType)}&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -3067,6 +3191,11 @@ async function loadPlaces(){
 
     const places = await response.json();
     livePlaces = places;
+    loadedPlaceType = providerType;
+    const panelTitle=document.querySelector('#placesPanel>h2');
+    const panelDescription=document.querySelector('#placesPanel>p');
+    if(panelTitle) panelTitle.textContent=providerType === 'private_master' ? 'Частные мастера' : 'Организации города';
+    if(panelDescription) panelDescription.textContent=providerType === 'private_master' ? 'Специалисты Подольска и Климовска для дома, ремонта и других задач.' : 'Компании и организации Подольска и Климовска. Выберите организацию, чтобы посмотреть информацию и контакты.';
 
     const categorySelect=document.getElementById('placesCategoryFilter');
     if(categorySelect){
@@ -3076,9 +3205,9 @@ async function loadPlaces(){
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
     const placesCount=document.getElementById('placesCount');
-    if(placesCount) placesCount.textContent=`В каталоге: ${places.length} ${places.length === 1 ? 'частный мастер' : places.length > 1 && places.length < 5 ? 'частных мастера' : 'частных мастеров'}`;
+    if(placesCount) placesCount.textContent=providerType === 'private_master' ? `В каталоге: ${places.length} ${places.length === 1 ? 'частный мастер' : places.length > 1 && places.length < 5 ? 'частных мастера' : 'частных мастеров'}` : `В каталоге организаций: ${places.length}`;
     if(!places.length){
-      list.innerHTML = '<div class="empty">Пока нет частных мастеров. Они появятся здесь после проверки.</div>';
+      list.innerHTML = providerType === 'private_master' ? '<div class="empty">Пока нет частных мастеров. Они появятся здесь после проверки.</div>' : '<div class="empty">Пока нет опубликованных организаций. Они появятся здесь после проверки.</div>';
       return;
     }
 
@@ -3914,6 +4043,8 @@ if (searchInput) {
   closeButton.focus();
 }
   loadPlaces();
+  loadHomeOrganizations();
+  loadHomeMasters();
   loadAds();
 </script>
 <script>
