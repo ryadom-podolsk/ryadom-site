@@ -1696,14 +1696,14 @@ header.map-view-header-hidden{display:none!important}
       </details>
     </div>
     <div class="panel" id="placesPanel">
-  <h2>Организации рядом</h2>
-  <p>Компании и специалисты Подольска и Климовска.</p>
+  <h2>Частные мастера</h2>
+  <p>Специалисты Подольска и Климовска для дома, ремонта и других задач.</p>
   <div class="places-quick-filters">
-    <select id="placesCityFilter" aria-label="Город организаций" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
-    <select id="placesCategoryFilter" aria-label="Категория организаций" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
+    <select id="placesCityFilter" aria-label="Город мастера" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
+    <select id="placesCategoryFilter" aria-label="Специализация мастера" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
   </div>
   <div id="placesListings">
-    <div class="empty">Загрузка организаций...</div>
+    <div class="empty">Загрузка частных мастеров...</div>
   </div>
 </div>
     <div id="catalogListings" aria-live="polite"></div>
@@ -2826,6 +2826,8 @@ function renderCatalog(){
     if(postActionDescription) postActionDescription.textContent=postConfig[1];
     if(postActionButton){postActionButton.textContent=postConfig[3];postActionButton.setAttribute('onclick',"openAdd('"+postConfig[2]+"')");}
   }
+  const catalogTools = document.querySelector('#catalog .catalog-tools');
+  if(catalogTools) catalogTools.style.display = isServiceCatalog ? 'none' : '';
   const toolsHeading = document.getElementById('catalogToolsHeading');
   if(toolsHeading) toolsHeading.textContent = isSaleCatalog ? 'Объекты недвижимости' : isServiceCatalog ? 'Услуги и специалисты' : isGoodsCatalog ? 'Товары и вещи' : 'Подобрать рядом';
   const addTitle = document.getElementById('catalogAddTitle');
