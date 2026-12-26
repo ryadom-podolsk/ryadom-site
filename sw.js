@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ryadom-podolsk-v4';
+const CACHE_NAME = 'ryadom-podolsk-v5';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './assets/ryadom-footer-logo.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
