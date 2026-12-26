@@ -1358,6 +1358,21 @@ header.map-view-header-hidden{display:none!important}
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115744185" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<style id="ryadom-organizations-home-style">
+#home .home-organizations-link{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 16px;padding:13px 15px;border:1px solid #e7e1ef;border-radius:15px;background:#f8f6fb;color:#33264d;text-align:left;box-shadow:0 2px 7px rgba(48,35,70,.05);cursor:pointer}
+.home-organizations-icon{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:12px;background:#eee8fa;color:#6848c7;font-size:23px}
+.home-organizations-link span:nth-child(2){display:grid;gap:3px;min-width:0}
+.home-organizations-link b{font-size:14px;font-weight:700}
+.home-organizations-link small{font-size:12px;line-height:1.35;color:#756b83}
+.home-organizations-arrow{margin-left:auto;color:#6848c7;font-size:25px}
+#organizations.view{padding-bottom:24px}
+#organizations #placesPanel{display:block!important;margin-top:8px}
+#organizations #placesPanel>h2{font-size:17px;color:#33264d}
+#organizations .organizations-intro{margin:0 0 10px}
+#organizations .places-quick-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#organizations #placesListings{display:grid;gap:10px}
+@media(max-width:380px){#organizations .places-quick-filters{grid-template-columns:1fr}}
+</style>
 <style id="ryadom-home-final-clean">
 /* Four independent category photos; preserve existing category buttons and handlers */
 #home .home-category-menu{display:flex!important;flex-direction:column!important;gap:9px!important}
@@ -1550,6 +1565,11 @@ header.map-view-header-hidden{display:none!important}
         <span class="home-category-arrow" aria-hidden="true">›</span>
       </button>
     </div>
+    <button class="home-organizations-link" type="button" onclick="navigate('organizations')">
+      <span class="home-organizations-icon" aria-hidden="true">⌂</span>
+      <span><b>Организации города</b><small>Магазины, услуги и компании Подольска и Климовска</small></span>
+      <span class="home-organizations-arrow" aria-hidden="true">›</span>
+    </button>
     <div class="panel home-master-cta">
       <div class="home-master-icon" aria-hidden="true">
         <svg viewBox="0 0 48 48" role="img" focusable="false">
@@ -1568,6 +1588,11 @@ header.map-view-header-hidden{display:none!important}
       <div class="section-head" style="margin-top:22px"><h2>Последние объявления</h2><span class="hint">От жителей города</span></div>
       <div id="homeListings"></div>
     </div>
+  </section>
+  <section id="organizations" class="view">
+    <div class="section-head"><h2>Организации города</h2><span class="hint">Подольск и Климовск</span></div>
+    <p class="hint organizations-intro">Найдите компанию или специалиста по названию, городу и категории.</p>
+    <div id="organizationsPanelHost"></div>
   </section>
   <section id="events" class="view">
     <div class="section-head"><h2>Афиша Подольска</h2><span class="hint">Проверенные события</span></div>
@@ -2808,7 +2833,19 @@ function navigate(id, btn){
   document.querySelectorAll('.bottom-nav button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
   const activeButton = btn || document.querySelector(`.bottom-nav [data-view="${id}"]`);
   if(activeButton){ activeButton.classList.add('active'); activeButton.setAttribute('aria-current','page'); }
-  if(id === 'catalog') renderCatalog();
+  if(id === 'catalog'){
+    const panel=document.getElementById('placesPanel');
+    const listings=document.getElementById('catalogListings');
+    if(panel && listings && panel.parentElement!==document.getElementById('catalog')) listings.before(panel);
+    renderCatalog();
+  }
+  if(id === 'organizations'){
+    const panel=document.getElementById('placesPanel');
+    const host=document.getElementById('organizationsPanelHost');
+    if(panel && host && panel.parentElement!==host) host.appendChild(panel);
+    if(!livePlaces.length) loadPlaces();
+    else applyPlaceSearch();
+  }
   if(id === 'favorites') renderFavorites();
 if(id === 'map') {
   initMap();
