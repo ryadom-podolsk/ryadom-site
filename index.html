@@ -1626,6 +1626,29 @@ header.map-view-header-hidden{display:none!important}
   #home .home-master-fade-card{transition:none!important;transform:none!important}
 }
 </style>
+<style id="ryadom-organizations-category-fade">
+/* Организации города: одна крупная фотография справа с плавной сменой */
+#home .home-category-organizations{padding-left:16px!important;padding-right:42px!important}
+#home .home-category-organizations .home-category-art{
+ left:auto!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;
+ width:58%!important;height:100%!important;border-radius:0!important;
+ background-color:transparent!important;background-repeat:no-repeat!important;
+ background-position:center!important;background-size:cover!important;box-shadow:none!important;
+ opacity:1;transition:opacity .55s ease!important;z-index:1!important
+}
+#home .home-category-organizations .home-category-art:before,
+#home .home-category-organizations .home-category-art:after{display:none!important;content:none!important}
+#home .home-category-organizations .home-category-copy{max-width:57%!important}
+#home .home-category-organizations .home-category-copy small{max-width:100%!important}
+#home .home-category-organizations .home-category-arrow{z-index:5!important}
+@media(max-width:390px){
+ #home .home-category-organizations .home-category-art{width:55%!important}
+ #home .home-category-organizations .home-category-copy{max-width:61%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .home-category-organizations .home-category-art{transition:none!important}
+}
+</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -6072,6 +6095,29 @@ function quickSearch(value){
   } else {
     setTimeout(openMasterCatalog, 0);
   }
+})();
+</script>
+<script id="ryadom-organizations-category-rotation">
+(function(){
+ const photos=['assets/ryadom-photo-1.webp','assets/ryadom-photo-2.webp','assets/ryadom-photo-3.webp','assets/ryadom-photo-4.webp'];
+ let timer=null,index=0;
+ function start(){
+  const card=document.querySelector('#home .home-category-organizations');
+  const art=card?.querySelector('.home-category-art');
+  if(!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(timer)clearInterval(timer);
+  art.style.backgroundImage='url("'+photos[index]+'")';
+  timer=setInterval(()=>{
+   if(document.hidden||!document.getElementById('home')?.classList.contains('active'))return;
+   art.style.opacity='0';
+   setTimeout(()=>{
+    index=(index+1)%photos.length;
+    art.style.backgroundImage='url("'+photos[index]+'")';
+    art.style.opacity='1';
+   },350);
+  },5000);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 </body>
