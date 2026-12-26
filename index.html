@@ -3034,7 +3034,7 @@ async function loadPlaces(){
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,phone,website,image_url,provider_type&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -3092,7 +3092,7 @@ async function loadPlaces(){
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
       ${p.provider_type === 'private_master' ? '<div class="master-card-note"><span>✓</span> Контакты и подробности в профиле</div>' : ''}
       <div class="premium-bottom">
-        <span class="premium-contact">${p.phone ? `<a class="place-phone-link" href="tel:${esc(String(p.phone).replace(/[^0-9+*#,;]/g,''))}">☎ ${esc(p.phone)}</a>` : p.website ? '↗ Есть сайт' : 'Контакты уточняются'}</span>
+        <span class="premium-contact">${p.provider_type === 'private_master' ? '🔒 Телефон после входа' : p.website ? '↗ Есть сайт' : 'Контакты в профиле'}</span>
         <span class="premium-more">${p.provider_type === 'private_master' ? 'Профиль мастера' : 'Подробнее'} <b>→</b></span>
       </div>
     </div>
@@ -3134,11 +3134,11 @@ list.querySelectorAll('.place-card').forEach(card => {
         <div class="place-dialog-details">
           ${p.city ? `<p class="place-detail"><span aria-hidden="true">📍</span><span><small>Город</small>${esc(p.city)}</span></p>` : ''}
           ${p.address ? `<p class="place-detail"><span aria-hidden="true">⌖</span><span><small>Адрес</small>${esc(p.address)}</span></p>` : ''}
-          ${p.phone ? `<p class="place-detail"><span aria-hidden="true">☎</span><span><small>Телефон</small>${esc(p.phone)}</span></p>` : ''}
+          <p class="place-detail place-phone-access"><span aria-hidden="true">☎</span><span><small>Телефон</small><button type="button" class="place-reveal-phone" style="border:0;background:none;color:#6d4bd1;font:inherit;font-weight:750;padding:4px 0;cursor:pointer">Показать телефон</button><span class="place-phone-result" aria-live="polite"></span></span></p>
         </div>
         ${p.description ? `<div class="place-dialog-description">${esc(p.description)}</div>` : ''}
         <div class="place-dialog-actions">
-          ${p.phone ? `<a class="place-dialog-action" href="tel:${esc(String(p.phone).replace(/[^0-9+*#,;]/g,''))}">☎ Позвонить</a>` : ''}
+          
           ${p.address ? `<a class="place-dialog-action place-dialog-route" href="https://yandex.ru/maps/?text=${encodeURIComponent([p.address,p.city].filter(Boolean).join(', '))}" target="_blank" rel="noopener noreferrer">⌖ Построить маршрут</a>` : ''}
         </div>
         ${websiteLink(p.website, p.provider_type === 'private_master' ? 'Связаться с мастером' : 'Сайт организации')}
@@ -3150,6 +3150,41 @@ list.querySelectorAll('.place-card').forEach(card => {
     if(dialogPhoto){
       dialogPhoto.addEventListener('error', () => dialogPhoto.remove(), { once:true });
     }
+    const revealPhoneButton = modal.querySelector('.place-reveal-phone');
+    revealPhoneButton?.addEventListener('click', async () => {
+      const result = modal.querySelector('.place-phone-result');
+      if(!ryadomUserSession?.access_token){
+        if(result) result.textContent = ' Войдите или зарегистрируйтесь в разделе «Профиль».';
+        const profileTab=document.querySelector('[data-view="profile"]');
+        if(profileTab) navigate('profile',profileTab);
+        return;
+      }
+      revealPhoneButton.disabled=true;
+      if(result) result.textContent=' Загружаем номер…';
+      try{
+        const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_place_phone',{
+          method:'POST',
+          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json'},
+          body:JSON.stringify({p_place_id:p.id})
+        });
+        if(!response.ok) throw new Error(await response.text());
+        const phone=await response.json();
+        if(!phone){if(result) result.textContent=' Номер пока не указан.';return;}
+        const link=document.createElement('a');
+        link.href='tel:'+String(phone).replace(/[^0-9+*#,;]/g,'');
+        link.textContent=phone;
+        link.style.cssText='display:inline-block;margin-top:4px;color:#6d4bd1;font-weight:800;text-decoration:none';
+        if(result){result.textContent=' ';result.appendChild(link);}
+        const call=document.createElement('a');
+        call.className='place-dialog-action';
+        call.href=link.href;
+        call.textContent='☎ Позвонить';
+        modal.querySelector('.place-dialog-actions')?.prepend(call);
+      }catch(error){
+        if(result) result.textContent=' Не удалось получить номер. Попробуйте позже.';
+        console.error('Не удалось получить телефон мастера:',error);
+      }finally{revealPhoneButton.disabled=false;}
+    });
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
       document.removeEventListener('keydown', onModalKeydown);
@@ -3740,7 +3775,7 @@ if (searchInput) {
       popup.appendChild(popupNode('b',place.name||'Организация'));
       if(place.category)popup.appendChild(popupNode('p',place.category));
       if(place.address)popup.appendChild(popupNode('p','⌖ '+place.address));
-      if(place.phone){const phone=document.createElement('a');phone.href='tel:'+String(place.phone).replace(/[^0-9+*#,;]/g,'');phone.textContent='☎ '+place.phone;phone.style.cssText='display:block;margin:7px 0;color:#6242c4;font-weight:700';popup.appendChild(phone);}
+      if(place.provider_type==='private_master'){popup.appendChild(popupNode('p','🔒 Телефон доступен после входа в аккаунт.'));}
       const detail=document.createElement('button');detail.type='button';detail.textContent='Открыть карточку';detail.style.cssText='margin-top:7px;padding:8px 11px;border:0;border-radius:9px;background:#704bd1;color:#fff;font-weight:700';
       detail.addEventListener('click',async()=>{
         window.ryadomMap.closePopup();
@@ -3767,7 +3802,7 @@ if (searchInput) {
 
   if(mapStatus)mapStatus.textContent='Загружаем организации и объявления…';
   Promise.all([
-    fetch(PLACES_URL+'?select=id,name,description,category,city,address,phone,website,image_url,latitude,longitude&is_active=eq.true',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}).then(r=>{if(!r.ok)throw new Error('places HTTP '+r.status);return r.json();}),
+    fetch(PLACES_URL+'?select=id,name,description,category,city,address,website,image_url,latitude,longitude&is_active=eq.true',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}).then(r=>{if(!r.ok)throw new Error('places HTTP '+r.status);return r.json();}),
     fetch(TABLE_URL+'?select=id,title,description,category,price,address,city,latitude,longitude&is_active=eq.true&latitude=not.is.null&longitude=not.is.null',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}).then(r=>{if(!r.ok)throw new Error('ads HTTP '+r.status);return r.json();})
   ]).then(([places,ads])=>{allPlaces=Array.isArray(places)?places:[];allAds=Array.isArray(ads)?ads:[];refreshMap();})
    .catch(error=>{console.error('Ошибка карты:',error);if(mapStatus)mapStatus.textContent='Не удалось загрузить данные карты. Проверьте подключение и обновите страницу.';});
