@@ -1654,7 +1654,7 @@ header.map-view-header-hidden{display:none!important}
           </div>
           <small class="add-help">Характеристики можно пока не заполнять — они необязательные.</small>
         </div>
-        <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фотографии услуги, товара, объекта или события. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp" multiple><small id="photoSelection" class="add-help">Можно выбрать до 10 разных фотографий. JPG, PNG или WebP, до 5 МБ каждая.</small><div class="photo-login-notice" style="margin-top:10px;padding:12px 14px;border:1px solid #e5dcf5;border-radius:13px;background:#f7f4fc;color:#51436f"><strong>Чтобы прикрепить фотографии, войдите в аккаунт.</strong><p style="margin:5px 0 9px;font-size:13px;line-height:1.45">Это займёт около 20 секунд. После входа вернитесь к форме объявления.</p><button type="button" class="secondary" onclick="navigate(&quot;profile&quot;)">Войти или зарегистрироваться</button></div><div id="photoPreviews" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px"></div><div id="realtyPhotoRules" class="realty-photo-rules" style="display:none"><strong>Важно для недвижимости</strong><p>Загрузите свежие фотографии именно этого дома или квартиры. Фото из интернета, рекламных каталогов и чужих объявлений не принимаются.</p><label class="realty-confirm"><input id="photoOwnerConfirmed" type="checkbox"> Подтверждаю, что фотографии актуальны и относятся к этому объекту, а также у меня есть право их размещать.</label></div><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
+        <div id="photoField"><label for="adPhoto">Фотография <span class="add-help">Добавьте фотографии услуги, товара, объекта или события. JPG, PNG или WebP, до 5 МБ.</span></label><input id="adPhoto" type="file" accept="image/jpeg,image/png,image/webp" multiple><small id="photoSelection" class="add-help">Можно выбрать до 10 разных фотографий. JPG, PNG или WebP, до 5 МБ каждая.</small><div class="photo-login-notice" style="margin-top:10px;padding:10px 12px;border:1px solid #e5dcf5;border-radius:12px;background:#f7f4fc;color:#51436f;font-size:12px;line-height:1.4">Фотографии можно добавить сразу. Войти или зарегистрироваться потребуется только при отправке объявления.</div><div id="photoPreviews" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px"></div><div id="realtyPhotoRules" class="realty-photo-rules" style="display:none"><strong>Важно для недвижимости</strong><p>Загрузите свежие фотографии именно этого дома или квартиры. Фото из интернета, рекламных каталогов и чужих объявлений не принимаются.</p><label class="realty-confirm"><input id="photoOwnerConfirmed" type="checkbox"> Подтверждаю, что фотографии актуальны и относятся к этому объекту, а также у меня есть право их размещать.</label></div><img id="photoPreview" alt="Предпросмотр фотографии" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9"></div>
       </div>
       <div class="add-form-section">
         <div class="add-section-title"><span class="add-step">2</span><div><strong>Место и стоимость</strong><small>Помогите людям найти ваше объявление</small></div></div>
@@ -1685,7 +1685,7 @@ header.map-view-header-hidden{display:none!important}
     </div>
     <div class="panel" id="userAuthPanel">
       <h2>Вход и регистрация</h2>
-      <p id="userAuthStatus" class="note" aria-live="polite">Чтобы разместить объявление и управлять своими публикациями, войдите или создайте аккаунт. Просматривать сайт можно без регистрации.</p>
+      <p id="userAuthStatus" class="note" aria-live="polite">Войдите или создайте аккаунт, чтобы отправлять объявления и управлять своими публикациями. Просматривать сайт и заполнять форму можно без регистрации.</p>
       <form id="userAuthForm">
         <label>Email<input id="userAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Пароль<input id="userAuthPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов"></label>
@@ -2833,14 +2833,9 @@ function searchItems(){
   navigate('catalog', document.querySelector('[data-view="catalog"]'));
 }
 function openAdd(cat){
-  if(!ryadomUserSession?.user){
-    pendingAddStart=true;
-    pendingAddCategory=cat || '';
-    if(userAuthStatus) userAuthStatus.textContent='Чтобы разместить объявление, войдите или зарегистрируйтесь. После входа вы автоматически вернётесь к форме.';
-    navigate('profile',document.querySelector('[data-view="profile"]'));
-    setTimeout(()=>document.getElementById('userAuthPanel')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
-    return;
-  }
+  // Сначала показываем форму всем посетителям. Авторизация потребуется только при отправке.
+  pendingAddStart=false;
+  pendingAddCategory=cat || '';
   navigate('add', document.querySelector('[data-view="add"]'));
   const categorySelect=document.getElementById('category');
   const availableCategories=['Услуги и мастера','Объявления','Продажа недвижимости','Афиша'];
@@ -3431,7 +3426,7 @@ if (!exactResult) {
   }
   if(!ryadomUserSession?.user?.id || !ryadomUserSession?.access_token){
     pendingAddAuth=true;
-    if(userAuthStatus) userAuthStatus.textContent='Войдите или зарегистрируйтесь. Заполненная форма объявления останется на месте, после входа вы вернётесь к ней.';
+    if(userAuthStatus) userAuthStatus.textContent='Для отправки объявления войдите или зарегистрируйтесь. Заполненная форма и выбранные фотографии сохранятся — после входа вы вернётесь к отправке.';
     navigate('profile',document.querySelector('[data-view="profile"]'));
     return;
   }
