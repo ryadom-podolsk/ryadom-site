@@ -4738,6 +4738,28 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 </style>
 
+<style id="ryadom-home-photo-blend-correction">
+/* Preserve photo detail: blend only at the left seam, not across the subject */
+#home .home-category-master:before{
+ background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.82) 5%,rgba(248,246,251,.38) 14%,rgba(248,246,251,.10) 24%,rgba(248,246,251,0) 34%),url("assets/ryadom-photo-1.webp")!important;
+ background-position:left center,right center!important
+}
+#home .home-category-ads:before{
+ background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.82) 5%,rgba(248,246,251,.38) 14%,rgba(248,246,251,.10) 24%,rgba(248,246,251,0) 34%),url("assets/ryadom-photo-2.webp")!important;
+ background-position:left center,right center!important
+}
+#home .home-category-realty:before{
+ background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.82) 5%,rgba(248,246,251,.38) 14%,rgba(248,246,251,.10) 24%,rgba(248,246,251,0) 34%),url("assets/ryadom-photo-3.webp")!important;
+ background-position:left center,right center!important
+}
+#home .home-category-events:before{
+ background-image:linear-gradient(90deg,#f8f6fb 0%,rgba(248,246,251,.82) 5%,rgba(248,246,251,.38) 14%,rgba(248,246,251,.10) 24%,rgba(248,246,251,0) 34%),url("assets/ryadom-photo-4.webp")!important;
+ background-position:left center,right center!important
+}
+/* Keep seasonal decoration off */
+#ryadomSnowfall,.ryadom-snow,.snowfall,.snowflakes{display:none!important}
+</style>
+
 </body>
 </html>
 
