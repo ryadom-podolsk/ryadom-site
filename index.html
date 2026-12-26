@@ -140,6 +140,8 @@ main{padding:19px 16px}
 .place-card-master .place-category-tag{background:#effaf5;border-color:#d5eee2;color:#176b50}
 .place-card-master .master-card-note{display:flex;align-items:center;gap:6px;margin-top:7px;color:#25805f;font-size:11px;font-weight:700}
 .place-card-master .master-card-note span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:#e6f6ee}
+.place-card-master .master-login-link{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:10px 14px;border:0;border-radius:12px;background:#6d4bd1;color:#fff;font:inherit;font-size:13px;font-weight:750;text-decoration:none;cursor:pointer;box-shadow:0 3px 10px rgba(109,75,209,.16)}
+.place-card-master .master-login-link:active{transform:translateY(1px);filter:brightness(.95)}
 .place-card-master .premium-more{color:#16805b}
 @media(max-width:520px){.place-card-master .premium-content{padding:15px}.place-card-master .premium-content h3{font-size:19px}}
 .place-card .place-phone-link:focus-visible{outline:2px solid #b9a8f3;outline-offset:3px;border-radius:4px}
@@ -3092,9 +3094,9 @@ async function loadPlaces(){
       <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
-      ${p.provider_type === 'private_master' ? '<div class="master-card-note"><span>✓</span> Контакты и подробности в профиле</div>' : ''}
+      ${p.provider_type === 'private_master' ? `<div class="master-card-note"><span>🔒</span> Чтобы увидеть телефон, войдите или зарегистрируйтесь.</div>${!ryadomUserSession?.access_token ? '<button type="button" class="master-login-link" onclick="event.stopPropagation();navigate(\'profile\',document.querySelector(\'[data-view=\\\"profile\\\"]\'))">Войти или зарегистрироваться</button>' : ''}` : ''}
       <div class="premium-bottom">
-        <span class="premium-contact">${p.provider_type === 'private_master' ? '🔒 Телефон после входа' : p.website ? '↗ Есть сайт' : 'Контакты в профиле'}</span>
+        <span class="premium-contact">${p.provider_type === 'private_master' ? (ryadomUserSession?.access_token ? '☎ Откройте карточку, чтобы увидеть телефон' : '🔒 Телефон доступен после регистрации') : p.website ? '↗ Есть сайт' : 'Контакты в профиле'}</span>
         <span class="premium-more">${p.provider_type === 'private_master' ? 'Профиль мастера' : 'Подробнее'} <b>→</b></span>
       </div>
     </div>
