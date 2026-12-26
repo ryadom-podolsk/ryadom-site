@@ -1339,6 +1339,9 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
 #home .grid>.category:active{transform:scale(.985);box-shadow:0 3px 10px rgba(48,42,90,.1)}
 @media(max-width:380px){#home .grid{gap:9px}#home .grid>.category{height:158px;min-height:158px}#home .grid>.category .category-photo{inset-bottom:61px}#home .grid>.category .category-copy{min-height:63px;padding:8px 9px}#home .grid>.category b{font-size:13px}#home .grid>.category small{font-size:10px}}
 
+
+/* На экране карты скрываем только верхний баннер главной страницы. */
+header.map-view-header-hidden{display:none!important}
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -2778,6 +2781,8 @@ function setCatalogCategory(category){
 function navigate(id, btn){
   const target = document.getElementById(id);
   if(!target) return;
+  // На карте верхний поисковый баннер главной не нужен.
+  document.querySelector('header')?.classList.toggle('map-view-header-hidden', id === 'map');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   target.classList.add('active');
   document.querySelectorAll('.bottom-nav button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
