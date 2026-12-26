@@ -2858,6 +2858,20 @@ function renderCatalog(){
     : (currentCategory === 'Услуги и мастера' && livePlaces.length ? '' : `<div class="catalog-empty"><div class="catalog-empty-icon" aria-hidden="true">🔎</div><strong>${q || currentCategory !== 'Все объявления' ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений'}</strong><p>${q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.'}</p></div>`);
   bindAdCards(document.getElementById('catalogListings'));
   applyPlaceSearch();
+
+  // Не показываем пустое состояние объявлений, если по запросу найдены мастера.
+  const visibleMasters = showPlaces
+    ? document.querySelectorAll('#placesListings .place-card:not([hidden])').length
+    : 0;
+  const listings = document.getElementById('catalogListings');
+  const emptyState = listings?.querySelector('.catalog-empty');
+  if (visibleMasters > 0) {
+    emptyState?.remove();
+  } else if (!items.length && showPlaces && !emptyState) {
+    listings.innerHTML = '<div class="catalog-empty"><div class="catalog-empty-icon">🔎</div><strong>' +
+      (q ? 'Ничего не нашлось' : 'Пока нет опубликованных объявлений') +
+      '</strong><p>' + (q ? 'Попробуйте изменить запрос или выбрать другой раздел.' : 'Новые объявления появятся здесь после проверки модератором.') + '</p></div>';
+  }
 }
 function resetCatalogFilters(){
   const min=document.getElementById('filterPriceMin');
