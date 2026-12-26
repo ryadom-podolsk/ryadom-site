@@ -4872,6 +4872,44 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 }
 </style>
 
+<style id="ryadom-category-copy-readability">
+/* Keep all category labels legible over the full-bleed photos */
+#home .home-category-row{
+ padding-left:84px!important;padding-right:48px!important
+}
+#home .home-category-row:before{
+ background:linear-gradient(90deg,
+ #f8f6fb 0%,rgba(248,246,251,.995) 32%,
+ rgba(248,246,251,.97) 46%,rgba(248,246,251,.88) 58%,
+ rgba(248,246,251,.58) 70%,rgba(248,246,251,.20) 84%,
+ rgba(248,246,251,0) 100%)!important
+}
+#home .home-category-copy{
+ width:58%!important;max-width:58%!important;min-width:0!important;
+ flex:0 1 58%!important;gap:4px!important;
+}
+#home .home-category-copy b{
+ display:block!important;width:100%!important;
+ color:#292238!important;font-size:14px!important;font-weight:750!important;
+ line-height:1.18!important;letter-spacing:-.15px!important;
+ white-space:normal!important;overflow-wrap:normal!important;
+}
+#home .home-category-copy small{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;overflow:hidden!important;
+ width:100%!important;color:#5e5868!important;
+ font-size:10.5px!important;line-height:1.25!important;
+ white-space:normal!important;overflow-wrap:break-word!important;
+}
+#home .home-category-arrow{right:9px!important}
+@media(max-width:380px){
+ #home .home-category-row{padding-left:75px!important;padding-right:43px!important}
+ #home .home-category-copy{width:59%!important;max-width:59%!important;flex-basis:59%!important}
+ #home .home-category-copy b{font-size:13px!important}
+ #home .home-category-copy small{font-size:9.5px!important}
+}
+</style>
+
 </body>
 </html>
 
