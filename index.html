@@ -3630,18 +3630,8 @@ if ('serviceWorker' in navigator) {
   root.style.setProperty('--holiday-bg',theme.bg);root.style.setProperty('--holiday-border',theme.border);root.style.setProperty('--holiday-text',theme.text);
   document.body.classList.add('holiday-mode');
   if(theme.id==='new-year'){
-    if(!document.getElementById('ryadomSnowfall')){
-      const snow=document.createElement('div');snow.id='ryadomSnowfall';snow.setAttribute('aria-hidden','true');
-      snow.innerHTML=Array.from({length:34},(_,i)=>'<span style="--snow-left:'+((i*37)%100)+'%;--snow-size:'+(7+(i%5)*2)+'px;--snow-time:'+(9+(i%8)*1.7)+'s;--snow-delay:-'+(i%13)+'s;--snow-drift:'+((i%2?1:-1)*(12+(i%6)*7))+'px">❄</span>').join('');
-      document.body.appendChild(snow);
-    }
+    /* Сезонная цветовая тема остаётся, декоративный снег отключён. */
     document.body.classList.add('new-year-mode');
-    const header=document.querySelector('header');
-    if(header&&!header.querySelector('.new-year-decor')){
-      const decor=document.createElement('div');decor.className='new-year-decor';decor.setAttribute('aria-hidden','true');
-      decor.innerHTML='<span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span>';
-      header.prepend(decor);
-    }
   }
   const section=document.querySelector('#events .section-head');
   if(section&&!document.getElementById('holidayBanner')){
@@ -4592,3 +4582,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
  #home .home-category-copy b{font-size:14px!important}
  #home .home-category-copy small{font-size:10px!important}
 }
+
+
+/* Снег и новогодний декор отключены по просьбе пользователя */
+#ryadomSnowfall,.new-year-decor{display:none!important}
