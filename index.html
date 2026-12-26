@@ -1776,8 +1776,8 @@ header.map-view-header-hidden{display:none!important}
     <svg viewBox="0 0 84 124" role="presentation">
       <rect x="8" y="3" width="68" height="118" rx="13" fill="#fff" stroke="#4f2aa8" stroke-width="4"/>
       <rect x="30" y="9" width="24" height="4" rx="2" fill="#4f2aa8"/>
-      <path d="M42 34c-10 0-17 7-17 17 0 12 17 29 17 29s17-17 17-29c0-10-7-17-17-17Z" fill="#7046d1"/>
-      <circle cx="42" cy="51" r="6" fill="#fff"/>
+      <path class="install-pin" d="M42 34c-10 0-17 7-17 17 0 12 17 29 17 29s17-17 17-29c0-10-7-17-17-17Z" fill="#7046d1"/>
+      <circle class="install-pin-center" cx="42" cy="51" r="6" fill="#fff"/>
       <text x="42" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#4f2aa8">РЯДОМ</text>
     </svg>
   </div>
@@ -5623,6 +5623,19 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
  #placesListings .place-card .premium-content{padding:9px!important}
  #placesListings .place-card .premium-content h3{font-size:14px!important}
 }
+</style>
+
+<style id="install-phone-motion">
+.install-phone svg{transform-origin:50% 55%;animation:installPhoneFloat 4.8s ease-in-out infinite}
+.install-phone svg:focus{outline:none}
+.install-phone .install-pin{transform-box:fill-box;transform-origin:center;animation:installPinPulse 2.4s ease-in-out infinite}
+.install-phone .install-pin-center{animation:installPinDot 2.4s ease-in-out infinite}
+.install-phone svg rect:first-child{animation:installScreenGlow 3.6s ease-in-out infinite}
+@keyframes installPhoneFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.2deg)}}
+@keyframes installPinPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(112,70,209,0));transform:scale(1)}50%{filter:drop-shadow(0 0 5px rgba(112,70,209,.42));transform:scale(1.055)}}
+@keyframes installPinDot{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes installScreenGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.045)}}
+@media(prefers-reduced-motion:reduce){.install-phone svg,.install-phone .install-pin,.install-phone .install-pin-center,.install-phone svg rect:first-child{animation:none!important}}
 </style>
 </body>
 </html>
