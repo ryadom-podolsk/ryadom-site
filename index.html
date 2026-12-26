@@ -4557,6 +4557,12 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 #home .home-category-copy small{font-size:10px!important;line-height:1.2!important}
 #home .home-category-arrow{width:24px!important;height:24px!important;right:7px!important}
 @media(min-width:700px){#home .home-category-row{height:104px!important;min-height:104px!important}}
+
+/* Final home card cleanup: remove overlapping icon tiles and all snow */
+#home .home-category-row:before,#home .home-category-row:after{display:none!important;content:none!important;background:none!important}
+#home .home-category-row{padding-left:16px!important}
+#home .home-category-copy{padding-left:0!important;margin-left:0!important}
+#ryadomSnowfall,.new-year-decor,body.new-year-mode header:before,body.new-year-mode header:after{display:none!important;content:none!important;animation:none!important}
 </style>
 
 </body>
