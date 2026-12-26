@@ -1561,6 +1561,32 @@ header.map-view-header-hidden{display:none!important}
  #home .home-category-menu .home-category-copy small{font-size:11.5px!important;max-width:60%!important}
 }
 </style>
+<style id="ryadom-search-suggestions-inside">
+/* Популярные запросы — выпадающие подсказки внутри поискового блока */
+.search-wrap{position:relative;z-index:20}
+.search-wrap .search-suggestions{
+ display:none;position:absolute;top:calc(100% + 7px);left:0;right:0;
+ padding:11px;background:#fff;color:#33294a;border:1px solid #e8e1f3;
+ border-radius:14px;box-shadow:0 12px 28px rgba(34,20,62,.18);
+ flex-wrap:wrap;align-items:center;gap:7px;
+}
+.search-wrap:focus-within .search-suggestions{display:flex}
+.search-wrap .search-suggestions>span{
+ flex:0 0 100%;font-size:11px;font-weight:800;color:#81758f;
+ padding:0 2px 2px;
+}
+.search-wrap .search-suggestions button{
+ min-height:32px;padding:6px 11px;border:1px solid #e7e0f3;
+ border-radius:999px;background:#f7f4fc;color:#6045a8;
+ font-size:12px;font-weight:700;white-space:nowrap;
+}
+.search-wrap .search-suggestions button:active{background:#eee8fb}
+.search-wrap .search-suggestions button:focus-visible{outline:2px solid #b9a8f3;outline-offset:2px}
+@media(max-width:600px){
+ .search-wrap .search-suggestions{gap:6px;padding:10px}
+ .search-wrap .search-suggestions button{font-size:11px;padding:6px 10px}
+}
+</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -1587,14 +1613,16 @@ header.map-view-header-hidden{display:none!important}
   </div>
   <h1>Всё нужное<br>в твоём городе</h1>
   <p>Найди мастера, услугу или нужную вещь рядом.</p>
-  <div class="search"><input id="search" placeholder="Например, сантехник" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
-  <div class="search-quick" aria-label="Популярные запросы">
-    <span class="search-quick-label">Популярное:</span>
-    <button type="button" onclick="quickSearch('Сантехник')">Сантехник</button>
-    <button type="button" onclick="quickSearch('Электрик')">Электрик</button>
-    <button type="button" onclick="quickSearch('Ремонт')">Ремонт</button>
-    <button type="button" onclick="quickSearch('Квартиры')">Квартиры</button>
-    <button type="button" onclick="quickSearch('Детские вещи')">Детские вещи</button>
+  <div class="search-wrap">
+    <div class="search"><input id="search" placeholder="Например, сантехник" aria-label="Поиск услуг, организаций и объявлений" autocomplete="off"><button type="button" onclick="searchItems()">Найти</button></div>
+    <div class="search-suggestions" aria-label="Популярные запросы">
+      <span>Популярные запросы</span>
+      <button type="button" onclick="quickSearch('Сантехник')">Сантехник</button>
+      <button type="button" onclick="quickSearch('Электрик')">Электрик</button>
+      <button type="button" onclick="quickSearch('Ремонт')">Ремонт</button>
+      <button type="button" onclick="quickSearch('Квартиры')">Квартиры</button>
+      <button type="button" onclick="quickSearch('Детские вещи')">Детские вещи</button>
+    </div>
   </div>
 </header>
 <main>
