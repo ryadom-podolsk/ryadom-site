@@ -133,6 +133,8 @@ main{padding:19px 16px}
 .premium-contact{font-size:12px;color:#756b88;font-weight:700}
 .place-card .premium-content p{max-width:100%}
 .place-provider-type{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:0 0 6px;padding:4px 9px;border-radius:999px;background:rgba(125,82,220,.12);color:#7044bd;font-size:11px;font-weight:700;line-height:1.2}
+.master-availability{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;color:#168653;font-size:11px;font-weight:800;line-height:1.2}
+.master-availability-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e22}
 .place-category-tag{display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 8px;padding:6px 10px;border:1px solid #e6ddf7;border-radius:999px;background:#f4f0fc;color:#6548ad;font-size:11px;font-weight:800;line-height:1.25}
 .place-card .place-phone-link{color:#6045b5;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
 .place-card-master{border-color:#cfe8df!important;background:linear-gradient(180deg,#fff 0%,#fbfffd 100%)!important}
@@ -3090,6 +3092,7 @@ async function loadPlaces(){
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
       <div class="place-provider-type">${p.provider_type === 'private_master' ? 'Частный мастер' : 'Компания'}</div>
+      ${p.provider_type === 'private_master' ? '<div class="master-availability"><span class="master-availability-dot" aria-hidden="true"></span>Принимает заявки</div>' : ''}
       <div class="place-category-tag">${esc(p.category || 'Категория не указана')}</div>
       <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
