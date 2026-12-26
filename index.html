@@ -1627,14 +1627,14 @@ header.map-view-header-hidden{display:none!important}
 }
 </style>
 <style id="ryadom-organizations-category-fade">
-/* Организации города: одна крупная фотография справа с плавной сменой */
+/* Организации города: фотография справа, текст слева */
 #home .home-category-organizations{padding-left:16px!important;padding-right:42px!important}
 #home .home-category-organizations .home-category-art{
- left:auto!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;
- width:58%!important;height:100%!important;border-radius:0!important;
- background-color:transparent!important;background-repeat:no-repeat!important;
- background-position:center!important;background-size:cover!important;box-shadow:none!important;
- opacity:1;transition:opacity .55s ease!important;z-index:1!important
+ left:auto!important;right:0!important;top:0!important;bottom:0!important;
+ transform:none!important;width:58%!important;height:100%!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;opacity:1!important;z-index:0!important;
+ transition:opacity .55s ease!important;
 }
 #home .home-category-organizations .home-category-art:before,
 #home .home-category-organizations .home-category-art:after{display:none!important;content:none!important}
@@ -6102,19 +6102,25 @@ function quickSearch(value){
  const photos=['assets/ryadom-photo-1.webp','assets/ryadom-photo-2.webp','assets/ryadom-photo-3.webp','assets/ryadom-photo-4.webp'];
  let timer=null,index=0;
  function start(){
-  const card=document.querySelector('#home .home-category-organizations');
-  const art=card?.querySelector('.home-category-art');
+  const home=document.getElementById('home');
+  const art=home?.querySelector('.home-category-organizations .home-category-art');
   if(!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const showPhoto=()=>{
+   art.style.setProperty('background-image','url("'+photos[index]+'")','important');
+   art.style.setProperty('background-size','cover','important');
+   art.style.setProperty('background-position','center','important');
+   art.style.setProperty('background-repeat','no-repeat','important');
+  };
+  showPhoto();
   if(timer)clearInterval(timer);
-  art.style.backgroundImage='url("'+photos[index]+'")';
   timer=setInterval(()=>{
-   if(document.hidden||!document.getElementById('home')?.classList.contains('active'))return;
+   if(document.hidden||!home.classList.contains('active'))return;
    art.style.opacity='0';
    setTimeout(()=>{
     index=(index+1)%photos.length;
-    art.style.backgroundImage='url("'+photos[index]+'")';
+    showPhoto();
     art.style.opacity='1';
-   },350);
+   },400);
   },5000);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
