@@ -6040,5 +6040,47 @@ function quickSearch(value){
   }
 })();
 </script>
+
+<style id="ryadom-mobile-home-overlap-fix">
+/* Mobile home: keep the request button clear of the floating assistant */
+@media(max-width:600px){
+  #home .home-master-cta{
+    grid-template-columns:42px minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:10px!important;
+    padding:13px!important;
+    min-width:0!important;
+  }
+  #home .home-master-icon{width:42px!important;height:42px!important}
+  #home .home-master-copy{min-width:0!important}
+  #home .home-master-copy h2{font-size:16px!important;line-height:1.2!important}
+  #home .home-master-copy p{font-size:12px!important;line-height:1.35!important}
+  #home .home-master-button{
+    grid-column:2!important;
+    justify-self:start!important;
+    width:calc(100% - 58px)!important;
+    min-width:0!important;
+    min-height:42px!important;
+    padding:9px 12px!important;
+    white-space:normal!important;
+    text-align:center!important;
+    font-size:13px!important;
+  }
+  #home .home-master-button span{flex:none!important}
+  .ryadom-assistant-launcher{
+    right:14px!important;
+    bottom:calc(84px + env(safe-area-inset-bottom))!important;
+    width:46px!important;height:46px!important;
+  }
+  .ryadom-assistant-launcher svg{width:22px!important;height:22px!important}
+}
+@media(max-width:380px){
+  #home .home-master-cta{grid-template-columns:38px minmax(0,1fr)!important;gap:8px!important;padding:11px!important}
+  #home .home-master-icon{width:38px!important;height:38px!important}
+  #home .home-master-copy h2{font-size:15px!important}
+  #home .home-master-button{width:calc(100% - 54px)!important;font-size:12px!important}
+}
+</style>
+
 </body>
 </html>
