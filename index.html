@@ -546,7 +546,8 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
 }
 @keyframes installGradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .install-actions #installAppButton{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#6d4bd1 0%,#7955d9 35%,#8b6be7 68%,#6d4bd1 100%);background-size:220% 220%;animation:installGradientFlow 6s ease-in-out infinite,installGlowPrimary 2.8s ease-in-out infinite}
-.install-actions #installAppButton:before{content:none}
+.install-actions #installAppButton:before{content:"";position:absolute;z-index:1;top:-35%;bottom:-35%;left:-55%;width:34%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.10) 25%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.12) 75%,transparent 100%);transform:translateX(-180%) skewX(-18deg);animation:installButtonShine 3.6s ease-in-out infinite;pointer-events:none;border-radius:inherit}
+@keyframes installButtonShine{0%,48%{transform:translateX(-180%) skewX(-18deg);opacity:0}58%{opacity:1}82%,100%{transform:translateX(470%) skewX(-18deg);opacity:0}}
 .install-actions #installHelpButton{animation:installGlowHelp 3.2s ease-in-out infinite}
 .install-actions button:focus-visible{outline:3px solid #6d4bd1;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
