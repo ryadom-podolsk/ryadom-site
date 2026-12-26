@@ -4810,6 +4810,68 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 #ryadomSnowfall,.ryadom-snow,.snowfall,.snowflakes{display:none!important}
 </style>
 
+<style id="ryadom-category-banner-brand-style">
+/* Unified branded banners: lavender glass surface + full-bleed photo */
+#home .home-category-menu{display:flex!important;flex-direction:column!important;gap:10px!important}
+#home .home-category-row{
+ position:relative!important;isolation:isolate!important;display:flex!important;
+ align-items:center!important;width:100%!important;height:100px!important;min-height:100px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+ padding:12px 48px 12px 84px!important;border:1px solid #e8e1f1!important;
+ border-radius:20px!important;background-color:#f5f0fb!important;
+ background-repeat:no-repeat!important;background-size:cover!important;background-position:center 48%!important;
+ box-shadow:0 5px 16px rgba(72,43,105,.075),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ text-align:left!important;transition:transform .18s ease,box-shadow .18s ease!important
+}
+#home .home-category-master{background-image:url("assets/ryadom-photo-1.webp")!important}
+#home .home-category-ads{background-image:url("assets/ryadom-photo-2.webp")!important}
+#home .home-category-realty{background-image:url("assets/ryadom-photo-3.webp")!important}
+#home .home-category-events{background-image:url("assets/ryadom-photo-4.webp")!important}
+#home .home-category-row:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:linear-gradient(90deg,
+ rgba(248,246,251,1) 0%,rgba(248,246,251,.99) 29%,
+ rgba(248,246,251,.94) 42%,rgba(248,246,251,.78) 55%,
+ rgba(248,246,251,.43) 69%,rgba(248,246,251,.12) 84%,
+ rgba(248,246,251,0) 100%)!important
+}
+#home .home-category-row:after{display:none!important;content:none!important}
+#home .home-category-copy{
+ position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;
+ gap:4px!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;
+ margin:0!important;padding:0!important
+}
+#home .home-category-copy b{font-size:15px!important;line-height:1.2!important;font-weight:750!important;color:#292238!important;letter-spacing:-.2px!important}
+#home .home-category-copy small{font-size:11px!important;line-height:1.3!important;color:#696174!important}
+#home .home-category-art{
+ position:absolute!important;z-index:3!important;left:13px!important;top:50%!important;
+ transform:translateY(-50%)!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;width:54px!important;height:54px!important;
+ border:1px solid rgba(255,255,255,.35)!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#9632d5 0%,#702ac1 100%)!important;
+ box-shadow:0 5px 13px rgba(103,39,174,.22)!important
+}
+#home .home-category-master .home-category-art:before{content:"⚒";font-size:27px;color:#fff}
+#home .home-category-ads .home-category-art:before{content:"🛒";font-size:24px}
+#home .home-category-realty .home-category-art:before{content:"⌂";font-size:34px;color:#fff}
+#home .home-category-events .home-category-art:before{content:"▦";font-size:30px;color:#fff}
+#home .home-category-arrow{
+ position:absolute!important;z-index:4!important;right:10px!important;top:50%!important;
+ transform:translateY(-50%)!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;width:29px!important;height:29px!important;
+ border:1px solid rgba(255,255,255,.8)!important;border-radius:50%!important;
+ background:rgba(255,255,255,.94)!important;color:#7042a8!important;
+ box-shadow:0 3px 9px rgba(45,28,66,.12)!important
+}
+@media(hover:hover){#home .home-category-row:hover{transform:translateY(-1px)!important;box-shadow:0 8px 20px rgba(72,43,105,.11)!important}}
+@media(max-width:380px){
+ #home .home-category-row{height:94px!important;min-height:94px!important;padding-left:76px!important;padding-right:43px!important;border-radius:18px!important}
+ #home .home-category-art{left:10px!important;width:50px!important;height:50px!important;border-radius:15px!important}
+ #home .home-category-copy b{font-size:13px!important}
+ #home .home-category-copy small{font-size:10px!important}
+}
+</style>
+
 </body>
 </html>
 
