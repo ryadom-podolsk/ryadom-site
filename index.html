@@ -6257,3 +6257,76 @@ function quickSearch(value){
   display: none !important;
 }
 </style>
+
+
+<style id="ryadom-organization-cards-compact">
+/* Компактные карточки организаций: сохраняем фотографии и переход в подробности */
+#placesListings .place-card:not(.place-card-master){
+  grid-template-columns:96px minmax(0,1fr)!important;
+  min-height:116px!important;
+  margin:8px 0!important;
+  border:1px solid #dcebe8!important;
+  border-radius:15px!important;
+  box-shadow:0 2px 8px rgba(37,103,91,.06)!important;
+  background:#fff!important;
+}
+#placesListings .place-card:not(.place-card-master)>.place-photo,
+#placesListings .place-card:not(.place-card-master)>.place-visual{
+  width:96px!important;
+  min-height:116px!important;
+  height:100%!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  background:#eaf4f1!important;
+}
+#placesListings .place-card:not(.place-card-master)>.place-visual{
+  color:#267e70!important;
+  background:linear-gradient(145deg,#edf7f4,#e2f0ec)!important;
+}
+#placesListings .place-card:not(.place-card-master)>.place-visual>span{
+  width:42px;height:42px;display:grid;place-items:center;
+  border-radius:13px;background:#d9eee8;color:#267e70;font-size:25px;
+}
+#placesListings .place-card:not(.place-card-master)>.place-visual>small{
+  left:6px;right:6px;bottom:7px;text-align:center;
+  color:#52766e;background:#ffffffd9;font-size:9px;
+}
+#placesListings .place-card:not(.place-card-master)>.premium-content{
+  padding:10px 12px!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-kicker{
+  color:#66847d!important;font-size:10px!important;margin-bottom:3px!important;
+}
+#placesListings .place-card:not(.place-card-master) .place-provider-type,
+#placesListings .place-card:not(.place-card-master) .place-category-tag{
+  margin-bottom:5px!important;padding:4px 8px!important;
+  border:1px solid #dcebe8!important;background:#f0f7f5!important;
+  color:#39766a!important;font-size:10px!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-content h3{
+  margin:0 0 4px!important;font-size:15px!important;line-height:1.22!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-content p{
+  margin:3px 0!important;font-size:11px!important;line-height:1.35!important;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+#placesListings .place-card:not(.place-card-master) .premium-bottom{
+  margin-top:6px!important;padding-top:6px!important;gap:6px!important;
+  border-top:1px solid #edf3f1!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-more,
+#placesListings .place-card:not(.place-card-master) .premium-contact{
+  color:#39766a!important;font-size:10px!important;
+}
+@media(max-width:380px){
+  #placesListings .place-card:not(.place-card-master){
+    grid-template-columns:84px minmax(0,1fr)!important;min-height:108px!important;
+  }
+  #placesListings .place-card:not(.place-card-master)>.place-photo,
+  #placesListings .place-card:not(.place-card-master)>.place-visual{
+    width:84px!important;min-height:108px!important;
+  }
+  #placesListings .place-card:not(.place-card-master)>.premium-content{padding:9px!important}
+  #placesListings .place-card:not(.place-card-master) .premium-content h3{font-size:14px!important}
+}
+</style>
