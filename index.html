@@ -1651,19 +1651,7 @@ header.map-view-header-hidden{display:none!important}
   #home .home-master-fade-card{transition:none!important}
 }
 </style>
-#home .home-masters-section{margin-top:20px}
-#home .home-masters-fade{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-height:82px}
-#home .home-master-fade-card{
-  grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;
-  transform:translateY(5px);transition:opacity .7s ease,transform .7s ease,visibility .7s;
-}
-#home .home-master-fade-card.is-active{
-  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
-}
-@media(prefers-reduced-motion:reduce){
-  #home .home-master-fade-card{transition:none!important;transform:none!important}
-}
-</style>
+
 
 <style id="ryadom-layout-stability">
 /* Стабильная первая отрисовка: резервируем место под данные главной до ответа базы */
