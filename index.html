@@ -1965,6 +1965,12 @@ header.map-view-header-hidden{display:none!important}
   <button class="secondary home-return" type="button" onclick="navigate('home', document.querySelector('[data-view=&quot;home&quot;]'))">← На главную</button>
 </section>
   <details class="admin-panel" id="adminPanel"><summary>🔐 Модерация объявлений</summary><div class="admin-box"><p class="note">Закрытый раздел владельца сайта. Войдите под своей учётной записью.</p><form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" autocomplete="username" required placeholder="Ваш email"></label><label>Пароль<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" type="submit">Войти</button></form><div id="adminStatus" class="note" aria-live="polite"></div><div id="adminQueue"></div>
+<section class="admin-master-moderation" style="margin-top:18px;padding-top:14px;border-top:1px solid #dceaf7">
+  <h3 style="margin:0 0 8px">Заявки частных мастеров</h3>
+  <p class="note">Контакты видны только владельцу. Перед публикацией свяжитесь с мастером и подтвердите номер телефона и согласие на размещение.</p>
+  <button class="secondary" type="button" id="adminMasterRefresh">Обновить заявки мастеров</button>
+  <div id="adminMasterQueue"><p class="note">Войдите как владелец сайта, чтобы просматривать анкеты.</p></div>
+</section>
 <div class="admin-support">
   <h3 style="margin:8px 0 0">Обращения пользователей</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -4210,6 +4216,45 @@ async function loadAdminQueue(){
     adminQueue.innerHTML=rows.length?rows.map(x=>`<article class="admin-item" data-admin-id="${esc(x.id)}"><strong>${esc(x.title||'Без названия')}</strong><p>${esc(x.category||'')} · ${esc(x.subcategory||'')} · ${esc(x.price||'Цена не указана')}</p><p>Город: ${esc(x.city||'не указан')} · Адрес: ${esc(x.address||'не указан')}</p><p>Контакт автора: ${esc(x.contact||'не указан')}</p><p>${esc(x.description||'Описание не заполнено')}</p>${/недвиж/.test(String(x.category||'').toLowerCase()) && (x.property_type||x.deal_type||x.rooms||x.area) ? `<p>🏠 ${[x.property_type,x.deal_type,x.rooms ? (x.rooms+' комн.') : '',x.area ? (String(x.area).replace('.',',')+' м²') : '',x.seller_type].filter(Boolean).map(esc).join(' · ')}</p>` : ''}${(Array.isArray(x.image_urls)&&x.image_urls.length?x.image_urls:(x.image_url?[x.image_url]:[])).length?`<div class="admin-gallery">${(Array.isArray(x.image_urls)&&x.image_urls.length?x.image_urls:(x.image_url?[x.image_url]:[])).map((url,i)=>`<img src="${esc(url)}" alt="Фото объявления ${i+1}" loading="lazy">`).join('')}</div>`:'<p>Фотография не приложена</p>'}<p class="note">${x.photo_owner_confirmed?'☑ Автор подтвердил актуальность фото':'Фото без подтверждения'}<br>${x.photo_check_note?esc(x.photo_check_note):'Автоматическая проверка фото не проводилась'} · ${esc(x.created_at||'')}</p><div class="admin-actions"><button class="primary" type="button" data-admin-action="approve">Одобрить и опубликовать</button><button class="admin-reject" type="button" data-admin-action="reject">Отклонить</button></div></article>`).join(''):'<p class="note">Новых заявок пока нет.</p>';
   }catch(e){adminStatus.textContent=e.message;}
 }
+
+const adminMasterQueue=document.getElementById('adminMasterQueue');
+async function loadAdminMasterQueue(){
+  if(!ryadomAdminToken||!adminMasterQueue)return;
+  adminMasterQueue.innerHTML='<p class="note">Загружаем анкеты…</p>';
+  try{
+    const rows=await adminApi('master_submission_requests?select=id,name,phone,specialization,city,description,created_at,moderation_status,is_active&moderation_status=eq.pending&is_active=eq.false&order=created_at.asc');
+    adminMasterQueue.innerHTML=rows.length?rows.map(x=>'<article class="admin-item" data-master-request="'+esc(x.id)+'"><strong>'+esc(x.name)+'</strong><p><b>Телефон:</b> <a href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a></p><p><b>Специализация:</b> '+esc(x.specialization)+'</p><p><b>Город:</b> '+esc(x.city)+'</p><p>'+esc(x.description||'Описание не указано')+'</p><p class="note">Получена: '+esc(x.created_at||'')+'</p><label class="realty-confirm"><input type="checkbox" class="master-contact-verified"><span>Я связался с мастером, проверил номер телефона и подтвердил согласие на размещение.</span></label><div class="admin-actions"><button class="primary" type="button" data-master-action="approve">Одобрить и добавить в каталог</button><button class="admin-reject" type="button" data-master-action="reject">Отклонить</button></div></article>').join(''):'<p class="note">Заявок мастеров на проверке нет.</p>';
+  }catch(error){adminMasterQueue.innerHTML='<p class="note">Не удалось загрузить заявки: '+esc(error.message)+'</p>';}
+}
+document.getElementById('adminMasterRefresh')?.addEventListener('click',loadAdminMasterQueue);
+adminMasterQueue?.addEventListener('click',async event=>{
+  const button=event.target.closest('button[data-master-action]');
+  if(!button||!ryadomAdminToken)return;
+  const item=button.closest('[data-master-request]');
+  const id=item?.dataset.masterRequest;
+  if(!id)return;
+  const decision=button.dataset.masterAction;
+  const verified=!!item.querySelector('.master-contact-verified')?.checked;
+  if(decision==='approve'&&!verified){
+    adminStatus.textContent='Сначала подтвердите связь с мастером и проверку контакта.';
+    return;
+  }
+  if(decision==='approve'&&!window.confirm('Добавить этого мастера в публичный каталог?'))return;
+  if(decision==='reject'&&!window.confirm('Отклонить эту заявку?'))return;
+  button.disabled=true;
+  try{
+    const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/moderate_master_submission',{
+      method:'POST',
+      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomAdminToken,'Content-Type':'application/json'},
+      body:JSON.stringify({p_request_id:id,p_decision:decision,p_contact_verified:verified})
+    });
+    const body=await response.text();
+    if(!response.ok)throw new Error(body||'Не удалось обработать заявку');
+    adminStatus.textContent=decision==='approve'?'Мастер одобрен и добавлен в каталог.':'Заявка отклонена.';
+    await loadAdminMasterQueue();
+  }catch(error){adminStatus.textContent='Ошибка модерации: '+error.message;button.disabled=false;}
+});
+
 adminLoginForm?.addEventListener('submit',async e=>{
   e.preventDefault();adminStatus.textContent='Проверяем вход…';
   try{
@@ -4221,6 +4266,7 @@ adminLoginForm?.addEventListener('submit',async e=>{
     adminLoginForm.style.display='none';
     adminStatus.textContent='Вы вошли как владелец сайта.';
     await loadAdminQueue();
+    await loadAdminMasterQueue();
     await loadAdminSupport();
   }catch(err){ryadomAdminToken=null;adminStatus.textContent=err.message;}
 });
