@@ -3388,7 +3388,7 @@ list.querySelectorAll('.place-card').forEach(card => {
         <div class="place-dialog-details">
           ${p.city ? `<p class="place-detail"><span aria-hidden="true">📍</span><span><small>Город</small>${esc(p.city)}</span></p>` : ''}
           ${p.address ? `<p class="place-detail"><span aria-hidden="true">⌖</span><span><small>Адрес</small>${esc(p.address)}</span></p>` : ''}
-          <p class="place-detail place-phone-access"><span aria-hidden="true">☎</span><span><small>Телефон</small><button type="button" class="place-reveal-phone" style="border:0;background:none;color:#6d4bd1;font:inherit;font-weight:750;padding:4px 0;cursor:pointer">Показать телефон</button><span class="place-phone-result" aria-live="polite"></span></span></p>
+          <p class="place-detail place-phone-access"><span aria-hidden="true">☎</span><span><small>Телефон</small><button type="button" class="place-reveal-phone" style="border:0;background:#6d4bd1;color:#fff;font:inherit;font-size:13px;font-weight:750;padding:10px 14px;border-radius:11px;cursor:pointer">${p.provider_type === 'private_master' ? 'Позвонить ' + esc(String(p.name || 'мастер').split(/[—–-]/)[0].trim() || 'мастер') : 'Показать телефон'}</button><span class="place-phone-result" aria-live="polite"></span></span></p>
         </div>
         ${p.description ? `<div class="place-dialog-description">${esc(p.description)}</div>` : ''}
         <div class="place-dialog-actions">
@@ -3407,38 +3407,79 @@ list.querySelectorAll('.place-card').forEach(card => {
     const revealPhoneButton = modal.querySelector('.place-reveal-phone');
     revealPhoneButton?.addEventListener('click', async () => {
       const result = modal.querySelector('.place-phone-result');
-      if(!ryadomUserSession?.access_token){
-        if(result) result.textContent = ' Войдите или зарегистрируйтесь в разделе «Профиль». После входа откройте карточку снова.';
-        modal.querySelector('.place-dialog-close')?.click();
-        const profileTab=document.querySelector('[data-view="profile"]');
-        if(profileTab) navigate('profile',profileTab);
-        return;
-      }
-      revealPhoneButton.disabled=true;
-      if(result) result.textContent=' Загружаем номер…';
+      revealPhoneButton.disabled = true;
+      revealPhoneButton.textContent = 'Получаем номер…';
+      if(result) result.textContent = '';
       try{
-        const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_place_phone',{
-          method:'POST',
-          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json'},
-          body:JSON.stringify({p_place_id:p.id})
+        const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_place_phone', {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({p_place_id: p.id})
         });
         if(!response.ok) throw new Error(await response.text());
-        const phone=await response.json();
-        if(!phone){if(result) result.textContent=' Номер пока не указан.';return;}
-        const link=document.createElement('a');
-        link.href='tel:'+String(phone).replace(/[^0-9+*#,;]/g,'');
-        link.textContent=phone;
-        link.style.cssText='display:inline-block;margin-top:4px;color:#6d4bd1;font-weight:800;text-decoration:none';
-        if(result){result.textContent=' ';result.appendChild(link);}
-        const call=document.createElement('a');
-        call.className='place-dialog-action';
-        call.href=link.href;
-        call.textContent='☎ Позвонить';
-        modal.querySelector('.place-dialog-actions')?.prepend(call);
+        const phone = await response.json();
+        if(!phone){
+          if(result) result.textContent = p.provider_type === 'private_master'
+            ? ' Телефон пока недоступен: согласие мастера на публикацию не подтверждено.'
+            : ' Номер пока не указан.';
+          revealPhoneButton.textContent = 'Попробовать ещё раз';
+          revealPhoneButton.disabled = false;
+          return;
+        }
+
+        const cleanPhone = String(phone).replace(/[^0-9+*#,;]/g, '');
+        const phoneLink = document.createElement('a');
+        phoneLink.href = 'tel:' + cleanPhone;
+        phoneLink.textContent = String(phone);
+        phoneLink.style.cssText = 'display:inline-block;margin:5px 0;color:#6d4bd1;font-weight:850;font-size:17px;text-decoration:none';
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
+
+        const callLink = document.createElement('a');
+        callLink.href = phoneLink.href;
+        callLink.textContent = 'Позвонить';
+        callLink.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;background:#6d4bd1;color:#fff;text-decoration:none;font-size:12px;font-weight:800';
+
+        const copyButton = document.createElement('button');
+        copyButton.type = 'button';
+        copyButton.textContent = 'Скопировать номер';
+        copyButton.style.cssText = 'padding:9px 13px;border:1px solid #e5def1;border-radius:10px;background:#fff;color:#6045aa;font:inherit;font-size:12px;font-weight:800;cursor:pointer';
+        copyButton.addEventListener('click', async () => {
+          try {
+            if(navigator.clipboard && window.isSecureContext){
+              await navigator.clipboard.writeText(String(phone));
+            } else {
+              const temp = document.createElement('textarea');
+              temp.value = String(phone);
+              temp.style.position = 'fixed';
+              temp.style.opacity = '0';
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand('copy');
+              temp.remove();
+            }
+            copyButton.textContent = 'Скопировано';
+          } catch(copyError) {
+            copyButton.textContent = 'Не удалось скопировать';
+          }
+        });
+
+        actions.append(callLink, copyButton);
+        if(result){
+          result.replaceChildren(phoneLink, actions);
+        }
+        revealPhoneButton.hidden = true;
       }catch(error){
-        if(result) result.textContent=' Не удалось получить номер. Попробуйте позже.';
-        console.error('Не удалось получить телефон мастера:',error);
-      }finally{revealPhoneButton.disabled=false;}
+        if(result) result.textContent = ' Не удалось получить номер. Попробуйте ещё раз.';
+        revealPhoneButton.textContent = 'Попробовать ещё раз';
+        console.error('Не удалось получить телефон:', error);
+      }finally{
+        revealPhoneButton.disabled = false;
+      }
     });
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
