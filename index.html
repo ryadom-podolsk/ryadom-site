@@ -1825,7 +1825,7 @@ header.map-view-header-hidden{display:none!important}
   </div>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город мастера" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
-    <select id="placesCategoryFilter" aria-label="Специализация мастера" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
+    <select id="placesCategoryFilter" aria-label="Специализация мастера" onchange="applyPlaceSearch()"><option value="__all__">Все категории</option></select>
   </div>
   <div id="placesListings">
     <div class="empty">Загрузка частных мастеров...</div>
@@ -2869,6 +2869,7 @@ function applyPlaceSearch(){
   const query=normalizePlaceFilter(document.getElementById('search')?.value);
   const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
   const category=normalizePlaceFilter(document.getElementById('placesCategoryFilter')?.value);
+  const allCategories=!category || category==='__all__';
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
@@ -2876,7 +2877,7 @@ function applyPlaceSearch(){
     const cardCity=normalizePlaceFilter(card.dataset.city||card.querySelector('.premium-kicker')?.textContent);
     const cardCategory=normalizePlaceFilter(card.dataset.category||card.querySelector('.place-category-tag')?.textContent);
     const cityMatch=!city || cardCity.includes(city);
-    const categoryMatch=!category || cardCategory===category;
+    const categoryMatch=allCategories || cardCategory===category;
     const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
     card.hidden=!match;
     if(match) visible++;
@@ -2884,7 +2885,7 @@ function applyPlaceSearch(){
   const list=document.getElementById('placesListings');
   if(list){
     let note=list.querySelector('.place-search-empty');
-    const hasFilter=Boolean(query||city||category);
+    const hasFilter=Boolean(query||city||!allCategories);
     if(hasFilter && cards.length && visible===0){
       if(!note){note=document.createElement('p');note.className='empty place-search-empty';list.appendChild(note);}
       note.textContent='Ничего не найдено. Попробуйте изменить фильтры.';
@@ -3304,7 +3305,7 @@ async function loadPlaces(providerType='private_master'){
     if(categorySelect){
       const selectedCategory=categorySelect.value;
       const categories=[...new Set(places.map(p=>canonicalPlaceCategory(p.category)))].sort((a,b)=>a.localeCompare(b,'ru'));
-      categorySelect.innerHTML='<option value="">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+      categorySelect.innerHTML='<option value="__all__">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
     const placesCount=document.getElementById('placesCount');
