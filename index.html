@@ -1767,6 +1767,103 @@ header.map-view-header-hidden{display:none!important}
   #home .home-category-copy small{font-size:10px!important}
 }
 </style>
+
+<style id="ryadom-home-category-plain-final">
+/* Главная: обычные карточки разделов без фотографий и фоновых баннеров */
+#home .home-category-menu{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+}
+#home .home-category-menu .home-category-row,
+#home .home-category-menu .home-category-master,
+#home .home-category-menu .home-category-ads,
+#home .home-category-menu .home-category-realty,
+#home .home-category-menu .home-category-events{
+  height:82px!important;
+  min-height:82px!important;
+  max-height:82px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:10px 43px 10px 69px!important;
+  border:1px solid #e3daf4!important;
+  border-radius:15px!important;
+  background:#f7f4fc!important;
+  background-image:none!important;
+  background-color:#f7f4fc!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+#home .home-category-menu .home-category-row *,
+#home .home-category-menu .home-category-row{
+  background-image:none!important;
+}
+#home .home-category-menu .home-category-row:before,
+#home .home-category-menu .home-category-row:after{
+  display:none!important;
+  content:none!important;
+}
+#home .home-category-menu .home-category-art{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:43px!important;
+  height:43px!important;
+  left:12px!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  border-radius:13px!important;
+  background:#ebe3f8!important;
+  box-shadow:none!important;
+}
+#home .home-category-menu .home-category-art img,
+#home .home-category-menu .home-category-row img,
+#home .home-category-menu .home-category-row picture,
+#home .home-category-menu .home-category-photo,
+#home .home-category-menu .home-category-image{
+  display:none!important;
+}
+#home .home-category-menu .home-category-copy{
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:0!important;
+}
+#home .home-category-menu .home-category-copy b{
+  color:#38245f!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+}
+#home .home-category-menu .home-category-copy small{
+  color:#625477!important;
+  font-size:11px!important;
+  line-height:1.3!important;
+}
+#home .home-category-menu .home-category-arrow{
+  right:9px!important;
+  background:#fff!important;
+  color:#7045bd!important;
+  box-shadow:none!important;
+}
+@media(max-width:380px){
+  #home .home-category-menu .home-category-row,
+  #home .home-category-menu .home-category-master,
+  #home .home-category-menu .home-category-ads,
+  #home .home-category-menu .home-category-realty,
+  #home .home-category-menu .home-category-events{
+    height:78px!important;min-height:78px!important;max-height:78px!important;
+    padding-left:64px!important;
+  }
+  #home .home-category-menu .home-category-art{left:10px!important;width:40px!important;height:40px!important}
+}
+</style>
+
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
