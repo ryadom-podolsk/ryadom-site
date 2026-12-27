@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" role="img" aria-labelledby="title">
-<title id="title">РЯДОМ — Услуги • Мастера • Объявления • Афиша</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="title">
+<title id="title">РЯДОМ</title>
 <defs>
- <radialGradient id="disc" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#f8f6ff"/><stop offset="1" stop-color="#d9d2e8"/></radialGradient>
- <linearGradient id="pin" x1="20%" y1="0%" x2="85%" y2="100%"><stop stop-color="#b58cff"/><stop offset=".38" stop-color="#8959e8"/><stop offset="1" stop-color="#5424b7"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#38205f" flood-opacity=".22"/></filter>
+ <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6be7"/><stop offset=".55" stop-color="#6d4bd1"/><stop offset="1" stop-color="#4f2da8"/></linearGradient>
 </defs>
-<g transform="translate(14 19) scale(.92)">
- <circle cx="104" cy="104" r="96" fill="url(#disc)" filter="url(#shadow)"/>
- <path d="M104 29c-43 0-72 31-72 71 0 48 72 113 72 113s72-65 72-113c0-40-29-71-72-71Zm0 41a31 31 0 1 1 0 62 31 31 0 0 1 0-62Z" fill="url(#pin)" fill-rule="evenodd" filter="url(#shadow)"/>
+<g transform="translate(5 8)">
+ <path d="M75 5C35 5 7 34 7 74c0 48 68 88 68 88s68-40 68-88C143 34 115 5 75 5Z" fill="url(#brand)"/>
+ <path d="m75 34-43 36a7 7 0 0 0 9 11l34-28 34 28a7 7 0 0 0 9-11L75 34Z" fill="#fff"/>
+ <path d="M43 78v37h64V78L75 54 43 78Z" fill="#fff"/>
+ <rect x="62" y="91" width="11" height="14" rx="2.5" fill="#6d4bd1"/>
+ <rect x="78" y="91" width="11" height="14" rx="2.5" fill="#6d4bd1"/>
 </g>
-<text x="225" y="126" fill="#302052" font-family="Arial,sans-serif" font-size="100" font-weight="800">РЯДОМ</text>
-<path d="M225 153 Q500 166 790 153" fill="none" stroke="#6D4BD1" stroke-width="5" stroke-linecap="round"/>
-<text x="228" y="197" fill="#51456A" font-family="Arial,sans-serif" font-size="23" font-weight="600">Услуги • Мастера • Объявления • Афиша</text>
+<text x="185" y="119" fill="#302052" font-family="Arial,sans-serif" font-size="108" font-weight="800" letter-spacing="1">РЯДОМ</text>
+<path d="M190 143 Q470 151 735 143" fill="none" stroke="#8b6be7" stroke-width="5" stroke-linecap="round"/>
 </svg>
