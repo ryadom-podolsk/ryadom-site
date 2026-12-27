@@ -6429,5 +6429,62 @@ function quickSearch(value){
 #home .home-category-menu .home-category-row picture{display:none!important}
 </style>
 
+
+<style id="ryadom-home-buttons-and-master-motion">
+/* Фирменные кнопки перехода к полным каталогам */
+#home #homeOrganizationsSection .section-head>.text-link,
+#home #homeMastersSection .section-head>.text-link{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;min-height:36px!important;padding:8px 13px!important;
+ border:1px solid #6848bd!important;border-radius:11px!important;
+ background:#6848bd!important;color:#fff!important;
+ font-size:12px!important;font-weight:700!important;line-height:1.2!important;
+ text-decoration:none!important;box-shadow:none!important;
+ transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+#home #homeOrganizationsSection .section-head>.text-link:active,
+#home #homeMastersSection .section-head>.text-link:active{
+ background:#52349f!important;transform:scale(.97)!important;
+}
+#home #homeOrganizationsSection .section-head>.text-link:focus-visible,
+#home #homeMastersSection .section-head>.text-link:focus-visible{
+ outline:3px solid rgba(104,72,189,.25)!important;outline-offset:2px!important;
+}
+/* Ненавязчивое появление карточек мастеров и короткая реакция на касание */
+#home #homeMastersListings .home-organization-card{
+ animation:ryadomMasterCardIn .42s ease both;
+ transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+#home #homeMastersListings .home-organization-card:active{
+ border-color:#b9a2e8!important;
+ box-shadow:0 0 0 3px rgba(104,72,189,.12)!important;
+ transform:scale(.99)!important;
+}
+#home #homeMastersListings .home-organization-card .home-organizations-arrow{
+ transition:transform .18s ease,color .18s ease!important;
+}
+#home #homeMastersListings .home-organization-card:active .home-organizations-arrow{
+ transform:translateX(3px)!important;color:#6848bd!important;
+}
+@keyframes ryadomMasterCardIn{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(hover:hover){
+ #home #homeOrganizationsSection .section-head>.text-link:hover,
+ #home #homeMastersSection .section-head>.text-link:hover{
+  background:#5839a8!important;box-shadow:0 3px 9px rgba(72,48,135,.16)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #home #homeMastersListings .home-organization-card,
+ #home #homeMastersListings .home-organization-card .home-organizations-arrow,
+ #home #homeOrganizationsSection .section-head>.text-link,
+ #home #homeMastersSection .section-head>.text-link{
+  animation:none!important;transition:none!important;
+ }
+}
+</style>
+
 </body>
 </html>
