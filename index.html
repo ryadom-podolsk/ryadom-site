@@ -3623,7 +3623,7 @@ list.querySelectorAll('.place-card').forEach(card => {
       try{
         const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_place_phone',{
           method:'POST',
-          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+(ryadomUserSession?.access_token || SUPABASE_PUBLISHABLE_KEY),'Content-Type':'application/json'},
+          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+(ryadomUserSession?.access_token || SUPABASE_PUBLISHABLE_KEY),'Content-Type':'application/json','Content-Profile':'public'},
           body:JSON.stringify({p_place_id:p.id})
         });
         if(!response.ok) throw new Error(await response.text());
