@@ -1642,6 +1642,38 @@ header.map-view-header-hidden{display:none!important}
   .home-loading-skeleton{animation:none!important}
 }
 </style>
+
+<style id="ryadom-mobile-motion-fix">
+/* На телефонах убираем движения, которые могут выглядеть как рывки при загрузке и прокрутке */
+@media(max-width:768px){
+  #home .home-category-menu .home-category-row,
+  #home .home-organizations-section,
+  #home .home-masters-section,
+  #home .home-organization-card,
+  #home .home-master-fade-card,
+  .install-actions #installAppButton,
+  .install-actions #installHelpButton,
+  .install-actions #installAppButton:before,
+  .install-phone svg,
+  .install-phone .install-pin,
+  .install-phone .install-pin-center,
+  .install-phone svg rect:first-child,
+  .ryadom-seasonal-decor span,
+  #ryadomSnowfall span,
+  .new-year-decor span{
+    animation:none!important;
+    transition:none!important;
+  }
+  #home .home-category-menu .home-category-row,
+  #home .home-organizations-section,
+  #home .home-masters-section,
+  #home .home-organization-card,
+  #home .home-master-fade-card,
+  .install-phone svg{
+    transform:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -3197,7 +3229,7 @@ function startHomeMastersFade(){
   if(!list) return;
   if(homeMastersFadeTimer){clearInterval(homeMastersFadeTimer);homeMastersFadeTimer=null;}
   const cards=[...list.querySelectorAll('.home-master-fade-card')];
-  if(cards.length<2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(cards.length<2 || window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)').matches) return;
   let active=0;
   homeMastersFadeTimer=setInterval(()=>{
     if(document.hidden || !document.getElementById('home')?.classList.contains('active')) return;
