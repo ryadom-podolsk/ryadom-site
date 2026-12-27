@@ -6175,3 +6175,41 @@ function quickSearch(value){
 
 </body>
 </html>
+
+
+<style id="ryadom-iphone-category-banner-stability">
+/* Stabilize the central home banners on narrow Safari viewports.
+   The banner photos are CSS backgrounds, so they do not participate in sizing. */
+#home,
+#home .home-category-menu{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+#home .home-category-menu{
+  align-items:stretch;
+  overflow-x:clip;
+}
+#home .home-category-row{
+  display:flex!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#home .home-category-copy{
+  min-width:0!important;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  #home .home-category-row{
+    transform:none;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
