@@ -1627,6 +1627,21 @@ header.map-view-header-hidden{display:none!important}
 }
 </style>
 
+<style id="ryadom-layout-stability">
+/* Стабильная первая отрисовка: резервируем место под данные главной до ответа базы */
+.home-loading-skeleton{
+  display:block;width:100%;height:68px;min-height:68px;border:1px solid #e8e2f4;
+  border-radius:14px;background:linear-gradient(90deg,#f3f0f8 0%,#faf9fc 50%,#f3f0f8 100%);
+}
+.home-organizations-section[aria-busy="true"]{animation:none!important}
+#home .home-organizations-section{animation:none}
+@media(max-width:600px){
+  .home-loading-skeleton{height:66px;min-height:66px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-loading-skeleton{animation:none!important}
+}
+</style>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -1681,13 +1696,17 @@ header.map-view-header-hidden{display:none!important}
       </button>
 
     </div>
-    <section id="homeOrganizationsSection" class="home-organizations-section" hidden>
+    <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
-      <div id="homeOrganizationsListings" class="home-organizations-list"></div>
+      <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
+        <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
+      </div>
     </section>
-    <section id="homeMastersSection" class="home-organizations-section home-masters-section" hidden>
+    <section id="homeMastersSection" class="home-organizations-section home-masters-section" aria-busy="true">
       <div class="section-head"><h2>Мастера рядом</h2><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button></div>
-      <div id="homeMastersListings" class="home-organizations-list home-masters-fade" aria-live="polite"></div>
+      <div id="homeMastersListings" class="home-organizations-list home-masters-fade" aria-live="polite" aria-hidden="true">
+        <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
+      </div>
     </section>
     <div class="panel home-master-cta">
       <div class="home-master-icon" aria-hidden="true">
@@ -3155,7 +3174,9 @@ async function loadHomeOrganizations(){
     );
     if(!response.ok) throw new Error('Не удалось загрузить организации');
     const companies=await response.json();
+    section.setAttribute('aria-busy','false');
     if(!companies.length){section.hidden=true;return;}
+    list.removeAttribute('aria-hidden');
     list.innerHTML=companies.map(company=>`
       <button class="home-organization-card" type="button" onclick="navigate('organizations')">
         ${company.image_url && /^(https?:\/\/)/i.test(String(company.image_url)) ? `<img src="${esc(company.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⌂</span>'}
@@ -3165,6 +3186,7 @@ async function loadHomeOrganizations(){
     section.hidden=false;
   }catch(error){
     section.hidden=true;
+    section.setAttribute('aria-busy','false');
     console.error('Не удалось загрузить организации на главной:',error);
   }
 }
@@ -3197,7 +3219,9 @@ async function loadHomeMasters(){
     );
     if(!response.ok) throw new Error('Не удалось загрузить мастеров');
     const masters=await response.json();
+    section.setAttribute('aria-busy','false');
     if(!masters.length){section.hidden=true;return;}
+    list.removeAttribute('aria-hidden');
     list.innerHTML=masters.map((master,index)=>`
       <button class="home-organization-card home-master-fade-card${index===0?' is-active':''}" type="button" aria-hidden="${index!==0}" onclick="showCategory('Услуги и мастера')">
         ${master.image_url && /^(https?:\/\/)/i.test(String(master.image_url)) ? `<img src="${esc(master.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⚒</span>'}
@@ -3208,6 +3232,7 @@ async function loadHomeMasters(){
     startHomeMastersFade();
   }catch(error){
     section.hidden=true;
+    section.setAttribute('aria-busy','false');
     console.error('Не удалось загрузить мастеров на главной:',error);
   }
 }
