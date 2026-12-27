@@ -3212,7 +3212,7 @@ async function loadHomeOrganizations(){
     list.removeAttribute('aria-hidden');
     list.innerHTML=companies.map(company=>`
       <button class="home-organization-card" type="button" onclick="navigate('organizations')">
-        ${company.image_url && /^(https?:\/\/)/i.test(String(company.image_url)) ? `<img src="${esc(company.image_url)}" alt="" loading="lazy">` : '<span class="home-organization-icon" aria-hidden="true">⌂</span>'}
+        <span class="home-organization-icon" aria-hidden="true">⌂</span>
         <span class="home-organization-copy"><strong>${esc(company.name || 'Организация')}</strong><small>${esc([company.category,company.city].filter(Boolean).join(' · ') || 'Подольск и Климовск')}</small></span>
         <span class="home-organization-arrow" aria-hidden="true">›</span>
       </button>`).join('');
@@ -6535,5 +6535,44 @@ function quickSearch(value){
   #home{
     padding-bottom:calc(132px + env(safe-area-inset-bottom))!important;
   }
+}
+</style>
+
+
+<style id="ryadom-home-organization-compact-v2">
+/* Компактный блок организаций на главной: без фотографий, без изменения переходов */
+#home .home-organizations-section{margin-top:18px}
+#home .home-organizations-section>.section-head{margin-bottom:10px;align-items:center}
+#home .home-organizations-section>.section-head .text-link{
+  padding:0;border:0;background:transparent;box-shadow:none;
+  color:#2685e8;font-size:14px;font-weight:650;white-space:nowrap
+}
+#home .home-organizations-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#home .home-organization-card:not(.home-master-fade-card){
+  display:grid;grid-template-columns:48px minmax(0,1fr) 14px;align-items:center;
+  gap:12px;width:100%;min-height:76px;padding:10px 12px;
+  border:1px solid #e8e4ef;border-radius:16px;background:#fff;
+  box-shadow:0 2px 8px rgba(43,35,68,.045);text-align:left
+}
+#home .home-organization-card:not(.home-master-fade-card) .home-organization-icon{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:13px;
+  background:#f0ebfc;color:#7651ce;font-size:24px
+}
+#home .home-organization-card:not(.home-master-fade-card) .home-organization-copy{
+  display:flex;flex-direction:column;gap:4px;min-width:0
+}
+#home .home-organization-card:not(.home-master-fade-card) .home-organization-copy strong{
+  color:#292633;font-size:15px;line-height:1.25;font-weight:750;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden
+}
+#home .home-organization-card:not(.home-master-fade-card) .home-organization-copy small{
+  color:#85818e;font-size:12px;line-height:1.3;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden
+}
+#home .home-organization-card:not(.home-master-fade-card) .home-organization-arrow{color:#7651ce;font-size:25px;line-height:1}
+@media(max-width:600px){
+  #home .home-organizations-section{margin-top:16px}
+  #home .home-organization-card:not(.home-master-fade-card){min-height:72px;padding:9px 11px;gap:10px}
+  #home .home-organization-card:not(.home-master-fade-card) .home-organization-icon{width:44px;height:44px}
 }
 </style>
