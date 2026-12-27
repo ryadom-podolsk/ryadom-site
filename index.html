@@ -3327,6 +3327,8 @@ async function loadPlaces(providerType='private_master'){
     if(panelDescription) panelDescription.textContent=providerType === 'private_master' ? 'Специалисты Подольска и Климовска для дома, ремонта и других задач.' : 'Компании и организации Подольска и Климовска. Выберите организацию, чтобы посмотреть информацию и контакты.';
     const mastersBanner=document.getElementById('privateMastersBanner');
     if(mastersBanner) mastersBanner.hidden=providerType !== 'private_master';
+    const masterGroups=document.getElementById('masterServiceGroups');
+    if(masterGroups) masterGroups.hidden=providerType !== 'private_master';
     if(panelTitle) panelTitle.hidden=providerType === 'private_master';
     if(panelDescription) panelDescription.hidden=providerType === 'private_master';
 
