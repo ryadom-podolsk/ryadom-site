@@ -2791,7 +2791,7 @@ userSignUpButton?.addEventListener('click',async()=>{
 });
 userEmailOtpForm?.addEventListener('submit',async event=>{
   event.preventDefault();
-  const token=(userEmailOtpInput?.value||'').replace(/\\D/g,'');
+  const token=(userEmailOtpInput?.value||'').replace(/\D/g,'');
   if(token.length!==6){userAuthStatus.textContent='Введите все 6 цифр из письма.';return;}
   const submit=userEmailOtpForm.querySelector('button[type="submit"]');
   submit.disabled=true;userAuthStatus.textContent='Проверяем код…';
