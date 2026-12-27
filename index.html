@@ -2996,6 +2996,9 @@ function navigate(id, btn){
     const panel=document.getElementById('placesPanel');
     const listings=document.getElementById('catalogListings');
     if(panel && listings && panel.parentElement!==document.getElementById('catalog')) listings.before(panel);
+    // В каталоге «Услуги и мастера» всегда показываем частных специалистов,
+    // даже если до этого пользователь открывал каталог организаций.
+    if(loadedPlaceType !== 'private_master') loadPlaces('private_master');
     renderCatalog();
   }
   if(id === 'organizations'){
