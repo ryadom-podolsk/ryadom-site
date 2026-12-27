@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
- <linearGradient id="brand" x1="8%" y1="4%" x2="92%" y2="100%"><stop stop-color="#8b6be7"/><stop offset=".52" stop-color="#6d4bd1"/><stop offset="1" stop-color="#4f2da8"/></linearGradient>
- <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-</defs>
-<rect x="22" y="22" width="468" height="468" rx="126" fill="url(#brand)"/>
-<path d="M256 88 104 216a20 20 0 0 0 26 30l126-106 126 106a20 20 0 0 0 26-30L256 88Z" fill="#fff"/>
-<path d="M143 232v113c0 12 10 22 22 22h182c12 0 22-10 22-22V232L256 139 143 232Z" fill="#fff"/>
-<rect x="205" y="279" width="42" height="48" rx="9" fill="#6d4bd1"/>
-<rect x="265" y="279" width="42" height="48" rx="9" fill="#6d4bd1"/>
-<path d="M22 148V148C22 78 78 22 148 22h216c70 0 126 56 126 126v18C350 93 164 83 22 148Z" fill="url(#shine)"/>
+<defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6be7"/><stop offset="1" stop-color="#542eae"/></linearGradient></defs>
+<rect x="22" y="22" width="468" height="468" rx="126" fill="#fff"/>
+<path d="M256 68C158 68 91 139 91 232c0 104 165 222 165 222s165-118 165-222C421 139 354 68 256 68Z" fill="url(#brand)"/>
+<path d="m256 151-112 94a17 17 0 0 0 22 26l90-76 90 76a17 17 0 0 0 22-26l-112-94Z" fill="#fff"/>
+<path d="M169 257v95c0 10 8 18 18 18h138c10 0 18-8 18-18v-95l-87-73-87 73Z" fill="#fff"/>
+<rect x="219" y="291" width="28" height="37" rx="7" fill="#6d4bd1"/>
+<rect x="265" y="291" width="28" height="37" rx="7" fill="#6d4bd1"/>
 </svg>
