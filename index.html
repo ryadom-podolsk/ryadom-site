@@ -6457,3 +6457,41 @@ function quickSearch(value){
   .bottom-nav{box-sizing:border-box}
 }
 </style>
+
+
+<style id="ryadom-home-master-and-bottom-space">
+/* На главной показываем больше названия мастера, не обрезая его одной строкой */
+@media(max-width:600px){
+  #home .home-master-fade-card{
+    min-height:94px;
+    grid-template-columns:58px minmax(0,1fr) 16px;
+    gap:12px;
+    padding:13px 14px;
+  }
+  #home .home-master-fade-card .home-organization-copy{
+    min-width:0;
+    white-space:normal;
+  }
+  #home .home-master-fade-card .home-organization-copy strong{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    white-space:normal;
+    overflow:hidden;
+    text-overflow:clip;
+    line-height:1.25;
+  }
+  #home .home-master-fade-card .home-organization-copy small{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    white-space:normal;
+    overflow:hidden;
+    line-height:1.3;
+  }
+  /* Даём прокрутить блок «Нужен мастер?» выше фиксированного нижнего меню */
+  #home{
+    padding-bottom:calc(132px + env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
