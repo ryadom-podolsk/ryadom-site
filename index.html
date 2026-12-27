@@ -1823,6 +1823,15 @@ header.map-view-header-hidden{display:none!important}
       <small>Для дома, ремонта и других задач</small>
     </span>
   </div>
+  <div id="masterServiceGroups" class="master-service-groups" aria-label="Категории услуг мастеров">
+    <button type="button" class="master-service-chip is-active" data-master-group="__all__" onclick="filterMasterGroup('__all__')">Все мастера</button>
+    <button type="button" class="master-service-chip" data-master-group="repair" onclick="filterMasterGroup('repair')">Ремонт и мастера</button>
+    <button type="button" class="master-service-chip" data-master-group="locks" onclick="filterMasterGroup('locks')">Замки и двери</button>
+    <button type="button" class="master-service-chip" data-master-group="plumbing" onclick="filterMasterGroup('plumbing')">Сантехника</button>
+    <button type="button" class="master-service-chip" data-master-group="climate" onclick="filterMasterGroup('climate')">Кондиционеры и вентиляция</button>
+    <button type="button" class="master-service-chip" data-master-group="heating" onclick="filterMasterGroup('heating')">Отопление и котлы</button>
+    <button type="button" class="master-service-chip" data-master-group="appliances" onclick="filterMasterGroup('appliances')">Ремонт техники</button>
+  </div>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город мастера" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
     <select id="placesCategoryFilter" aria-label="Специализация мастера" onchange="applyPlaceSearch()"><option value="__all__">Все категории</option></select>
@@ -2865,6 +2874,25 @@ function canonicalPlaceCategory(value){
   if(/торгов|магазин|тц/.test(v)) return 'Магазины и торговые центры';
   return 'Другое';
 }
+let activeMasterGroup='__all__';
+function masterServiceGroup(value){
+  const v=normalizePlaceFilter(value);
+  if(/замк|двер|вскрыт/.test(v)) return 'locks';
+  if(/сантех|водопровод|канализац|газовщик/.test(v)) return 'plumbing';
+  if(/кондиционер|вентиляц|климат/.test(v)) return 'climate';
+  if(/кот[её]л|отоплен|радиатор/.test(v)) return 'heating';
+  if(/холодильник|посудомоеч|стиральн|бытов.*техник/.test(v)) return 'appliances';
+  return 'repair';
+}
+function filterMasterGroup(group){
+  activeMasterGroup=group || '__all__';
+  document.querySelectorAll('#masterServiceGroups .master-service-chip').forEach(button=>{
+    const active=button.dataset.masterGroup===activeMasterGroup;
+    button.classList.toggle('is-active',active);
+    button.setAttribute('aria-pressed',active?'true':'false');
+  });
+  applyPlaceSearch();
+}
 function applyPlaceSearch(){
   const query=normalizePlaceFilter(document.getElementById('search')?.value);
   const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
@@ -2878,7 +2906,8 @@ function applyPlaceSearch(){
     const cardCategory=normalizePlaceFilter(card.dataset.category||card.querySelector('.place-category-tag')?.textContent);
     const cityMatch=!city || cardCity.includes(city);
     const categoryMatch=allCategories || cardCategory===category;
-    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
+    const groupMatch=activeMasterGroup==='__all__' || card.dataset.masterGroup===activeMasterGroup;
+    const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch && groupMatch;
     card.hidden=!match;
     if(match) visible++;
   });
@@ -3304,7 +3333,7 @@ async function loadPlaces(providerType='private_master'){
     const categorySelect=document.getElementById('placesCategoryFilter');
     if(categorySelect){
       const selectedCategory=categorySelect.value;
-      const categories=[...new Set(places.map(p=>canonicalPlaceCategory(p.category)))].sort((a,b)=>a.localeCompare(b,'ru'));
+      const categories=[...new Set(places.map(p=>providerType === 'private_master' ? (p.category || 'Другое') : canonicalPlaceCategory(p.category)))].sort((a,b)=>a.localeCompare(b,'ru'));
       categorySelect.innerHTML='<option value="__all__">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
@@ -3330,7 +3359,8 @@ async function loadPlaces(providerType='private_master'){
        data-place-id="${esc(p.id)}"
        data-type="${esc(p.provider_type || 'company')}"
        data-city="${esc(p.city || 'Подольск')}"
-       data-category="${esc(canonicalPlaceCategory(p.category))}"
+       data-category="${esc(p.provider_type === 'private_master' ? (p.category || 'Другое') : canonicalPlaceCategory(p.category))}"
+       data-master-group="${esc(p.provider_type === 'private_master' ? masterServiceGroup(p.category+' '+p.name+' '+(p.description||'')) : '__all__')}"
        data-search="${esc([p.name,p.description,p.category,p.city,p.address,p.website].filter(Boolean).join(' '))}"
        role="button"
        tabindex="0"
@@ -6188,6 +6218,15 @@ header .search-quick:before,header .search-quick:after{display:none!important;co
   .private-masters-banner-copy b{font-size:12px;padding:6px 8px}
   .private-masters-banner-copy small{font-size:11px}
 }
+</style>
+<style id="ryadom-master-service-groups">
+/* Компактные категории внутри каталога частных мастеров */
+.master-service-groups{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 13px}
+.master-service-chip{min-height:34px;padding:7px 11px;border:1px solid #e5deef;border-radius:999px;background:#fff;color:#5d5270;font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer}
+.master-service-chip.is-active{border-color:#6d4bd1;background:#6d4bd1;color:#fff}
+.master-service-chip:focus-visible{outline:3px solid #b9a8f3;outline-offset:2px}
+#masterServiceGroups[hidden]{display:none!important}
+@media(max-width:380px){.master-service-groups{gap:6px}.master-service-chip{font-size:11px;padding:7px 9px}}
 </style>
 <script>
 function quickSearch(value){
