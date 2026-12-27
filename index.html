@@ -6239,3 +6239,21 @@ function quickSearch(value){
   #home .home-category-copy small{font-size:10px!important}
 }
 </style>
+
+
+<style id="ryadom-home-category-no-photos">
+/* Keep the existing home category cards, text, icons and click targets; remove photo backgrounds only. */
+#home .home-category-row,
+#home .home-category-master,
+#home .home-category-ads,
+#home .home-category-realty,
+#home .home-category-events {
+  background-image: none !important;
+  background-color: #f7fbfa !important;
+}
+#home .home-category-row::before,
+#home .home-category-row::after {
+  content: none !important;
+  display: none !important;
+}
+</style>
