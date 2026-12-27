@@ -3429,6 +3429,7 @@ list.querySelectorAll('.place-card').forEach(card => {
       const result = modal.querySelector('.place-phone-result');
       revealPhoneButton.disabled=true;
       if(result) result.textContent=' Загружаем номер…';
+      let phoneRevealed = false;
       try{
         const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_place_phone',{
           method:'POST',
@@ -3448,10 +3449,12 @@ list.querySelectorAll('.place-card').forEach(card => {
         call.href=link.href;
         call.textContent='☎ Позвонить';
         modal.querySelector('.place-dialog-actions')?.prepend(call);
+        phoneRevealed = true;
+        revealPhoneButton.textContent='Номер показан';
       }catch(error){
         if(result) result.textContent=' Не удалось получить номер. Попробуйте позже.';
         console.error('Не удалось получить телефон мастера:',error);
-      }finally{revealPhoneButton.disabled=false;}
+      }finally{revealPhoneButton.disabled=phoneRevealed;}
     });
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
