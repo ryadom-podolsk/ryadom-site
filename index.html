@@ -3340,6 +3340,27 @@ async function loadPlaces(providerType='private_master'){
       <div class="place-provider-type">${p.provider_type === 'private_master' ? 'Частный мастер' : 'Компания'}</div>
       ${p.provider_type === 'private_master' ? '<div class="master-availability"><span class="master-availability-dot" aria-hidden="true"></span>Принимает заявки</div>' : ''}
       <div class="place-category-tag">${esc(p.category || 'Категория не указана')}</div>
+      ${p.provider_type === 'private_master' ? (() => {
+        const category = String(p.category || '').toLowerCase().replace(/ё/g,'е');
+        const servicePages = [
+          [/кондиционер|сплит.?систем|климат/.test(category), '/podolsk/ustanovka-kondicionerov/'],
+          [/сантех|смесител|протеч|батаре|отоплен/.test(category), '/podolsk/santehnik/'],
+          [/электрик|электромонтаж|электропровод/.test(category), '/podolsk/elektrik/'],
+          [/стиральн/.test(category), '/podolsk/remont-stiralnyh-mashin/'],
+          [/посудомоеч/.test(category), '/podolsk/ustanovka-posudomoechnoy-mashiny/'],
+          [/газов.*колон|колон.*газов/.test(category), '/podolsk/remont-gazovyh-kolonok/'],
+          [/телевизор/.test(category), '/podolsk/remont-televizorov/'],
+          [/плиточник|укладка плитк/.test(category), '/podolsk/plitochnik/'],
+          [/сборк.*мебел|мебел.*сборк/.test(category), '/podolsk/sborka-mebeli/'],
+          [/двер/.test(category), '/podolsk/ustanovka-mezhkomnatnyh-dverey/'],
+          [/холодильник/.test(category), '/podolsk/remont-holodilnikov/'],
+          [/микроволнов/.test(category), '/podolsk/remont-mikrovolnovok/'],
+          [/реставрац.*мебел/.test(category), '/podolsk/restavraciya-mebeli/'],
+          [/мастер на час|универсал/.test(category), '/podolsk/master-na-chas/']
+        ];
+        const page = servicePages.find(([matches]) => matches)?.[1];
+        return page ? `<a class="master-service-link" href="${page}" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;margin:5px 0 8px;padding:7px 10px;border-radius:10px;background:#f1edfb;color:#6045aa;font-size:12px;font-weight:750;text-decoration:none">Подробнее об услуге →</a>` : '';
+      })() : ''}
       <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
