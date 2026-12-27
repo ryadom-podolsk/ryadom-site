@@ -1825,7 +1825,7 @@ header.map-view-header-hidden{display:none!important}
   </div>
   <div class="places-quick-filters">
     <select id="placesCityFilter" aria-label="Город мастера" onchange="applyPlaceSearch()"><option value="">Все города</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select>
-    <select id="placesCategoryFilter" aria-label="Специализация мастера" onchange="applyPlaceSearch()"><option value="">Все категории</option></select>
+    <select id="placesCategoryFilter" aria-label="Специализация мастера" onchange="applyPlaceSearch()"><option value="__all__">Все категории</option></select>
   </div>
   <div id="placesListings">
     <div class="empty">Загрузка частных мастеров...</div>
@@ -2869,6 +2869,7 @@ function applyPlaceSearch(){
   const query=normalizePlaceFilter(document.getElementById('search')?.value);
   const city=normalizePlaceFilter(document.getElementById('placesCityFilter')?.value);
   const category=normalizePlaceFilter(document.getElementById('placesCategoryFilter')?.value);
+  const allCategories=!category || category==='__all__';
   const cards=[...document.querySelectorAll('#placesListings .place-card')];
   let visible=0;
   cards.forEach(card=>{
@@ -2876,7 +2877,7 @@ function applyPlaceSearch(){
     const cardCity=normalizePlaceFilter(card.dataset.city||card.querySelector('.premium-kicker')?.textContent);
     const cardCategory=normalizePlaceFilter(card.dataset.category||card.querySelector('.place-category-tag')?.textContent);
     const cityMatch=!city || cardCity.includes(city);
-    const categoryMatch=!category || cardCategory===category;
+    const categoryMatch=allCategories || cardCategory===category;
     const match=(!query || haystack.includes(query)) && cityMatch && categoryMatch;
     card.hidden=!match;
     if(match) visible++;
@@ -2884,7 +2885,7 @@ function applyPlaceSearch(){
   const list=document.getElementById('placesListings');
   if(list){
     let note=list.querySelector('.place-search-empty');
-    const hasFilter=Boolean(query||city||category);
+    const hasFilter=Boolean(query||city||!allCategories);
     if(hasFilter && cards.length && visible===0){
       if(!note){note=document.createElement('p');note.className='empty place-search-empty';list.appendChild(note);}
       note.textContent='Ничего не найдено. Попробуйте изменить фильтры.';
@@ -3304,7 +3305,7 @@ async function loadPlaces(providerType='private_master'){
     if(categorySelect){
       const selectedCategory=categorySelect.value;
       const categories=[...new Set(places.map(p=>canonicalPlaceCategory(p.category)))].sort((a,b)=>a.localeCompare(b,'ru'));
-      categorySelect.innerHTML='<option value="">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+      categorySelect.innerHTML='<option value="__all__">Все категории</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
     const placesCount=document.getElementById('placesCount');
@@ -3387,7 +3388,7 @@ list.querySelectorAll('.place-card').forEach(card => {
         <div class="place-dialog-details">
           ${p.city ? `<p class="place-detail"><span aria-hidden="true">📍</span><span><small>Город</small>${esc(p.city)}</span></p>` : ''}
           ${p.address ? `<p class="place-detail"><span aria-hidden="true">⌖</span><span><small>Адрес</small>${esc(p.address)}</span></p>` : ''}
-          <p class="place-detail place-phone-access"><span aria-hidden="true">☎</span><span><small>Телефон</small><button type="button" class="place-reveal-phone" style="border:0;background:none;color:#6d4bd1;font:inherit;font-weight:750;padding:4px 0;cursor:pointer">Показать телефон</button><span class="place-phone-result" aria-live="polite"></span></span></p>
+          <p class="place-detail place-phone-access"><span aria-hidden="true">☎</span><span><small>Телефон</small><button type="button" class="place-reveal-phone" style="border:0;background:#6d4bd1;color:#fff;font:inherit;font-size:13px;font-weight:750;padding:10px 14px;border-radius:11px;cursor:pointer">${p.provider_type === 'private_master' ? 'Позвонить ' + esc(String(p.name || 'мастер').split(/[—–-]/)[0].trim() || 'мастер') : 'Показать телефон'}</button><span class="place-phone-result" aria-live="polite"></span></span></p>
         </div>
         ${p.description ? `<div class="place-dialog-description">${esc(p.description)}</div>` : ''}
         <div class="place-dialog-actions">
@@ -3406,38 +3407,79 @@ list.querySelectorAll('.place-card').forEach(card => {
     const revealPhoneButton = modal.querySelector('.place-reveal-phone');
     revealPhoneButton?.addEventListener('click', async () => {
       const result = modal.querySelector('.place-phone-result');
-      if(!ryadomUserSession?.access_token){
-        if(result) result.textContent = ' Войдите или зарегистрируйтесь в разделе «Профиль». После входа откройте карточку снова.';
-        modal.querySelector('.place-dialog-close')?.click();
-        const profileTab=document.querySelector('[data-view="profile"]');
-        if(profileTab) navigate('profile',profileTab);
-        return;
-      }
-      revealPhoneButton.disabled=true;
-      if(result) result.textContent=' Загружаем номер…';
+      revealPhoneButton.disabled = true;
+      revealPhoneButton.textContent = 'Получаем номер…';
+      if(result) result.textContent = '';
       try{
-        const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_place_phone',{
-          method:'POST',
-          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json'},
-          body:JSON.stringify({p_place_id:p.id})
+        const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/get_place_phone', {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({p_place_id: p.id})
         });
         if(!response.ok) throw new Error(await response.text());
-        const phone=await response.json();
-        if(!phone){if(result) result.textContent=' Номер пока не указан.';return;}
-        const link=document.createElement('a');
-        link.href='tel:'+String(phone).replace(/[^0-9+*#,;]/g,'');
-        link.textContent=phone;
-        link.style.cssText='display:inline-block;margin-top:4px;color:#6d4bd1;font-weight:800;text-decoration:none';
-        if(result){result.textContent=' ';result.appendChild(link);}
-        const call=document.createElement('a');
-        call.className='place-dialog-action';
-        call.href=link.href;
-        call.textContent='☎ Позвонить';
-        modal.querySelector('.place-dialog-actions')?.prepend(call);
+        const phone = await response.json();
+        if(!phone){
+          if(result) result.textContent = p.provider_type === 'private_master'
+            ? ' Телефон пока недоступен: согласие мастера на публикацию не подтверждено.'
+            : ' Номер пока не указан.';
+          revealPhoneButton.textContent = 'Попробовать ещё раз';
+          revealPhoneButton.disabled = false;
+          return;
+        }
+
+        const cleanPhone = String(phone).replace(/[^0-9+*#,;]/g, '');
+        const phoneLink = document.createElement('a');
+        phoneLink.href = 'tel:' + cleanPhone;
+        phoneLink.textContent = String(phone);
+        phoneLink.style.cssText = 'display:inline-block;margin:5px 0;color:#6d4bd1;font-weight:850;font-size:17px;text-decoration:none';
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
+
+        const callLink = document.createElement('a');
+        callLink.href = phoneLink.href;
+        callLink.textContent = 'Позвонить';
+        callLink.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;background:#6d4bd1;color:#fff;text-decoration:none;font-size:12px;font-weight:800';
+
+        const copyButton = document.createElement('button');
+        copyButton.type = 'button';
+        copyButton.textContent = 'Скопировать номер';
+        copyButton.style.cssText = 'padding:9px 13px;border:1px solid #e5def1;border-radius:10px;background:#fff;color:#6045aa;font:inherit;font-size:12px;font-weight:800;cursor:pointer';
+        copyButton.addEventListener('click', async () => {
+          try {
+            if(navigator.clipboard && window.isSecureContext){
+              await navigator.clipboard.writeText(String(phone));
+            } else {
+              const temp = document.createElement('textarea');
+              temp.value = String(phone);
+              temp.style.position = 'fixed';
+              temp.style.opacity = '0';
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand('copy');
+              temp.remove();
+            }
+            copyButton.textContent = 'Скопировано';
+          } catch(copyError) {
+            copyButton.textContent = 'Не удалось скопировать';
+          }
+        });
+
+        actions.append(callLink, copyButton);
+        if(result){
+          result.replaceChildren(phoneLink, actions);
+        }
+        revealPhoneButton.hidden = true;
       }catch(error){
-        if(result) result.textContent=' Не удалось получить номер. Попробуйте позже.';
-        console.error('Не удалось получить телефон мастера:',error);
-      }finally{revealPhoneButton.disabled=false;}
+        if(result) result.textContent = ' Не удалось получить номер. Попробуйте ещё раз.';
+        revealPhoneButton.textContent = 'Попробовать ещё раз';
+        console.error('Не удалось получить телефон:', error);
+      }finally{
+        revealPhoneButton.disabled = false;
+      }
     });
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
@@ -6255,5 +6297,243 @@ function quickSearch(value){
 #home .home-category-row::after {
   content: none !important;
   display: none !important;
+}
+</style>
+
+
+<style id="ryadom-organization-cards-compact">
+/* Компактные карточки организаций: сохраняем фотографии и переход в подробности */
+#placesListings .place-card:not(.place-card-master){
+  grid-template-columns:96px minmax(0,1fr)!important;
+  min-height:116px!important;
+  margin:8px 0!important;
+  border:1px solid #dcebe8!important;
+  border-radius:15px!important;
+  box-shadow:0 2px 8px rgba(37,103,91,.06)!important;
+  background:#fff!important;
+}
+#placesListings .place-card:not(.place-card-master)>.place-photo,
+#placesListings .place-card:not(.place-card-master)>.place-visual{
+  width:96px!important;
+  min-height:116px!important;
+  height:100%!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  background:#eaf4f1!important;
+}
+#placesListings .place-card:not(.place-card-master)>.place-visual{
+  color:#267e70!important;
+  background:linear-gradient(145deg,#edf7f4,#e2f0ec)!important;
+}
+#placesListings .place-card:not(.place-card-master)>.place-visual>span{
+  width:42px;height:42px;display:grid;place-items:center;
+  border-radius:13px;background:#d9eee8;color:#267e70;font-size:25px;
+}
+#placesListings .place-card:not(.place-card-master)>.place-visual>small{
+  left:6px;right:6px;bottom:7px;text-align:center;
+  color:#52766e;background:#ffffffd9;font-size:9px;
+}
+#placesListings .place-card:not(.place-card-master)>.premium-content{
+  padding:10px 12px!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-kicker{
+  color:#66847d!important;font-size:10px!important;margin-bottom:3px!important;
+}
+#placesListings .place-card:not(.place-card-master) .place-provider-type,
+#placesListings .place-card:not(.place-card-master) .place-category-tag{
+  margin-bottom:5px!important;padding:4px 8px!important;
+  border:1px solid #dcebe8!important;background:#f0f7f5!important;
+  color:#39766a!important;font-size:10px!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-content h3{
+  margin:0 0 4px!important;font-size:15px!important;line-height:1.22!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-content p{
+  margin:3px 0!important;font-size:11px!important;line-height:1.35!important;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+#placesListings .place-card:not(.place-card-master) .premium-bottom{
+  margin-top:6px!important;padding-top:6px!important;gap:6px!important;
+  border-top:1px solid #edf3f1!important;
+}
+#placesListings .place-card:not(.place-card-master) .premium-more,
+#placesListings .place-card:not(.place-card-master) .premium-contact{
+  color:#39766a!important;font-size:10px!important;
+}
+@media(max-width:380px){
+  #placesListings .place-card:not(.place-card-master){
+    grid-template-columns:84px minmax(0,1fr)!important;min-height:108px!important;
+  }
+  #placesListings .place-card:not(.place-card-master)>.place-photo,
+  #placesListings .place-card:not(.place-card-master)>.place-visual{
+    width:84px!important;min-height:108px!important;
+  }
+  #placesListings .place-card:not(.place-card-master)>.premium-content{padding:9px!important}
+  #placesListings .place-card:not(.place-card-master) .premium-content h3{font-size:14px!important}
+}
+</style>
+
+
+<style id="ryadom-ad-cards-compact">
+/* Компактные карточки объявлений: фото и цена остаются видимыми */
+#catalogListings .ad-photo-card,
+#homeListings .ad-photo-card,
+#catalogListings .ad-card,
+#homeListings .ad-card{
+  margin:9px 0!important;
+  border:1px solid #dcebe8!important;
+  border-radius:15px!important;
+  box-shadow:0 2px 9px rgba(37,103,91,.06)!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+#catalogListings .ad-photo-card .ad-photo,
+#homeListings .ad-photo-card .ad-photo,
+#catalogListings .ad-photo-card .ad-photo-placeholder,
+#homeListings .ad-photo-card .ad-photo-placeholder{
+  aspect-ratio:16/9!important;
+  max-height:168px!important;
+  background:#edf5f2!important;
+}
+#catalogListings .ad-photo-card .ad-photo-placeholder span,
+#homeListings .ad-photo-card .ad-photo-placeholder span{
+  font-size:34px!important;color:#397d70!important;
+}
+#catalogListings .ad-photo-card .premium-content,
+#homeListings .ad-photo-card .premium-content,
+#catalogListings .ad-card .premium-content,
+#homeListings .ad-card .premium-content{
+  padding:11px 13px 12px!important;
+}
+#catalogListings .ad-photo-card .ad-photo-price,
+#homeListings .ad-photo-card .ad-photo-price{
+  margin:0 0 5px!important;font-size:17px!important;color:#287568!important;
+}
+#catalogListings .ad-photo-card .premium-content h3,
+#homeListings .ad-photo-card .premium-content h3,
+#catalogListings .ad-card .premium-content h3,
+#homeListings .ad-card .premium-content h3{
+  margin:0 0 5px!important;font-size:15px!important;line-height:1.28!important;
+}
+#catalogListings .ad-photo-card .premium-content p,
+#homeListings .ad-photo-card .premium-content p,
+#catalogListings .ad-card .premium-content p,
+#homeListings .ad-card .premium-content p{
+  margin:4px 0!important;font-size:12px!important;line-height:1.4!important;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+#catalogListings .ad-photo-card .premium-bottom,
+#homeListings .ad-photo-card .premium-bottom,
+#catalogListings .ad-card .premium-bottom,
+#homeListings .ad-card .premium-bottom{
+  margin-top:7px!important;padding-top:7px!important;
+  border-top:1px solid #edf3f1!important;gap:7px!important;
+}
+#catalogListings .ad-photo-card .premium-more,
+#homeListings .ad-photo-card .premium-more,
+#catalogListings .ad-card .premium-more,
+#homeListings .ad-card .premium-more{
+  color:#39766a!important;font-size:11px!important;
+}
+@media(min-width:600px){
+  #catalogListings .ad-photo-card,
+  #homeListings .ad-photo-card{
+    display:grid!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;
+    align-items:stretch!important;
+  }
+  #catalogListings .ad-photo-card .ad-photo,
+  #homeListings .ad-photo-card .ad-photo,
+  #catalogListings .ad-photo-card .ad-photo-placeholder,
+  #homeListings .ad-photo-card .ad-photo-placeholder{
+    width:100%!important;height:100%!important;max-height:none!important;
+    aspect-ratio:auto!important;min-height:145px!important;
+  }
+  #catalogListings .ad-photo-card .premium-content,
+  #homeListings .ad-photo-card .premium-content{
+    display:flex;flex-direction:column;justify-content:center;min-width:0;
+  }
+}
+</style>
+
+
+<style id="ryadom-mobile-layout-safety">
+/* Дополнительная страховка мобильной вёрстки без изменения дизайна и действий */
+@media(max-width:600px){
+  html,body,.app,main,#home,#catalog,#organizations,#map,#profile{
+    box-sizing:border-box;max-width:100%;
+  }
+  .app,main,#home,#catalog,#organizations,#map,#profile{
+    min-width:0;
+  }
+  main *{box-sizing:border-box}
+  main img,main video,main iframe,main canvas{
+    max-width:100%;
+  }
+  main .grid,
+  main .home-category-menu,
+  main .home-organizations-list,
+  main #placesListings,
+  main #catalogListings,
+  main #homeListings,
+  main #eventsListings{
+    min-width:0;max-width:100%;
+  }
+  main .place-card,
+  main .ad-card,
+  main .ad-photo-card,
+  main .event-card,
+  main .home-organization-card{
+    min-width:0;max-width:100%;
+  }
+  main .place-card *,
+  main .ad-card *,
+  main .ad-photo-card *,
+  main .event-card *,
+  main .home-organization-card *{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  main input,main select,main textarea{
+    max-width:100%;
+  }
+  .bottom-nav{box-sizing:border-box}
+}
+</style>
+
+
+<style id="ryadom-home-master-and-bottom-space">
+/* На главной показываем больше названия мастера, не обрезая его одной строкой */
+@media(max-width:600px){
+  #home .home-master-fade-card{
+    min-height:94px;
+    grid-template-columns:58px minmax(0,1fr) 16px;
+    gap:12px;
+    padding:13px 14px;
+  }
+  #home .home-master-fade-card .home-organization-copy{
+    min-width:0;
+    white-space:normal;
+  }
+  #home .home-master-fade-card .home-organization-copy strong{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    white-space:normal;
+    overflow:hidden;
+    text-overflow:clip;
+    line-height:1.25;
+  }
+  #home .home-master-fade-card .home-organization-copy small{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    white-space:normal;
+    overflow:hidden;
+    line-height:1.3;
+  }
+  /* Даём прокрутить блок «Нужен мастер?» выше фиксированного нижнего меню */
+  #home{
+    padding-bottom:calc(132px + env(safe-area-inset-bottom))!important;
+  }
 }
 </style>
