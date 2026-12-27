@@ -3115,19 +3115,46 @@ async function loadEvents(){
     const response=await fetch('./events.json?updated='+Date.now(),{cache:'no-store'});
     if(!response.ok) throw new Error('HTTP '+response.status);
     const events=await response.json();
-    const today=new Date(); today.setHours(0,0,0,0);
+    const moscowParts=new Intl.DateTimeFormat('en-GB',{
+      timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    }).formatToParts(new Date());
+    const moscowPart=type=>moscowParts.find(part=>part.type===type)?.value||'';
+    const today=moscowPart('year')+'-'+moscowPart('month')+'-'+moscowPart('day');
+    const currentMinute=Number(moscowPart('hour'))*60+Number(moscowPart('minute'));
+    const toMinutes=value=>{
+      const match=String(value||'').trim().match(/^(\d{1,2}):(\d{2})$/);
+      return match?Number(match[1])*60+Number(match[2]):null;
+    };
+    const upcomingTime=e=>{
+      const raw=String(e.time||'').trim();
+      if(e.date>today) return raw;
+      if(e.date<today) return '';
+      const range=raw.match(/^(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})$/);
+      if(range){
+        const end=toMinutes(range[2]);
+        return end!==null && end>currentMinute ? raw : '';
+      }
+      return raw.split(/\s*и\s*/).filter(value=>{
+        const minute=toMinutes(value);
+        return minute!==null && minute>=currentMinute;
+      }).join(' и ');
+    };
     const officialEventHosts=['pkmuseum.ru','dk1m.ru','dkmol.ru','dklepse.ru','dubrovici.ru','podolskofficial.ru','xn--d1agdgw.xn--p1ai','kapitoliy.ru'];
     const isPublishableEvent=e=>{
       if(!e || e.approved!==true || e.cancelled===true || !e.title || !e.date || !e.time || !e.venue || !e.address || !e.price || !e.description || !e.source) return false;
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(new Date(e.date+'T00:00:00').getTime()) || new Date(e.date+'T00:00:00')<today) return false;
-      if(!/^\d{1,2}:\d{2}(\s*(и|-)\s*\d{1,2}:\d{2})?$/.test(String(e.time).trim())) return false;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(Date.parse(e.date+'T00:00:00Z')) || e.date<today) return false;
+      if(!/^\d{1,2}:\d{2}(\s*(и|[-–—])\s*\d{1,2}:\d{2})?$/.test(String(e.time).trim())) return false;
       try{
         const url=new URL(e.source);
         const host=url.hostname.toLowerCase().replace(/^www\./,'');
         return url.protocol==='https:' && officialEventHosts.some(domain=>host===domain || host.endsWith('.'+domain));
       }catch(_){return false;}
     };
-    const valid=(Array.isArray(events)?events:[]).filter(isPublishableEvent).sort((a,b)=>{
+    const valid=(Array.isArray(events)?events:[]).map(e=>{
+      const time=upcomingTime(e);
+      return time ? {...e,time} : null;
+    }).filter(e=>e && isPublishableEvent(e)).sort((a,b)=>{
       const dateOrder=a.date.localeCompare(b.date);
       if(dateOrder) return dateOrder;
       const minutes=value=>{
