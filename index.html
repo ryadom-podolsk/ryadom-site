@@ -3340,12 +3340,33 @@ async function loadPlaces(providerType='private_master'){
       <div class="place-provider-type">${p.provider_type === 'private_master' ? 'Частный мастер' : 'Компания'}</div>
       ${p.provider_type === 'private_master' ? '<div class="master-availability"><span class="master-availability-dot" aria-hidden="true"></span>Принимает заявки</div>' : ''}
       <div class="place-category-tag">${esc(p.category || 'Категория не указана')}</div>
+      ${p.provider_type === 'private_master' ? (() => {
+        const category = String(p.category || '').toLowerCase().replace(/ё/g,'е');
+        const servicePages = [
+          [/кондиционер|сплит.?систем|климат/.test(category), '/podolsk/ustanovka-kondicionerov/'],
+          [/сантех|смесител|протеч|батаре|отоплен/.test(category), '/podolsk/santehnik/'],
+          [/электрик|электромонтаж|электропровод/.test(category), '/podolsk/elektrik/'],
+          [/стиральн/.test(category), '/podolsk/remont-stiralnyh-mashin/'],
+          [/посудомоеч/.test(category), '/podolsk/ustanovka-posudomoechnoy-mashiny/'],
+          [/газов.*колон|колон.*газов/.test(category), '/podolsk/remont-gazovyh-kolonok/'],
+          [/телевизор/.test(category), '/podolsk/remont-televizorov/'],
+          [/плиточник|укладка плитк/.test(category), '/podolsk/plitochnik/'],
+          [/сборк.*мебел|мебел.*сборк/.test(category), '/podolsk/sborka-mebeli/'],
+          [/двер/.test(category), '/podolsk/ustanovka-mezhkomnatnyh-dverey/'],
+          [/холодильник/.test(category), '/podolsk/remont-holodilnikov/'],
+          [/микроволнов/.test(category), '/podolsk/remont-mikrovolnovok/'],
+          [/реставрац.*мебел/.test(category), '/podolsk/restavraciya-mebeli/'],
+          [/мастер на час|универсал/.test(category), '/podolsk/master-na-chas/']
+        ];
+        const page = servicePages.find(([matches]) => matches)?.[1];
+        return page ? `<a class="master-service-link" href="${page}" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;margin:5px 0 8px;padding:7px 10px;border-radius:10px;background:#f1edfb;color:#6045aa;font-size:12px;font-weight:750;text-decoration:none">Подробнее об услуге →</a>` : '';
+      })() : ''}
       <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
-      ${p.provider_type === 'private_master' ? `<div class="master-card-note"><span>🔒</span> Чтобы увидеть телефон, войдите или зарегистрируйтесь.</div>${!ryadomUserSession?.access_token ? '<button type="button" class="master-login-link" onclick="event.stopPropagation();navigate(\'profile\',document.querySelector(\'[data-view=\\\"profile\\\"]\'))">Войти или зарегистрироваться</button>' : ''}` : ''}
+      ${p.provider_type === 'private_master' ? '<div class="master-card-note"><span>☎</span> Номер телефона доступен в карточке мастера.</div>' : ''}
       <div class="premium-bottom">
-        <span class="premium-contact">${p.provider_type === 'private_master' ? (ryadomUserSession?.access_token ? '☎ Откройте карточку, чтобы увидеть телефон' : '🔒 Телефон доступен после регистрации') : p.website ? '↗ Есть сайт' : 'Контакты в профиле'}</span>
+        <span class="premium-contact">${p.provider_type === 'private_master' ? '☎ Откройте карточку, чтобы увидеть телефон' : p.website ? '↗ Есть сайт' : 'Контакты в профиле'}</span>
         <span class="premium-more">${p.provider_type === 'private_master' ? 'Профиль мастера' : 'Подробнее'} <b>→</b></span>
       </div>
     </div>
@@ -3406,19 +3427,13 @@ list.querySelectorAll('.place-card').forEach(card => {
     const revealPhoneButton = modal.querySelector('.place-reveal-phone');
     revealPhoneButton?.addEventListener('click', async () => {
       const result = modal.querySelector('.place-phone-result');
-      if(!ryadomUserSession?.access_token){
-        if(result) result.textContent = ' Войдите или зарегистрируйтесь в разделе «Профиль». После входа откройте карточку снова.';
-        modal.querySelector('.place-dialog-close')?.click();
-        const profileTab=document.querySelector('[data-view="profile"]');
-        if(profileTab) navigate('profile',profileTab);
-        return;
-      }
       revealPhoneButton.disabled=true;
       if(result) result.textContent=' Загружаем номер…';
+      let phoneRevealed = false;
       try{
         const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_place_phone',{
           method:'POST',
-          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+ryadomUserSession.access_token,'Content-Type':'application/json'},
+          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+(ryadomUserSession?.access_token || SUPABASE_PUBLISHABLE_KEY),'Content-Type':'application/json'},
           body:JSON.stringify({p_place_id:p.id})
         });
         if(!response.ok) throw new Error(await response.text());
@@ -3434,10 +3449,12 @@ list.querySelectorAll('.place-card').forEach(card => {
         call.href=link.href;
         call.textContent='☎ Позвонить';
         modal.querySelector('.place-dialog-actions')?.prepend(call);
+        phoneRevealed = true;
+        revealPhoneButton.textContent='Номер показан';
       }catch(error){
         if(result) result.textContent=' Не удалось получить номер. Попробуйте позже.';
         console.error('Не удалось получить телефон мастера:',error);
-      }finally{revealPhoneButton.disabled=false;}
+      }finally{revealPhoneButton.disabled=phoneRevealed;}
     });
     const closeButton = modal.querySelector('.place-dialog-close');
     const closeModal = () => {
