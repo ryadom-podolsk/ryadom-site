@@ -1765,7 +1765,7 @@ header.map-view-header-hidden{display:none!important}
   <h2>Частные мастера</h2>
   <p>Специалисты Подольска и Климовска для дома, ремонта и других задач.</p>
   <div id="privateMastersBanner" class="private-masters-banner" aria-label="Каталог частных мастеров">
-    <span class="private-masters-banner-icon" aria-hidden="true">🛠️</span>
+    <span class="private-masters-banner-icon" aria-hidden="true">👨‍🔧</span>
     <span class="private-masters-banner-copy">
       <strong>Частные мастера</strong>
       <b>Специалисты Подольска и Климовска</b>
@@ -6063,29 +6063,31 @@ header .search-quick:before,header .search-quick:after{display:none!important;co
 
 /* Выразительный заголовок отдельного каталога частных мастеров */
 .private-masters-banner{
-  display:flex;align-items:center;gap:14px;margin:16px 0 14px;padding:15px 16px;
-  min-height:112px;box-sizing:border-box;border:2px solid #8a63e8;border-radius:20px;
-  background:linear-gradient(110deg,#f1e9ff 0%,#fff 58%,#f4efff 100%);
-  box-shadow:0 5px 16px rgba(109,75,209,.10);
+  display:flex;align-items:center;gap:15px;margin:16px 0 16px;padding:16px;
+  min-height:124px;box-sizing:border-box;border:2px solid #8960e8;border-radius:21px;
+  background:linear-gradient(112deg,#e9dcff 0%,#fff 48%,#f4efff 100%);
+  box-shadow:0 6px 18px rgba(109,75,209,.13);
+  position:relative;overflow:hidden;
 }
 .private-masters-banner[hidden]{display:none!important}
 .private-masters-banner-icon{
-  display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:18px;
-  background:#e8dcff;color:#6848c7;font-size:31px;
+  display:grid;place-items:center;flex:0 0 76px;height:92px;border-radius:18px;
+  background:linear-gradient(145deg,#d9c4ff,#f1eaff);color:#6848c7;
+  font-size:57px;line-height:1;
 }
-.private-masters-banner-copy{display:grid;gap:6px;min-width:0}
-.private-masters-banner-copy strong{color:#30204f;font-size:clamp(20px,5vw,25px);font-weight:850;line-height:1.15}
+.private-masters-banner-copy{display:grid;gap:7px;min-width:0;position:relative;z-index:1}
+.private-masters-banner-copy strong{color:#30204f;font-size:clamp(20px,5vw,26px);font-weight:850;line-height:1.12}
 .private-masters-banner-copy b{
-  justify-self:start;max-width:100%;padding:6px 10px;border-radius:12px;
-  background:#ddf8df;color:#174b36;font-size:clamp(13px,3.5vw,16px);line-height:1.25;
+  justify-self:start;max-width:100%;padding:7px 11px;border-radius:13px;
+  background:#d8f6df;color:#174b36;font-size:clamp(13px,3.5vw,16px);line-height:1.22;
 }
 .private-masters-banner-copy small{color:#514467;font-size:13px;line-height:1.3}
 @media(max-width:380px){
-  .private-masters-banner{gap:10px;padding:12px;min-height:100px}
-  .private-masters-banner-icon{flex-basis:46px;height:46px;font-size:25px;border-radius:14px}
+  .private-masters-banner{gap:10px;padding:11px;min-height:108px}
+  .private-masters-banner-icon{flex-basis:54px;height:74px;font-size:40px;border-radius:15px}
   .private-masters-banner-copy strong{font-size:19px}
-  .private-masters-banner-copy b{font-size:12px}
-  .private-masters-banner-copy small{font-size:12px}
+  .private-masters-banner-copy b{font-size:12px;padding:6px 8px}
+  .private-masters-banner-copy small{font-size:11px}
 }
 </style>
 <script>
