@@ -6412,3 +6412,48 @@ function quickSearch(value){
   }
 }
 </style>
+
+
+<style id="ryadom-mobile-layout-safety">
+/* Дополнительная страховка мобильной вёрстки без изменения дизайна и действий */
+@media(max-width:600px){
+  html,body,.app,main,#home,#catalog,#organizations,#map,#profile{
+    box-sizing:border-box;max-width:100%;
+  }
+  .app,main,#home,#catalog,#organizations,#map,#profile{
+    min-width:0;
+  }
+  main *{box-sizing:border-box}
+  main img,main video,main iframe,main canvas{
+    max-width:100%;
+  }
+  main .grid,
+  main .home-category-menu,
+  main .home-organizations-list,
+  main #placesListings,
+  main #catalogListings,
+  main #homeListings,
+  main #eventsListings{
+    min-width:0;max-width:100%;
+  }
+  main .place-card,
+  main .ad-card,
+  main .ad-photo-card,
+  main .event-card,
+  main .home-organization-card{
+    min-width:0;max-width:100%;
+  }
+  main .place-card *,
+  main .ad-card *,
+  main .ad-photo-card *,
+  main .event-card *,
+  main .home-organization-card *{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  main input,main select,main textarea{
+    max-width:100%;
+  }
+  .bottom-nav{box-sizing:border-box}
+}
+</style>
