@@ -6594,12 +6594,13 @@ function quickSearch(value){
  #home .home-category-menu .home-category-row{transition:none!important}
 }
 
-/* Убрать светлые ореолы у пиктограмм слева: единый белый знак без серых/цветных деталей */
+/* Сохранить исходные цвета и фиолетовый фон иконок; убрать только тени */
 #home .home-category-menu .home-category-row .home-category-art{
  box-shadow:none!important;
 }
 #home .home-category-menu .home-category-row .home-category-art:before{
- filter:grayscale(1) brightness(0) invert(1)!important;
+ filter:none!important;
+ -webkit-filter:none!important;
  text-shadow:none!important;
 }
 </style>
