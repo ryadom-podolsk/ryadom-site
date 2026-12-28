@@ -6713,7 +6713,7 @@ html[data-ryadom-theme="dark"] .account-menu-open{background:#241f30;color:#d7ca
   holiday?.addEventListener('change',()=>{applyHoliday(holiday.checked);write(HOLIDAY_KEY,String(holiday.checked))});
   $('accountDrawerAccount')?.addEventListener('click',()=>{showDrawer(false);if(typeof accountScrollTo==='function')accountScrollTo('accountSettingsPanel')});
   $('accountDrawerLogout')?.addEventListener('click',()=>{showDrawer(false);$('userSignOutButton')?.click()});
-  function syncEmail(){if(email)email.textContent=window.ryadomUserSession?.user?.email||'Гость — войдите в аккаунт';}
+  function syncEmail(){if(email)email.textContent=document.querySelector('.profile-name')?.textContent?.trim()||'Гость — войдите в аккаунт';}
   syncEmail();
   const authStatus=$('userAuthStatus');
   if(authStatus){new MutationObserver(syncEmail).observe(authStatus,{childList:true,subtree:true,characterData:true})}
