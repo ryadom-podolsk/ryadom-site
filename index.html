@@ -3905,7 +3905,7 @@ list.querySelectorAll('.place-card').forEach(card => {
         </div>
         ${p.description ? `<div class="place-dialog-description">${esc(p.description)}</div>` : ''}
         <div class="place-dialog-actions">
-          
+          ${p.provider_type === 'private_master' ? `<a class="place-dialog-action" href="/masters/${encodeURIComponent(p.id)}/">Открыть отдельную страницу мастера →</a>` : ''}
           ${p.address ? `<a class="place-dialog-action place-dialog-route" href="https://yandex.ru/maps/?text=${encodeURIComponent([p.address,p.city].filter(Boolean).join(', '))}" target="_blank" rel="noopener noreferrer">⌖ Построить маршрут</a>` : ''}
         </div>
         ${websiteLink(p.website, p.provider_type === 'private_master' ? 'Связаться с мастером' : 'Сайт организации')}
