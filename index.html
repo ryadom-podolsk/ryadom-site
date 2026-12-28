@@ -1963,7 +1963,11 @@ body{background:#7048cf!important}
 </div>
 </div></details>
 
-<section class="install-panel" id="installPrompt" aria-labelledby="installTitle" role="dialog" aria-modal="true" aria-hidden="true">
+<section class="install-panel" id="installPrompt" aria-labelledby="installTitle" aria-hidden="true">
+  <div class="install-prompt-mini" id="installPromptMini" aria-label="Установить приложение РЯДОМ">
+    <button class="install-prompt-mini-open" id="installPromptMiniOpen" type="button"><span class="install-prompt-mini-icon" aria-hidden="true">⌂</span><span><strong>РЯДОМ</strong><small>Установить приложение</small></span><span class="install-prompt-mini-arrow" aria-hidden="true">›</span></button>
+    <button class="install-prompt-mini-close" id="installPromptMiniClose" type="button" aria-label="Скрыть предложение">×</button>
+  </div>
   <div class="install-prompt-card">
   <button class="install-prompt-close" id="installPromptClose" type="button" aria-label="Закрыть предложение установки">×</button>
   <div class="install-phone" aria-hidden="true">
@@ -4354,6 +4358,8 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   let deferredInstallPrompt = null;
   const installPrompt = document.getElementById('installPrompt');
   const closePrompt = document.getElementById('installPromptClose');
+  const miniOpen = document.getElementById('installPromptMiniOpen');
+  const miniClose = document.getElementById('installPromptMiniClose');
   const installButton = document.getElementById('installAppButton');
   const helpButton = document.getElementById('installHelpButton');
   const helpPanel = document.getElementById('installHelp');
@@ -4380,6 +4386,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   }
   function showPrompt(){
     if(isStandalone() || localStorage.getItem(installedKey)==='1') return;
+    installPrompt.classList.remove('is-expanded');
     installPrompt.classList.add('is-prompt-visible');
     installPrompt.setAttribute('aria-hidden','false');
     document.body.classList.add('install-prompt-open');
@@ -4406,6 +4413,8 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   }
 
   closePrompt.addEventListener('click',()=>hidePrompt(true));
+  miniOpen?.addEventListener('click',()=>installPrompt.classList.add('is-expanded'));
+  miniClose?.addEventListener('click',()=>hidePrompt(true));
   installPrompt.addEventListener('click',event=>{
     if(event.target===installPrompt) hidePrompt(true);
   });
@@ -6048,6 +6057,24 @@ body.install-prompt-open{overflow:auto!important}
     bottom:calc(365px + env(safe-area-inset-bottom, 0px))!important;
   }
 }
+</style>
+
+
+<style id="ryadom-install-prompt-mini-design">
+#installPrompt.install-panel{inset:auto 12px calc(14px + env(safe-area-inset-bottom,0px)) 12px!important;display:none;width:auto!important;max-width:430px!important;margin:0 auto!important;padding:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}
+#installPrompt.install-panel.is-prompt-visible{display:block!important;animation:ryadomPromptIn .42s cubic-bezier(.2,.8,.2,1) both}
+#installPrompt .install-prompt-mini{display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #e8e1f3;border-radius:20px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(48,31,77,.18);pointer-events:auto;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#installPrompt .install-prompt-mini-open{display:flex;align-items:center;gap:11px;flex:1;min-width:0;padding:7px 10px;border:0;background:transparent;text-align:left;color:#38265f;font:inherit;cursor:pointer}
+#installPrompt .install-prompt-mini-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:#7048cf;color:#fff;font-size:25px}
+#installPrompt .install-prompt-mini-open strong{display:block;font-size:14px;line-height:1.2}
+#installPrompt .install-prompt-mini-open small{display:block;margin-top:3px;color:#777184;font-size:12px}
+#installPrompt .install-prompt-mini-arrow{margin-left:auto;color:#7048cf;font-size:26px}
+#installPrompt .install-prompt-mini-close{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#f1edfa;color:#6045a5;font-size:22px;cursor:pointer}
+#installPrompt .install-prompt-card{display:none!important;pointer-events:auto!important}
+#installPrompt.is-expanded .install-prompt-mini{display:none}
+#installPrompt.is-expanded .install-prompt-card{display:block!important;animation:ryadomPromptIn .28s ease both}
+@keyframes ryadomPromptIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#installPrompt.install-panel.is-prompt-visible,#installPrompt.is-expanded .install-prompt-card{animation:none}}
 </style>
 
 </body>
