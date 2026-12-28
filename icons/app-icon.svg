@@ -1,30 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#8b6be7"/>
-    <stop offset=".52" stop-color="#704bd1"/>
-    <stop offset="1" stop-color="#542eae"/>
-  </linearGradient>
-  <radialGradient id="glow" cx=".2" cy=".12" r=".95">
-    <stop offset="0" stop-color="#b59bff" stop-opacity=".42"/>
-    <stop offset="1" stop-color="#542eae" stop-opacity="0"/>
-  </radialGradient>
-  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#32136f" flood-opacity=".22"/>
-  </filter>
-</defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<rect width="512" height="512" rx="112" fill="url(#glow)"/>
-<g fill="#fff" font-family="Noto Sans, Arial Rounded MT Bold, sans-serif" font-weight="900" text-anchor="middle" filter="url(#shadow)">
-  <text x="256" y="188" font-size="116" letter-spacing="-8">РЯ</text>
-  <text x="256" y="316" font-size="116" letter-spacing="-8">ДО</text>
-  <text x="178" y="444" font-size="116" letter-spacing="-7">М</text>
-</g>
-<g transform="translate(296 333)" fill="#fff" filter="url(#shadow)">
-  <path d="M12 65 93 0l81 65a10 10 0 0 1-13 15l-8-7v74a13 13 0 0 1-13 13H46a13 13 0 0 1-13-13V73l-8 7a10 10 0 0 1-13-15Z"/>
-  <rect x="61" y="89" width="23" height="23" rx="6" fill="#6842c0"/>
-  <rect x="94" y="89" width="23" height="23" rx="6" fill="#6842c0"/>
-  <rect x="61" y="121" width="23" height="23" rx="6" fill="#6842c0"/>
-  <rect x="94" y="121" width="23" height="23" rx="6" fill="#6842c0"/>
-</g>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b6be7"/>
+      <stop offset="1" stop-color="#542eae"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".2" cy=".12" r=".95">
+      <stop offset="0" stop-color="#cdbbff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#542eae" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <path d="M256 76c-91 0-164 73-164 164 0 119 164 258 164 258s164-139 164-258c0-91-73-164-164-164Z" fill="#fff"/>
+  <circle cx="256" cy="240" r="98" fill="#6943be"/>
+  <path d="m177 239 79-69 79 69-13 15-14-12v75c0 7-5 12-12 12h-80c-7 0-12-5-12-12v-75l-14 12-13-15Z" fill="#fff"/>
+  <rect x="242" y="272" width="28" height="57" rx="5" fill="#6943be"/>
+  <rect x="211" y="252" width="20" height="20" rx="4" fill="#6943be"/>
+  <rect x="281" y="252" width="20" height="20" rx="4" fill="#6943be"/>
 </svg>
