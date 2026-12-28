@@ -7067,5 +7067,75 @@ main{padding:22px 20px 110px!important;background:#fff!important}
 }
 </style>
 
+
+<style id="ryadom-unified-lilac-system-2026-12-28">
+/* Единая палитра нижних блоков главной страницы */
+:root{
+ --ryadom-purple:#6941b5;
+ --ryadom-purple-dark:#4c327f;
+ --ryadom-lilac:#f3f0f8;
+ --ryadom-lilac-border:#e6dfef;
+ --ryadom-muted:#716982;
+}
+/* CTA остаётся главным ярким акцентом */
+.home-master-cta{
+ background:linear-gradient(115deg,#6b35b5 0%,#8650d0 100%)!important;
+ border:0!important;border-radius:22px!important;box-shadow:none!important;
+ color:#fff!important;
+}
+.home-master-cta h2,.home-master-cta p{color:#fff!important}
+.home-master-icon{background:rgba(255,255,255,.16)!important;box-shadow:none!important}
+.home-master-button{
+ background:#fff!important;color:#5d329b!important;border:0!important;
+ box-shadow:none!important;border-radius:999px!important;
+}
+/* Служебная панель модерации — спокойная сиреневая, без синего */
+.admin-panel{
+ border:1px solid var(--ryadom-lilac-border)!important;
+ border-radius:17px!important;background:#fbfaff!important;
+ box-shadow:none!important;
+}
+.admin-panel summary{color:var(--ryadom-purple-dark)!important}
+.admin-item{border-color:var(--ryadom-lilac-border)!important;background:#f8f6fb!important}
+.admin-box input,.admin-box select{border-color:var(--ryadom-lilac-border)!important}
+/* Установка приложения — белая карточка с лёгкой сиреневой подложкой */
+.install-panel{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
+ align-items:center!important;column-gap:16px!important;row-gap:8px!important;
+ margin:22px 12px 12px!important;padding:18px!important;
+ border:1px solid var(--ryadom-lilac-border)!important;border-radius:20px!important;
+ background:#f7f4fb!important;box-shadow:none!important;
+}
+.install-panel:before{display:none!important}
+.install-phone{grid-column:1;grid-row:1 / span 3!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.install-phone svg{width:88px!important;height:auto!important}
+.install-panel h2{grid-column:2;margin:0!important;color:var(--ryadom-purple-dark)!important;font-size:17px!important}
+.install-panel p{grid-column:2;margin:0!important;color:var(--ryadom-muted)!important;font-size:12px!important}
+.install-actions{grid-column:2;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+.install-actions button{min-height:42px!important;border-radius:13px!important;font-size:12px!important;box-shadow:none!important}
+.install-actions #installAppButton{
+ background:#7048bf!important;color:#fff!important;border:1px solid #7048bf!important;
+}
+.install-actions #installHelpButton{
+ background:#fff!important;color:#5c438b!important;border:1px solid #dcd2eb!important;
+}
+.install-help{grid-column:1 / -1!important;color:var(--ryadom-muted)!important}
+.site-footer{
+ margin:22px 12px 16px!important;padding:20px 16px!important;
+ border:1px solid var(--ryadom-lilac-border)!important;border-radius:20px!important;
+ background:#f7f4fb!important;color:var(--ryadom-purple-dark)!important;
+ box-shadow:none!important;text-align:center!important;
+}
+.site-footer-tagline{color:var(--ryadom-muted)!important}
+.site-footer-copy{border-color:var(--ryadom-lilac-border)!important;color:#8a8297!important}
+.site-footer-mark{background:#eee8f7!important;border:1px solid #e1d8ed!important;color:var(--ryadom-purple)!important;box-shadow:none!important}
+@media(max-width:390px){
+ .install-panel{grid-template-columns:76px minmax(0,1fr)!important;column-gap:10px!important;padding:14px!important}
+ .install-phone svg{width:68px!important}
+ .install-panel h2{font-size:15px!important}
+ .install-panel p{font-size:11px!important}
+ .install-actions button{font-size:11px!important;min-height:39px!important}
+}
+</style>
 </body>
 </html>
