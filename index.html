@@ -2102,7 +2102,24 @@ header.map-view-header-hidden{display:none!important}
         </div>
       </div>
       <p class="profile-intro">Управляйте объявлениями, обращениями и настройками в одном месте. Основные разделы сервиса доступны без регистрации.</p>
+      <button type="button" class="account-menu-open" id="accountMenuOpen" aria-haspopup="dialog" aria-controls="accountSettingsDrawer" aria-expanded="false">☰ Настройки кабинета</button>
     </div>
+    <div class="account-drawer-backdrop" id="accountDrawerBackdrop" hidden></div>
+    <aside class="account-settings-drawer" id="accountSettingsDrawer" role="dialog" aria-modal="true" aria-labelledby="accountDrawerTitle" hidden>
+      <div class="account-drawer-head">
+        <div><small>Личный кабинет</small><h3 id="accountDrawerTitle">Настройки</h3><p id="accountDrawerEmail">Гость</p></div>
+        <button type="button" id="accountMenuClose" aria-label="Закрыть меню">×</button>
+      </div>
+      <button type="button" class="account-drawer-link" id="accountDrawerAccount">Аккаунт <span>›</span></button>
+      <div class="account-drawer-row"><div><b>Тарифы</b><small>Базовое размещение сейчас бесплатное</small></div><span class="account-drawer-note">Пока нет</span></div>
+      <label class="account-drawer-setting">Тема оформления
+        <select id="accountThemeSelect">
+          <option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
+        </select>
+      </label>
+      <label class="account-drawer-toggle"><span><b>Праздничное оформление</b><small>Дополнительный праздничный акцент</small></span><input id="accountHolidayToggle" type="checkbox"></label>
+      <button type="button" class="account-drawer-link account-drawer-logout" id="accountDrawerLogout">Выйти <span>↗</span></button>
+    </aside>
     <section class="account-dashboard" aria-label="Панель личного кабинета">
       <div class="account-welcome">
         <div class="account-welcome-top"><h2>Мой кабинет</h2><span class="account-status-pill" id="accountStatusPill">Гость</span></div>
@@ -6627,5 +6644,81 @@ function quickSearch(value){
 }
 </style>
 
+
+<style id="ryadom-account-settings-drawer">
+.account-menu-open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 13px;border:1px solid #d9cafa;border-radius:12px;background:#fff;color:#6042ad;font-size:12px;font-weight:750;cursor:pointer}
+.account-drawer-backdrop[hidden],.account-settings-drawer[hidden]{display:none!important}
+.account-drawer-backdrop{position:fixed;inset:0;z-index:9998;background:rgba(22,16,37,.48);backdrop-filter:blur(2px)}
+.account-settings-drawer{position:fixed;z-index:9999;top:0;right:0;width:min(360px,88vw);height:100dvh;overflow:auto;padding:22px 18px calc(24px + env(safe-area-inset-bottom));background:#fff;color:#211d2d;box-shadow:-12px 0 38px rgba(20,12,42,.2);border-radius:22px 0 0 22px;animation:accountDrawerIn .2s ease}
+@keyframes accountDrawerIn{from{transform:translateX(18px);opacity:.7}to{transform:translateX(0);opacity:1}}
+.account-drawer-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid #eee9f5}
+.account-drawer-head small,.account-drawer-head p{color:#777184;font-size:11px;margin:0}
+.account-drawer-head h3{margin:4px 0;font-size:21px}
+.account-drawer-head p{overflow-wrap:anywhere}
+.account-drawer-head>button{width:36px;height:36px;border:0;border-radius:12px;background:#f1edfb;color:#6042ad;font-size:25px;cursor:pointer}
+.account-drawer-link,.account-drawer-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px;border:0;border-bottom:1px solid #f0edf5;background:transparent;color:inherit;text-align:left;font-size:14px;font-weight:750}
+.account-drawer-link{cursor:pointer}.account-drawer-link span{color:#8a78b5;font-size:20px}
+.account-drawer-row small,.account-drawer-toggle small{display:block;margin-top:4px;color:#777184;font-size:11px;font-weight:400}
+.account-drawer-note{color:#91889f;font-size:11px;font-weight:600}
+.account-drawer-setting{display:grid;gap:8px;padding:16px 2px;border-bottom:1px solid #f0edf5;font-size:13px;font-weight:750}
+.account-drawer-setting select{width:100%;min-height:43px;padding:8px 10px;border:1px solid #e5deef;border-radius:11px;background:#fff;color:#211d2d}
+.account-drawer-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px;border-bottom:1px solid #f0edf5;font-size:13px}
+.account-drawer-toggle input{width:20px;height:20px;accent-color:#6d4bd1}
+.account-drawer-logout{margin-top:12px;color:#a33e54}
+html[data-ryadom-theme="dark"]{--ink:#f0edf7;--muted:#b7afc7;--bg:#171420;--line:#383044;--white:#211c2b;color-scheme:dark}
+html[data-ryadom-theme="dark"] body,html[data-ryadom-theme="dark"] .app{background:var(--bg);color:var(--ink)}
+html[data-ryadom-theme="dark"] .panel,html[data-ryadom-theme="dark"] .card,html[data-ryadom-theme="dark"] .listing,html[data-ryadom-theme="dark"] .profile-hero,html[data-ryadom-theme="dark"] .profile-about,html[data-ryadom-theme="dark"] .account-welcome,html[data-ryadom-theme="dark"] .account-action,html[data-ryadom-theme="dark"] .account-stat{background:#241f30!important;color:var(--ink)!important;border-color:#40374f!important}
+html[data-ryadom-theme="dark"] input,html[data-ryadom-theme="dark"] select,html[data-ryadom-theme="dark"] textarea{background:#211c2b!important;color:var(--ink)!important;border-color:#49405a!important}
+html[data-ryadom-theme="dark"] nav,html[data-ryadom-theme="dark"] .bottom-nav{background:#211c2b!important;border-color:#40374f!important}
+html[data-ryadom-theme="dark"] .account-settings-drawer{background:#211c2b;color:#f0edf7}
+html[data-ryadom-theme="dark"] .account-drawer-setting select{background:#171420;color:#f0edf7;border-color:#49405a}
+html[data-ryadom-theme="dark"] .account-drawer-link,html[data-ryadom-theme="dark"] .account-drawer-row,html[data-ryadom-theme="dark"] .account-drawer-setting,html[data-ryadom-theme="dark"] .account-drawer-toggle,html[data-ryadom-theme="dark"] .account-drawer-head{border-color:#40374f}
+html[data-ryadom-theme="dark"] .account-menu-open{background:#241f30;color:#d7cafa;border-color:#594a78}
+@media(prefers-color-scheme:dark){html:not([data-ryadom-theme="light"]) {--ink:#f0edf7;--muted:#b7afc7;--bg:#171420;--line:#383044;--white:#211c2b;color-scheme:dark}html:not([data-ryadom-theme="light"]) body,html:not([data-ryadom-theme="light"]) .app{background:var(--bg);color:var(--ink)}html:not([data-ryadom-theme="light"]) .panel,html:not([data-ryadom-theme="light"]) .card,html:not([data-ryadom-theme="light"]) .listing,html:not([data-ryadom-theme="light"]) .profile-hero,html:not([data-ryadom-theme="light"]) .profile-about,html:not([data-ryadom-theme="light"]) .account-welcome,html:not([data-ryadom-theme="light"]) .account-action,html:not([data-ryadom-theme="light"]) .account-stat{background:#241f30!important;color:var(--ink)!important;border-color:#40374f!important}html:not([data-ryadom-theme="light"]) input,html:not([data-ryadom-theme="light"]) select,html:not([data-ryadom-theme="light"]) textarea{background:#211c2b!important;color:var(--ink)!important;border-color:#49405a!important}html:not([data-ryadom-theme="light"]) nav,html:not([data-ryadom-theme="light"]) .bottom-nav{background:#211c2b!important;border-color:#40374f!important}html:not([data-ryadom-theme="light"]) .account-settings-drawer{background:#211c2b;color:#f0edf7}html:not([data-ryadom-theme="light"]) .account-drawer-setting select{background:#171420;color:#f0edf7;border-color:#49405a}}
+@media(prefers-reduced-motion:reduce){.account-settings-drawer{animation:none}}
+</style>
+<script id="ryadom-account-settings-drawer-script">
+(function(){
+  const $=id=>document.getElementById(id);
+  const open=$('accountMenuOpen'),drawer=$('accountSettingsDrawer'),backdrop=$('accountDrawerBackdrop');
+  const close=$('accountMenuClose'),theme=$('accountThemeSelect'),holiday=$('accountHolidayToggle');
+  const email=$('accountDrawerEmail');
+  if(!open||!drawer||!backdrop)return;
+  const THEME_KEY='ryadom_theme_preference_v1',HOLIDAY_KEY='ryadom_holiday_preference_v1';
+  function read(key,fallback){try{return localStorage.getItem(key)||fallback}catch(e){return fallback}}
+  function write(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+  function applyTheme(value){
+    const mode=['system','light','dark'].includes(value)?value:'system';
+    if(mode==='system')document.documentElement.removeAttribute('data-ryadom-theme');
+    else document.documentElement.setAttribute('data-ryadom-theme',mode);
+    if(theme)theme.value=mode;
+  }
+  function applyHoliday(enabled){
+    document.body.classList.toggle('holiday-mode',!!enabled);
+    if(holiday)holiday.checked=!!enabled;
+  }
+  function showDrawer(show){
+    drawer.hidden=!show;backdrop.hidden=!show;
+    open.setAttribute('aria-expanded',String(!!show));
+    document.body.style.overflow=show?'hidden':'';
+    if(show)close?.focus();else open.focus();
+  }
+  applyTheme(read(THEME_KEY,'system'));
+  applyHoliday(read(HOLIDAY_KEY,'false')==='true');
+  open.addEventListener('click',()=>showDrawer(true));
+  close?.addEventListener('click',()=>showDrawer(false));
+  backdrop.addEventListener('click',()=>showDrawer(false));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!drawer.hidden)showDrawer(false)});
+  theme?.addEventListener('change',()=>{applyTheme(theme.value);write(THEME_KEY,theme.value)});
+  holiday?.addEventListener('change',()=>{applyHoliday(holiday.checked);write(HOLIDAY_KEY,String(holiday.checked))});
+  $('accountDrawerAccount')?.addEventListener('click',()=>{showDrawer(false);if(typeof accountScrollTo==='function')accountScrollTo('accountSettingsPanel')});
+  $('accountDrawerLogout')?.addEventListener('click',()=>{showDrawer(false);$('userSignOutButton')?.click()});
+  function syncEmail(){if(email)email.textContent=window.ryadomUserSession?.user?.email||'Гость — войдите в аккаунт';}
+  syncEmail();
+  const authStatus=$('userAuthStatus');
+  if(authStatus){new MutationObserver(syncEmail).observe(authStatus,{childList:true,subtree:true,characterData:true})}
+  window.addEventListener('ryadom-auth-state-changed',syncEmail);
+})();
+</script>
 </body>
 </html>
