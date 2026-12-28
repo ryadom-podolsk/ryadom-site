@@ -1,15 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="title">
 <title id="title">РЯДОМ</title>
-<defs>
- <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6be7"/><stop offset=".55" stop-color="#6d4bd1"/><stop offset="1" stop-color="#4f2da8"/></linearGradient>
-</defs>
-<g transform="translate(5 8)">
- <path d="M75 5C35 5 7 34 7 74c0 48 68 88 68 88s68-40 68-88C143 34 115 5 75 5Z" fill="url(#brand)"/>
- <path d="m75 34-43 36a7 7 0 0 0 9 11l34-28 34 28a7 7 0 0 0 9-11L75 34Z" fill="#fff"/>
- <path d="M43 78v37h64V78L75 54 43 78Z" fill="#fff"/>
- <rect x="62" y="91" width="11" height="14" rx="2.5" fill="#6d4bd1"/>
- <rect x="78" y="91" width="11" height="14" rx="2.5" fill="#6d4bd1"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9b8ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<g transform="translate(6 7)">
+<rect x="4" y="4" width="150" height="150" rx="42" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".48" stroke-width="2"/>
+<path d="M42 42c0-9 7-16 16-16h46c9 0 16 7 16 16v8c0 9-7 16-16 16H70c-9 0-16 7-16 16v27c0 9 7 16 16 16h47" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 66h37M102 100h15" stroke="#c9b8ff" stroke-width="9" stroke-linecap="round"/>
 </g>
-<text x="185" y="119" fill="#302052" font-family="Arial,sans-serif" font-size="108" font-weight="800" letter-spacing="1">РЯДОМ</text>
-<path d="M190 143 Q470 151 735 143" fill="none" stroke="#8b6be7" stroke-width="5" stroke-linecap="round"/>
+<text x="190" y="119" fill="#ffffff" font-family="Arial,sans-serif" font-size="108" font-weight="800" letter-spacing="1">РЯДОМ</text>
 </svg>
