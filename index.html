@@ -1717,6 +1717,15 @@ body{background:#7048cf!important}
       </button>
 
     </div>
+    <section class="home-install-card" id="homeInstallCard" aria-labelledby="homeInstallTitle">
+      <div class="home-install-icon" aria-hidden="true">⌂</div>
+      <div class="home-install-copy">
+        <h2 id="homeInstallTitle">Установите РЯДОМ на телефон</h2>
+        <p>Быстрый доступ к мастерам, услугам и объявлениям с главного экрана.</p>
+      </div>
+      <button class="home-install-button" id="homeInstallButton" type="button">＋ Установить приложение</button>
+      <p class="home-install-status" id="homeInstallStatus" role="status" aria-live="polite"></p>
+    </section>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
@@ -4353,104 +4362,46 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 
 
 <script>
-/* Ненавязчивое предложение установить PWA РЯДОМ */
+/* Установка PWA из постоянного блока на главной странице */
 (function(){
-  let deferredInstallPrompt = null;
-  const installPrompt = document.getElementById('installPrompt');
-  const closePrompt = document.getElementById('installPromptClose');
-  const miniOpen = document.getElementById('installPromptMiniOpen');
-  const miniClose = document.getElementById('installPromptMiniClose');
-  const installButton = document.getElementById('installAppButton');
-  const helpButton = document.getElementById('installHelpButton');
-  const helpPanel = document.getElementById('installHelp');
-  if(!installPrompt || !closePrompt || !installButton || !helpButton || !helpPanel) return;
-
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isAndroid = /android/i.test(navigator.userAgent);
-  const dismissedKey = 'ryadomInstallPromptDismissedAt';
-  const installedKey = 'ryadomInstallPromptInstalled';
-  const dismissalMs = 30 * 24 * 60 * 60 * 1000;
-  let promptTimer = null;
-
-  function isStandalone(){
-    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const button=document.getElementById('homeInstallButton');
+  const status=document.getElementById('homeInstallStatus');
+  if(!button||!status) return;
+  let deferredPrompt=null;
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(isStandalone()){
+    button.textContent='Приложение установлено';
+    button.disabled=true;
+    status.textContent='РЯДОМ уже на вашем главном экране.';
   }
-  function hidePrompt(saveDismissal){
-    installPrompt.classList.remove('is-prompt-visible');
-    installPrompt.setAttribute('aria-hidden','true');
-    document.body.classList.remove('install-prompt-open');
-    if(saveDismissal){
-      try{localStorage.setItem(dismissedKey,String(Date.now()));}catch(e){}
-    }
-  }
-  function showPrompt(){
-    if(isStandalone() || localStorage.getItem(installedKey)==='1') return;
-    installPrompt.classList.remove('is-expanded');
-    installPrompt.classList.add('is-prompt-visible');
-    installPrompt.setAttribute('aria-hidden','false');
-    document.body.classList.add('install-prompt-open');
-  }
-  function showInstallHelp(){
-    if(isIOS){
-      helpPanel.textContent = 'На iPhone: в Safari нажмите «Поделиться» (квадрат со стрелкой вверх), выберите «На экран Домой», затем нажмите «Добавить».';
-    } else if(isAndroid){
-      helpPanel.textContent = 'На Android откройте меню Chrome ⋮ и выберите «Установить приложение» или «Добавить на главный экран».';
-    } else {
-      helpPanel.textContent = 'Откройте меню браузера и найдите пункт «Установить приложение» или «Добавить на главный экран».';
-    }
-    helpPanel.classList.add('show');
-  }
-
-  try{
-    const dismissedAt = Number(localStorage.getItem(dismissedKey)||0);
-    const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < dismissalMs;
-    if(!isStandalone() && localStorage.getItem(installedKey)!=='1' && !recentlyDismissed){
-      promptTimer = window.setTimeout(showPrompt,12000);
-    }
-  }catch(e){
-    if(!isStandalone()) promptTimer = window.setTimeout(showPrompt,12000);
-  }
-
-  closePrompt.addEventListener('click',()=>hidePrompt(true));
-  miniOpen?.addEventListener('click',()=>installPrompt.classList.add('is-expanded'));
-  miniClose?.addEventListener('click',()=>hidePrompt(true));
-  installPrompt.addEventListener('click',event=>{
-    if(event.target===installPrompt) hidePrompt(true);
-  });
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape' && installPrompt.classList.contains('is-prompt-visible')) hidePrompt(true);
-  });
-
-  window.addEventListener('beforeinstallprompt', event => {
+  window.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault();
-    deferredInstallPrompt = event;
-    installButton.textContent = 'Установить приложение';
-    installButton.disabled = false;
+    deferredPrompt=event;
+    button.disabled=false;
   });
-  window.addEventListener('appinstalled', () => {
-    try{localStorage.setItem(installedKey,'1');}catch(e){}
-    hidePrompt(false);
-    deferredInstallPrompt = null;
+  window.addEventListener('appinstalled',()=>{
+    deferredPrompt=null;
+    button.textContent='Приложение установлено';
+    button.disabled=true;
+    status.textContent='Готово! РЯДОМ установлено на ваш телефон.';
   });
-
-  installButton.addEventListener('click', async () => {
-    if(deferredInstallPrompt){
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if(choice && choice.outcome === 'accepted'){
-        installButton.textContent = 'Установка…';
-      } else {
-        hidePrompt(true);
-      }
-      deferredInstallPrompt = null;
+  button.addEventListener('click',async()=>{
+    if(isStandalone()) return;
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const choice=await deferredPrompt.userChoice;
+      deferredPrompt=null;
+      status.textContent=choice&&choice.outcome==='accepted'?'Началась установка РЯДОМ.':'Установку можно запустить в любой момент.';
       return;
     }
-    showInstallHelp();
-  });
-  helpButton.addEventListener('click', () => {
-    if(helpPanel.classList.contains('show')) helpPanel.classList.remove('show');
-    else showInstallHelp();
+    if(isIOS){
+      status.textContent='В Safari нажмите «Поделиться» (квадрат со стрелкой вверх), затем «На экран Домой» и «Добавить».';
+    }else if(/android/i.test(navigator.userAgent)){
+      status.textContent='Откройте меню браузера ⋮ и выберите «Установить приложение» или «Добавить на главный экран».';
+    }else{
+      status.textContent='Откройте меню браузера и выберите «Установить приложение» или «Создать ярлык».';
+    }
   });
 })();
 </script>
@@ -6077,5 +6028,17 @@ body.install-prompt-open{overflow:auto!important}
 @media(prefers-reduced-motion:reduce){#installPrompt.install-panel.is-prompt-visible,#installPrompt.is-expanded .install-prompt-card{animation:none}}
 </style>
 
-</body>
+
+<style id="ryadom-home-install-card-style">
+.home-install-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;margin:24px 0;padding:17px;border:1px solid #e8e1f3;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f8f5ff 100%);box-shadow:0 7px 22px rgba(48,31,77,.07)}
+.home-install-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#7048cf;color:#fff;font-size:30px}
+.home-install-copy h2{margin:0;color:#38265f;font-size:17px;line-height:1.25}
+.home-install-copy p{margin:4px 0 0;color:#777184;font-size:13px;line-height:1.4}
+.home-install-button{grid-column:1/-1;width:100%;padding:13px 16px;border:0;border-radius:14px;background:#7048cf;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 5px 13px rgba(112,72,207,.18)}
+.home-install-button:disabled{opacity:.7;cursor:default}
+.home-install-status{grid-column:1/-1;margin:0;color:#65557f;font-size:13px;line-height:1.45}
+.home-install-status:empty{display:none}
+@media(min-width:700px){.home-install-card{grid-template-columns:52px minmax(0,1fr) auto}.home-install-button{grid-column:auto;width:auto}.home-install-status{grid-column:2/-1}}
+</style>
+\n</body>
 </html>
