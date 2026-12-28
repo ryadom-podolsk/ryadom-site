@@ -1603,50 +1603,13 @@ header.map-view-header-hidden{display:none!important}
 </style>
 
 
-<!-- Initial 16 Dec 2026 visual language restored; functionality and markup remain unchanged. -->
-<style id="ryadom-initial-visual-restoration-2026-12-28">
-:root{--purple:#6d4bd1;--ink:#211d2d;--muted:#777184;--bg:#f6f4fb;--line:#e9e5f1;--white:#fff}
-body{background:var(--bg)!important;color:var(--ink)!important}
-.app{max-width:520px!important;margin:0 auto!important;background:var(--bg)!important}
-header{background:linear-gradient(135deg,#6d4bd1,#8b6be7)!important;color:#fff!important;padding:22px 18px 24px!important;border-radius:0 0 26px 26px!important;box-shadow:none!important}
-header p{color:#eee8ff!important}
-main{padding:19px 16px!important}
-.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.category{position:relative!important;display:block!important;min-height:100px!important;height:auto!important;padding:15px!important;overflow:hidden!important;text-align:left!important;border:1px solid var(--line)!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;color:var(--ink)!important}
-.category-photo{display:none!important}
-.category-copy{position:static!important;display:block!important;min-height:0!important;padding:0!important;background:transparent!important}
-.category b{display:block!important;font-size:14px!important;line-height:1.35!important;color:var(--ink)!important}
-.category small{display:block!important;color:var(--muted)!important;font-size:12px!important;line-height:1.35!important}
-.category-link{display:none!important}
-.category:before,.category:after{display:none!important;content:none!important}
-.panel,.card,.listing,.empty{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important}
-.primary,.search button{background:var(--purple)!important;color:#fff!important}
-.secondary{background:#fff!important;color:var(--purple)!important;border:1px solid var(--line)!important}
-nav{width:min(520px,100%)!important;background:#fff!important;border-top:1px solid var(--line)!important;box-shadow:none!important}
-nav button.active{color:var(--purple)!important}
-@media(min-width:521px){body{padding:18px 0!important}.app{border-radius:24px!important;overflow:hidden!important;box-shadow:0 8px 40px #33234a18!important}}
-@media(max-width:380px){.grid{gap:9px!important}.category{min-height:100px!important;padding:13px!important}}
-</style>
 
 
 
 
 
-<style id="ryadom-first-prototype-home-layout">
-/* Возвращаем расположение главных разделов к первому прототипу 16.12.2026.
-/* Город выбирается в профиле, поэтому не закрепляем Подольск в шапке. */
-.top .city{display:none!important}HTML,
-обработчики,
-каталоги{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:10px!important;
-  align-items:stretch!important;
-  margin:0 0 18px!important;
-}
-@media(max-width:380px){
-}
-</style>
+
+
 
 
 
@@ -5834,6 +5797,21 @@ main{padding:22px 20px 110px!important;background:#fff!important}
 @media(prefers-reduced-motion:reduce){
  #home .home-category-menu .home-category-row,
  #home .home-category-menu .home-category-row *{animation:none!important;transition:none!important}
+}
+</style>
+
+
+<style id="ryadom-mobile-full-width-final">
+html,body{width:100%;min-width:0;max-width:100%;margin:0}
+body{overflow-x:hidden}
+.app{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 auto}
+@media(max-width:899px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .app{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;border-radius:0!important}
+  header,main{width:100%;max-width:100%;min-width:0}
+}
+@media(min-width:900px){
+  .app{width:100%;max-width:1440px;margin:0 auto}
 }
 </style>
 
