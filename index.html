@@ -1866,23 +1866,7 @@ header.map-view-header-hidden{display:none!important}
 
 </style>
 
-<style id="ryadom-graphite-orange-city-banner">
-/* Декоративная панорама города в верхнем баннере */
-header{position:relative;isolation:isolate;overflow:hidden!important;background:linear-gradient(135deg,#252a32 0%,#343b45 65%,#20252c 100%)!important}
-header:after{
- content:"";position:absolute;z-index:0;pointer-events:none;left:0;right:0;bottom:0;height:72%;
- opacity:.92;background-repeat:no-repeat;background-position:center bottom;background-size:100% 100%;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23434d59' d='M0 180h75v-54h62v54h42V95h75v85h38v-40h64v40h35V68h92v112h43v-58h70v58h32V112h78v68h38V82h85v98h44v-42h70v42h37V120h85v60h38v-35h52v35h55v120H0z'/%3E%3Cpath fill='%232d3540' d='M0 210h120v-42h56v42h52v-68h80v68h42v-38h70v38h50v-84h86v84h38v-48h72v48h40v-67h82v67h44v-42h70v42h45v-75h84v75h50v-42h60v162H0z'/%3E%3Cg fill='%23ff9a42' opacity='.72'%3E%3Cpath d='M96 143h8v12h-8zm20 0h8v12h-8zm80-17h8v10h-8zm20 0h8v10h-8zm112 25h8v10h-8zm20 0h8v10h-8zm82-63h8v12h-8zm22 0h8v12h-8zm0 24h8v12h-8zm22 0h8v12h-8zm104 14h8v12h-8zm22 0h8v12h-8zm104-34h8v12h-8zm22 0h8v12h-8zm22 0h8v12h-8zm106 27h8v12h-8zm22 0h8v12h-8zm104-16h8v12h-8zm22 0h8v12h-8z'/%3E%3C/g%3E%3Cpath fill='%23ff7900' opacity='.8' d='M0 296h1200v4H0z'/%3E%3C/svg%3E");
-}
-header>*{position:relative;z-index:1}
-header .top{position:relative;z-index:2}
-header h1,header p{ text-shadow:0 2px 12px rgba(0,0,0,.24)}
-header .search{position:relative;z-index:2}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top-actions{display:flex;align-items:center;justify-content:flex-end}
-.city{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.2);color:#fff!important;font-size:15px;font-weight:600;white-space:nowrap}
-@media(max-width:600px){header:after{height:58%;opacity:.78}.city{min-height:40px;padding:8px 14px;font-size:14px}}
-</style>
+
 
 </head>
 <body>
@@ -6624,123 +6608,6 @@ function quickSearch(value){
 
 
 
-<style id="ryadom-graphite-orange-theme-2026">
-/* Новая цветовая система РЯДОМ: графит, оранжевый, светлые поверхности */
-:root{
- --purple:#ff7900;--ink:#252a32;--muted:#69717d;--bg:#f4f5f7;
- --line:#e2e5e9;--white:#fff;
- --graphite:#252a32;--graphite-2:#343b45;--orange:#ff7900;--orange-dark:#e96500;
-}
-body,.app{background:var(--bg)!important;color:var(--ink)!important}
-header{
- background:linear-gradient(135deg,#252a32 0%,#343b45 72%,#414955 100%)!important;
- color:#fff!important;
-}
-header p{color:#e1e4e8!important}
-h1,h2,h3,.section-head h2,.panel h2{color:#252a32}
-.city{background:#ffffff20!important;color:#fff!important}
-.notification-panel{border-color:#e2e5e9!important;color:#252a32!important}
-.notification-panel-head button,.ad-dialog-close{background:#f0f2f4!important;color:#343b45!important}
-.notification-empty-icon{background:#fff0e3!important;color:#f07800!important}
-.search button,.primary,.place-card-master .master-login-link,
-.place-dialog .place-dialog-actions a:not(.place-dialog-route),
-.ad-dialog .show-ad-contact{
- background:linear-gradient(135deg,#ff8a00,#f36b00)!important;color:#fff!important;
- box-shadow:0 3px 10px rgba(243,107,0,.18)!important;
-}
-.secondary{border-color:#ffd2ad!important;background:#fff!important;color:#e96500!important}
-.search{box-shadow:0 5px 18px rgba(25,31,40,.12)}
-.search input{color:#252a32!important}
-.search input::placeholder{color:#8a9099}
-.category,.card,.panel,.listing,.premium-card,.ad-photo-card{
- background:#fff!important;border-color:#e2e5e9!important;
- box-shadow:0 5px 18px rgba(25,31,40,.07)!important;
-}
-.category-copy{background:linear-gradient(180deg,#fff,#f8f9fa)!important}
-.category b,.premium-content h3,.place-card h3{color:#252a32!important}
-.category small,.premium-content p,.place-card p{color:#69717d!important}
-.category-link,.place-card a,.place-more,.premium-more,
-.place-card .place-phone-link,.place-dialog .place-dialog-actions a,
-.ad-dialog .ad-dialog-price,.ad-photo-price{color:#ed7000!important}
-.place-card-master{border-color:#ffd7b8!important;background:#fffaf6!important}
-.place-card-master .place-provider-type,.place-card-master .place-category-tag{
- background:#fff0e3!important;border-color:#ffd8b9!important;color:#b94f00!important;
-}
-.place-card-master .master-card-note{color:#b95b12!important}
-.place-card-master .master-card-note span{background:#fff0e3!important}
-.place-card-master .master-login-link{color:#fff!important}
-.place-card-master .premium-more{color:#e96500!important}
-.place-provider-type,.place-category-tag{
- background:#fff0e3!important;border-color:#ffd8b9!important;color:#b95b12!important;
-}
-.premium-visual,.ad-visual,.place-visual{
- background:linear-gradient(135deg,#fff1e5,#f4f5f7)!important;color:#e96d00!important;
-}
-.premium-visual small{background:#fff!important;color:#a94c08!important}
-.premium-bottom{border-top-color:#eceef1!important}
-.premium-kicker{color:#8a5b35!important}
-.ad-card .premium-kicker:before{background:#ff7900!important}
-.ad-dialog,.place-modal{color:#252a32!important}
-.ad-dialog .ad-dialog-category,.ad-dialog .ad-dialog-contact,
-.ad-dialog .realty-dialog-specs span,.place-dialog .place-dialog-actions .place-dialog-route{
- background:#fff0e3!important;border-color:#ffd8b9!important;color:#b95b12!important;
-}
-.ad-dialog-close{color:#b95b12!important}
-.ad-dialog .ad-dialog-contact{color:#b95b12!important}
-.ad-photo-placeholder{background:linear-gradient(135deg,#fff2e8,#f1f3f5)!important;color:#b96a31!important}
-.realty-specs span{background:#fff7f1!important;border-color:#f3ddcd!important;color:#9b551f!important}
-.ad-photo-card .favorite-toggle{color:#ed7000!important}
-.bottom-nav{
- background:linear-gradient(135deg,#252a32,#343b45)!important;
- border-color:#252a32!important;color:#fff!important;
- box-shadow:0 -4px 18px rgba(25,31,40,.15)!important;
-}
-.bottom-nav button{color:#e7e9ec!important}
-.bottom-nav button.active,.bottom-nav button[aria-current="page"]{
- background:rgba(255,121,0,.18)!important;color:#ff8a00!important;
-}
-.bottom-nav .nav-add-icon,.bottom-nav button:has(.nav-add-icon){
- background:#ff7900!important;color:#fff!important;
-}
-.ryadom-assistant-launcher,.chat-button,.chat-fab{
- background:#ff7900!important;color:#fff!important;border-color:#ff7900!important;
-}
-a{accent-color:#ff7900}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
- outline-color:#ff9b45!important;
-}
-#home .home-category-menu .home-category-row,
-#home .home-events-entry{
- border-color:#e2e5e9!important;
- background:linear-gradient(105deg,#fff 0%,#f8f9fa 100%)!important;
- box-shadow:0 4px 14px rgba(25,31,40,.06)!important;
-}
-#home .home-category-menu .home-category-row .home-category-art,
-#home .home-events-entry-icon{
- background:linear-gradient(145deg,#ff8a00,#ed6900)!important;color:#fff!important;
-}
-#home .home-category-menu .home-category-row .home-category-copy b,
-#home .home-events-entry-copy strong{color:#252a32!important}
-#home .home-category-menu .home-category-row .home-category-copy small,
-#home .home-events-entry-copy small{color:#69717d!important}
-#home .home-category-menu .home-category-row .home-category-arrow,
-#home .home-events-entry-arrow{background:#ff7900!important;color:#fff!important}
-#home #homeOrganizationsSection .section-head>.text-link,
-#home #homeMastersSection .section-head>.text-link{
- background:#ff7900!important;border-color:#ff7900!important;color:#fff!important;
-}
-#home #homeOrganizationsSection .section-head>.text-link:active,
-#home #homeMastersSection .section-head>.text-link:active{background:#e96500!important}
-.private-masters-banner{
- border-color:#ffc18f!important;
- background:linear-gradient(112deg,#fff0e3,#fff 52%,#fff7f1)!important;
-}
-.private-masters-banner-icon{background:linear-gradient(145deg,#ffb36b,#ff7900)!important;color:#fff!important}
-.private-masters-banner-copy strong{color:#252a32!important}
-.private-masters-banner-copy b{background:#fff0e3!important;color:#a94c08!important}
-.private-masters-banner-copy small{color:#69717d!important}
-.site-footer{background:#fff!important;border-color:#e2e5e9!important;color:#252a32!important}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
+
 \n</body>
 </html>
