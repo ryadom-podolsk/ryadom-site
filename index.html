@@ -1862,6 +1862,20 @@ header.map-view-header-hidden{display:none!important}
   }
   #home .home-category-menu .home-category-art{left:10px!important;width:40px!important;height:40px!important}
 }
+
+/* Город в верхней панели — компактная плашка, как на примере */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top-actions{display:flex;align-items:center;justify-content:flex-end}
+.city{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:42px;padding:9px 16px;border-radius:999px;
+ background:rgba(255,255,255,.13)!important;
+ border:1px solid rgba(255,255,255,.2);
+ color:#fff!important;font-size:15px;font-weight:600;
+ white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+@media(max-width:600px){.city{min-height:40px;padding:8px 14px;font-size:14px}}
+
 </style>
 
 </head>
