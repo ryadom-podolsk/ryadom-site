@@ -2167,11 +2167,16 @@ header.map-view-header-hidden{display:none!important}
       <form id="userAuthForm">
         <label>Email<input id="userAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Пароль<input id="userAuthPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов"></label>
-        <p class="note" style="margin:0">При регистрации мы отправим письмо для подтверждения email. Перейдите по ссылке в письме, затем вернитесь на сайт и войдите.</p>
+        <p class="note" style="margin:0">При регистрации отправим на email шестизначный код. Введите его здесь для подтверждения адреса.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap">
           <button class="primary" type="submit" id="userSignInButton">Войти</button>
           <button class="secondary" type="button" id="userSignUpButton">Регистрация</button>
         </div>
+      </form>
+      <form id="signupOtpForm" style="display:none;gap:9px;margin-top:12px">
+        <label>Код из письма<input id="signupOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="Введите 6 цифр"></label>
+        <button class="primary" id="signupOtpVerifyButton" type="submit">Подтвердить email</button>
+        <button class="secondary" id="signupOtpResendButton" type="button">Отправить код ещё раз</button>
       </form>
       <button class="secondary" type="button" id="userResetRequestButton" style="margin-top:9px">Забыли пароль?</button>
       <form id="userPasswordResetForm" style="display:none;gap:9px;margin-top:12px">
@@ -2911,21 +2916,65 @@ userAuthForm?.addEventListener('submit',async event=>{
   }catch(error){userAuthStatus.textContent=error.message || 'Не удалось войти.';}
   finally{userSignInButton.disabled=false;userSignUpButton.disabled=false;}
 });
+let pendingSignupEmail='';
+const signupOtpForm=document.getElementById('signupOtpForm');
+const signupOtpCode=document.getElementById('signupOtpCode');
+const signupOtpVerifyButton=document.getElementById('signupOtpVerifyButton');
+const signupOtpResendButton=document.getElementById('signupOtpResendButton');
 userSignUpButton?.addEventListener('click',async()=>{
   if(!ryadomAuthClient){userAuthStatus.textContent='Авторизация временно недоступна.';return;}
   const email=document.getElementById('userAuthEmail').value.trim();
   const password=document.getElementById('userAuthPassword').value;
   if(!email || password.length<8){userAuthStatus.textContent='Укажите email и пароль не короче 8 символов.';return;}
-  userAuthStatus.textContent='Создаём аккаунт…';
+  userAuthStatus.textContent='Создаём аккаунт и отправляем код…';
   userSignInButton.disabled=true;
   userSignUpButton.disabled=true;
   try{
-    const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:'https://ryadomonline.ru/'}});
+    const {data,error}=await ryadomAuthClient.auth.signUp({email,password});
     if(error) throw error;
     if(data.session) renderUserAuth(data.session);
-    else userAuthStatus.textContent='Аккаунт создан. Проверьте почту, подтвердите email по ссылке, затем вернитесь на сайт и войдите.';
+    else if(data.user){
+      pendingSignupEmail=email;
+      if(userAuthForm)userAuthForm.style.display='none';
+      if(signupOtpForm)signupOtpForm.style.display='grid';
+      if(signupOtpCode)signupOtpCode.value='';
+      userAuthStatus.textContent='Аккаунт создан. Введите шестизначный код из письма, чтобы подтвердить email.';
+      signupOtpCode?.focus();
+    }else{
+      userAuthStatus.textContent='Проверьте почту и попробуйте войти после подтверждения адреса.';
+    }
   }catch(error){userAuthStatus.textContent=error.message || 'Не удалось создать аккаунт.';}
   finally{userSignInButton.disabled=false;userSignUpButton.disabled=false;}
+});
+signupOtpForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!ryadomAuthClient||!pendingSignupEmail)return;
+  const token=(signupOtpCode?.value||'').replace(/\\D/g,'');
+  if(!/^\\d{6}$/.test(token)){userAuthStatus.textContent='Введите все 6 цифр из письма.';return;}
+  signupOtpVerifyButton.disabled=true;
+  signupOtpResendButton.disabled=true;
+  userAuthStatus.textContent='Проверяем код…';
+  try{
+    const {data,error}=await ryadomAuthClient.auth.verifyOtp({email:pendingSignupEmail,token,type:'signup'});
+    if(error)throw error;
+    if(!data.session)throw new Error('Код принят, но сессия не получена. Попробуйте войти.');
+    if(signupOtpForm)signupOtpForm.style.display='none';
+    pendingSignupEmail='';
+    renderUserAuth(data.session);
+    userAuthStatus.textContent='Email подтверждён. Вы вошли в аккаунт.';
+  }catch(error){userAuthStatus.textContent=error.message||'Не удалось подтвердить код.';}
+  finally{signupOtpVerifyButton.disabled=false;signupOtpResendButton.disabled=false;}
+});
+signupOtpResendButton?.addEventListener('click',async()=>{
+  if(!ryadomAuthClient||!pendingSignupEmail)return;
+  signupOtpResendButton.disabled=true;
+  userAuthStatus.textContent='Отправляем новый код…';
+  try{
+    const {error}=await ryadomAuthClient.auth.resend({type:'signup',email:pendingSignupEmail});
+    if(error)throw error;
+    userAuthStatus.textContent='Новый код отправлен. Проверьте почту и папку «Спам».';
+  }catch(error){userAuthStatus.textContent=error.message||'Не удалось отправить код повторно.';}
+  finally{signupOtpResendButton.disabled=false;}
 });
 const userResetRequestButton=document.getElementById('userResetRequestButton');
 const userPasswordResetForm=document.getElementById('userPasswordResetForm');
