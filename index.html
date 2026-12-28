@@ -287,6 +287,33 @@ footer{padding:24px 12px;color:#958ca4}
 .profile-about p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 .profile-city{display:inline-flex;align-items:center;gap:6px;margin-top:13px;padding:7px 10px;border-radius:20px;background:#f1edfb;color:#6748b3;font-size:12px;font-weight:800}
 @media(max-width:360px){.profile-hero{padding:17px}.profile-feature{padding:11px}.profile-feature-tag{font-size:9px}}
+
+/* Личный кабинет: компактная панель действий и реальные состояния */
+.account-dashboard{display:grid;gap:13px;margin:14px 0}
+.account-welcome{padding:18px;border:1px solid #e6def5;border-radius:21px;background:linear-gradient(135deg,#fff 0%,#f4f0fc 100%);box-shadow:0 7px 22px #33234a0b}
+.account-welcome-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.account-welcome h2{margin:0;font-size:19px}
+.account-welcome p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.account-status-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;background:#eee9fa;color:#6748b3;font-size:10px;font-weight:800}
+.account-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.account-stat{padding:11px 9px;border:1px solid #eee9f5;border-radius:14px;background:#fff;min-width:0}
+.account-stat strong{display:block;color:var(--purple);font-size:20px;line-height:1.1}
+.account-stat small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.25}
+.account-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.account-action{display:flex;align-items:center;gap:11px;min-width:0;min-height:82px;padding:12px;border:1px solid #e8e2f2;border-radius:17px;background:#fff;text-align:left;box-shadow:0 3px 12px #33234a08;cursor:pointer;color:var(--ink);transition:transform .16s ease,border-color .16s ease}
+.account-action:active{transform:scale(.985)}
+.account-action:focus-visible{outline:3px solid #b9a8f3;outline-offset:2px}
+.account-action-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:13px;background:#f1edfb;color:#6848bd;font-size:19px}
+.account-action-copy{min-width:0}
+.account-action-copy b{display:block;font-size:12px;line-height:1.25}
+.account-action-copy small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.3}
+.account-form-grid{display:grid;gap:11px}
+.account-form-grid label{display:grid;gap:5px}
+.account-form-grid input{margin:0}
+.account-inline-status{min-height:17px;margin:0!important;font-size:11px!important}
+.account-section-anchor{scroll-margin-top:16px}
+@media(max-width:360px){.account-action{gap:8px;padding:10px}.account-action-icon{width:34px;height:34px}.account-action-copy b{font-size:11px}.account-stats{gap:6px}}
+
 .empty{line-height:1.5}
 .thumb{width:58px;height:58px;flex:none;border-radius:13px;background:#f0ebff;display:grid;place-items:center;font-size:26px}
 .listing h3{font-size:15px;margin:0 0 3px}
@@ -2074,7 +2101,48 @@ header.map-view-header-hidden{display:none!important}
           <span class="profile-status">Без регистрации</span>
         </div>
       </div>
-      <p class="profile-intro">Сейчас вы просматриваете «РЯДОМ» без входа в аккаунт. Основные разделы сервиса доступны для знакомства.</p>
+      <p class="profile-intro">Управляйте объявлениями, обращениями и настройками в одном месте. Основные разделы сервиса доступны без регистрации.</p>
+    </div>
+    <section class="account-dashboard" aria-label="Панель личного кабинета">
+      <div class="account-welcome">
+        <div class="account-welcome-top"><h2>Мой кабинет</h2><span class="account-status-pill" id="accountStatusPill">Гость</span></div>
+        <p id="accountWelcomeText">Войдите или зарегистрируйтесь, чтобы управлять своими публикациями и получать ответы.</p>
+        <div class="account-stats" aria-live="polite">
+          <div class="account-stat"><strong id="accountAdsCount">—</strong><small>Мои объявления</small></div>
+          <div class="account-stat"><strong id="accountPendingCount">—</strong><small>На проверке</small></div>
+          <div class="account-stat"><strong id="accountUnreadCount">—</strong><small>Новые уведомления</small></div>
+        </div>
+      </div>
+      <div class="account-actions">
+        <button class="account-action" type="button" onclick="accountScrollTo('myAdsPanel')"><span class="account-action-icon" aria-hidden="true">▤</span><span class="account-action-copy"><b>Мои объявления</b><small>Статусы, фото и редактирование</small></span></button>
+        <button class="account-action" type="button" onclick="accountOpenOrganizations()"><span class="account-action-icon" aria-hidden="true">⌂</span><span class="account-action-copy"><b>Мои организации</b><small id="accountOrgHint">Для владельцев компаний</small></span></button>
+        <button class="account-action" type="button" onclick="accountScrollTo('userNotificationsPanel')"><span class="account-action-icon" aria-hidden="true">♧</span><span class="account-action-copy"><b>Уведомления</b><small>Ответы и новости сервиса</small></span></button>
+        <button class="account-action" type="button" onclick="accountScrollTo('accountSettingsPanel')"><span class="account-action-icon" aria-hidden="true">⚙</span><span class="account-action-copy"><b>Настройки профиля</b><small>Имя и контактный телефон</small></span></button>
+        <button class="account-action" type="button" onclick="accountScrollTo('accountSupportPanel')"><span class="account-action-icon" aria-hidden="true">✉</span><span class="account-action-copy"><b>Мои обращения</b><small>Связь с поддержкой РЯДОМ</small></span></button>
+        <button class="account-action" type="button" onclick="accountScrollTo('infoPreferencePanel')"><span class="account-action-icon" aria-hidden="true">☼</span><span class="account-action-copy"><b>Новости и обновления</b><small>Настройка уведомлений</small></span></button>
+      </div>
+    </section>
+    <div class="panel account-section-anchor" id="accountSettingsPanel">
+      <h2>Настройки профиля</h2>
+      <p>Укажите имя и телефон для удобства общения. Email аккаунта изменить здесь нельзя.</p>
+      <form id="accountProfileForm" class="account-form-grid">
+        <label>Ваше имя<input id="accountDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label>Телефон<input id="accountPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="+7 …"></label>
+        <button class="primary" id="accountProfileSave" type="submit" disabled>Сохранить профиль</button>
+        <p class="account-inline-status note" id="accountProfileStatus" aria-live="polite">Войдите в аккаунт, чтобы изменить данные профиля.</p>
+      </form>
+    </div>
+    <div class="panel account-section-anchor" id="accountSupportPanel">
+      <h2>Мои обращения</h2>
+      <p>Напишите нам, если нужна помощь с сайтом или объявлением. Ответ появится здесь же.</p>
+      <form id="supportForm" class="account-form-grid">
+        <label>Тема обращения<input id="supportSubject" type="text" minlength="3" maxlength="120" required placeholder="Например, вопрос по объявлению"></label>
+        <label>Категория<select id="supportCategory"><option value="site_issue">Проблема на сайте</option><option value="ad">Объявление</option><option value="real_estate">Недвижимость</option><option value="suggestion">Предложение</option><option value="other">Другое</option></select></label>
+        <label>Сообщение<textarea id="supportBody" minlength="1" maxlength="5000" required placeholder="Опишите вопрос"></textarea></label>
+        <button class="primary" id="supportSubmit" type="submit">Отправить обращение</button>
+        <p id="supportStatus" class="account-inline-status note" aria-live="polite">Войдите в аккаунт, чтобы отправить обращение.</p>
+      </form>
+      <div id="supportThreads" aria-live="polite"></div>
     </div>
     <div class="panel" id="userAuthPanel">
       <h2>Вход и регистрация</h2>
@@ -2644,6 +2712,8 @@ async function loadMyAds(){
       return '<article class="admin-item" data-my-ad="'+ad.id+'" style="margin-top:10px"><strong>'+esc(ad.title||'Без названия')+'</strong><p>'+esc(ad.category||'')+(ad.subcategory?' · '+esc(ad.subcategory):'')+' · '+esc(ad.price||'Цена не указана')+'</p><p style="font-weight:800;color:'+statusColors[state]+'">Статус: '+label+'</p>'+(ad.review_note?'<p class="note">Комментарий: '+esc(ad.review_note)+'</p>':'')+'<p class="note">Добавлено: '+new Date(ad.created_at).toLocaleDateString('ru-RU')+'</p><div class="button-row"><button type="button" class="secondary" data-my-ad-edit="'+ad.id+'">Редактировать</button><button type="button" class="secondary" data-my-ad-delete="'+ad.id+'">Удалить</button></div></article>';
     }).join(''):'<p class="note">У вас пока нет объявлений. Нажмите «Добавить объявление», чтобы разместить первое.</p>';
     status.textContent='Всего объявлений: '+ads.length;
+    const adsCount=document.getElementById('accountAdsCount');if(adsCount)adsCount.textContent=String(ads.length);
+    const pendingCount=document.getElementById('accountPendingCount');if(pendingCount)pendingCount.textContent=String(ads.filter(ad=>(ad.moderation_status||(!ad.is_active?'pending':'approved'))==='pending').length);
   }catch(error){
     status.textContent='Не удалось загрузить объявления: '+(error.message||'ошибка запроса');
   }
@@ -2675,6 +2745,62 @@ document.getElementById('myAdsList')?.addEventListener('click',async event=>{
     return;
   }catch(error){alert(error.message||'Не удалось выполнить действие.');button.disabled=false;}
 });
+function accountScrollTo(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function accountOpenOrganizations(){
+  if(ownerDashboard && ownerDashboard.style.display!=='none'){
+    accountScrollTo('ownerDashboard');
+    return;
+  }
+  const hint=document.getElementById('accountOrgHint');
+  if(hint)hint.textContent='Раздел появится после подтверждения владения организацией';
+  accountScrollTo('accountSettingsPanel');
+}
+async function loadAccountProfile(){
+  const form=document.getElementById('accountProfileForm');
+  const save=document.getElementById('accountProfileSave');
+  const status=document.getElementById('accountProfileStatus');
+  if(!form||!save||!status)return;
+  if(!ryadomUserSession?.user?.id){
+    save.disabled=true;
+    status.textContent='Войдите в аккаунт, чтобы изменить данные профиля.';
+    return;
+  }
+  save.disabled=true;
+  status.textContent='Загружаем профиль…';
+  try{
+    const {data,error}=await ryadomAuthClient.from('profiles').select('display_name,phone').eq('id',ryadomUserSession.user.id).maybeSingle();
+    if(error)throw error;
+    document.getElementById('accountDisplayName').value=data?.display_name||'';
+    document.getElementById('accountPhone').value=data?.phone||'';
+    save.disabled=false;
+    status.textContent=data?'Данные загружены. Изменения доступны только в вашем аккаунте.':'Профиль пока не создан. Обратитесь в поддержку — мы поможем восстановить привязку.';
+  }catch(error){
+    status.textContent='Не удалось загрузить профиль: '+(error.message||'ошибка запроса');
+  }
+}
+document.getElementById('accountProfileForm')?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const save=document.getElementById('accountProfileSave');
+  const status=document.getElementById('accountProfileStatus');
+  if(!ryadomUserSession?.user?.id){status.textContent='Сначала войдите в аккаунт.';return;}
+  const display_name=document.getElementById('accountDisplayName').value.trim();
+  const phone=document.getElementById('accountPhone').value.trim();
+  if(display_name.length>80||phone.length>30){status.textContent='Проверьте длину имени и телефона.';return;}
+  save.disabled=true;status.textContent='Сохраняем профиль…';
+  try{
+    const {data,error}=await ryadomAuthClient.from('profiles').update({display_name:display_name||null,phone:phone||null,updated_at:new Date().toISOString()}).eq('id',ryadomUserSession.user.id).select('id').maybeSingle();
+    if(error)throw error;
+    if(!data)throw new Error('Профиль не найден или обновление запрещено. Данные не изменены.');
+    status.textContent='Профиль сохранён.';
+    const name=document.querySelector('.profile-name');
+    if(name)name.textContent=display_name||ryadomUserSession.user.email||'Пользователь';
+  }catch(error){status.textContent='Не удалось сохранить: '+(error.message||'ошибка запроса');}
+  finally{save.disabled=false;}
+});
 function renderUserAuth(session){
   ryadomUserSession = session || null;
   ryadomProfileRole=null;
@@ -2687,6 +2813,10 @@ function renderUserAuth(session){
   if(!panel || !userAuthStatus) return;
   if(ryadomUserSession?.user){
     const email = ryadomUserSession.user.email || 'Пользователь';
+    const pill=document.getElementById('accountStatusPill');if(pill)pill.textContent='Вы вошли';
+    const welcome=document.getElementById('accountWelcomeText');if(welcome)welcome.textContent='Здравствуйте! Здесь собраны ваши объявления, уведомления и настройки.';
+    const orgHint=document.getElementById('accountOrgHint');if(orgHint)orgHint.textContent='Раздел для подтверждённых владельцев';
+    setTimeout(loadAccountProfile,0);
     userAuthStatus.textContent = 'Вы вошли как ' + email + '. Фотографии можно загружать к объявлениям.';
     if(userAuthForm) userAuthForm.style.display = 'none';
     if(userSignOutButton) userSignOutButton.style.display = 'inline-block';
@@ -2818,7 +2948,15 @@ userSignOutButton?.addEventListener('click',async()=>{
   userAuthStatus.textContent='Выходим…';
   const {error}=await ryadomAuthClient.auth.signOut();
   if(error) userAuthStatus.textContent='Не удалось выйти: '+error.message;
-  else renderUserAuth(null);
+  else {
+    renderUserAuth(null);
+    const pill=document.getElementById('accountStatusPill');if(pill)pill.textContent='Гость';
+    const welcome=document.getElementById('accountWelcomeText');if(welcome)welcome.textContent='Войдите или зарегистрируйтесь, чтобы управлять своими публикациями и получать ответы.';
+    const adsCount=document.getElementById('accountAdsCount');if(adsCount)adsCount.textContent='—';
+    const pendingCount=document.getElementById('accountPendingCount');if(pendingCount)pendingCount.textContent='—';
+    const unreadCount=document.getElementById('accountUnreadCount');if(unreadCount)unreadCount.textContent='—';
+    loadAccountProfile();
+  }
 });
 
 /* Обращения и уведомления пользователя */
@@ -2859,6 +2997,7 @@ async function loadUserSupport(){
     }
     const {data:notices,error:noticeError}=await ryadomAuthClient.from('user_notifications').select('id,notification_type,title,body,read_at,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(30);
     if(noticeError)throw noticeError;
+    const unreadCount=document.getElementById('accountUnreadCount');if(unreadCount)unreadCount.textContent=String((notices||[]).filter(n=>!n.read_at).length);
     if(userNotifications)userNotifications.innerHTML=notices?.length?notices.map(n=>'<article style="padding:10px 0;border-bottom:1px solid #eeeaf4"><b>'+esc(n.title)+'</b><p style="margin:5px 0;white-space:pre-wrap">'+esc(n.body)+'</p><small class="note">'+esc(new Date(n.created_at).toLocaleString('ru-RU'))+(n.read_at?' · Прочитано':' · Новое')+'</small>'+(n.read_at?'':' <button class="secondary notification-read" type="button" data-notification-id="'+esc(n.id)+'">Прочитано</button>')+'</article>').join(''):'<p class="note">Новых уведомлений пока нет.</p>';
     const {data:preference,error:preferenceError}=await ryadomAuthClient.from('user_notification_preferences').select('info_enabled').eq('user_id',uid).maybeSingle();
     if(preferenceError)throw preferenceError;
