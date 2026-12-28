@@ -5972,5 +5972,22 @@ body.install-prompt-open{overflow:hidden}
 }
 </style>
 
+
+<style id="ryadom-install-prompt-auto-height">
+/* Карточка установки занимает высоту по содержимому, а не растягивается до 420px */
+#installPrompt .install-prompt-card{
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 40px)!important;
+  overflow-y:auto!important;
+  margin-top:auto!important;
+  margin-bottom:auto!important;
+}
+@media(max-width:380px){
+  #installPrompt .install-prompt-card{max-height:calc(100dvh - 28px)!important}
+}
+</style>
+
 </body>
 </html>
