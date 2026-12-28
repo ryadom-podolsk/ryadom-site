@@ -1863,19 +1863,23 @@ header.map-view-header-hidden{display:none!important}
   #home .home-category-menu .home-category-art{left:10px!important;width:40px!important;height:40px!important}
 }
 
-/* Город в верхней панели — компактная плашка, как на примере */
+
+<style id="ryadom-graphite-orange-city-banner">
+/* Декоративная панорама города в верхнем баннере */
+header{position:relative;isolation:isolate;overflow:hidden!important;background:linear-gradient(135deg,#252a32 0%,#343b45 65%,#20252c 100%)!important}
+header:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;left:0;right:0;bottom:0;height:72%;
+ opacity:.92;background-repeat:no-repeat;background-position:center bottom;background-size:100% 100%;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23434d59' d='M0 180h75v-54h62v54h42V95h75v85h38v-40h64v40h35V68h92v112h43v-58h70v58h32V112h78v68h38V82h85v98h44v-42h70v42h37V120h85v60h38v-35h52v35h55v120H0z'/%3E%3Cpath fill='%232d3540' d='M0 210h120v-42h56v42h52v-68h80v68h42v-38h70v38h50v-84h86v84h38v-48h72v48h40v-67h82v67h44v-42h70v42h45v-75h84v75h50v-42h60v162H0z'/%3E%3Cg fill='%23ff9a42' opacity='.72'%3E%3Cpath d='M96 143h8v12h-8zm20 0h8v12h-8zm80-17h8v10h-8zm20 0h8v10h-8zm112 25h8v10h-8zm20 0h8v10h-8zm82-63h8v12h-8zm22 0h8v12h-8zm0 24h8v12h-8zm22 0h8v12h-8zm104 14h8v12h-8zm22 0h8v12h-8zm104-34h8v12h-8zm22 0h8v12h-8zm22 0h8v12h-8zm106 27h8v12h-8zm22 0h8v12h-8zm104-16h8v12h-8zm22 0h8v12h-8z'/%3E%3C/g%3E%3Cpath fill='%23ff7900' opacity='.8' d='M0 296h1200v4H0z'/%3E%3C/svg%3E");
+}
+header>*{position:relative;z-index:1}
+header .top{position:relative;z-index:2}
+header h1,header p{ text-shadow:0 2px 12px rgba(0,0,0,.24)}
+header .search{position:relative;z-index:2}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top-actions{display:flex;align-items:center;justify-content:flex-end}
-.city{
- display:inline-flex;align-items:center;justify-content:center;gap:7px;
- min-height:42px;padding:9px 16px;border-radius:999px;
- background:rgba(255,255,255,.13)!important;
- border:1px solid rgba(255,255,255,.2);
- color:#fff!important;font-size:15px;font-weight:600;
- white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-}
-@media(max-width:600px){.city{min-height:40px;padding:8px 14px;font-size:14px}}
-
+.city{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.2);color:#fff!important;font-size:15px;font-weight:600;white-space:nowrap}
+@media(max-width:600px){header:after{height:58%;opacity:.78}.city{min-height:40px;padding:8px 14px;font-size:14px}}
 </style>
 
 </head>
