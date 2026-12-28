@@ -2064,6 +2064,93 @@ nav button.active{color:var(--purple)!important}
 
 
 
+
+<style id="ryadom-first-prototype-home-layout">
+/* Возвращаем расположение главных разделов к первому прототипу 16.12.2026.
+   HTML, обработчики, каталоги, база и остальные функции остаются текущими. */
+#home .home-category-menu{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  align-items:stretch!important;
+  margin:0 0 18px!important;
+}
+#home .home-category-menu .home-category-row,
+#home .home-category-menu .home-category-row:hover,
+#home .home-category-menu .home-category-row:active,
+#home .home-category-menu .home-category-row:focus,
+#home .home-category-menu .home-category-row:focus-visible{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:112px!important;
+  height:auto!important;
+  padding:15px!important;
+  border:1px solid #e9e5f1!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:#211d2d!important;
+  text-align:left!important;
+  transform:none!important;
+}
+#home .home-category-menu .home-category-row:before{
+  display:block!important;
+  content:"🛠️"!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:25px!important;
+  line-height:1.15!important;
+  opacity:1!important;
+}
+#home .home-category-menu .home-category-ads:before{content:"🛍️"!important}
+#home .home-category-menu .home-category-realty:before{content:"🏠"!important}
+#home .home-category-menu .home-category-events:before{content:"🎟️"!important}
+#home .home-category-menu .home-category-copy{
+  display:block!important;
+  position:static!important;
+  min-width:0!important;
+  width:100%!important;
+  padding:0!important;
+  background:transparent!important;
+}
+#home .home-category-menu .home-category-copy b{
+  display:block!important;
+  margin:0 0 3px!important;
+  color:#211d2d!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+}
+#home .home-category-menu .home-category-copy small{
+  display:block!important;
+  color:#777184!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+}
+#home .home-category-menu .home-category-art,
+#home .home-category-menu .home-category-arrow{display:none!important}
+#home .home-category-menu .home-category-row:after{
+  content:none!important;
+  display:none!important;
+}
+@media(max-width:380px){
+  #home .home-category-menu{gap:9px!important}
+  #home .home-category-menu .home-category-row{min-height:108px!important;padding:13px!important}
+}
+</style>
+
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
