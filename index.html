@@ -1717,7 +1717,6 @@ body{background:#7048cf!important}
       </button>
 
     </div>
-ion>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
@@ -5755,6 +5754,56 @@ main{width:100%!important;min-width:0!important;padding:22px 18px 112px!importan
 #home #homeMastersSection .section-head>.text-link:active{background:#5e3bb4!important;transform:scale(.98)!important}
 #home #homeOrganizationsSection .section-head>.text-link:hover,
 #home #homeMastersSection .section-head>.text-link:hover{background:linear-gradient(120deg,#6540c0,#805bd5)!important;color:#fff!important}
+</style>
+
+
+<style id="ryadom-home-organization-card-mobile-fix">
+/* Читаемая компактная карточка организации на узком экране */
+#home .home-organization-card{
+ display:grid!important;
+ grid-template-columns:46px minmax(0,1fr) 22px!important;
+ align-items:center!important;
+ gap:12px!important;
+ min-width:0!important;
+ padding:12px 14px!important;
+}
+#home .home-organization-card .home-organization-copy{
+ display:grid!important;
+ flex:1 1 auto!important;
+ min-width:0!important;
+ gap:4px!important;
+}
+#home .home-organization-card .home-organization-copy strong{
+ display:block!important;
+ min-width:0!important;
+ overflow-wrap:anywhere!important;
+ line-height:1.25!important;
+}
+#home .home-organization-card .home-organization-copy small{
+ display:-webkit-box!important;
+ min-width:0!important;
+ overflow:hidden!important;
+ -webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;
+ line-height:1.35!important;
+ overflow-wrap:anywhere!important;
+}
+#home .home-organization-card .home-organizations-arrow{
+ flex:none!important;
+ margin:0!important;
+ justify-self:end!important;
+}
+@media(max-width:390px){
+ #home .home-organization-card{
+  grid-template-columns:42px minmax(0,1fr) 20px!important;
+  gap:9px!important;
+  padding:11px!important;
+ }
+ #home .home-organization-card img,
+ #home .home-organization-card .home-organization-icon{
+  width:42px!important;height:42px!important;
+ }
+}
 </style>
 
 </body>
