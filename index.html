@@ -1882,11 +1882,19 @@ ion>
       <form id="userAuthForm">
         <label>Email<input id="userAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Пароль<input id="userAuthPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов"></label>
-        <p class="note" style="margin:0">При регистрации мы отправим письмо для подтверждения email. Перейдите по ссылке в письме, затем вернитесь на сайт и войдите.</p>
+        <p class="note" style="margin:0">Для входа используйте email и пароль. При регистрации мы пришлём шестизначный код на вашу почту.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap">
           <button class="primary" type="submit" id="userSignInButton">Войти</button>
-          <button class="secondary" type="button" id="userSignUpButton">Регистрация</button>
+          <button class="secondary" type="button" id="userSignUpButton">Зарегистрироваться</button>
         </div>
+      </form>
+      <form id="userEmailOtpForm" style="display:none;gap:10px;margin-top:12px">
+        <p class="note" style="margin:0">Шаг 2. Откройте письмо от «РЯДОМ», найдите шестизначный код и введите его ниже. Если письма нет, проверьте папку «Спам».</p>
+        <label for="userEmailOtp">Код из письма</label>
+        <input id="userEmailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="123456">
+        <button class="primary" type="submit">Подтвердить email</button>
+        <button class="secondary" type="button" id="userEmailOtpResend">Отправить код повторно</button>
+        <button class="secondary" type="button" id="userEmailOtpBack">Назад</button>
       </form>
       <button class="secondary" type="button" id="userResetRequestButton" style="margin-top:9px">Забыли пароль?</button>
       <form id="userPasswordResetForm" style="display:none;gap:9px;margin-top:12px">
@@ -2249,6 +2257,11 @@ const userAuthStatus = document.getElementById('userAuthStatus');
 const userSignInButton = document.getElementById('userSignInButton');
 const userSignUpButton = document.getElementById('userSignUpButton');
 const userSignOutButton = document.getElementById('userSignOutButton');
+const userEmailOtpForm=document.getElementById('userEmailOtpForm');
+const userEmailOtpInput=document.getElementById('userEmailOtp');
+const userEmailOtpResend=document.getElementById('userEmailOtpResend');
+let pendingSignupEmail='';
+let pendingSignupPassword='';
 let ryadomProfileRole = null;
 
 const ownerDashboard = document.getElementById('ownerDashboard');
@@ -2563,16 +2576,51 @@ userSignUpButton?.addEventListener('click',async()=>{
   const email=document.getElementById('userAuthEmail').value.trim();
   const password=document.getElementById('userAuthPassword').value;
   if(!email || password.length<8){userAuthStatus.textContent='Укажите email и пароль не короче 8 символов.';return;}
-  userAuthStatus.textContent='Создаём аккаунт…';
-  userSignInButton.disabled=true;
-  userSignUpButton.disabled=true;
+  userAuthStatus.textContent='Отправляем код на вашу почту…';
+  userSignInButton.disabled=true;userSignUpButton.disabled=true;
   try{
     const {data,error}=await ryadomAuthClient.auth.signUp({email,password,options:{emailRedirectTo:'https://ryadomonline.ru/'}});
     if(error) throw error;
-    if(data.session) renderUserAuth(data.session);
-    else userAuthStatus.textContent='Аккаунт создан. Проверьте почту, подтвердите email по ссылке, затем вернитесь на сайт и войдите.';
-  }catch(error){userAuthStatus.textContent=error.message || 'Не удалось создать аккаунт.';}
+    if(data.session){renderUserAuth(data.session);return;}
+    pendingSignupEmail=email;pendingSignupPassword=password;
+    userAuthForm.style.display='none';
+    if(userEmailOtpForm){userEmailOtpForm.style.display='grid';userEmailOtpInput?.focus();}
+    userAuthStatus.textContent='Код отправлен. Проверьте входящие и папку «Спам».';
+  }catch(error){userAuthStatus.textContent=error.message||'Не удалось отправить код.';}
   finally{userSignInButton.disabled=false;userSignUpButton.disabled=false;}
+});
+userEmailOtpForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const token=(userEmailOtpInput?.value||'').replace(/\D/g,'');
+  if(token.length!==6){userAuthStatus.textContent='Введите все 6 цифр из письма.';return;}
+  const submit=userEmailOtpForm.querySelector('button[type="submit"]');
+  submit.disabled=true;userAuthStatus.textContent='Проверяем код…';
+  try{
+    const {data,error}=await ryadomAuthClient.auth.verifyOtp({email:pendingSignupEmail,token,type:'signup'});
+    if(error) throw error;
+    pendingSignupPassword='';
+    pendingSignupEmail='';
+    userEmailOtpForm.style.display='none';
+    userAuthForm.style.display='grid';
+    if(data.session)renderUserAuth(data.session);
+    else userAuthStatus.textContent='Email подтверждён. Теперь войдите с вашим email и паролем.';
+  }catch(error){userAuthStatus.textContent=error.message||'Код не подошёл или истёк. Запросите новый.';}
+  finally{submit.disabled=false;}
+});
+userEmailOtpResend?.addEventListener('click',async()=>{
+  if(!pendingSignupEmail||!pendingSignupPassword){userAuthStatus.textContent='Вернитесь к форме регистрации и повторите попытку.';return;}
+  userEmailOtpResend.disabled=true;userAuthStatus.textContent='Запрашиваем новый код…';
+  try{
+    const {error}=await ryadomAuthClient.auth.resend({type:'signup',email:pendingSignupEmail,options:{emailRedirectTo:'https://ryadomonline.ru/'}});
+    if(error)throw error;
+    userAuthStatus.textContent='Новый код отправлен. Проверьте почту и папку «Спам».';
+  }catch(error){userAuthStatus.textContent=error.message||'Не удалось отправить новый код.';}
+  finally{userEmailOtpResend.disabled=false;}
+});
+document.getElementById('userEmailOtpBack')?.addEventListener('click',()=>{
+  if(userEmailOtpForm)userEmailOtpForm.style.display='none';
+  if(userAuthForm)userAuthForm.style.display='grid';
+  userAuthStatus.textContent='Проверьте email и пароль. Можно повторить регистрацию.';
 });
 const userResetRequestButton=document.getElementById('userResetRequestButton');
 const userPasswordResetForm=document.getElementById('userPasswordResetForm');
