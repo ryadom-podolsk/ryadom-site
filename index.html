@@ -1918,16 +1918,11 @@ header.map-view-header-hidden{display:none!important}
       </button>
 
     </div>
-    <section id="homeEventsSection" class="home-events-section" aria-busy="true">
-      <div class="section-head">
-        <div><h2>Афиша Подольска</h2><span class="hint">Куда сходить в ближайшие дни</span></div>
-        <button class="text-link" type="button" onclick="openHomeEvents()">Вся афиша ›</button>
-      </div>
-      <div id="homeEventsListings" class="home-events-list" aria-live="polite">
-        <div class="home-events-loading">Подбираем ближайшие события…</div>
-      </div>
-      <button class="home-events-all" type="button" onclick="openHomeEvents()">Смотреть все мероприятия <span aria-hidden="true">→</span></button>
-    </section>
+    <button class="home-events-entry" type="button" onclick="openHomeEvents()" aria-label="Открыть афишу Подольска">
+      <span class="home-events-entry-icon" aria-hidden="true">▦</span>
+      <span class="home-events-entry-copy"><strong>Афиша Подольска</strong><small>Куда сходить, что посмотреть и чем заняться</small></span>
+      <span class="home-events-entry-arrow" aria-hidden="true">›</span>
+    </button>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
@@ -3354,26 +3349,6 @@ async function loadEvents(){
     list.innerHTML='<div class="empty">Не удалось загрузить афишу. Попробуйте позже.</div>';
   }
 }
-async function loadHomeEvents(){
-  const section=document.getElementById('homeEventsSection');
-  const preview=document.getElementById('homeEventsListings');
-  if(!section || !preview) return;
-  try{
-    await loadEvents();
-    const source=document.getElementById('eventsListings');
-    const cards=source ? [...source.querySelectorAll('.event-card')].slice(0,3) : [];
-    section.setAttribute('aria-busy','false');
-    if(!cards.length){
-      preview.innerHTML='<div class="home-events-empty"><span aria-hidden="true">🎟️</span><strong>Скоро здесь появятся события</strong><small>Публикуем только проверенные мероприятия с подтверждёнными датами и источниками.</small></div>';
-      return;
-    }
-    preview.replaceChildren(...cards.map(card=>card.cloneNode(true)));
-  }catch(error){
-    console.error('Ошибка загрузки афиши на главной:',error);
-    section.setAttribute('aria-busy','false');
-    preview.innerHTML='<div class="home-events-empty"><strong>Афиша временно недоступна</strong><small>Попробуйте открыть раздел позже.</small></div>';
-  }
-}
 function openHomeEvents(){
   navigate('events');
   loadEvents();
@@ -4389,7 +4364,7 @@ if (searchInput) {
   loadPlaces();
   loadHomeOrganizations();
   loadHomeMasters();
-  loadHomeEvents();
+
   loadAds();
 </script>
 <script>
@@ -6522,30 +6497,13 @@ function quickSearch(value){
 </style>
 
 <style id="ryadom-home-events-preview">
-#home .home-events-section{margin:22px 0 18px;padding:15px;border:1px solid #e8e2f4;border-radius:19px;background:linear-gradient(145deg,#fff 0%,#fbf9ff 100%);box-shadow:0 5px 18px rgba(63,43,105,.06)}
-#home .home-events-section .section-head{align-items:center;gap:10px;margin:0 0 10px}
-#home .home-events-section .section-head>div{display:grid;gap:3px}
-#home .home-events-section .section-head h2{color:#30234f}
-#home .home-events-section .section-head .hint{font-size:11px}
-#home .home-events-section .text-link{flex:none;padding:7px 10px;border:1px solid #e6def6;border-radius:10px;background:#f7f3ff;color:#6848bd;font-size:11px;font-weight:800}
-#home .home-events-list{display:grid;gap:9px}
-#home .home-events-list .event-card{margin:0;padding:13px 12px 12px 15px;border-radius:14px;box-shadow:none;background:#fff}
-#home .home-events-list .event-card .event-visual{display:none}
-#home .home-events-list .event-card h3{margin:8px 0;font-size:15px;line-height:1.3}
-#home .home-events-list .event-card .event-topline{gap:7px;flex-wrap:wrap}
-#home .home-events-list .event-card .event-date{font-size:11px}
-#home .home-events-list .event-card .event-price{min-height:25px;padding:4px 8px;font-size:10px}
-#home .home-events-list .event-card .event-meta{gap:5px;margin:8px 0;font-size:11px}
-#home .home-events-list .event-card .event-meta span{padding:6px 8px}
-#home .home-events-list .event-card .event-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 0;font-size:12px;line-height:1.4}
-#home .home-events-list .event-card .event-actions{display:none}
-#home .home-events-loading,#home .home-events-empty{display:grid;justify-items:center;gap:7px;padding:19px 12px;text-align:center;color:#756b88}
-#home .home-events-empty>span{font-size:25px}
-#home .home-events-empty strong{color:#38245f;font-size:13px}
-#home .home-events-empty small{max-width:290px;font-size:11px;line-height:1.45}
-#home .home-events-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;margin-top:10px;padding:9px 13px;border:0;border-radius:11px;background:#6848bd;color:#fff;font-size:12px;font-weight:800}
-#home .home-events-all:active{background:#52349f;transform:scale(.99)}
-@media(min-width:760px){#home .home-events-section{padding:18px}#home .home-events-list{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}#home .home-events-list .event-card{height:100%}}
+#home .home-events-entry{display:flex;align-items:center;gap:13px;width:100%;margin:20px 0;padding:15px 16px;border:1px solid #e8e2f4;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbf9ff 100%);box-shadow:0 5px 18px rgba(63,43,105,.06);text-align:left;cursor:pointer}
+#home .home-events-entry-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#f0eafe;color:#7652c8;font-size:27px;font-weight:700}
+#home .home-events-entry-copy{display:grid;gap:4px;flex:1;min-width:0}
+#home .home-events-entry-copy strong{color:#30234f;font-size:15px;font-weight:800}
+#home .home-events-entry-copy small{color:#756b88;font-size:11px;line-height:1.4}
+#home .home-events-entry-arrow{color:#7652c8;font-size:28px;line-height:1}
+#home .home-events-entry:active{background:#f7f3ff;transform:scale(.99)}
 </style>
 </body>
 </html>
