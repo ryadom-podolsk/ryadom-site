@@ -2860,6 +2860,10 @@ function renderUserAuth(session){
       setTimeout(()=>document.getElementById('addForm')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
     }
   } else {
+    const pill=document.getElementById('accountStatusPill');if(pill)pill.textContent='Гость';
+    const welcome=document.getElementById('accountWelcomeText');if(welcome)welcome.textContent='Войдите или зарегистрируйтесь, чтобы управлять своими публикациями и получать ответы.';
+    const orgHint=document.getElementById('accountOrgHint');if(orgHint)orgHint.textContent='Для владельцев компаний';
+    ['accountAdsCount','accountPendingCount','accountUnreadCount'].forEach(id=>{const node=document.getElementById(id);if(node)node.textContent='—';});
     userAuthStatus.textContent = 'Войдите или зарегистрируйтесь, чтобы загружать фотографии к объявлениям.';
     if(userAuthForm) userAuthForm.style.display = 'grid';
     if(userSignOutButton) userSignOutButton.style.display = 'none';
