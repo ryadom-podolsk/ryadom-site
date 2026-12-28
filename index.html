@@ -1964,6 +1964,7 @@ body{background:#7048cf!important}
 </div></details>
 
 <section class="install-panel" id="installPrompt" aria-labelledby="installTitle" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="install-prompt-card">
   <button class="install-prompt-close" id="installPromptClose" type="button" aria-label="Закрыть предложение установки">×</button>
   <div class="install-phone" aria-hidden="true">
     <svg viewBox="0 0 84 124" role="presentation">
@@ -1981,6 +1982,7 @@ body{background:#7048cf!important}
     <button class="secondary" id="installHelpButton" type="button">Инструкция</button>
   </div>
   <div class="install-help" id="installHelp" aria-live="polite"></div>
+  </div>
 </section>
 
 <style>
@@ -5848,10 +5850,11 @@ main{width:100%!important;min-width:0!important;padding:22px 18px 112px!importan
 /* Предложение установки показывается как компактное модальное окно, а не блок внизу страницы */
 #installPrompt.install-panel{display:none;position:fixed;z-index:2500;inset:0;margin:0;padding:24px 18px;max-width:none;border:0;border-radius:0;background:rgba(28,20,45,.48);box-shadow:none;overflow-y:auto;align-items:center;justify-content:center}
 #installPrompt.install-panel.is-prompt-visible{display:flex}
+#installPrompt .install-prompt-card{position:relative;width:min(100%,420px);margin:auto;padding:28px 20px 22px;border:1px solid #e3daf7;border-radius:24px;background:linear-gradient(135deg,#fff 0%,#f3efff 100%);box-shadow:0 18px 55px rgba(24,16,45,.28);text-align:center}
 #installPrompt .install-phone,#installPrompt:before{display:none}
-#installPrompt .install-prompt-close{position:absolute;top:calc(50% - 190px);right:max(22px,calc((100vw - 420px)/2 + 20px));z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#f1edfa;color:#4f3a83;font-size:26px;line-height:1;cursor:pointer}
-#installPrompt h2,#installPrompt p,#installPrompt .install-actions,#installPrompt .install-help{width:min(100%,380px);max-width:380px;margin-left:auto;margin-right:auto}
-#installPrompt h2{margin-top:20px}
+#installPrompt .install-prompt-close{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#eee9fa;color:#4f3a83;font-size:25px;line-height:1;cursor:pointer}
+#installPrompt h2,#installPrompt p,#installPrompt .install-actions,#installPrompt .install-help{width:100%;max-width:380px;margin-left:auto;margin-right:auto}
+#installPrompt h2{margin-top:12px}
 #installPrompt .install-actions{gap:9px}
 #installPrompt .install-help{scroll-margin:0}
 body.install-prompt-open{overflow:hidden}
