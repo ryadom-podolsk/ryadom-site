@@ -6593,6 +6593,15 @@ function quickSearch(value){
 @media(prefers-reduced-motion:reduce){
  #home .home-category-menu .home-category-row{transition:none!important}
 }
+
+/* Убрать светлые ореолы у пиктограмм слева: единый белый знак без серых/цветных деталей */
+#home .home-category-menu .home-category-row .home-category-art{
+ box-shadow:none!important;
+}
+#home .home-category-menu .home-category-row .home-category-art:before{
+ filter:grayscale(1) brightness(0) invert(1)!important;
+ text-shadow:none!important;
+}
 </style>
 
 </body>
