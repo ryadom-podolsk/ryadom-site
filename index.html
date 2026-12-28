@@ -1469,20 +1469,46 @@ header.map-view-header-hidden{display:none!important}
 
 
 <style id="ryadom-home-masters-fade">
-/* Автоматическая смена мастеров: одна карточка плавно растворяется в следующей */
+/* Спокойная горизонтальная карусель мастеров с мягкой лавандовой подсветкой */
 #home .home-masters-section{margin-top:20px}
-#home .home-masters-fade{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-height:82px}
-#home .home-master-fade-card{
-  grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;
-  transform:translateY(5px);transition:opacity .7s ease,transform .7s ease,visibility .7s;
+#home .home-masters-head{align-items:center;gap:8px;flex-wrap:wrap}
+#home .home-masters-actions{display:flex;align-items:center;gap:8px}
+#home .home-master-add{padding:7px 11px;border:1px solid #d9cafa;border-radius:999px;background:#fff;color:#6848b8;font:inherit;font-size:12px;font-weight:750;white-space:nowrap}
+#home .home-masters-fade{
+  display:flex;gap:11px;min-height:0;overflow-x:auto;overflow-y:hidden;
+  padding:4px 3px 13px;scroll-snap-type:x mandatory;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
 }
-#home .home-master-fade-card.is-active{
-  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+#home .home-masters-fade::-webkit-scrollbar{display:none}
+#home .home-master-fade-card{
+  position:relative;grid-area:auto;display:flex;flex:0 0 84%;align-items:center;
+  min-height:82px;opacity:1;visibility:visible;pointer-events:auto;transform:none;
+  scroll-snap-align:start;border:1px solid #ded2f5;border-radius:17px;
+  background:#fff;box-shadow:0 4px 13px rgba(109,75,209,.075),0 0 0 1px rgba(211,194,245,.12);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+#home .home-master-fade-card img,#home .home-master-fade-card .home-organization-icon{
+  width:58px;height:58px;border-radius:13px;
+}
+#home .home-master-fade-card .home-organization-copy strong{font-size:14px;color:#292344}
+#home .home-master-fade-card .home-organization-copy small{font-size:11px;line-height:1.35}
+#home .home-master-fade-card .home-organization-arrow{padding-right:2px}
+@media(min-width:420px){
+  #home .home-master-fade-card{flex-basis:72%}
+}
+@media(hover:hover) and (pointer:fine){
+  #home .home-master-fade-card:hover{border-color:#c9b8ec;box-shadow:0 6px 17px rgba(109,75,209,.12)}
+}
+@media(max-width:380px){
+  #home .home-masters-actions{gap:5px}
+  #home .home-master-add{padding:6px 8px;font-size:11px}
+  #home .home-masters-actions .text-link{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
-  #home .home-master-fade-card{transition:none!important;transform:none!important}
+  #home .home-master-fade-card{transition:none!important}
 }
 </style>
+
 
 <style id="ryadom-layout-stability">
 /* Стабильная первая отрисовка: резервируем место под данные главной до ответа базы */
@@ -1725,7 +1751,7 @@ ion>
       </div>
     </section>
     <section id="homeMastersSection" class="home-organizations-section home-masters-section" aria-busy="true">
-      <div class="section-head"><h2>Мастера рядом</h2><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button></div>
+      <div class="section-head home-masters-head"><h2>Мастера рядом</h2><div class="home-masters-actions"><button class="home-master-add" type="button" onclick="openAdd('Услуги и мастера')">＋ Добавить</button><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button></div></div>
       <div id="homeMastersListings" class="home-organizations-list home-masters-fade" aria-live="polite" aria-hidden="true">
         <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
       </div>
