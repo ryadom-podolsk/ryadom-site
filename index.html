@@ -1963,7 +1963,9 @@ body{background:#7048cf!important}
 </div>
 </div></details>
 
-<section class="install-panel" aria-labelledby="installTitle">
+<section class="install-panel" id="installPrompt" aria-labelledby="installTitle" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="install-prompt-card">
+  <button class="install-prompt-close" id="installPromptClose" type="button" aria-label="Закрыть предложение установки">×</button>
   <div class="install-phone" aria-hidden="true">
     <svg viewBox="0 0 84 124" role="presentation">
       <rect x="8" y="3" width="68" height="118" rx="13" fill="#fff" stroke="#4f2aa8" stroke-width="4"/>
@@ -1980,6 +1982,7 @@ body{background:#7048cf!important}
     <button class="secondary" id="installHelpButton" type="button">Инструкция</button>
   </div>
   <div class="install-help" id="installHelp" aria-live="polite"></div>
+  </div>
 </section>
 
 <style>
@@ -4346,29 +4349,69 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 
 
 <script>
-/* Установка PWA: универсальная инструкция для iPhone и Android */
+/* Ненавязчивое предложение установить PWA РЯДОМ */
 (function(){
   let deferredInstallPrompt = null;
+  const installPrompt = document.getElementById('installPrompt');
+  const closePrompt = document.getElementById('installPromptClose');
   const installButton = document.getElementById('installAppButton');
   const helpButton = document.getElementById('installHelpButton');
   const helpPanel = document.getElementById('installHelp');
-  if(!installButton || !helpButton || !helpPanel) return;
+  if(!installPrompt || !closePrompt || !installButton || !helpButton || !helpPanel) return;
 
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /android/i.test(navigator.userAgent);
+  const dismissedKey = 'ryadomInstallPromptDismissedAt';
+  const installedKey = 'ryadomInstallPromptInstalled';
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  let promptTimer = null;
 
+  function isStandalone(){
+    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  }
+  function hidePrompt(saveDismissal){
+    installPrompt.classList.remove('is-prompt-visible');
+    installPrompt.setAttribute('aria-hidden','true');
+    document.body.classList.remove('install-prompt-open');
+    if(saveDismissal){
+      try{localStorage.setItem(dismissedKey,String(Date.now()));}catch(e){}
+    }
+  }
+  function showPrompt(){
+    if(isStandalone() || localStorage.getItem(installedKey)==='1') return;
+    installPrompt.classList.add('is-prompt-visible');
+    installPrompt.setAttribute('aria-hidden','false');
+    document.body.classList.add('install-prompt-open');
+  }
   function showInstallHelp(){
     if(isIOS){
-      helpPanel.textContent = 'На iPhone: откройте сайт в браузере Safari, нажмите «Поделиться» (квадрат со стрелкой вверх), выберите «На экран Домой», затем нажмите «Добавить».';
+      helpPanel.textContent = 'На iPhone: в Safari нажмите «Поделиться» (квадрат со стрелкой вверх), выберите «На экран Домой», затем нажмите «Добавить».';
     } else if(isAndroid){
-      helpPanel.textContent = 'На Android: откройте сайт в Chrome, нажмите меню ⋮ в правом верхнем углу и выберите «Установить приложение» или «Добавить на главный экран». Если появится предложение установить РЯДОМ, подтвердите установку.';
+      helpPanel.textContent = 'На Android откройте меню Chrome ⋮ и выберите «Установить приложение» или «Добавить на главный экран».';
     } else {
-      helpPanel.textContent = 'Откройте сайт в браузере на телефоне. В меню браузера найдите пункт «Установить приложение» или «Добавить на главный экран». Название пункта зависит от браузера.';
+      helpPanel.textContent = 'Откройте меню браузера и найдите пункт «Установить приложение» или «Добавить на главный экран».';
     }
     helpPanel.classList.add('show');
-    helpPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
+
+  try{
+    const dismissedAt = Number(localStorage.getItem(dismissedKey)||0);
+    const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < weekMs;
+    if(!isStandalone() && localStorage.getItem(installedKey)!=='1' && !recentlyDismissed){
+      promptTimer = window.setTimeout(showPrompt,12000);
+    }
+  }catch(e){
+    if(!isStandalone()) promptTimer = window.setTimeout(showPrompt,12000);
+  }
+
+  closePrompt.addEventListener('click',()=>hidePrompt(true));
+  installPrompt.addEventListener('click',event=>{
+    if(event.target===installPrompt) hidePrompt(true);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && installPrompt.classList.contains('is-prompt-visible')) hidePrompt(true);
+  });
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -4376,10 +4419,9 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
     installButton.textContent = 'Установить приложение';
     installButton.disabled = false;
   });
-
   window.addEventListener('appinstalled', () => {
-    installButton.textContent = 'РЯДОМ установлено';
-    installButton.disabled = true;
+    try{localStorage.setItem(installedKey,'1');}catch(e){}
+    hidePrompt(false);
     deferredInstallPrompt = null;
   });
 
@@ -4389,19 +4431,17 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
       const choice = await deferredInstallPrompt.userChoice;
       if(choice && choice.outcome === 'accepted'){
         installButton.textContent = 'Установка…';
+      } else {
+        hidePrompt(true);
       }
       deferredInstallPrompt = null;
       return;
     }
     showInstallHelp();
   });
-
   helpButton.addEventListener('click', () => {
-    if(helpPanel.classList.contains('show')){
-      helpPanel.classList.remove('show');
-    } else {
-      showInstallHelp();
-    }
+    if(helpPanel.classList.contains('show')) helpPanel.classList.remove('show');
+    else showInstallHelp();
   });
 })();
 </script>
@@ -5804,6 +5844,24 @@ main{width:100%!important;min-width:0!important;padding:22px 18px 112px!importan
   width:42px!important;height:42px!important;
  }
 }
+</style>
+
+<style id="ryadom-install-prompt-modal">
+/* Предложение установки показывается как компактное модальное окно, а не блок внизу страницы */
+#installPrompt.install-panel{display:none;position:fixed;z-index:2500;inset:0;margin:0;padding:24px 18px;max-width:none;border:0;border-radius:0;background:rgba(28,20,45,.48);box-shadow:none;overflow-y:auto;align-items:center;justify-content:center}
+#installPrompt.install-panel.is-prompt-visible{display:flex}
+#installPrompt .install-prompt-card{position:relative;width:min(100%,420px);margin:auto;padding:28px 20px 22px;border:1px solid #e3daf7;border-radius:24px;background:linear-gradient(135deg,#fff 0%,#f3efff 100%);box-shadow:0 18px 55px rgba(24,16,45,.28);text-align:center}
+#installPrompt .install-phone,#installPrompt:before{display:none}
+#installPrompt .install-prompt-close{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#eee9fa;color:#4f3a83;font-size:25px;line-height:1;cursor:pointer}
+#installPrompt h2,#installPrompt p,#installPrompt .install-actions,#installPrompt .install-help{width:100%;max-width:380px;margin-left:auto;margin-right:auto}
+#installPrompt h2{margin-top:12px}
+#installPrompt .install-actions{gap:9px}
+#installPrompt .install-help{scroll-margin:0}
+body.install-prompt-open{overflow:hidden}
+@media(min-width:600px){
+ #installPrompt .install-prompt-close{top:calc(50% - 190px)}
+}
+@media(prefers-reduced-motion:reduce){#installPrompt{scroll-behavior:auto}}
 </style>
 
 </body>
