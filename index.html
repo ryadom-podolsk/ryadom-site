@@ -1644,6 +1644,17 @@ main{background:#f6f4fb!important}
 }
 </style>
 
+
+<style id="ryadom-assistant-gentle-intro">
+.ryadom-assistant-launcher{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.ryadom-assistant-launcher.is-available{visibility:visible;opacity:1;pointer-events:auto}
+.ryadom-assistant-hint{position:fixed;right:18px;bottom:calc(158px + env(safe-area-inset-bottom));z-index:8490;max-width:min(260px,calc(100vw - 36px));padding:12px 16px;border:1px solid #e6dcfa;border-radius:17px;background:#fff;color:#302344;box-shadow:0 8px 26px #49308b25;font:600 14px/1.35 inherit;text-align:left;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.ryadom-assistant-hint:after{content:"";position:absolute;right:20px;bottom:-7px;width:13px;height:13px;background:#fff;border-right:1px solid #e6dcfa;border-bottom:1px solid #e6dcfa;transform:rotate(45deg)}
+.ryadom-assistant-hint.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.ryadom-assistant-hint[hidden]{display:none}
+@media(max-width:700px){.ryadom-assistant-hint{bottom:calc(150px + env(safe-area-inset-bottom))}}
+</style>
+
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -4391,6 +4402,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 
 
 
+<button class="ryadom-assistant-hint" id="ryadomAssistantHint" type="button" hidden>Нужна помощь? Подскажем, где найти нужный раздел.</button>
 <button class="ryadom-assistant-launcher" id="ryadomAssistantLauncher" type="button" aria-controls="ryadomAssistantWindow" aria-expanded="false" aria-label="Открыть помощника РЯДОМ" title="Помощник РЯДОМ">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
 </button>
@@ -4415,6 +4427,30 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   if(!launcher||!panel||!backdrop||!close||!form||!input||!messages||!send)return;
   let busy=false;
   let previousFocus=null;
+  const hint=document.getElementById('ryadomAssistantHint');
+  const dismissedKey='ryadomAssistantHintDismissedAt';
+  const dayMs=24*60*60*1000;
+  let hintTimer=null,hideHintTimer=null;
+  let dismissedRecently=false;
+  try{dismissedRecently=Date.now()-Number(localStorage.getItem(dismissedKey)||0)<dayMs;}catch(e){}
+  function showLauncher(){launcher.classList.add('is-available');}
+  function showHint(){
+    if(!hint||dismissedRecently)return;
+    hint.hidden=false;
+    requestAnimationFrame(()=>hint.classList.add('is-visible'));
+    showLauncher();
+    hideHintTimer=window.setTimeout(()=>hideHint(),8000);
+  }
+  function hideHint(){
+    if(!hint)return;
+    hint.classList.remove('is-visible');
+    window.setTimeout(()=>{hint.hidden=true;},250);
+  }
+  if(hint){
+    if(dismissedRecently){showLauncher();}
+    else{hintTimer=window.setTimeout(showHint,10000);}
+    hint.addEventListener('click',()=>{hideHint();toggle(true);});
+  }else{showLauncher();}
   function toggle(open){
     if(open){
       previousFocus=document.activeElement;
@@ -4426,6 +4462,10 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
       window.setTimeout(()=>{if(!panel.hidden)input.focus({preventScroll:true});},120);
     }else{
       panel.classList.remove('is-open');backdrop.style.opacity='0';
+      dismissedRecently=true;
+      try{localStorage.setItem(dismissedKey,String(Date.now()));}catch(e){}
+      hideHint();
+      showLauncher();
       panel.setAttribute('aria-hidden','true');
       launcher.setAttribute('aria-expanded','false');
       document.body.classList.remove('ryadom-assistant-open');
