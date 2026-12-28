@@ -4368,7 +4368,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /android/i.test(navigator.userAgent);
-  const dismissedKey = 'ryadomInstallPromptDismissedAt';
+  const dismissedKey = 'ryadomInstallPromptDismissedAtV2'; // новый ключ сбрасывает старое ошибочное скрытие
   const installedKey = 'ryadomInstallPromptInstalled';
   const dismissalMs = 30 * 24 * 60 * 60 * 1000;
   let promptTimer = null;
@@ -4406,7 +4406,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
     const dismissedAt = Number(localStorage.getItem(dismissedKey)||0);
     const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < dismissalMs;
     if(!isStandalone() && localStorage.getItem(installedKey)!=='1' && !recentlyDismissed){
-      promptTimer = window.setTimeout(showPrompt,12000);
+      promptTimer = window.setTimeout(showPrompt,5000);
     }
   }catch(e){
     if(!isStandalone()) promptTimer = window.setTimeout(showPrompt,12000);
