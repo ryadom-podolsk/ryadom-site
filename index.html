@@ -4364,7 +4364,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   const isAndroid = /android/i.test(navigator.userAgent);
   const dismissedKey = 'ryadomInstallPromptDismissedAt';
   const installedKey = 'ryadomInstallPromptInstalled';
-  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  const dismissalMs = 30 * 24 * 60 * 60 * 1000;
   let promptTimer = null;
 
   function isStandalone(){
@@ -4397,7 +4397,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 
   try{
     const dismissedAt = Number(localStorage.getItem(dismissedKey)||0);
-    const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < weekMs;
+    const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < dismissalMs;
     if(!isStandalone() && localStorage.getItem(installedKey)!=='1' && !recentlyDismissed){
       promptTimer = window.setTimeout(showPrompt,12000);
     }
@@ -6033,6 +6033,19 @@ body.install-prompt-open{overflow:auto!important}
     width:min(calc(100% - 40px),560px)!important;
     transform:translateX(-50%)!important;
     bottom:24px!important;
+  }
+}
+</style>
+
+
+<style id="ryadom-assistant-install-prompt-spacing">
+/* На мобильных поднимаем кнопку помощника над плавающей карточкой установки */
+@media(max-width:700px){
+  .ryadom-assistant-launcher{
+    bottom:calc(300px + env(safe-area-inset-bottom, 0px))!important;
+  }
+  .ryadom-assistant-hint{
+    bottom:calc(365px + env(safe-area-inset-bottom, 0px))!important;
   }
 }
 </style>
