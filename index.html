@@ -2776,6 +2776,8 @@ async function loadAccountProfile(){
     if(error)throw error;
     document.getElementById('accountDisplayName').value=data?.display_name||'';
     document.getElementById('accountPhone').value=data?.phone||'';
+    const profileName=document.querySelector('.profile-name');
+    if(profileName&&data?.display_name)profileName.textContent=data.display_name;
     save.disabled=false;
     status.textContent=data?'Данные загружены. Изменения доступны только в вашем аккаунте.':'Профиль пока не создан. Обратитесь в поддержку — мы поможем восстановить привязку.';
   }catch(error){
