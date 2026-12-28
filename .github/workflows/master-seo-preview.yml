@@ -1,5 +1,11 @@
 name: Master SEO pages preview
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'scripts/generate_master_seo_pages.py'
+      - '.github/workflows/master-seo-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read
