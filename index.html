@@ -6497,13 +6497,37 @@ function quickSearch(value){
 </style>
 
 <style id="ryadom-home-events-preview">
-#home .home-events-entry{display:flex;align-items:center;gap:13px;width:100%;margin:20px 0;padding:15px 16px;border:1px solid #e8e2f4;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbf9ff 100%);box-shadow:0 5px 18px rgba(63,43,105,.06);text-align:left;cursor:pointer}
-#home .home-events-entry-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#f0eafe;color:#7652c8;font-size:27px;font-weight:700}
-#home .home-events-entry-copy{display:grid;gap:4px;flex:1;min-width:0}
-#home .home-events-entry-copy strong{color:#30234f;font-size:15px;font-weight:800}
-#home .home-events-entry-copy small{color:#756b88;font-size:11px;line-height:1.4}
-#home .home-events-entry-arrow{color:#7652c8;font-size:28px;line-height:1}
-#home .home-events-entry:active{background:#f7f3ff;transform:scale(.99)}
+/* Компактная, но заметная карточка афиши на главной */
+#home .home-events-entry{
+ display:flex;align-items:center;gap:11px;width:100%;min-height:76px;
+ margin:15px 0;padding:11px 13px;border:1px solid #d9c9f5;border-radius:17px;
+ background:linear-gradient(105deg,#eee5ff 0%,#faf8ff 58%,#f1eaff 100%);
+ box-shadow:0 5px 16px rgba(94,59,160,.10);text-align:left;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#home .home-events-entry-icon{
+ display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;
+ border-radius:13px;background:linear-gradient(145deg,#8052df,#6339bd);
+ color:#fff;font-size:25px;font-weight:700;box-shadow:0 3px 8px rgba(85,52,157,.2)
+}
+#home .home-events-entry-copy{display:grid;gap:3px;flex:1;min-width:0}
+#home .home-events-entry-copy strong{color:#392269;font-size:16px;font-weight:850;line-height:1.2}
+#home .home-events-entry-copy small{color:#65547f;font-size:11px;line-height:1.35}
+#home .home-events-entry-arrow{
+ display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;
+ border-radius:50%;background:#7046ca;color:#fff;font-size:24px;line-height:1;
+ box-shadow:0 2px 7px rgba(85,52,157,.18)
+}
+#home .home-events-entry:active{background:#e8dcff;transform:scale(.99);box-shadow:0 2px 8px rgba(94,59,160,.12)}
+#home .home-events-entry:focus-visible{outline:3px solid #b9a2e8;outline-offset:3px}
+@media(max-width:380px){
+ #home .home-events-entry{min-height:70px;gap:9px;margin:13px 0;padding:9px 10px}
+ #home .home-events-entry-icon{flex-basis:39px;width:39px;height:39px;font-size:22px}
+ #home .home-events-entry-copy strong{font-size:15px}
+ #home .home-events-entry-copy small{font-size:10px}
+ #home .home-events-entry-arrow{flex-basis:28px;width:28px;height:28px;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){#home .home-events-entry{transition:none}}
 </style>
 </body>
 </html>
