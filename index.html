@@ -5862,6 +5862,36 @@ body.install-prompt-open{overflow:hidden}
  #installPrompt .install-prompt-close{top:calc(50% - 190px)}
 }
 @media(prefers-reduced-motion:reduce){#installPrompt{scroll-behavior:auto}}
+
+
+<style id="ryadom-install-prompt-mobile-layout-fix">
+/* Исправление модального окна установки: прежний grid .install-panel сжимал его до первой колонки */
+#installPrompt.install-panel,
+#installPrompt.install-panel.is-prompt-visible{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  grid-template-columns:none!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#installPrompt .install-prompt-card{
+  display:block!important;
+  flex:0 1 420px!important;
+  width:min(100%,420px)!important;
+  min-width:0!important;
+  max-width:420px!important;
+  box-sizing:border-box!important;
+  margin:auto!important;
+  padding:28px 20px 22px!important;
+}
+#installPrompt .install-prompt-card>*{max-width:100%;box-sizing:border-box}
+#installPrompt .install-prompt-card h2,
+#installPrompt .install-prompt-card p,
+#installPrompt .install-prompt-card .install-actions{width:100%!important;max-width:100%!important}
+</style>
 </style>
 
 </body>
