@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6d4bd1">
+<meta name="description" content="Добавьте свои услуги в бесплатный каталог мастеров РЯДОМ в Подольске и Климовске.">
+<title>Добавить услуги мастера — РЯДОМ</title>
+<style>
+:root{--purple:#6d4bd1;--ink:#292344;--muted:#777184;--line:#e9e5f1;--bg:#f6f4fb}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100% - 28px,560px);margin:28px auto 50px}a{color:var(--purple);text-decoration:none;font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 26px #33234a0a}
+.brand{font-weight:900;color:var(--purple);font-size:20px;letter-spacing:.03em}.eyebrow{margin:18px 0 6px;color:#7657c5;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(25px,6vw,32px);line-height:1.15;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 18px}
+.benefits{display:grid;gap:8px;margin:18px 0 22px;padding:14px;border-radius:15px;background:#f8f6fc}.benefits div{display:flex;gap:9px;align-items:flex-start;font-size:14px}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-size:14px;font-weight:700}
+input,select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid #e5dfef;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:400}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:#9b83dc;box-shadow:0 0 0 3px #eee9fb}
+small,.hint{color:var(--muted);font-size:12px;font-weight:400}.consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.4}.consent input{width:20px;min-height:20px;height:20px;flex:none;margin:1px 0}
+button{min-height:49px;border:0;border-radius:13px;background:var(--purple);color:white;font:inherit;font-weight:800;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+.status{display:none;padding:13px;border-radius:12px;background:#eff8f2;color:#176b50;font-size:14px}.status.error{background:#fff1f1;color:#a33}
+.back{display:inline-block;margin:0 0 14px}.note{margin:16px 0 0;color:var(--muted);font-size:12px}.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+</style></head><body><main>
+<a class="back" href="./">← На главную РЯДОМ</a><section class="card">
+<div class="brand">РЯДОМ</div><div class="eyebrow">Для частных специалистов</div>
+<h1>Добавьте свои услуги в каталог</h1>
+<p class="intro">Расскажите о своей работе жителям Подольска и Климовска. Базовое размещение на старте бесплатное.</p>
+<div class="benefits"><div><span>✓</span><span>Бесплатная базовая карточка — без скрытых платежей.</span></div><div><span>✓</span><span>Перед публикацией проверим анкету и свяжемся с вами.</span></div><div><span>✓</span><span>Карточка появится в каталоге только после проверки.</span></div></div>
+<form id="masterForm">
+<label>Как к вам обращаться<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Например, Алексей"></label>
+<label>Телефон для связи<input name="phone" required maxlength="30" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+<label>Чем занимаетесь<input name="specialization" required minlength="2" maxlength="100" placeholder="Например, ремонт стиральных машин"></label>
+<label>Город работы<select name="city" required><option value="">Выберите город</option><option>Подольск</option><option>Климовск</option><option>Подольск и Климовск</option></select></label>
+<label>Кратко об услугах <span class="hint">Необязательно, до 1000 символов</span><textarea name="description" maxlength="1000" placeholder="Какие работы выполняете, с чем помогаете?"></textarea></label>
+<label class="consent"><input name="consent" type="checkbox" required><span>Я согласен(на) на обработку указанных данных для рассмотрения заявки и разрешаю связаться со мной по указанному телефону.</span></label>
+<label class="hp" aria-hidden="true">Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label>
+<button id="submitButton" type="submit">Отправить анкету на проверку</button><div id="status" class="status" role="status" aria-live="polite"></div>
+</form>
+<p class="note">Отправка анкеты не означает автоматическую публикацию. Мы проверим сведения и при необходимости уточним детали. До одобрения карточка не отображается в каталоге.</p>
+</section></main>
+<script>
+const SUPABASE_URL='https://abwqkyvlcdnbpaslghma.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
+const form=document.getElementById('masterForm'),button=document.getElementById('submitButton'),statusBox=document.getElementById('status');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();const data=new FormData(form);if(data.get('website'))return;
+ const phone=String(data.get('phone')||'').trim(),digits=phone.replace(/\D/g,'');
+ if(digits.length<7||digits.length>15){statusBox.className='status error';statusBox.style.display='block';statusBox.textContent='Проверьте номер телефона.';return;}
+ button.disabled=true;button.textContent='Отправляем…';statusBox.style.display='none';
+ try{
+  const payload={name:String(data.get('name')).trim(),phone,specialization:String(data.get('specialization')).trim(),city:String(data.get('city')),description:String(data.get('description')||'').trim()||null,contact_consent:true};
+  const response=await fetch(SUPABASE_URL+'/rest/v1/master_submission_requests',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error('Не удалось отправить анкету. Проверьте поля и попробуйте ещё раз.');
+  form.reset();statusBox.className='status';statusBox.style.display='block';statusBox.textContent='Анкета отправлена. Она поступила на проверку и пока не отображается в каталоге.';button.textContent='Анкета отправлена';
+ }catch(error){statusBox.className='status error';statusBox.style.display='block';statusBox.textContent=error.message||'Не удалось отправить анкету.';button.disabled=false;button.textContent='Отправить анкету на проверку';}
+});
+</script></body></html>
