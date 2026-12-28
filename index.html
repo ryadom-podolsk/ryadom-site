@@ -6037,5 +6037,18 @@ body.install-prompt-open{overflow:auto!important}
 }
 </style>
 
+
+<style id="ryadom-assistant-install-prompt-spacing">
+/* На мобильных поднимаем кнопку помощника над плавающей карточкой установки */
+@media(max-width:700px){
+  .ryadom-assistant-launcher{
+    bottom:calc(300px + env(safe-area-inset-bottom, 0px))!important;
+  }
+  .ryadom-assistant-hint{
+    bottom:calc(365px + env(safe-area-inset-bottom, 0px))!important;
+  }
+}
+</style>
+
 </body>
 </html>
