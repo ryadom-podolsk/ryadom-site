@@ -4364,7 +4364,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   const isAndroid = /android/i.test(navigator.userAgent);
   const dismissedKey = 'ryadomInstallPromptDismissedAt';
   const installedKey = 'ryadomInstallPromptInstalled';
-  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  const dismissalMs = 30 * 24 * 60 * 60 * 1000;
   let promptTimer = null;
 
   function isStandalone(){
@@ -4397,7 +4397,7 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 
   try{
     const dismissedAt = Number(localStorage.getItem(dismissedKey)||0);
-    const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < weekMs;
+    const recentlyDismissed = dismissedAt && Date.now()-dismissedAt < dismissalMs;
     if(!isStandalone() && localStorage.getItem(installedKey)!=='1' && !recentlyDismissed){
       promptTimer = window.setTimeout(showPrompt,12000);
     }
