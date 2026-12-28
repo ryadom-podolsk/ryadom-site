@@ -5989,5 +5989,53 @@ body.install-prompt-open{overflow:hidden}
 }
 </style>
 
+
+<style id="ryadom-install-prompt-floating-panel">
+/* Внешняя оболочка больше не перекрывает весь экран: показываем только компактную панель */
+#installPrompt.install-panel,
+#installPrompt.install-panel.is-prompt-visible{
+  position:fixed!important;
+  inset:auto 12px calc(14px + env(safe-area-inset-bottom, 0px)) 12px!important;
+  display:none;
+  width:auto!important;
+  min-width:0!important;
+  max-width:560px!important;
+  height:auto!important;
+  max-height:calc(100dvh - 32px)!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:visible!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+#installPrompt.install-panel.is-prompt-visible{
+  display:flex!important;
+}
+#installPrompt .install-prompt-card{
+  width:100%!important;
+  max-width:560px!important;
+  margin:0 auto!important;
+  pointer-events:auto!important;
+  box-shadow:0 12px 36px rgba(24,16,45,.20)!important;
+}
+body.install-prompt-open{overflow:auto!important}
+@media(min-width:600px){
+  #installPrompt.install-panel,
+  #installPrompt.install-panel.is-prompt-visible{
+    left:50%!important;
+    right:auto!important;
+    width:min(calc(100% - 40px),560px)!important;
+    transform:translateX(-50%)!important;
+    bottom:24px!important;
+  }
+}
+</style>
+
 </body>
 </html>
