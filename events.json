@@ -52,6 +52,19 @@
     "cancelled": false
   },
   {
+    "id": "dk1m-metallurg-zimnie-zabavy-20270104",
+    "title": "«Зимние забавы». Детская игровая программа",
+    "date": "2027-01-04",
+    "time": "12:00",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "Бесплатно",
+    "description": "Детская игровая программа, 0+.",
+    "source": "https://dk1m.ru/zimnie-zabavy-detskaya-igrovaya-programma-0.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
     "id": "kapitoliy-dedmoroz-20270104",
     "title": "Новогодняя резиденция Деда Мороза",
     "date": "2027-01-04",
@@ -260,6 +273,19 @@
     "cancelled": false
   },
   {
+    "id": "dk1m-metallurg-staronovogodniy-turnir-20270109",
+    "title": "«Староновогодний турнир в „Металлурге“». Шахматный турнир",
+    "date": "2027-01-09",
+    "time": "12:00",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "Бесплатно",
+    "description": "Шахматный турнир, 6+.",
+    "source": "https://dk1m.ru/staronovogodniy-turnir-v-metallurge-shakhmatnyy-turnir-6.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
     "id": "museum-efb06d0f8c49",
     "title": "экскурсия «По щучьему велению» бывает только в сказке» (о предметах старины и как ими пользоваться; для детей 6-16 лет)",
     "date": "2027-01-09",
@@ -321,6 +347,19 @@
     "price": "Бесплатно",
     "description": "Экскурсия для детей 7–17 лет в рамках акции «Каникулы в музее». Дети до 15 лет посещают музей в сопровождении взрослых.",
     "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "dk1m-metallurg-ogni-volshebnogo-ciferblata-20270110",
+    "title": "«Огни волшебного циферблата». Новогодняя сказка",
+    "date": "2027-01-10",
+    "time": "17:00",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "1 200 ₽",
+    "description": "Новогодняя сказка, 0+.",
+    "source": "https://dk1m.ru/ogni-volshebnogo-tciferblata-novogodnyaya-skazka-0.html",
     "approved": true,
     "cancelled": false
   },
