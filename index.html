@@ -1717,16 +1717,6 @@ body{background:#7048cf!important}
       </button>
 
     </div>
-    <section class="home-install-card" id="homeInstallCard" aria-labelledby="homeInstallTitle">
-      <button class="home-install-dismiss" id="homeInstallDismiss" type="button" aria-label="Скрыть предложение установки">×</button>
-      <div class="home-install-icon" aria-hidden="true">⌂</div>
-      <div class="home-install-copy">
-        <h2 id="homeInstallTitle">Установите РЯДОМ на телефон</h2>
-        <p>Быстрый доступ к мастерам, услугам и объявлениям с главного экрана.</p>
-      </div>
-      <button class="home-install-button" id="homeInstallButton" type="button">＋ Установить приложение</button>
-      <p class="home-install-status" id="homeInstallStatus" role="status" aria-live="polite"></p>
-    </section>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
@@ -2223,6 +2213,7 @@ nav[aria-label="Основная навигация"] button small{
   <button class="nav-add" data-view="add" onclick="openAdd()" aria-label="Разместить объявление" title="Разместить объявление"><span class="nav-add-icon" aria-hidden="true">＋</span><small>Разместить</small></button>
   <button data-view="map" onclick="navigate('map',this)" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/><circle cx="12" cy="10" r="2"/></svg><small>Карта</small></button>
   <button data-view="profile" onclick="navigate('profile',this)" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><small>Профиль</small></button>
+  <button id="homeInstallButton" class="nav-install" type="button" aria-label="Установить приложение РЯДОМ" title="Установить приложение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><small>Установить</small></button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -4339,25 +4330,18 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 
 
 <script>
-/* Установка PWA из постоянного блока на главной странице */
+/* Установка PWA из постоянной кнопки нижней навигации */
 (function(){
-  const card=document.getElementById('homeInstallCard');
-  const dismiss=document.getElementById('homeInstallDismiss');
   const button=document.getElementById('homeInstallButton');
-  const status=document.getElementById('homeInstallStatus');
-  // Закрытие действует только до перезагрузки страницы.
-  // Не сохраняем отказ в localStorage: предложение установки должно появляться снова.
-  dismiss?.addEventListener('click',()=>{
-    if(card) card.hidden=true;
-  });
-  if(!button||!status) return;
+  if(!button) return;
   let deferredPrompt=null;
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const showInstallHelp=(message)=>window.alert(message);
   if(isStandalone()){
-    button.textContent='Приложение установлено';
+    button.querySelector('small').textContent='Установлено';
     button.disabled=true;
-    status.textContent='РЯДОМ уже на вашем главном экране.';
+    button.setAttribute('aria-label','Приложение РЯДОМ уже установлено');
   }
   window.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault();
@@ -4366,9 +4350,9 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   });
   window.addEventListener('appinstalled',()=>{
     deferredPrompt=null;
-    button.textContent='Приложение установлено';
+    button.querySelector('small').textContent='Установлено';
     button.disabled=true;
-    status.textContent='Готово! РЯДОМ установлено на ваш телефон.';
+    button.setAttribute('aria-label','Приложение РЯДОМ уже установлено');
   });
   button.addEventListener('click',async()=>{
     if(isStandalone()) return;
@@ -4376,15 +4360,15 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
       deferredPrompt.prompt();
       const choice=await deferredPrompt.userChoice;
       deferredPrompt=null;
-      status.textContent=choice&&choice.outcome==='accepted'?'Началась установка РЯДОМ.':'Установку можно запустить в любой момент.';
+      if(choice&&choice.outcome==='accepted') showInstallHelp('Началась установка РЯДОМ.');
       return;
     }
     if(isIOS){
-      status.textContent='В Safari нажмите «Поделиться» (квадрат со стрелкой вверх), затем «На экран Домой» и «Добавить».';
+      showInstallHelp('В Safari нажмите «Поделиться» (квадрат со стрелкой вверх), затем «На экран Домой» и «Добавить».');
     }else if(/android/i.test(navigator.userAgent)){
-      status.textContent='Откройте меню браузера ⋮ и выберите «Установить приложение» или «Добавить на главный экран».';
+      showInstallHelp('Откройте меню браузера ⋮ и выберите «Установить приложение» или «Добавить на главный экран».');
     }else{
-      status.textContent='Откройте меню браузера и выберите «Установить приложение» или «Создать ярлык».';
+      showInstallHelp('Откройте меню браузера и выберите «Установить приложение» или «Создать ярлык».');
     }
   });
 })();
@@ -6076,6 +6060,14 @@ body.install-prompt-open{overflow:auto!important}
   .ryadom-assistant-launcher{bottom:calc(135px + env(safe-area-inset-bottom, 0px))!important}
   .ryadom-assistant-hint{bottom:calc(190px + env(safe-area-inset-bottom, 0px))!important}
 }
+</style>
+<style id="ryadom-install-nav-style">
+.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.bottom-nav .nav-install{color:#6848c7;background:#f5f1ff}
+.bottom-nav .nav-install svg{width:24px;height:24px}
+.bottom-nav .nav-install small{font-size:10px}
+.bottom-nav .nav-install:active{background:#eee7ff}
+@media(max-width:370px){.bottom-nav .nav-install small{font-size:9px}}
 </style>
 </body>
 </html>
