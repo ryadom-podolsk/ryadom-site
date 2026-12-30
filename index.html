@@ -4345,12 +4345,10 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
   const dismiss=document.getElementById('homeInstallDismiss');
   const button=document.getElementById('homeInstallButton');
   const status=document.getElementById('homeInstallStatus');
-  try{
-    if(card&&localStorage.getItem('ryadom-home-install-dismissed')==='1') card.hidden=true;
-  }catch(_){}
+  // Закрытие действует только до перезагрузки страницы.
+  // Не сохраняем отказ в localStorage: предложение установки должно появляться снова.
   dismiss?.addEventListener('click',()=>{
     if(card) card.hidden=true;
-    try{localStorage.setItem('ryadom-home-install-dismissed','1')}catch(_){}
   });
   if(!button||!status) return;
   let deferredPrompt=null;
@@ -6023,10 +6021,6 @@ body.install-prompt-open{overflow:auto!important}
 .home-install-card[hidden]{display:none!important}
 </style>
 
-</body>
-</html>
-
-
 <style id="ryadom-compact-bottom-install">
 /* Компактная кнопка установки: закреплена внизу, но не перекрывает нижнюю навигацию */
 #homeInstallCard{
@@ -6083,3 +6077,8 @@ body.install-prompt-open{overflow:auto!important}
   .ryadom-assistant-hint{bottom:calc(190px + env(safe-area-inset-bottom, 0px))!important}
 }
 </style>
+</body>
+</html>
+
+
+
