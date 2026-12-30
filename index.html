@@ -1718,6 +1718,7 @@ body{background:#7048cf!important}
 
     </div>
     <section class="home-install-card" id="homeInstallCard" aria-labelledby="homeInstallTitle">
+      <button class="home-install-dismiss" id="homeInstallDismiss" type="button" aria-label="Скрыть предложение установки">×</button>
       <div class="home-install-icon" aria-hidden="true">⌂</div>
       <div class="home-install-copy">
         <h2 id="homeInstallTitle">Установите РЯДОМ на телефон</h2>
@@ -4364,8 +4365,17 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 <script>
 /* Установка PWA из постоянного блока на главной странице */
 (function(){
+  const card=document.getElementById('homeInstallCard');
+  const dismiss=document.getElementById('homeInstallDismiss');
   const button=document.getElementById('homeInstallButton');
   const status=document.getElementById('homeInstallStatus');
+  try{
+    if(card&&localStorage.getItem('ryadom-home-install-dismissed')==='1') card.hidden=true;
+  }catch(_){}
+  dismiss?.addEventListener('click',()=>{
+    if(card) card.hidden=true;
+    try{localStorage.setItem('ryadom-home-install-dismissed','1')}catch(_){}
+  });
   if(!button||!status) return;
   let deferredPrompt=null;
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -6030,7 +6040,13 @@ body.install-prompt-open{overflow:auto!important}
 
 
 <style id="ryadom-home-install-card-style">
-.home-install-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;margin:24px 0;padding:17px;border:1px solid #e8e1f3;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f8f5ff 100%);box-shadow:0 7px 22px rgba(48,31,77,.07)}
+.home-install-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:9px 11px;align-items:center;margin:16px 0;padding:13px 42px 13px 13px;border:1px solid #e8e1f3;border-radius:18px;background:linear-gradient(135deg,#fff 0%,#f8f5ff 100%);box-shadow:0 4px 14px rgba(48,31,77,.06)}
+.home-install-card[hidden]{display:none!important}
+.home-install-dismiss{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#f1edfa;color:#6045a5;font-size:21px;line-height:1;cursor:pointer}
+.home-install-icon{width:42px;height:42px;border-radius:13px;font-size:25px}
+.home-install-copy h2{font-size:15px}
+.home-install-copy p{font-size:12px;line-height:1.35}
+.home-install-button{grid-column:1/-1;padding:10px 13px;border-radius:12px;font-size:13px}
 .home-install-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#7048cf;color:#fff;font-size:30px}
 .home-install-copy h2{margin:0;color:#38265f;font-size:17px;line-height:1.25}
 .home-install-copy p{margin:4px 0 0;color:#777184;font-size:13px;line-height:1.4}
@@ -6038,7 +6054,15 @@ body.install-prompt-open{overflow:auto!important}
 .home-install-button:disabled{opacity:.7;cursor:default}
 .home-install-status{grid-column:1/-1;margin:0;color:#65557f;font-size:13px;line-height:1.45}
 .home-install-status:empty{display:none}
-@media(min-width:700px){.home-install-card{grid-template-columns:52px minmax(0,1fr) auto}.home-install-button{grid-column:auto;width:auto}.home-install-status{grid-column:2/-1}}
+@media(min-width:700px){.home-install-card{grid-template-columns:46px minmax(0,1fr) auto;padding:14px 48px 14px 14px}.home-install-icon{width:46px;height:46px}.home-install-button{grid-column:auto;width:auto}.home-install-status{grid-column:2/-1}}
+/* Старое плавающее окно отключено: установка доступна в компактной карточке на главной */
+#installPrompt{display:none!important}
+.home-install-card .home-install-icon{width:42px;height:42px;border-radius:13px;font-size:25px}
+.home-install-card .home-install-copy h2{font-size:15px}
+.home-install-card .home-install-copy p{font-size:12px;line-height:1.35}
+.home-install-card .home-install-button{padding:10px 13px;border-radius:12px;font-size:13px}
+.home-install-card[hidden]{display:none!important}
 </style>
-\n</body>
+
+</body>
 </html>
