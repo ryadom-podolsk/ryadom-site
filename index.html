@@ -1973,31 +1973,7 @@ body{background:#7048cf!important}
 </div>
 </div></details>
 
-<section class="install-panel" id="installPrompt" aria-labelledby="installTitle" aria-hidden="true">
-  <div class="install-prompt-mini" id="installPromptMini" aria-label="Установить приложение РЯДОМ">
-    <button class="install-prompt-mini-open" id="installPromptMiniOpen" type="button"><span class="install-prompt-mini-icon" aria-hidden="true">⌂</span><span><strong>РЯДОМ</strong><small>Установить приложение</small></span><span class="install-prompt-mini-arrow" aria-hidden="true">›</span></button>
-    <button class="install-prompt-mini-close" id="installPromptMiniClose" type="button" aria-label="Скрыть предложение">×</button>
-  </div>
-  <div class="install-prompt-card">
-  <button class="install-prompt-close" id="installPromptClose" type="button" aria-label="Закрыть предложение установки">×</button>
-  <div class="install-phone" aria-hidden="true">
-    <svg viewBox="0 0 84 124" role="presentation">
-      <rect x="8" y="3" width="68" height="118" rx="13" fill="#fff" stroke="#4f2aa8" stroke-width="4"/>
-      <rect x="30" y="9" width="24" height="4" rx="2" fill="#4f2aa8"/>
-      <path class="install-pin" d="M42 34c-10 0-17 7-17 17 0 12 17 29 17 29s17-17 17-29c0-10-7-17-17-17Z" fill="#7046d1"/>
-      <circle class="install-pin-center" cx="42" cy="51" r="6" fill="#fff"/>
-      <text x="42" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#4f2aa8">РЯДОМ</text>
-    </svg>
-  </div>
-  <h2 id="installTitle">РЯДОМ — всегда под рукой</h2>
-  <p>Добавьте сайт на главный экран телефона.</p>
-  <div class="install-actions">
-    <button class="primary" id="installAppButton" type="button">＋ Установить</button>
-    <button class="secondary" id="installHelpButton" type="button">Инструкция</button>
-  </div>
-  <div class="install-help" id="installHelp" aria-live="polite"></div>
-  </div>
-</section>
+
 
 <style>
 .site-footer{position:relative;isolation:isolate;overflow:hidden;margin:26px 16px 18px;padding:24px 20px 19px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:linear-gradient(135deg,#7654d2 0%,#8060dc 52%,#9275e5 100%);box-shadow:0 10px 26px rgba(92,62,165,.18);text-align:left;color:#fff}
@@ -6021,22 +5997,7 @@ body.install-prompt-open{overflow:auto!important}
 </style>
 
 
-<style id="ryadom-install-prompt-mini-design">
-#installPrompt.install-panel{inset:auto 12px calc(14px + env(safe-area-inset-bottom,0px)) 12px!important;display:none;width:auto!important;max-width:430px!important;margin:0 auto!important;padding:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}
-#installPrompt.install-panel.is-prompt-visible{display:block!important;animation:ryadomPromptIn .42s cubic-bezier(.2,.8,.2,1) both}
-#installPrompt .install-prompt-mini{display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #e8e1f3;border-radius:20px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(48,31,77,.18);pointer-events:auto;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#installPrompt .install-prompt-mini-open{display:flex;align-items:center;gap:11px;flex:1;min-width:0;padding:7px 10px;border:0;background:transparent;text-align:left;color:#38265f;font:inherit;cursor:pointer}
-#installPrompt .install-prompt-mini-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:#7048cf;color:#fff;font-size:25px}
-#installPrompt .install-prompt-mini-open strong{display:block;font-size:14px;line-height:1.2}
-#installPrompt .install-prompt-mini-open small{display:block;margin-top:3px;color:#777184;font-size:12px}
-#installPrompt .install-prompt-mini-arrow{margin-left:auto;color:#7048cf;font-size:26px}
-#installPrompt .install-prompt-mini-close{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#f1edfa;color:#6045a5;font-size:22px;cursor:pointer}
-#installPrompt .install-prompt-card{display:none!important;pointer-events:auto!important}
-#installPrompt.is-expanded .install-prompt-mini{display:none}
-#installPrompt.is-expanded .install-prompt-card{display:block!important;animation:ryadomPromptIn .28s ease both}
-@keyframes ryadomPromptIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){#installPrompt.install-panel.is-prompt-visible,#installPrompt.is-expanded .install-prompt-card{animation:none}}
-</style>
+
 
 
 <style id="ryadom-home-install-card-style">
@@ -6055,8 +6016,6 @@ body.install-prompt-open{overflow:auto!important}
 .home-install-status{grid-column:1/-1;margin:0;color:#65557f;font-size:13px;line-height:1.45}
 .home-install-status:empty{display:none}
 @media(min-width:700px){.home-install-card{grid-template-columns:46px minmax(0,1fr) auto;padding:14px 48px 14px 14px}.home-install-icon{width:46px;height:46px}.home-install-button{grid-column:auto;width:auto}.home-install-status{grid-column:2/-1}}
-/* Старое плавающее окно отключено: установка доступна в компактной карточке на главной */
-#installPrompt{display:none!important}
 .home-install-card .home-install-icon{width:42px;height:42px;border-radius:13px;font-size:25px}
 .home-install-card .home-install-copy h2{font-size:15px}
 .home-install-card .home-install-copy p{font-size:12px;line-height:1.35}
