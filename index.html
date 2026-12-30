@@ -1695,7 +1695,7 @@ body{background:#7048cf!important}
   <section id="home" class="view active">
     <div class="section-head"><h2>Что ищем?</h2><span class="hint">Выбери раздел</span></div>
     <div class="home-category-menu" aria-label="Основные разделы">
-      <button class="home-category-row home-category-master" type="button" onclick="showCategory('Услуги и мастера')">
+      <button class="home-category-row home-category-master" type="button" data-home-place-id="${esc(master.id)}" data-home-place-type="private_master" onclick="openHomePlace(this)">
         <span class="home-category-copy"><b>Услуги и мастера</b><small>Ремонт, помощь, бытовые услуги</small></span>
         <span class="home-category-art" aria-hidden="true"></span>
         <span class="home-category-arrow" aria-hidden="true">›</span>
@@ -1718,7 +1718,7 @@ body{background:#7048cf!important}
 
     </div>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
-      <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
+      <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" data-home-place-id="${esc(company.id)}" data-home-place-type="company" onclick="openHomePlace(this)">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
         <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
       </div>
@@ -1744,7 +1744,7 @@ body{background:#7048cf!important}
       <button class="primary home-master-button" type="button" onclick="openAdd('Услуги и мастера')">Отправить заявку <span aria-hidden="true">›</span></button>
     </div>
     <div id="homeLatestSection">
-      <div class="section-head" style="margin-top:22px"><h2>Последние объявления</h2><span class="hint">От жителей города</span></div>
+      <div class="section-head" style="margin-top:22px"><h2>Свежие объявления</h2><span class="hint">От жителей города</span></div>
       <div id="homeListings"></div>
     </div>
   </section>
@@ -3246,6 +3246,22 @@ async function loadHomeMasters(){
   }
 }
 
+async function openHomePlace(button){
+  if(!button) return;
+  const placeId=button.dataset.homePlaceId;
+  const providerType=button.dataset.homePlaceType || 'private_master';
+  if(!placeId) return;
+  navigate('catalog',document.querySelector('[data-view="catalog"]'));
+  await loadPlaces(providerType);
+  const card=document.querySelector('.place-card[data-place-id="'+CSS.escape(String(placeId))+'"]');
+  if(card){
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+    card.click();
+  }else{
+    const list=document.getElementById('placesListings');
+    if(list) list.insertAdjacentHTML('afterbegin','<div class="empty">Эта карточка пока недоступна. Обновите каталог и попробуйте ещё раз.</div>');
+  }
+}
 async function loadPlaces(providerType='private_master'){
   const list = document.getElementById('placesListings');
   if(!list) return;
