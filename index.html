@@ -1666,6 +1666,20 @@ body{background:#7048cf!important}
 <style id="ryadom-home-directory-links">
 .home-directory-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 18px;padding:2px 1px}
 .home-directory-links a{color:#6548ad;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+.max-profile-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:188px;margin:18px 0 22px;padding:20px 18px;overflow:hidden;border-radius:24px;background:linear-gradient(120deg,#5630c7 0%,#8547e7 58%,#b77af0 100%);color:#fff;text-decoration:none;box-shadow:0 9px 24px rgba(89,55,169,.18)}
+.max-profile-banner:before{content:"";position:absolute;width:190px;height:190px;right:-55px;top:-65px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.05),0 0 0 38px rgba(255,255,255,.04)}
+.max-profile-banner-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:11px;max-width:76%}
+.max-profile-banner-copy small{font-size:9px;letter-spacing:.08em;font-weight:800;color:#eee5ff}
+.max-profile-banner-copy strong{font-size:clamp(20px,5vw,27px);line-height:1.12;letter-spacing:-.03em}
+.max-profile-banner-copy em{display:inline-block;padding:1px 8px;border-radius:8px;background:#ffe34f;color:#392078;font-style:normal}
+.max-profile-banner-action{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:999px;background:#fff;color:#5630a8;font-size:12px;font-weight:800}
+.max-profile-banner-action b{font-size:19px;line-height:12px}
+.max-profile-banner-art{position:absolute;right:13px;top:50%;transform:translateY(-50%) rotate(8deg);display:grid;place-items:center;width:92px;height:116px;border:4px solid rgba(255,255,255,.8);border-radius:19px;background:linear-gradient(145deg,#322080,#6942d8);box-shadow:0 8px 18px #30136b55}
+.max-profile-banner-art span{font-size:17px;font-weight:900;letter-spacing:.04em}
+.max-profile-banner-art b{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#fff;color:#6741d5;font-size:26px}
+.max-profile-banner:focus-visible{outline:3px solid #ffdf4b;outline-offset:3px}
+@media(min-width:700px){.max-profile-banner{min-height:210px;padding:25px 28px}.max-profile-banner-copy strong{font-size:34px}.max-profile-banner-art{right:35px;width:110px;height:135px}}
 </style>
 </head>
 <body>
@@ -1726,6 +1740,14 @@ body{background:#7048cf!important}
       <a href="/podolsk/nedvizhimost/">Недвижимость Подольска</a>
       <a href="/podolsk/afisha/">Афиша Подольска</a>
     </nav>
+    <a class="max-profile-banner" href="https://max.ru/u/f9LHodD0cOIMiHf0HBIMm327yA_7w9-_WnErVK2pZ-nNk3U6Zdd8Pq174PU" target="_blank" rel="noopener noreferrer" aria-label="Написать Игорю в MAX">
+      <span class="max-profile-banner-copy">
+        <small>РЯДОМ · ПОДОЛЬСК И КЛИМОВСК</small>
+        <strong>Ваша реклама<br>может быть <em>здесь!</em></strong>
+        <span class="max-profile-banner-action">Написать мне в MAX <b aria-hidden="true">›</b></span>
+      </span>
+      <span class="max-profile-banner-art" aria-hidden="true"><span>MAX</span><b>✉</b></span>
+    </a>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
