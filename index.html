@@ -3253,8 +3253,11 @@ async function loadPlaces(providerType='private_master'){
   list.innerHTML = `<div class="empty">Загрузка ${providerType === 'private_master' ? 'частных мастеров' : 'организаций'}...</div>`;
 
   try{
+    const providerFilter = providerType === 'company'
+      ? `or=${encodeURIComponent('(provider_type.eq.company,provider_type.is.null)')}`
+      : `provider_type=eq.${encodeURIComponent(providerType)}`;
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&provider_type=eq.${encodeURIComponent(providerType)}&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&${providerFilter}&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
