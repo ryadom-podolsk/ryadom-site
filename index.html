@@ -1693,6 +1693,30 @@ body{background:#7048cf!important}
 .featured-master-banner:focus-visible{outline:3px solid #8a65e8;outline-offset:3px}
 @media(max-width:360px){.featured-master-grid{grid-template-columns:1fr}}
 </style>
+
+<style id="ryadom-home-city-showcase">
+.home-city-showcase{margin:18px 0 21px;padding:17px;border:1px solid #e8e1f3;border-radius:23px;background:linear-gradient(145deg,#fff 0%,#f8f5ff 100%);box-shadow:0 5px 18px rgba(48,31,77,.055)}
+.home-city-showcase-head{margin-bottom:14px}
+.home-city-eyebrow{display:inline-block;margin-bottom:6px;color:#795bc1;font-size:10px;font-weight:850;letter-spacing:.09em}
+.home-city-showcase-head h2{margin:0;color:#292344;font-size:20px;line-height:1.2}
+.home-city-showcase-head p{margin:6px 0 0;color:#777184;font-size:12px;line-height:1.45}
+.home-city-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.home-city-action{display:flex;align-items:center;gap:9px;min-width:0;min-height:76px;padding:11px 9px;border:1px solid #e9e3f2;border-radius:16px;background:#fff;color:#292344;text-align:left;text-decoration:none;cursor:pointer}
+.home-city-action:active{transform:scale(.985)}
+.home-city-action>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.home-city-action strong{font-size:12px;line-height:1.25}
+.home-city-action small{color:#81798f;font-size:10px;line-height:1.3}
+.home-city-action>b{color:#8b6be7;font-size:19px}
+.home-city-action-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#f0ebfb;color:#7048cf;font-size:22px;font-weight:800}
+.home-city-event-icon{background:#fff2e8}.home-city-home-icon{background:#eaf5f1;color:#31856b}.home-city-tools-icon{background:#eef1fb;color:#5266b4}
+.home-city-tip{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 11px;border-radius:13px;background:#f1edfa}
+.home-city-tip>span:first-child{font-size:19px}
+.home-city-tip>span:last-child{display:flex;flex-direction:column;gap:2px}
+.home-city-tip strong{color:#514078;font-size:11px}
+.home-city-tip small{color:#777184;font-size:10px;line-height:1.35}
+@media(max-width:360px){.home-city-showcase{padding:13px}.home-city-actions{gap:7px}.home-city-action{gap:6px;padding:9px 7px}.home-city-action-icon{flex-basis:30px;width:30px;height:30px}.home-city-action strong{font-size:11px}}
+</style>
+
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -1747,6 +1771,36 @@ body{background:#7048cf!important}
       </button>
 
     </div>
+    <section class="home-city-showcase" aria-label="Что полезного на РЯДОМ">
+      <div class="home-city-showcase-head">
+        <span class="home-city-eyebrow">ГОРОДСКАЯ ПЛОЩАДКА</span>
+        <h2>Полезное рядом каждый день</h2>
+        <p>Найдите нужное или расскажите о своём предложении жителям Подольска и Климовска.</p>
+      </div>
+      <div class="home-city-actions">
+        <button class="home-city-action home-city-action-main" type="button" onclick="openAdd('Объявления')">
+          <span class="home-city-action-icon" aria-hidden="true">＋</span>
+          <span><strong>Разместить объявление</strong><small>Продать, купить или отдать</small></span>
+          <b aria-hidden="true">›</b>
+        </button>
+        <button class="home-city-action" type="button" onclick="navigate('events')">
+          <span class="home-city-action-icon home-city-event-icon" aria-hidden="true">🎟</span>
+          <span><strong>Куда сходить?</strong><small>Афиша и городские события</small></span>
+          <b aria-hidden="true">›</b>
+        </button>
+        <a class="home-city-action" href="/podolsk/nedvizhimost/">
+          <span class="home-city-action-icon home-city-home-icon" aria-hidden="true">⌂</span>
+          <span><strong>Найти жильё</strong><small>Квартиры и аренда</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+        <button class="home-city-action" type="button" onclick="openAdd('Услуги и мастера')">
+          <span class="home-city-action-icon home-city-tools-icon" aria-hidden="true">⚒</span>
+          <span><strong>Предложить услугу</strong><small>Добавить себя в каталог</small></span>
+          <b aria-hidden="true">›</b>
+        </button>
+      </div>
+      <div class="home-city-tip"><span aria-hidden="true">💜</span><span><strong>РЯДОМ — для жителей города</strong><small>Объявления, мастера, недвижимость и события в одном месте.</small></span></div>
+    </section>
     <nav class="home-directory-links" aria-label="Городские разделы">
       <a href="/podolsk/obyavleniya/">Объявления Подольска</a>
       <a href="/podolsk/nedvizhimost/">Недвижимость Подольска</a>
