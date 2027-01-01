@@ -6543,5 +6543,39 @@ body.install-prompt-open{overflow:auto!important}
   }
 }
 </style>
+
+<style id="ryadom-mobile-stability-pass">
+/* Снижаем постоянную анимационную нагрузку на телефонах.
+   Интерактивные состояния и обычные короткие переходы остаются. */
+@media (max-width: 768px) {
+  #ryadomSnowfall,
+  .new-year-decor,
+  .ryadom-seasonal-decor {
+    display: none !important;
+  }
+  .holiday-banner-icon,
+  .new-year-decor span,
+  .ryadom-seasonal-decor span,
+  .home-master-fade-card,
+  .install-prompt-card,
+  #installPrompt .install-phone,
+  #installPrompt .install-pin,
+  #installPrompt .install-screen,
+  #installPrompt .install-glow {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
 </body>
 </html>
