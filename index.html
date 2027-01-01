@@ -6308,4 +6308,70 @@ body.install-prompt-open{overflow:auto!important}
     max-width: min(250px, calc(100vw - 28px)) !important;
   }
 }
+</style>\n
+<style id="ryadom-mobile-hero-and-category-final">
+/* Финальная геометрия первого экрана на телефонах. Сохраняем фиолетовую тему. */
+@media (max-width: 600px) {
+  header {
+    min-width: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  header h1 {
+    max-width: 100% !important;
+    font-size: clamp(27px, 7.2vw, 34px) !important;
+    line-height: 1.16 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  header p {
+    max-width: 100% !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  header .hero-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  header .hero-actions button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 10px 13px !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+  }
+  #home .home-category-menu {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+  #home .home-category-menu .home-category-row {
+    min-height: 76px !important;
+    padding: 13px 15px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  #home .home-category-menu .home-category-copy {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  #home .home-category-menu .home-category-copy b {
+    display: block !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  #home .home-category-menu .home-category-copy small {
+    display: block !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+  #home .home-category-menu .home-category-arrow {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+}
 </style>
