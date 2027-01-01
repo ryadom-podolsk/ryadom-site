@@ -5149,7 +5149,19 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
  box-shadow:none!important;
 }
 #placesListings article.place-card>.place-photo,
-#placesListings article.place-card>.place-visual{display:none!important}
+#placesListings article.place-card>.place-visual{
+ display:block!important;box-sizing:border-box!important;float:left!important;
+ width:76px!important;min-width:76px!important;max-width:76px!important;
+ height:100%!important;min-height:142px!important;max-height:none!important;
+ margin:0 12px 0 0!important;padding:0!important;border:0!important;
+ border-radius:0!important;object-fit:cover!important;align-self:stretch!important;
+}
+#placesListings article.place-card>.place-visual{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:linear-gradient(155deg,#eee7ff 0%,#dcd0fa 100%)!important;
+}
+#placesListings article.place-card>.premium-content{display:flow-root!important}
+#placesListings article.place-card>.premium-content>*{min-width:0!important}
 #placesListings article.place-card>.premium-content{
  display:flex!important;flex-direction:column!important;gap:0!important;
  width:100%!important;min-width:0!important;padding:13px 14px!important;
