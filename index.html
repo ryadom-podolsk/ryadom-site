@@ -1404,6 +1404,15 @@ header.map-view-header-hidden{display:none!important}
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115744185', 'ym');
 
     ym(115744185, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    // Внутренние экраны приложения — виртуальные просмотры для Яндекс Метрики.
+    window.ryadomTrackPageView = function(viewId){
+      if(typeof window.ym !== 'function' || !viewId) return;
+      var virtualUrl = window.location.origin + window.location.pathname + window.location.search + '#'+encodeURIComponent(viewId);
+      window.ym(115744185, 'hit', virtualUrl, {title: document.title, referer: document.referrer});
+    };
+    window.ryadomTrackGoal = function(goalName){
+      if(typeof window.ym === 'function') window.ym(115744185, 'reachGoal', goalName);
+    };
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115744185" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -1719,20 +1728,6 @@ body{background:#7048cf!important}
 
 </head>
 <body>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115744185', 'ym');
-
-    ym(115744185, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115744185" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
 <div class="app">
 <header>
   <div class="top">
@@ -3129,6 +3124,7 @@ function setCatalogCategory(category){
 function navigate(id, btn){
   const target = document.getElementById(id);
   if(!target) return;
+  const previousView = document.querySelector('.view.active')?.id;
   // На карте верхний поисковый баннер главной не нужен.
   document.querySelector('header')?.classList.toggle('map-view-header-hidden', id === 'map');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -3157,6 +3153,7 @@ if(id === 'map') {
   initMap();
   setTimeout(() => window.ryadomMap?.invalidateSize(), 300);
 }
+  if(id !== previousView) window.ryadomTrackPageView?.(id);
 }
   function showCategory(cat){
   if(cat === 'Афиша'){
@@ -3177,6 +3174,7 @@ function searchItems(){
 }
 function openAdd(cat){
   // Сначала показываем форму всем посетителям. Авторизация потребуется только при отправке.
+  window.ryadomTrackGoal?.('ad_form_open');
   pendingAddStart=false;
   pendingAddCategory=cat || '';
   navigate('add', document.querySelector('[data-view="add"]'));
@@ -3991,6 +3989,7 @@ contact:document.getElementById('contact').value.trim(),
       throw new Error(`HTTP ${response.status}: ${detail}`);
     }
     event.target.reset();
+    window.ryadomTrackGoal?.('ad_submit_success');
     alert('Объявление принято и отправлено на модерацию. Его статус можно посмотреть в разделе «Мои объявления».');
     loadMyAds();
     navigate('home', document.querySelector('[data-view="home"]'));
