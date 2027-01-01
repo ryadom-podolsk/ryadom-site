@@ -532,7 +532,6 @@ body.holiday-mode .events-note{padding:10px 12px;border-radius:12px;background:v
   border:1px solid var(--line);border-radius:16px;background:#fff;
   text-align:left;box-shadow:none
 }
-.grid .category:after{content:none}
 .grid .category .emoji{display:block;width:auto;height:auto;margin:0 0 7px;padding:0;border-radius:0;background:transparent;color:inherit;font-size:25px}
 .grid .category b{display:block;color:var(--ink);font-size:14px}
 .grid .category small{display:block;color:var(--muted);font-size:12px}
@@ -805,7 +804,6 @@ header p{font-size:16px;line-height:1.5}
 .listing p{font-size:14px;line-height:1.45}
 .price{font-size:15px}
 nav button{font-size:12px;line-height:1.25}
-label{font-size:14px}
 input,select,textarea{font-size:16px;line-height:1.4}
 .empty{font-size:15px;line-height:1.55}
 .profile-name{font-size:21px}
@@ -822,7 +820,6 @@ input,select,textarea{font-size:16px;line-height:1.4}
 @media(max-width:380px){
   .category b{font-size:15px}
   .category small{font-size:12px}
-  nav button{font-size:11px}
   .section-head h2,.panel h2{font-size:19px}
 }
 
@@ -831,7 +828,6 @@ input,select,textarea{font-size:16px;line-height:1.4}
 h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
 .section-head h2,.panel h2{font-size:22px;line-height:1.25}
 .category b{font-size:17px;line-height:1.25}
-.category small{font-size:13px;line-height:1.4}
 .category-link{font-size:13px}
 .panel p{font-size:16px;line-height:1.5}
 .listing h3{font-size:18px;line-height:1.3}
@@ -850,7 +846,6 @@ h1{font-size:clamp(32px,8vw,36px);line-height:1.15}
   .section-head h2,.panel h2{font-size:21px}
   .category b{font-size:16px}
   .place-card .premium-content h3{font-size:21px}
-  nav button{font-size:11px}
 }
 
 
@@ -1296,7 +1291,7 @@ header .search button{min-height:44px;padding:0 17px;border-radius:11px}
 #home .grid>.category b{display:block;margin:0;color:#292344;font-size:14px;line-height:1.22}
 #home .grid>.category small{display:block;color:#716b80;font-size:11px;line-height:1.3}
 #home .grid>.category:active{transform:scale(.985);box-shadow:0 3px 10px rgba(48,42,90,.1)}
-@media(max-width:380px){#home .grid{gap:9px}#home .grid>.category{height:158px;min-height:158px}#home .grid>.category .category-photo{inset-bottom:61px}#home .grid>.category .category-copy{min-height:63px;padding:8px 9px}#home .grid>.category b{font-size:13px}#home .grid>.category small{font-size:10px}}
+@media(max-width:380px){#home .grid>.category{height:158px;min-height:158px}#home .grid>.category .category-photo{inset-bottom:61px}#home .grid>.category .category-copy{min-height:63px;padding:8px 9px}#home .grid>.category b{font-size:13px}#home .grid>.category small{font-size:10px}}
 
 
 /* На экране карты скрываем только верхний баннер главной страницы. */
@@ -1800,7 +1795,6 @@ nav[aria-label="Основная навигация"] button small{
   outline-offset:2px;
 }
 @media(prefers-reduced-motion:reduce){
-  .bottom-nav button{transition:none}
 }
 
 
@@ -1870,7 +1864,6 @@ header{position:relative}
 }
 #placesListings .place-card .premium-contact,
 #placesListings .place-card .place-phone-link{font-size:11px;white-space:normal;overflow-wrap:anywhere}
-#placesListings .place-card .premium-more{font-size:11px}
 #placesListings .place-card .premium-more b{font-size:14px}
 @media(max-width:380px){
   #placesListings .place-card{grid-template-columns:86px minmax(0,1fr)}
@@ -2019,7 +2012,6 @@ header{position:relative}
 @media(max-width:380px){
  #placesListings .place-card{grid-template-columns:78px minmax(0,1fr)}
  #placesListings .place-card>.place-visual,#placesListings .place-card>.place-photo{width:78px;min-width:78px}
- #placesListings .place-card>.premium-content{padding:10px}
  #placesListings .place-card .premium-content h3{font-size:14px}
 }
 
@@ -2123,7 +2115,6 @@ header{position:relative}
   border-radius:0!important;background:transparent!important;
   box-shadow:none!important;text-align:center!important;color:#81798f!important;
 }
-.site-footer:before,.site-footer:after{display:none!important}
 .site-footer-brand{display:inline-flex!important;gap:5px!important;margin:0!important;color:#6548ad!important;font-size:13px!important;letter-spacing:.02em!important}
 .site-footer-mark{display:none!important}
 .site-footer-tagline{display:none!important}
@@ -2359,7 +2350,7 @@ header{position:relative}
 #placesListings .place-card .place-phone-link,
 #placesListings .place-card .premium-contact,
 #placesListings .place-card .premium-more{font-size:11px!important;line-height:1.3!important;white-space:normal!important}
-@media(min-width:760px){#placesListings{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:760px){}
 @media(max-width:360px){
  #placesListings .place-card,#placesListings .premium-card.place-card{grid-template-columns:58px minmax(0,1fr)!important}
  #placesListings .place-card>.premium-visual,#placesListings .place-card>.place-visual,#placesListings .place-card>.place-photo,#placesListings .place-card>img{width:58px!important;min-width:58px!important;max-width:58px!important;flex-basis:58px!important}
@@ -2409,8 +2400,6 @@ header{position:relative}
   h1{font-size:clamp(22px,6vw,26px);line-height:1.16}
   .section-head{gap:8px;align-items:flex-start}
   .section-head h2,.panel h2{font-size:17px;line-height:1.25}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .grid>*{min-width:0}
   .panel,.card,.listing,.premium-card{min-width:0;max-width:100%}
   input,select,textarea,button{font-size:16px}
   button,.primary,.secondary,.search button{min-height:42px;touch-action:manipulation}
@@ -2435,7 +2424,6 @@ header{position:relative}
 @media(max-width:380px){
   main{padding-left:11px;padding-right:11px}
   header{padding-left:13px;padding-right:13px}
-  .grid{gap:8px}
   .bottom-nav button small{font-size:9px!important}
   .site-footer{margin-left:11px!important;margin-right:11px!important}
 }
@@ -2597,7 +2585,6 @@ header .search-quick:before,header .search-quick:after{display:none!important;co
  border:0!important;border-radius:22px!important;box-shadow:none!important;
  color:#fff!important;
 }
-.home-master-cta h2,.home-master-cta p{color:#fff!important}
 .home-master-icon{background:rgba(255,255,255,.16)!important;box-shadow:none!important}
 .home-master-button{
  background:#fff!important;color:#5d329b!important;border:0!important;
@@ -2620,7 +2607,6 @@ header .search-quick:before,header .search-quick:after{display:none!important;co
  border:1px solid var(--ryadom-lilac-border)!important;border-radius:20px!important;
  background:#f7f4fb!important;box-shadow:none!important;
 }
-#installPrompt.install-panel:before{display:none!important}
 #installPrompt .install-phone{grid-column:1;grid-row:1 / span 3!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #installPrompt .install-phone svg{width:88px!important;height:auto!important}
 #installPrompt.install-panel h2{grid-column:2;margin:0!important;color:var(--ryadom-purple-dark)!important;font-size:17px!important}
@@ -2795,7 +2781,6 @@ header:before{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 header .top{position:relative;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 24px!important}
 header .logo{display:flex!important;align-items:center!important;gap:10px!important;color:#fff!important;font-size:26px!important;font-weight:900!important}
 header .logo img{width:44px!important;height:44px!important;border-radius:14px!important}
-header .city{display:none!important}
 header h1{position:relative;max-width:560px;margin:0 0 12px!important;color:#fff!important;font-size:clamp(30px,7vw,42px)!important;line-height:1.13!important;font-weight:900!important}
 header p{position:relative;max-width:560px;margin:0 0 20px!important;color:rgba(255,255,255,.94)!important;font-size:17px!important;line-height:1.4!important}
 header .search{position:relative;display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:100%!important;padding:6px!important;border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 5px 18px rgba(34,20,65,.13)!important}
@@ -2827,7 +2812,6 @@ main{width:100%!important;min-width:0!important;padding:22px 18px 112px!importan
 #home .home-category-menu .home-category-copy small{display:block!important;color:#777184!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important}
 #home .home-category-menu .home-category-arrow{display:none!important}
 .home-master-cta{border:0!important;border-radius:24px!important;background:linear-gradient(115deg,#7048cf,#906be5)!important;color:#fff!important}
-.home-master-cta h2,.home-master-cta p{color:#fff!important}
 .bottom-nav{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:760px!important;margin:0 auto!important;background:#fff!important}
 .bottom-nav button.active{color:#7048cf!important}
 .ryadom-assistant-launcher{background:linear-gradient(120deg,#7048cf,#906be5)!important}
@@ -3008,11 +2992,8 @@ body.install-prompt-open{overflow:hidden}
   margin-left:auto;
   margin-right:auto;
 }
-#installPrompt h2{margin-top:12px}
 #installPrompt .install-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #installPrompt .install-actions button{min-width:0;white-space:normal}
-#installPrompt .install-help{scroll-margin:0}
-body.install-prompt-open{overflow:hidden}
 @media(max-width:380px){
   #installPrompt.install-panel{padding:14px}
   #installPrompt .install-prompt-card{padding:26px 16px 18px}
@@ -3022,7 +3003,6 @@ body.install-prompt-open{overflow:hidden}
   #installPrompt .install-prompt-close{top:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  #installPrompt{scroll-behavior:auto}
 }
 
 /* Карточка установки занимает высоту по содержимому, а не растягивается до 420px */
@@ -3113,7 +3093,6 @@ body.install-prompt-open{overflow:auto!important}
 .home-install-card .home-install-copy h2{font-size:15px}
 .home-install-card .home-install-copy p{font-size:12px;line-height:1.35}
 .home-install-card .home-install-button{padding:10px 13px;border-radius:12px;font-size:13px}
-.home-install-card[hidden]{display:none!important}
 
 /* Компактная кнопка установки: закреплена внизу, но не перекрывает нижнюю навигацию */
 #homeInstallCard{
