@@ -80,6 +80,13 @@ header p{margin:0 0 17px;color:#eee8ff}
 .search{display:flex;background:white;border-radius:14px;padding:5px;gap:6px}
 .search input{border:0;outline:0;min-width:0;flex:1;padding:10px;color:var(--ink);font-size:15px}
 .search button{border:0;border-radius:10px;background:var(--purple);color:white;padding:0 15px;font-weight:700}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.hero-actions button{min-height:43px;border-radius:12px;padding:9px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.hero-actions button:active{transform:scale(.98)}
+.hero-action-primary{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fff;background:#fff;color:#5d42b7;box-shadow:0 3px 10px #2b175022}
+.hero-action-primary span{font-size:18px;line-height:1}
+.hero-action-secondary{border:1px solid #ffffff85;background:#ffffff20;color:#fff}
+@media(max-width:360px){.hero-actions{grid-template-columns:1fr}.hero-actions button{min-height:40px}}
 main{padding:19px 16px}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
 .section-head h2{font-size:18px;margin:0}
@@ -1739,6 +1746,10 @@ body{background:#7048cf!important}
   <h1>Мастера и услуги<br>в Подольске и Климовске</h1>
   <p>Найдите местного мастера для ремонта, сантехнических, электрических и бытовых работ.</p>
   <div class="search"><input id="search" placeholder="Что вы ищете?" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
+  <div class="hero-actions" aria-label="Быстрые действия">
+    <button class="hero-action-primary" type="button" onclick="navigate('catalog', document.querySelector('[data-view=&quot;catalog&quot;]'))">Найти мастера <span aria-hidden="true">›</span></button>
+    <button class="hero-action-secondary" type="button" onclick="openAdd('Объявления')">＋ Разместить объявление</button>
+  </div>
 </header>
 <main>
   <section id="home" class="view active">
