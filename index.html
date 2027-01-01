@@ -6288,4 +6288,24 @@ body.install-prompt-open{overflow:auto!important}
     justify-self: end !important;
   }
 }
+</style>\n
+<style id="ryadom-mobile-assistant-position">
+/* Кнопка помощника на телефоне: компактнее и с безопасным отступом от нижнего меню. */
+@media (max-width: 600px) {
+  .ryadom-assistant-launcher {
+    right: 14px !important;
+    bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .ryadom-assistant-launcher svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+  .ryadom-assistant-hint {
+    right: 14px !important;
+    bottom: calc(166px + env(safe-area-inset-bottom)) !important;
+    max-width: min(250px, calc(100vw - 28px)) !important;
+  }
+}
 </style>
