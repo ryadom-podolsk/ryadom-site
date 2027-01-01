@@ -1923,7 +1923,7 @@ if (searchInput) {
   });
   closeButton.focus();
 }
-  loadPlaces();
+  // Каталог мастеров загружается при первом открытии каталога, а не при старте главной.
   loadHomeOrganizations();
   loadHomeMasters();
 
