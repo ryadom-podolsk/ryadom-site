@@ -6254,4 +6254,38 @@ body.install-prompt-open{overflow:auto!important}
     text-decoration: none !important;
   }
 }
+</style>\n
+<style id="ryadom-mobile-home-actions-readable">
+/* На телефоне карточки быстрых действий не сжимаются в две узкие колонки. */
+@media (max-width: 600px) {
+  #home .home-city-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+  #home .home-city-action {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) 14px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 68px !important;
+    padding: 11px 13px !important;
+  }
+  #home .home-city-action-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex: none !important;
+  }
+  #home .home-city-action strong {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: break-word !important;
+  }
+  #home .home-city-action small {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  #home .home-city-action > b {
+    justify-self: end !important;
+  }
+}
 </style>
