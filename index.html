@@ -3435,6 +3435,7 @@ async function loadPlaces(providerType='private_master'){
     ${p.image_url && /^(https?:\/\/)/i.test(String(p.image_url)) ? `<img class="place-photo" src="${esc(p.image_url)}" alt="${esc(p.name || (p.provider_type === 'private_master' ? 'Фото мастера' : 'Фото организации'))}" loading="lazy">` : `<div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || (p.provider_type === 'private_master' ? 'Услуги мастера' : 'Организация'))}</small></div>`}
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
+      <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       <div class="place-provider-type">${p.provider_type === 'private_master' ? 'Частный мастер' : 'Компания'}</div>
       ${p.provider_type === 'private_master' ? '<div class="master-availability"><span class="master-availability-dot" aria-hidden="true"></span>Принимает заявки</div>' : ''}
       <div class="place-category-tag">${esc(p.category || 'Категория не указана')}</div>
@@ -3459,7 +3460,6 @@ async function loadPlaces(providerType='private_master'){
         const page = servicePages.find(([matches]) => matches)?.[1];
         return page ? `<a class="master-service-link" href="${page}" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;margin:5px 0 8px;padding:7px 10px;border-radius:10px;background:#f1edfb;color:#6045aa;font-size:12px;font-weight:750;text-decoration:none">Подробнее об услуге →</a>` : '';
       })() : ''}
-      <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
       ${p.provider_type === 'private_master' ? '<div class="master-card-note"><span>☎</span> Номер телефона доступен в карточке мастера.</div>' : ''}
