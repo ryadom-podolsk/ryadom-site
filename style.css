@@ -1361,13 +1361,11 @@ header.map-view-header-hidden{display:none!important}
 @media(max-width:380px){#organizations .places-quick-filters{grid-template-columns:1fr}}
 
 #ryadomSnowfall,.new-year-decor{display:none!important}
-@media(min-width:700px){}
 
-@media(max-width:380px){
-}
 
-@media(max-width:390px){
-}
+
+
+
 
 /* Ненавязчивая динамика главной: не меняет размеры и фирменную палитру */
 @keyframes ryadomHomeEnter{
@@ -1528,8 +1526,7 @@ main{background:#f6f4fb!important}
 .home-master-button{background:#fff!important;color:#5d329b!important;border:0!important}
 .bottom-nav,nav{background:#fff!important;border-top:1px solid #e9e5f1!important}
 .bottom-nav button.active,nav button.active{color:#6d4bd1!important}
-@media(max-width:380px){
-}
+
 
 .ryadom-assistant-launcher{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
 .ryadom-assistant-launcher.is-available{visibility:visible;opacity:1;pointer-events:auto}
@@ -2061,10 +2058,8 @@ header{position:relative}
  #installPrompt .install-actions button{min-height:40px!important}
  .site-footer{margin:16px 10px 12px!important;padding:14px!important}
 }
-@media(min-width:700px){
-}
-@media(max-width:380px){
-}
+
+
 
 /* Компактный блок заявки «Нужен мастер?» на главной */
 #home .home-master-cta{
