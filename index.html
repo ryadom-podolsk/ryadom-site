@@ -10,19 +10,19 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<meta name="description" content="Найдите мастера в Подольске и Климовске: сантехники, электрики, ремонт и бытовые услуги. Сервис РЯДОМ — местные мастера, объявления и полезные городские разделы.">
+<meta name="description" content="РЯДОМ — городской сервис Подольска и Климовска. Ищите мастеров и организации, размещайте объявления, находите недвижимость и события рядом.">
 <link rel="canonical" href="https://ryadomonline.ru/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="yandex-verification" content="37d30425a6257530">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="РЯДОМ">
-<meta property="og:title" content="Мастера и услуги в Подольске и Климовске — РЯДОМ">
-<meta property="og:description" content="Найдите сантехника, электрика и других мастеров в Подольске и Климовске. Местные услуги, объявления и полезное рядом.">
+<meta property="og:title" content="РЯДОМ — городской сервис Подольска и Климовска">
+<meta property="og:description" content="Мастера, организации, объявления, недвижимость и афиша Подольска и Климовска в одном месте.">
 <meta property="og:url" content="https://ryadomonline.ru/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Мастера и услуги в Подольске и Климовске — РЯДОМ">
-<meta name="twitter:description" content="Найдите сантехника, электрика и других мастеров в Подольске и Климовске.">
+<meta name="twitter:title" content="РЯДОМ — городской сервис Подольска и Климовска">
+<meta name="twitter:description" content="Мастера, организации, объявления, недвижимость и афиша Подольска и Климовска.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
       "name": "РЯДОМ",
       "url": "https://ryadomonline.ru/",
       "inLanguage": "ru-RU",
-      "description": "Городской справочник организаций, услуг, объявлений, недвижимости и мероприятий Подольска и Климовска."
+      "description": "Городской сервис Подольска и Климовска: мастера, организации, объявления, недвижимость и мероприятия."
     },
     {
       "@type": "Organization",
@@ -49,7 +49,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Мастера и услуги в Подольске и Климовске — РЯДОМ</title>
+<title>РЯДОМ — городской сервис Подольска и Климовска</title>
 <style>
 :root{--purple:#6d4bd1;--ink:#211d2d;--muted:#777184;--bg:#f6f4fb;--line:#e9e5f1;--white:#fff}
 *{box-sizing:border-box}
@@ -80,6 +80,13 @@ header p{margin:0 0 17px;color:#eee8ff}
 .search{display:flex;background:white;border-radius:14px;padding:5px;gap:6px}
 .search input{border:0;outline:0;min-width:0;flex:1;padding:10px;color:var(--ink);font-size:15px}
 .search button{border:0;border-radius:10px;background:var(--purple);color:white;padding:0 15px;font-weight:700}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.hero-actions button{min-height:43px;border-radius:12px;padding:9px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.hero-actions button:active{transform:scale(.98)}
+.hero-action-primary{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fff;background:#fff;color:#5d42b7;box-shadow:0 3px 10px #2b175022}
+.hero-action-primary span{font-size:18px;line-height:1}
+.hero-action-secondary{border:1px solid #ffffff85;background:#ffffff20;color:#fff}
+@media(max-width:360px){.hero-actions{grid-template-columns:1fr}.hero-actions button{min-height:40px}}
 main{padding:19px 16px}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
 .section-head h2{font-size:18px;margin:0}
@@ -1736,9 +1743,13 @@ body{background:#7048cf!important}
       <div class="city">Подольск ▾</div>
     </div>
   </div>
-  <h1>Мастера и услуги<br>в Подольске и Климовске</h1>
-  <p>Найдите местного мастера для ремонта, сантехнических, электрических и бытовых работ.</p>
+  <h1>Всё нужное рядом<br>в Подольске и Климовске</h1>
+  <p>Находите мастеров и организации, размещайте объявления, смотрите недвижимость и городскую афишу.</p>
   <div class="search"><input id="search" placeholder="Что вы ищете?" aria-label="Поиск услуг, организаций и объявлений"><button type="button" onclick="searchItems()">Найти</button></div>
+  <div class="hero-actions" aria-label="Быстрые действия">
+    <button class="hero-action-primary" type="button" onclick="navigate('catalog', document.querySelector('[data-view=&quot;catalog&quot;]'))">Найти мастера <span aria-hidden="true">›</span></button>
+    <button class="hero-action-secondary" type="button" onclick="openAdd('Объявления')">＋ Разместить объявление</button>
+  </div>
 </header>
 <main>
   <section id="home" class="view active">
@@ -3424,6 +3435,7 @@ async function loadPlaces(providerType='private_master'){
     ${p.image_url && /^(https?:\/\/)/i.test(String(p.image_url)) ? `<img class="place-photo" src="${esc(p.image_url)}" alt="${esc(p.name || (p.provider_type === 'private_master' ? 'Фото мастера' : 'Фото организации'))}" loading="lazy">` : `<div class="premium-visual place-visual"><span aria-hidden="true">${placeIcon(p.category)}</span><small>${esc(p.category || (p.provider_type === 'private_master' ? 'Услуги мастера' : 'Организация'))}</small></div>`}
     <div class="premium-content">
       <div class="premium-kicker">📍 ${esc(p.city || 'Подольск')}</div>
+      <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       <div class="place-provider-type">${p.provider_type === 'private_master' ? 'Частный мастер' : 'Компания'}</div>
       ${p.provider_type === 'private_master' ? '<div class="master-availability"><span class="master-availability-dot" aria-hidden="true"></span>Принимает заявки</div>' : ''}
       <div class="place-category-tag">${esc(p.category || 'Категория не указана')}</div>
@@ -3448,7 +3460,6 @@ async function loadPlaces(providerType='private_master'){
         const page = servicePages.find(([matches]) => matches)?.[1];
         return page ? `<a class="master-service-link" href="${page}" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;margin:5px 0 8px;padding:7px 10px;border-radius:10px;background:#f1edfb;color:#6045aa;font-size:12px;font-weight:750;text-decoration:none">Подробнее об услуге →</a>` : '';
       })() : ''}
-      <h3>${esc(p.name || (p.provider_type === 'private_master' ? 'Частный мастер' : 'Организация'))}</h3>
       ${p.description ? `<p class="place-description">${esc(p.description)}</p>` : ''}
       ${p.address ? `<p class="premium-address">⌖ ${esc(p.address)}</p>` : ''}
       ${p.provider_type === 'private_master' ? '<div class="master-card-note"><span>☎</span> Номер телефона доступен в карточке мастера.</div>' : ''}
@@ -5131,17 +5142,27 @@ async function submitModerationDecision(item,id,approved,reviewNote,btn){
 /* Организации: цельные компактные карточки без пустой боковой панели */
 #placesListings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 #placesListings article.premium-card.place-card{
- display:block!important;position:relative!important;min-height:0!important;height:auto!important;
+ display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;position:relative!important;min-height:142px!important;height:auto!important;
  margin:0!important;padding:0!important;overflow:hidden!important;
  border:1px solid #ded5f2!important;border-radius:17px!important;
  background:linear-gradient(135deg,#f4efff 0%,#fff 42%,#fff 100%)!important;
  box-shadow:none!important;
 }
 #placesListings article.place-card>.place-photo,
-#placesListings article.place-card>.place-visual{display:none!important}
+#placesListings article.place-card>.place-visual{
+ display:block!important;box-sizing:border-box!important;
+ width:76px!important;min-width:76px!important;max-width:76px!important;
+ height:100%!important;min-height:142px!important;max-height:none!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:0!important;object-fit:cover!important;align-self:stretch!important;
+}
+#placesListings article.place-card>.place-visual{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:linear-gradient(155deg,#eee7ff 0%,#dcd0fa 100%)!important;
+}
 #placesListings article.place-card>.premium-content{
  display:flex!important;flex-direction:column!important;gap:0!important;
- width:100%!important;min-width:0!important;padding:13px 14px!important;
+ width:auto!important;min-width:0!important;padding:13px 14px!important;
 }
 #placesListings article.place-card .premium-kicker{
  margin:0 0 5px!important;color:#7050bd!important;font-size:11px!important;
