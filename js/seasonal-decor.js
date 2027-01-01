@@ -13,9 +13,7 @@
     const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
     const easterMonth=Math.floor((h+l-7*m+114)/31),easterDay=((h+l-7*m+114)%31)+1;
     const easterDate=new Date(year,easterMonth-1,easterDay);
-    const orthodoxOffset=Math.round((easterDate-new Date(year,easterMonth-1,easterDay))/86400000);
-    const easterKey=easterMonth*100+easterDay;
-    if(Math.abs((new Date(year,month-1,day)-new Date(year,easterMonth-1,easterDay))/86400000)<=7)
+    if(Math.abs((new Date(year,month-1,day)-easterDate)/86400000)<=7)
       theme={name:'easter',icons:['✿','🥚','✿'],label:'Пасхальное оформление'};
   }
   if(!theme&&inRange(508,509)) theme={name:'victory',icons:['✦','🎗️','✦'],label:'Памятное оформление ко Дню Победы'};
