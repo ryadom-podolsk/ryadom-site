@@ -63,6 +63,8 @@ h1{font-size:clamp(28px,5vw,39px);line-height:1.16;letter-spacing:-.03em;margin:
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:0 20px;border-radius:13px;background:var(--brand);color:white;text-decoration:none;font-weight:750;margin:8px 0 4px}.cta:hover{background:#5d3ec0}.note{font-size:13px;color:var(--muted);margin-top:13px}.bottom{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}.bottom a{color:var(--brand)}
 ul{padding-left:22px;margin:8px 0 15px}li{margin:5px 0}.faq{padding:13px 0;border-top:1px solid var(--line)}.faq h3{margin:0 0 5px}
 @media(max-width:480px){.wrap{width:min(100% - 20px,780px);padding-top:14px}main{border-radius:17px}.price-list{font-size:14px}}
+
+.request-box{margin:24px 0 8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fbfaff}.request-box h2{margin:0 0 8px}.request-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.request-box label{display:grid;gap:5px;font-size:14px;font-weight:650}.request-box input,.request-box select,.request-box textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #dcd5e8;border-radius:10px;background:#fff;color:var(--ink);font:inherit}.request-box textarea{min-height:82px;resize:vertical}.request-box .wide{grid-column:1/-1}.request-box button{border:0;cursor:pointer}.request-output{display:none;margin-top:14px}.request-output textarea{min-height:145px}.request-output .cta{margin-right:8px}.request-help{font-size:13px;color:var(--muted);margin:8px 0 0}@media(max-width:520px){.request-grid{grid-template-columns:1fr}.request-box{padding:16px}}
 </style>
 </head>
 <body><div class="wrap">
@@ -99,7 +101,56 @@ ul{padding-left:22px;margin:8px 0 15px}li{margin:5px 0}.faq{padding:13px 0;borde
 <li>Опишите дополнительные пожелания и при необходимости приложите фотографии.</li>
 <li>Согласуйте состав уборки, стоимость и время приезда до подтверждения заказа.</li>
 </ol>
-<a class="cta" href="https://ryadomonline.ru/">Оставить заявку через сайт РЯДОМ</a>
+
+<section class="request-box" id="cleaningRequest">
+<h2>Оставить заявку на уборку</h2>
+<p>Заполните короткую форму. Мы подготовим сообщение — скопируйте его и отправьте в MAX-бот «Квартира готова».</p>
+<form id="cleaningRequestForm" class="request-grid">
+<label>Ваше имя<input name="name" autocomplete="name" maxlength="60" required placeholder="Как к вам обращаться"></label>
+<label>Город<select name="city" required><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select></label>
+<label class="wide">Адрес уборки<input name="address" autocomplete="street-address" maxlength="160" required placeholder="Улица, дом, квартира"></label>
+<label>Тип уборки<select name="kind" required><option value="Поддерживающая">Поддерживающая</option><option value="Генеральная">Генеральная</option></select></label>
+<label>Количество комнат<select name="rooms" required><option value="Студия">Студия</option><option value="1-комнатная">1-комнатная</option><option value="2-комнатная">2-комнатная</option><option value="3-комнатная">3-комнатная</option><option value="Другое / уточнить">Другое / уточнить</option></select></label>
+<label>Желаемая дата<input name="date" type="date" required></label>
+<label>Как найти вас в MAX (необязательно)<input name="max" maxlength="80" placeholder="@username"></label>
+<label class="wide">Пожелания<textarea name="details" maxlength="500" placeholder="Например: помыть окна, есть домашние животные…"></textarea></label>
+<div class="wide"><button class="cta" type="submit">Подготовить заявку для MAX</button><p class="request-help">Заявка не отправляется автоматически: после подготовки нажмите «Открыть MAX-бот», вставьте скопированный текст и отправьте заявку.</p></div>
+</form>
+<div class="request-output" id="cleaningRequestOutput" aria-live="polite">
+<strong>Сообщение для MAX готово</strong>
+<textarea id="cleaningRequestMessage" readonly aria-label="Текст заявки"></textarea>
+<button class="cta" id="copyCleaningRequest" type="button">Скопировать заявку</button>
+<a class="cta" href="https://max.ru/se1000001057_1_bot" target="_blank" rel="noopener noreferrer">Открыть MAX-бот</a>
+<p class="request-help">Если текст не скопировался автоматически, нажмите «Скопировать заявку», затем вставьте его в чат с ботом.</p>
+</div>
+</section>
+<script>
+(function(){
+ const form=document.getElementById('cleaningRequestForm');
+ const output=document.getElementById('cleaningRequestOutput');
+ const message=document.getElementById('cleaningRequestMessage');
+ const copy=document.getElementById('copyCleaningRequest');
+ if(!form||!output||!message||!copy)return;
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const lines=['Заявка на уборку — «Квартира готова»','Имя: '+data.get('name'),'Город: '+data.get('city'),'Адрес: '+data.get('address'),'Тип уборки: '+data.get('kind'),'Количество комнат: '+data.get('rooms'),'Желаемая дата: '+data.get('date')];
+  if(data.get('max'))lines.push('Контакт в MAX: '+data.get('max'));
+  if(data.get('details'))lines.push('Пожелания: '+data.get('details'));
+  message.value=lines.join('\n');
+  output.style.display='block';
+  try{await navigator.clipboard.writeText(message.value);copy.textContent='Заявка скопирована';}
+  catch(_){copy.textContent='Скопировать заявку';}
+  output.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+ copy.addEventListener('click',async function(){
+  try{await navigator.clipboard.writeText(message.value);copy.textContent='Заявка скопирована';}
+  catch(_){message.focus();message.select();copy.textContent='Выделите и скопируйте текст';}
+ });
+})();
+</script>
+
 <a class="cta" href="https://max.ru/se1000001057_1_bot" target="_blank" rel="noopener noreferrer">Заказать уборку через MAX</a>
 <p class="note">Быстрее всего оставить заявку через MAX-бот. Укажите адрес в Подольске или Климовске, количество комнат и удобную дату. Личные телефоны исполнителей на странице не публикуются.</p>
 <h2>Что входит в уборку квартиры</h2>
