@@ -80,7 +80,7 @@
  function showMain(){nav.className='categories';nav.innerHTML=original;bind();}
  function showGroup(name){const key=aliases[name]||name;shell(name,groups[key].map(x=>'<div class="subcategory-row"><span>'+x+'</span><button class="subcategory-add" type="button" data-sub="'+x.replace(/"/g,'&quot;')+'" data-cat="'+name+'">Подать объявление</button></div>').join(''));}
  function showForm(cat,sub){
-  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Фотографии объявления<input id="ad-photos" type="file" accept="image/*" multiple></label><p class="form-hint">Можно выбрать до 5 фотографий. Перед отправкой их можно просмотреть и удалить.</p><div id="ad-photo-preview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div><p id="ad-photo-status" class="form-hint">Фотографии ещё не выбраны.</p><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Объявление сохранится в базе со статусом «На модерации». Фотографии пока остаются только в предварительном просмотре и не загружаются.</p><button class="filter-button" type="submit">Отправить на модерацию</button></form>');
+  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Фотографии объявления<input id="ad-photos" type="file" accept="image/*" multiple></label><p class="form-hint">Можно выбрать до 5 фотографий. Перед отправкой их можно просмотреть и удалить.</p><div id="ad-photo-preview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div><p id="ad-photo-status" class="form-hint">Фотографии ещё не выбраны.</p><label style="display:flex;grid-template-columns:auto 1fr;align-items:start;gap:9px"><input id="photo-owner-confirmed" type="checkbox" style="width:18px;height:18px;margin:2px 0">Подтверждаю, что имею право размещать выбранные фотографии.</label><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Фотографии будут сжаты и загружены в хранилище. Объявление поступит на модерацию.</p><button class="filter-button" type="submit">Отправить на модерацию</button></form>');
   const form=nav.querySelector('.ad-form');
   const photoInput=form.querySelector('#ad-photos'), photoPreview=form.querySelector('#ad-photo-preview'), photoStatus=form.querySelector('#ad-photo-status');
   let selectedPhotos=[];
@@ -149,20 +149,50 @@
    const price=labels[2].querySelector('input').value.trim();
    const cityValue=city.value;
    const addressValue=address.value.trim();
-   const contact=labels[6].querySelector('input').value.trim();
+   const contact=labels[7].querySelector('input').value.trim();
    if(title.length<4||title.length>65){alert('Заголовок должен содержать от 4 до 65 символов.');return;}
    if(description.length<10||description.length>400){alert('Описание должно содержать от 10 до 400 символов.');return;}
    if(!contact){alert('Укажите телефон или имя пользователя с @.');return;}
    if(addressValue&&!form.querySelector('#ad-lat').value){alert('Выберите адрес из подсказок Яндекса, чтобы сохранить координаты.');return;}
-   if(cat==='Недвижимость'){alert('Для недвижимости сначала нужно подключить безопасную загрузку фотографий и подтверждение прав на фото. Сейчас отправка этого раздела временно недоступна.');return;}
+   if(cat==='Недвижимость'&&selectedPhotos.length===0){alert('Для недвижимости добавьте хотя бы одну фотографию объекта.');return;}\n   if(cat==='Недвижимость'&&!form.querySelector('#photo-owner-confirmed').checked){alert('Подтвердите, что имеете право размещать фотографии.');return;}
    const allowedCategory=(cat==='Афиша и события')?'Афиша':(['Услуги и мастера','Объявления'].includes(cat)?cat:'Объявления');
-   const payload={title,description,category:allowedCategory,subcategory:sub,city:cityValue,price:price||null,contact,address:addressValue||null,latitude:form.querySelector('#ad-lat').value?Number(form.querySelector('#ad-lat').value):null,longitude:form.querySelector('#ad-lon').value?Number(form.querySelector('#ad-lon').value):null,is_active:false,moderation_status:'pending'};
-   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Отправляем…';
+   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Подготавливаем фотографии…';
+   const api='https://abwqkyvlcdnbpaslghma.supabase.co';
+   const apiKey='sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS';
+   async function getSession(){
+    const saved=localStorage.getItem('ryadom_guest_session');
+    if(saved){try{const s=JSON.parse(saved);if(s.access_token&&s.expires_at>Date.now()+60000)return s;
+     if(s.refresh_token){const rr=await fetch(api+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':apiKey,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});if(rr.ok){const d=await rr.json();const n={...d,expires_at:Date.now()+(d.expires_in||3600)*1000};localStorage.setItem('ryadom_guest_session',JSON.stringify(n));return n;}}
+    }catch(e){console.warn('Guest session refresh failed',e);}}
+    const ar=await fetch(api+'/auth/v1/signup',{method:'POST',headers:{'apikey':apiKey,'Content-Type':'application/json'},body:'{}'});
+    const ad=await ar.json();if(!ar.ok||!ad.access_token||!ad.user?.id)throw new Error(ad.msg||ad.message||ad.error_description||'Не удалось создать гостевую сессию. Возможно, гостевые входы не включены в настройках Supabase.');
+    const session={...ad,expires_at:Date.now()+(ad.expires_in||3600)*1000};localStorage.setItem('ryadom_guest_session',JSON.stringify(session));return session;
+   }
+   async function compressPhoto(file){
+    if(!file.type.startsWith('image/'))throw new Error('Можно загружать только изображения.');
+    if(file.size>15*1024*1024)throw new Error('Файл «'+file.name+'» больше 15 МБ.');
+    const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.82));if(!blob)throw new Error('Не удалось обработать фото.');
+    if(blob.size>4.8*1024*1024)throw new Error('Фото после сжатия всё ещё слишком большое.');
+    return new File([blob],'photo-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',{type:'image/jpeg'});
+   }
    try{
-    const response=await fetch('https://abwqkyvlcdnbpaslghma.supabase.co/rest/v1/ads?select=id,moderation_status',{method:'POST',headers:{'apikey':'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS','Authorization':'Bearer sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS','Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});
-    const result=await response.json();
-    if(!response.ok)throw new Error(result.message||result.details||result.hint||'Ошибка сохранения ('+response.status+')');
-    form.innerHTML='<div class="form-hint" style="padding:18px;border:1px solid #d8e9df;border-radius:12px;background:#f4fbf6;color:#276b43"><b>Объявление отправлено на модерацию.</b><br>Номер объявления: '+result[0].id+'<br>После проверки оно появится на сайте. Фотографии в этой версии пока не прикреплены.</div><button class="filter-button" type="button" id="back-categories">Вернуться к разделам</button>';
+    const session=await getSession();const imageUrls=[];
+    for(let i=0;i<selectedPhotos.length;i++){
+     submit.textContent='Загружаем фото '+(i+1)+'/'+selectedPhotos.length+'…';
+     const photo=await compressPhoto(selectedPhotos[i]);
+     const path='users/'+session.user.id+'/'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+     const upload=await fetch(api+'/storage/v1/object/ad-photos/'+path,{method:'POST',headers:{'apikey':apiKey,'Authorization':'Bearer '+session.access_token,'Content-Type':'image/jpeg','x-upsert':'false'},body:photo});
+     if(!upload.ok){let detail='HTTP '+upload.status;try{const x=await upload.json();detail=x.message||x.error||detail;}catch(_){}throw new Error('Не удалось загрузить фото '+(i+1)+': '+detail);}
+     imageUrls.push(api+'/storage/v1/object/public/ad-photos/'+path);
+    }
+    const payload={title,description,category:allowedCategory,subcategory:sub,city:cityValue,price:price||null,contact,address:addressValue||null,latitude:form.querySelector('#ad-lat').value?Number(form.querySelector('#ad-lat').value):null,longitude:form.querySelector('#ad-lon').value?Number(form.querySelector('#ad-lon').value):null,image_urls:imageUrls,photo_owner_confirmed:form.querySelector('#photo-owner-confirmed').checked,user_id:session.user.id,is_active:false,moderation_status:'pending'};
+    submit.textContent='Отправляем на модерацию…';
+    const response=await fetch(api+'/rest/v1/ads?select=id,moderation_status',{method:'POST',headers:{'apikey':apiKey,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});
+    const result=await response.json();if(!response.ok)throw new Error(result.message||result.details||result.hint||'Ошибка сохранения ('+response.status+')');
+    form.innerHTML='<div class="form-hint" style="padding:18px;border:1px solid #d8e9df;border-radius:12px;background:#f4fbf6;color:#276b43"><b>Объявление отправлено на модерацию.</b><br>Номер объявления: '+result[0].id+'<br>Фотографий загружено: '+imageUrls.length+'. После проверки объявление появится на сайте.</div><button class="filter-button" type="button" id="back-categories">Вернуться к разделам</button>';
     form.querySelector('#back-categories').addEventListener('click',showMain);
    }catch(err){alert('Не удалось отправить объявление: '+err.message);submit.disabled=false;submit.textContent='Отправить на модерацию';}
   });
