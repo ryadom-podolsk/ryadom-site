@@ -1399,6 +1399,31 @@ header.map-view-header-hidden{display:none!important}
   .site-footer { max-width:100%; padding:20px 0; }
 }
 
+
+/* Clean mobile-first home refresh — preserve existing app behavior */
+.home-category-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:14px 0 20px!important}
+.home-category-row{min-height:112px!important;border:1px solid #e8e1f3!important;border-radius:20px!important;padding:17px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important;background:linear-gradient(145deg,#fff,#f8f5ff)!important;box-shadow:0 5px 18px rgba(48,30,85,.045)!important;text-align:left!important}
+.home-category-copy{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
+.home-category-copy b{font-size:16px!important;line-height:1.25!important;color:#292238!important}
+.home-category-copy small{font-size:12px!important;line-height:1.4!important;color:#777084!important}
+.home-category-art{display:none!important}
+.home-category-arrow{align-self:flex-end!important;margin-left:auto!important;color:#7454c9!important;font-size:23px!important}
+.home-city-showcase{display:none!important}
+.cleaning-feature{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 22px;padding:20px 22px;border-radius:22px;text-decoration:none;color:#292238;background:linear-gradient(120deg,#f0eaff 0%,#faf8ff 58%,#e8e0fb 100%);border:1px solid #e0d5f7;box-shadow:0 8px 24px rgba(70,48,120,.07);overflow:hidden}
+.cleaning-feature-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.cleaning-feature-kicker{font-size:10px;font-weight:800;letter-spacing:.08em;color:#7354bf}
+.cleaning-feature-copy strong{font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.cleaning-feature-copy>span:not(.cleaning-feature-kicker){font-size:13px;color:#625b70;line-height:1.45}
+.cleaning-feature-copy>b{display:inline-flex;gap:9px;align-items:center;margin-top:5px;padding:9px 13px;border-radius:11px;background:#6d4bd1;color:#fff;font-size:12px}
+.cleaning-feature-symbol{flex:0 0 64px;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(109,75,209,.12);color:#6d4bd1;font-size:38px}
+.home-directory-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px!important}
+.home-directory-links a{padding:8px 11px;border:1px solid #e9e3f2;border-radius:999px;background:#fff;color:#65558a!important;font-size:12px;text-decoration:none}
+.home-organizations-section{margin-top:24px!important}
+.section-head{align-items:center!important;gap:12px!important}
+.section-head h2{letter-spacing:-.025em!important}
+@media(min-width:700px){.home-category-menu{grid-template-columns:repeat(4,minmax(0,1fr))!important}.home-category-row{min-height:132px!important}.cleaning-feature{padding:24px 28px}.cleaning-feature-copy strong{font-size:25px}}
+@media(max-width:420px){.home-category-menu{gap:9px!important}.home-category-row{min-height:104px!important;padding:13px!important;border-radius:16px!important}.home-category-copy b{font-size:14px!important}.home-category-copy small{font-size:11px!important}.cleaning-feature{padding:16px;border-radius:18px}.cleaning-feature-symbol{width:50px;height:50px;flex-basis:50px;font-size:29px}}
+
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -1830,6 +1855,15 @@ body{background:#7048cf!important}
       </button>
 
     </div>
+    <a class="cleaning-feature" href="/podolsk/klining/" aria-label="Услуга уборки квартир Квартира готова">
+      <span class="cleaning-feature-copy">
+        <span class="cleaning-feature-kicker">НОВАЯ УСЛУГА · ПОДОЛЬСК И КЛИМОВСК</span>
+        <strong>Квартира готова</strong>
+        <span>Уборка квартир и студий. Цены и заявка онлайн.</span>
+        <b>Посмотреть услугу <span aria-hidden="true">→</span></b>
+      </span>
+      <span class="cleaning-feature-symbol" aria-hidden="true">✦</span>
+    </a>
     <section class="home-city-showcase" aria-label="Что полезного на РЯДОМ">
       <div class="home-city-showcase-head">
         <span class="home-city-eyebrow">РЯДОМ · ПОДОЛЬСК И КЛИМОВСК</span>
