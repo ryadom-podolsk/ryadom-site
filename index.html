@@ -6712,3 +6712,42 @@ body.install-prompt-open{overflow:auto!important}
 </style>
 
 </html>
+
+
+<style id="ryadom-home-organizations-polish-2027-01-02">
+/* Убираем повторные текстовые ссылки под баннером: эти разделы уже доступны из каталога. */
+#home .home-directory-links{display:none!important}
+/* Организации — ровные компактные карточки без лишних визуальных деталей. */
+#home #homeOrganizationsSection{margin-top:18px!important}
+#home #homeOrganizationsSection>.section-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 0 12px!important;
+}
+#home #homeOrganizationsSection>.section-head h2{
+  margin:0!important;font-size:21px!important;line-height:1.2!important;
+}
+#home #homeOrganizationsSection>.section-head .text-link{
+  flex:0 0 auto!important;min-height:40px!important;padding:9px 14px!important;
+  border-radius:13px!important;font-size:13px!important;white-space:nowrap!important;
+}
+#home #homeOrganizationsListings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+#home .home-organization-card{
+  display:grid!important;grid-template-columns:44px minmax(0,1fr) 16px!important;
+  align-items:center!important;gap:11px!important;width:100%!important;min-height:76px!important;
+  margin:0!important;padding:11px 13px!important;text-align:left!important;
+  border:1px solid #eae5f2!important;border-radius:17px!important;
+  background:#fff!important;box-shadow:0 3px 12px rgba(45,34,72,.045)!important;
+}
+#home .home-organization-card>img,#home .home-organization-card>.home-organization-icon{
+  display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+  object-fit:cover!important;border-radius:13px!important;background:#f1edfa!important;
+}
+#home .home-organization-copy{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+#home .home-organization-copy strong{font-size:14px!important;line-height:1.3!important;font-weight:750!important}
+#home .home-organization-copy small{font-size:12px!important;line-height:1.35!important;color:#777184!important}
+#home .home-organization-arrow{justify-self:end!important;color:#8065c5!important;font-size:22px!important}
+@media(max-width:380px){
+  #home #homeOrganizationsSection>.section-head h2{font-size:19px!important}
+  #home #homeOrganizationsSection>.section-head .text-link{padding:8px 10px!important;font-size:12px!important}
+}
+</style>
