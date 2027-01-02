@@ -26,6 +26,27 @@ main{background:#fff;border:1px solid var(--line);border-radius:22px;padding:cla
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:13px;background:var(--brand);color:white;text-decoration:none;font-weight:750;margin:8px 0 4px}.cta:hover{background:#5d3ec0}.note{font-size:13px;color:var(--muted);margin-top:16px}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 8px}.work{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff}.work p{font-size:14px;color:var(--muted);margin:0}.steps{padding-left:22px}.steps li{padding-left:4px;margin:8px 0}.faq{padding:15px 0;border-bottom:1px solid var(--line)}.faq:last-child{border-bottom:0}.faq p{font-size:14px;color:var(--muted);margin:0}.links{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:12px}.links a{color:var(--brand);text-decoration:none;font-size:14px}.bottom{margin-top:22px;text-align:center;font-size:13px;color:var(--muted)}.bottom a{color:var(--brand)}
 @media(max-width:520px){.work-grid{grid-template-columns:1fr}main{border-radius:18px}}
+
+/* РЯДОМ: единая аккуратная мобильная подача SEO-разделов */
+body{background:linear-gradient(180deg,#f1edf9 0,#f7f5fb 230px,#f7f5fb 100%);-webkit-font-smoothing:antialiased}
+main{box-shadow:0 12px 34px rgba(48,31,77,.07)}
+h1{color:#28213a;text-wrap:balance}
+h2{color:#34294b}
+p,li{overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #a68ae9;outline-offset:3px;border-radius:7px}
+.card{box-shadow:0 5px 16px rgba(48,31,77,.035);transition:transform .18s ease,box-shadow .18s ease}
+.btn,.cta{box-shadow:0 5px 14px rgba(109,75,209,.18);transition:transform .18s ease,background .18s ease}
+.btn:active,.cta:active{transform:translateY(1px)}
+@media(max-width:600px){
+  main{padding:22px 18px!important;border-radius:19px!important}
+  .wrap{padding-top:16px!important}
+  .crumb{margin-bottom:18px!important}
+  .lead{font-size:17px!important;line-height:1.55}
+  .card{padding:17px!important;margin:14px 0!important}
+  h2{font-size:20px!important}
+  .btn,.cta{width:100%;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){.card,.btn,.cta{transition:none}}
 </style>
 </head>
 <body><div class="wrap">

@@ -1399,6 +1399,78 @@ header.map-view-header-hidden{display:none!important}
   .site-footer { max-width:100%; padding:20px 0; }
 }
 
+
+/* Clean mobile-first home refresh — preserve existing app behavior */
+.home-category-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:14px 0 20px!important}
+.home-category-row{min-height:112px!important;border:1px solid #e8e1f3!important;border-radius:20px!important;padding:17px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important;background:linear-gradient(145deg,#fff,#f8f5ff)!important;box-shadow:0 5px 18px rgba(48,30,85,.045)!important;text-align:left!important}
+.home-category-copy{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
+.home-category-copy b{font-size:16px!important;line-height:1.25!important;color:#292238!important}
+.home-category-copy small{font-size:12px!important;line-height:1.4!important;color:#777084!important}
+.home-category-art{display:none!important}
+.home-category-arrow{align-self:flex-end!important;margin-left:auto!important;color:#7454c9!important;font-size:23px!important}
+.home-city-showcase{display:none!important}
+.cleaning-feature{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 22px;padding:20px 22px;border-radius:22px;text-decoration:none;color:#292238;background:linear-gradient(120deg,#f0eaff 0%,#faf8ff 58%,#e8e0fb 100%);border:1px solid #e0d5f7;box-shadow:0 8px 24px rgba(70,48,120,.07);overflow:hidden}
+.cleaning-feature-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.cleaning-feature-kicker{font-size:10px;font-weight:800;letter-spacing:.08em;color:#7354bf}
+.cleaning-feature-copy strong{font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.cleaning-feature-copy>span:not(.cleaning-feature-kicker){font-size:13px;color:#625b70;line-height:1.45}
+.cleaning-feature-copy>b{display:inline-flex;gap:9px;align-items:center;margin-top:5px;padding:9px 13px;border-radius:11px;background:#6d4bd1;color:#fff;font-size:12px}
+.cleaning-feature-symbol{flex:0 0 64px;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(109,75,209,.12);color:#6d4bd1;font-size:38px}
+.home-directory-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px!important}
+.home-directory-links a{padding:8px 11px;border:1px solid #e9e3f2;border-radius:999px;background:#fff;color:#65558a!important;font-size:12px;text-decoration:none}
+.home-organizations-section{margin-top:24px!important}
+.section-head{align-items:center!important;gap:12px!important}
+.section-head h2{letter-spacing:-.025em!important}
+@media(min-width:700px){.home-category-menu{grid-template-columns:repeat(4,minmax(0,1fr))!important}.home-category-row{min-height:132px!important}.cleaning-feature{padding:24px 28px}.cleaning-feature-copy strong{font-size:25px}}
+@media(max-width:420px){.home-category-menu{gap:9px!important}.home-category-row{min-height:104px!important;padding:13px!important;border-radius:16px!important}.home-category-copy b{font-size:14px!important}.home-category-copy small{font-size:11px!important}.cleaning-feature{padding:16px;border-radius:18px}.cleaning-feature-symbol{width:50px;height:50px;flex-basis:50px;font-size:29px}}
+
+
+/* Unified catalog and organization cards */
+.catalog-tools{padding:16px!important;border-radius:20px!important;background:#fff!important;border-color:#e8e1f3!important;box-shadow:0 7px 22px rgba(48,30,85,.055)!important}
+.catalog-tools-head{margin-bottom:13px!important}
+.catalog-tools-head strong{font-size:14px!important;font-weight:800!important;letter-spacing:-.01em}
+.catalog-tools-head span{font-size:12px!important;color:#7b7488!important}
+.catalog-filters{gap:8px!important;padding:3px 1px 7px!important;scrollbar-width:none!important}
+.catalog-filters::-webkit-scrollbar{display:none}
+.catalog-filter{min-height:38px!important;padding:8px 14px!important;border-radius:999px!important;border-color:#e7e0f0!important;background:#faf9fc!important;color:#625b70!important;font-size:12px!important;font-weight:700!important}
+.catalog-filter.active{border-color:#6d4bd1!important;background:#6d4bd1!important;color:#fff!important;box-shadow:0 4px 12px rgba(109,75,209,.2)!important}
+.catalog-advanced{margin-top:12px!important;padding-top:12px!important;border-color:#eee9f5!important}
+.catalog-advanced summary{font-size:13px!important;color:#6449b4!important}
+.catalog-advanced-grid label{font-size:12px!important;color:#716b7e!important}
+.catalog-advanced-grid input,.catalog-advanced-grid select,.places-quick-filters select{min-height:43px!important;border:1px solid #e3dced!important;border-radius:11px!important;background:#fff!important;color:#292238!important;padding:9px 11px!important;font:inherit!important;font-size:13px!important}
+.catalog-reset{border-radius:11px!important}
+#placesPanel{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#placesPanel>h2{margin:20px 0 5px!important;font-size:21px!important;letter-spacing:-.025em!important}
+#placesPanel>p{margin:0 0 13px!important;color:#777084!important;font-size:13px!important}
+.places-quick-filters{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin:13px 0!important}
+.place-card{border:1px solid #e8e1f3!important;border-radius:18px!important;background:#fff!important;box-shadow:0 5px 18px rgba(48,30,85,.055)!important;overflow:hidden!important}
+.place-card:hover{border-color:#d8c9f3!important;box-shadow:0 10px 24px rgba(72,49,126,.1)!important}
+.place-card .place-visual{background:linear-gradient(135deg,#f0eaff,#e5def8)!important;color:#6d4bd1!important}
+.place-card .place-visual:after{color:#6d4bd11c!important}
+.place-card .place-visual>span{background:#ffffffd9!important;color:#6d4bd1!important;box-shadow:0 6px 18px rgba(109,75,209,.1)!important}
+.place-card .premium-content h3{color:#292238!important;font-size:17px!important;line-height:1.28!important}
+.place-card .premium-content p{color:#716b7e!important}
+.place-card .premium-kicker{color:#7657c4!important}
+.place-card .premium-address{color:#716b7e!important}
+.place-card .premium-bottom{border-top-color:#eee9f5!important}
+.place-card .premium-more,.place-card .place-phone-link{color:#6547bd!important}
+.place-card-master{border-color:#d9eade!important;background:linear-gradient(180deg,#fff,#fbfffc)!important}
+.place-card-master .premium-more{color:#237858!important}
+.home-organizations-list{gap:12px!important}
+.home-organization-card{border-radius:17px!important}
+#eventsListings .event-card{border-radius:18px!important;overflow:hidden!important}
+@media(max-width:520px){
+ .catalog-tools{padding:13px!important}
+ .catalog-tools-head{align-items:flex-start!important;flex-direction:column!important;gap:3px!important}
+ .places-quick-filters{grid-template-columns:1fr!important}
+ .place-card{grid-template-columns:100px minmax(0,1fr)!important;border-radius:15px!important}
+ .place-card>.place-visual{min-height:128px!important}
+ .place-card .premium-content{padding:12px!important}
+ .place-card .premium-content h3{font-size:15px!important}
+ .place-card .premium-content p{font-size:11px!important}
+}
+@media(min-width:700px){.places-quick-filters{grid-template-columns:repeat(2,minmax(180px,240px))!important}}
+
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -1830,49 +1902,20 @@ body{background:#7048cf!important}
       </button>
 
     </div>
-    <section class="home-city-showcase" aria-label="Что полезного на РЯДОМ">
-      <div class="home-city-showcase-head">
-        <span class="home-city-eyebrow">РЯДОМ · ПОДОЛЬСК И КЛИМОВСК</span>
-        <h2>Что хотите сделать?</h2>
-        <p>Выберите нужный раздел — нажмите на карточку, и сразу перейдёте к делу.</p>
-      </div>
-      <div class="home-city-actions">
-        <button class="home-city-action home-city-action-main" type="button" onclick="openAdd('Объявления')">
-          <span class="home-city-action-icon" aria-hidden="true">＋</span>
-          <span><strong>Хотите разместить объявление?</strong><small>Нажмите сюда — продать, купить или отдать</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-        <button class="home-city-action" type="button" onclick="navigate('events')">
-          <span class="home-city-action-icon home-city-event-icon" aria-hidden="true">🎟</span>
-          <span><strong>Хотите посмотреть афишу?</strong><small>Нажмите сюда — выбрать, куда сходить</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-        <button class="home-city-action" type="button" onclick="openAdd('Продажа недвижимости')">
-          <span class="home-city-action-icon home-city-home-icon" aria-hidden="true">⌂</span>
-          <span><strong>Хотите разместить жильё?</strong><small>Нажмите сюда — добавить объект недвижимости</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-        <button class="home-city-action" type="button" onclick="openAdd('Услуги и мастера')">
-          <span class="home-city-action-icon home-city-tools-icon" aria-hidden="true">⚒</span>
-          <span><strong>Вы мастер или ищете мастера?</strong><small>Нажмите сюда — предложить услугу или найти специалиста</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-      </div>
-      <div class="home-city-tip"><span aria-hidden="true">💜</span><span><strong>РЯДОМ — для жителей города</strong><small>Объявления, мастера, недвижимость и события в одном месте.</small></span></div>
-    </section>
+    <a class="cleaning-feature" href="/podolsk/klining/" aria-label="Услуга уборки квартир Квартира готова">
+      <span class="cleaning-feature-copy">
+        <span class="cleaning-feature-kicker">НОВАЯ УСЛУГА · ПОДОЛЬСК И КЛИМОВСК</span>
+        <strong>Квартира готова</strong>
+        <span>Уборка квартир и студий. Цены и заявка онлайн.</span>
+        <b>Посмотреть услугу <span aria-hidden="true">→</span></b>
+      </span>
+      <span class="cleaning-feature-symbol" aria-hidden="true">✦</span>
+    </a>
     <nav class="home-directory-links" aria-label="Городские разделы">
       <a href="/podolsk/obyavleniya/">Объявления Подольска</a>
       <a href="/podolsk/nedvizhimost/">Недвижимость Подольска</a>
       <a href="/podolsk/afisha/">Афиша Подольска</a>
     </nav>
-    <a class="max-profile-banner" href="https://max.ru/u/f9LHodD0cOIMiHf0HBIMm327yA_7w9-_WnErVK2pZ-nNk3U6Zdd8Pq174PU" target="_blank" rel="noopener noreferrer" aria-label="Написать Игорю в MAX">
-      <span class="max-profile-banner-copy">
-        <small>РЯДОМ · ПОДОЛЬСК И КЛИМОВСК</small>
-        <strong>Ваша реклама<br>может быть <em>здесь!</em></strong>
-        <span class="max-profile-banner-action">Написать мне в MAX <b aria-hidden="true">›</b></span>
-      </span>
-      <span class="max-profile-banner-art" aria-hidden="true"><span>MAX</span><b>✉</b></span>
-    </a>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
@@ -1885,30 +1928,6 @@ body{background:#7048cf!important}
         <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
       </div>
     </section>
-    <a class="featured-master-banner" href="#homeMastersSection" onclick="showCategory('Услуги и мастера');return false;" aria-label="Посмотреть четырёх сантехников в каталоге РЯДОМ">
-      <span class="featured-master-kicker">САНТЕХНИКИ В ПОДОЛЬСКЕ</span>
-      <span class="featured-master-grid">
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Василий</strong><small>Сантехника · Газовые работы</small></span></span>
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Игорь</strong><small>Сантехнические работы</small></span></span>
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Евгений</strong><small>Сантехнические работы</small></span></span>
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Сергей</strong><small>Сантехнические работы</small></span></span>
-      </span>
-      <span class="featured-master-cta">Посмотреть мастеров в каталоге</span>
-    </a>
-    <div class="panel home-master-cta">
-      <div class="home-master-icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48" role="img" focusable="false">
-          <path d="M8 29a16 16 0 0 1 32 0v3H8z"/>
-          <path d="M5 31h38v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>
-          <path d="M24 13v16M15 18l-3 11M33 18l3 11"/>
-        </svg>
-      </div>
-      <div class="home-master-copy">
-        <h2>Нужен мастер?</h2>
-        <p>Оставьте заявку — поможем найти исполнителя.</p>
-      </div>
-      <button class="primary home-master-button" type="button" onclick="openAdd('Услуги и мастера')">Отправить заявку <span aria-hidden="true">›</span></button>
-    </div>
     <div id="homeLatestSection">
       <div class="section-head" style="margin-top:22px"><h2>Последние объявления</h2><span class="hint">От жителей города</span></div>
       <div id="homeListings"></div>
