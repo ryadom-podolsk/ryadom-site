@@ -9,24 +9,16 @@
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 .top{height:48px;background:var(--blue);color:#fff}.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}.city{font-size:14px;opacity:.96}.menu{border:0;background:none;color:white;font-size:27px;line-height:1}
-.brandline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 18px}.brand{display:flex;align-items:center;min-width:0;flex:1}.brand-logo{display:block;width:min(100%,310px);height:auto;max-height:105px;object-fit:contain;object-position:left center}.post{border:0;border-radius:5px;background:var(--blue);color:#fff;padding:12px 18px;font-size:17px;white-space:nowrap}
+.brandline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 18px}.brand{display:flex;align-items:center;min-width:0;flex:1}.brand-logo{display:block;width:100%;max-width:330px;height:auto;max-height:110px;object-fit:contain;object-position:left center;flex:none}.post{border:0;border-radius:5px;background:var(--blue);color:#fff;padding:12px 18px;font-size:17px;white-space:nowrap}
 .search{display:flex;gap:0;background:var(--blue);padding:5px;border-radius:5px;margin-bottom:22px}.search select,.search input{min-width:0;border:0;background:#fff;color:#5d6870;padding:13px 12px;font-size:16px}.search select{width:35%;border-right:2px solid var(--blue)}.search input{flex:1;outline:none}.search button{width:48px;border:0;background:var(--blue);color:white;font-size:24px}
 .section-title{font-size:19px;font-weight:650;margin:22px 2px 10px}.categories{display:grid;gap:6px}.category{display:flex;align-items:center;gap:18px;min-height:70px;padding:11px 16px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--blue-dark);font-size:20px;text-decoration:none}.ico{width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--blue);font-size:27px;font-weight:700}.more{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:5px;color:var(--blue-dark);text-align:center;background:#fff}.footer{margin-top:24px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:480px){.brandline{gap:8px;padding:18px 0 16px}.brand-logo{width:min(100%,205px);max-height:72px}.post{font-size:13px;padding:10px 9px;white-space:normal;max-width:48%;line-height:1.2}.search select{width:34%;padding:12px 7px;font-size:14px}.search input{padding:12px 9px;font-size:14px}.category{font-size:18px;min-height:66px;gap:14px}.ico{width:32px}}@media(min-width:620px){.wrap{padding:0 22px}.brandline{padding:28px 0 22px}.category{min-height:76px;font-size:22px}.search select,.search input{font-size:17px;padding:15px}.brand{font-size:31px}}
+@media(max-width:480px){.brandline{gap:8px;padding:18px 0 16px}.brand-logo{width:min(100%,205px);max-height:68px}.post{font-size:13px;padding:10px 9px;white-space:normal;max-width:48%;line-height:1.2}.search select{width:34%;padding:12px 7px;font-size:14px}.search input{padding:12px 9px;font-size:14px}.category{font-size:18px;min-height:66px;gap:14px}.ico{width:32px}}@media(min-width:620px){.wrap{padding:0 22px}.brandline{padding:28px 0 22px}.category{min-height:76px;font-size:22px}.search select,.search input{font-size:17px;padding:15px}.brand{font-size:31px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="city">Подольск</span><button class="menu" aria-label="Меню">☰</button></div></header>
 <main class="wrap">
-<div class="brandline"><div class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
-<g fill="#43A6DC">
-<g transform="rotate(0 50 50)"><circle cx="50" cy="8" r="7"/><path d="M43 18c-12 1-22 8-27 19-2 5 1 10 6 10 4 0 7-3 10-6 5-5 11-7 18-5l12 4c-4-10-10-18-19-22Z"/></g>
-<g transform="rotate(72 50 50)"><circle cx="50" cy="8" r="7"/><path d="M43 18c-12 1-22 8-27 19-2 5 1 10 6 10 4 0 7-3 10-6 5-5 11-7 18-5l12 4c-4-10-10-18-19-22Z"/></g>
-<g transform="rotate(144 50 50)"><circle cx="50" cy="8" r="7"/><path d="M43 18c-12 1-22 8-27 19-2 5 1 10 6 10 4 0 7-3 10-6 5-5 11-7 18-5l12 4c-4-10-10-18-19-22Z"/></g>
-<g transform="rotate(216 50 50)"><circle cx="50" cy="8" r="7"/><path d="M43 18c-12 1-22 8-27 19-2 5 1 10 6 10 4 0 7-3 10-6 5-5 11-7 18-5l12 4c-4-10-10-18-19-22Z"/></g>
-<g transform="rotate(288 50 50)"><circle cx="50" cy="8" r="7"/><path d="M43 18c-12 1-22 8-27 19-2 5 1 10 6 10 4 0 7-3 10-6 5-5 11-7 18-5l12 4c-4-10-10-18-19-22Z"/></g>
-</g><circle cx="50" cy="50" r="22" fill="#fff"/>
-</svg><span>РЯДОМ</span></div><button class="post">+ Подать объявление</button></div>
+<div class="brandline"><div class="brand"><img class="brand-logo" src="ryadom-logo.svg" alt="РЯДОМ"></div><button class="post">+ Подать объявление</button></div>
 <form class="search" onsubmit="event.preventDefault();document.getElementById('results').scrollIntoView({behavior:'smooth'})">
 <select aria-label="Категория"><option>Все разделы</option><option>Услуги и мастера</option><option>Недвижимость</option><option>Работа</option></select><input aria-label="Поиск" placeholder="Поиск в Подольске"><button aria-label="Найти">⌕</button>
 </form>
