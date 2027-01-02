@@ -12,7 +12,7 @@
 .brandline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 18px}.brand-logo{display:block;width:min(44%,230px);height:auto;max-height:72px;object-fit:contain;object-position:left center;flex:none}.post{border:0;border-radius:5px;background:var(--blue);color:#fff;padding:12px 18px;font-size:17px;white-space:nowrap}
 .search{display:flex;gap:0;background:var(--blue);padding:5px;border-radius:5px;margin-bottom:22px}.search select,.search input{min-width:0;border:0;background:#fff;color:#5d6870;padding:13px 12px;font-size:16px}.search select{width:35%;border-right:2px solid var(--blue)}.search input{flex:1;outline:none}.search button{width:48px;border:0;background:var(--blue);color:white;font-size:24px}
 .section-title{font-size:19px;font-weight:650;margin:22px 2px 10px}.categories{display:grid;gap:6px}.category{display:flex;align-items:center;gap:18px;min-height:70px;padding:11px 16px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--blue-dark);font-size:20px;text-decoration:none}.ico{width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--blue);font-size:27px;font-weight:700}.more{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:5px;color:var(--blue-dark);text-align:center;background:#fff}.footer{margin-top:24px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:480px){.brandline{gap:8px;padding:18px 0 16px}.brand-logo{width:min(42%,155px);max-height:48px}.post{font-size:13px;padding:10px 9px;white-space:normal;max-width:48%;line-height:1.2}.search select{width:34%;padding:12px 7px;font-size:14px}.search input{padding:12px 9px;font-size:14px}.category{font-size:18px;min-height:66px;gap:14px}.ico{width:32px}}@media(min-width:620px){.wrap{padding:0 22px}.brandline{padding:28px 0 22px}.category{min-height:76px;font-size:22px}.search select,.search input{font-size:17px;padding:15px}.brand{font-size:31px}}
+@media(max-width:480px){.brandline{gap:8px;padding:18px 0 16px}.brand-logo{width:min(42%,155px);max-height:48px}.post{font-size:13px;padding:10px 9px;white-space:normal;max-width:48%;line-height:1.2}.search select{width:34%;padding:12px 7px;font-size:14px}.search input{padding:12px 9px;font-size:14px}.category{font-size:18px;min-height:66px;gap:14px}.ico{width:38px;min-width:38px;display:flex;align-items:center;justify-content:center}.ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}}@media(min-width:620px){.wrap{padding:0 22px}.brandline{padding:28px 0 22px}.category{min-height:76px;font-size:22px}.search select,.search input{font-size:17px;padding:15px}.brand{font-size:31px}}
 </style>
 </head>
 <body>
@@ -24,14 +24,14 @@
 </form>
 <div class="section-title">Что ищем рядом?</div>
 <nav class="categories" aria-label="Категории">
-<a class="category" href="#"><span class="ico">⌂</span>Недвижимость</a>
-<a class="category" href="#"><span class="ico">▣</span>Транспорт</a>
-<a class="category" href="#"><span class="ico">♙</span>Работа</a>
-<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32 25 15"/><path d="m22 8 4-4 9 9-4 4"/><path d="m7 25 8 8"/><path d="M6 6a9 9 0 0 0 11 11l17 17-5 5-17-17A9 9 0 0 1 6 6Z"/></svg></span>Услуги и мастера</a>
-<a class="category" href="#"><span class="ico">▥</span>Организации и бизнес</a>
-<a class="category" href="#"><span class="ico">▤</span>Объявления</a>
-<a class="category" href="#"><span class="ico">▣</span>Афиша и события</a>
-<a class="category" href="#"><span class="ico">⌖</span>Карта города</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 5l15 13v17H5Z"/><path d="M15 35V23h10v12"/></svg></span>Недвижимость</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m5 25 3-10a4 4 0 0 1 4-3h16a4 4 0 0 1 4 3l3 10v9H5Z"/><path d="M7 24h26M11 29h3m12 0h3M12 12l2-5h12l2 5"/></svg></span>Транспорт</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="30" height="23" rx="2"/><path d="M14 11V7h12v4M5 19h30M17 19v4h6v-4"/></svg></span>Работа</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 25 15m-4-7 4-4 11 11-4 4M7 25l8 8"/><path d="M6 6a9 9 0 0 0 11 11l17 17-5 5-17-17A9 9 0 0 1 6 6Z"/></svg></span>Услуги и мастера</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35V8h30v27ZM5 15h30M13 8v27m7-27v27m7-27v27"/></svg></span>Организации и бизнес</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 5h17l6 6v24H9Z"/><path d="M26 5v7h6M14 19h13M14 25h13M14 30h9"/></svg></span>Объявления</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="3"/><path d="M5 16h30M13 5v7m14-7v7M12 23h5m6 0h5m-16 6h5m6 0h5"/></svg></span>Афиша и события</a>
+<a class="category" href="#"><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s13-13 13-22a13 13 0 0 0-26 0c0 9 13 22 13 22Z"/><circle cx="20" cy="14" r="4"/></svg></span>Карта города</a>
 </nav>
 <div id="results" class="more">Найдите нужное в Подольске — всё рядом</div>
 <footer class="footer">РЯДОМ · Городской сервис Подольска</footer>
