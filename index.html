@@ -80,9 +80,48 @@
  function showMain(){nav.className='categories';nav.innerHTML=original;bind();}
  function showGroup(name){const key=aliases[name]||name;shell(name,groups[key].map(x=>'<div class="subcategory-row"><span>'+x+'</span><button class="subcategory-add" type="button" data-sub="'+x.replace(/"/g,'&quot;')+'" data-cat="'+name+'">Подать объявление</button></div>').join(''));}
  function showForm(cat,sub){
-  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select><option>Подольск</option><option>Климовск</option></select></label><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Форма пока демонстрационная: публикация и сохранение ещё не подключены.</p><button class="filter-button" type="submit">Проверить заполнение</button></form>');
-  nav.querySelector('.ad-form').addEventListener('submit',e=>{e.preventDefault();alert('Форма заполнена. Отправка будет доступна после подключения базы объявлений.');});
- }
+  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Форма пока демонстрационная: публикация и сохранение ещё не подключены.</p><button class="filter-button" type="submit">Проверить заполнение</button></form>');
+  const form=nav.querySelector('.ad-form');
+  const address=form.querySelector('#ad-address'), list=form.querySelector('#address-suggestions'), city=form.querySelector('#ad-city'), status=form.querySelector('#address-status');
+  let timer=null, requestId=0, selectedUri='';
+  address.addEventListener('input',()=>{
+   clearTimeout(timer); selectedUri='';form.querySelector('#ad-lat').value='';form.querySelector('#ad-lon').value='';
+   const q=address.value.trim();list.innerHTML='';
+   if(q.length<3){status.textContent='Введите не менее трёх символов.';return;}
+   status.textContent='Ищем адрес…';const id=++requestId;
+   timer=setTimeout(async()=>{
+    try{
+     const params=new URLSearchParams({apikey:'a2a9cf58-6233-4c09-81c5-c2564a00ae39',text:city.value+', '+q,lang:'ru_RU',results:'6',types:'geo',print_address:'1',attrs:'uri',ll:'37.545,55.431',spn:'0.35,0.25'});
+     const response=await fetch('https://suggest-maps.yandex.ru/v1/suggest?'+params.toString());
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     const data=await response.json();if(id!==requestId)return;
+     const items=data.results||[];list.innerHTML='';
+     if(!items.length){status.textContent='Адрес не найден. Уточните улицу или номер дома.';return;}
+     status.textContent='Выберите подходящий адрес:';
+     items.forEach(item=>{
+      const b=document.createElement('button');b.type='button';b.className='filter-button';b.style.cssText='margin:0;text-align:left;border-radius:10px;padding:10px 12px';
+      b.textContent=[item.title?.text,item.subtitle?.text].filter(Boolean).join(' · ');
+      b.addEventListener('click',async()=>{
+       address.value=item.address?.formatted_address||item.title?.text||b.textContent;selectedUri=item.uri||'';list.innerHTML='';status.textContent='Определяем координаты…';
+       try{
+        if(!selectedUri)throw new Error('Для адреса нет геоссылки');
+        const gp=new URLSearchParams({apikey:'86bd6be6-7ddf-4517-9e80-f184b725595b',uri:selectedUri,format:'json',lang:'ru_RU'});
+        const gr=await fetch('https://geocode-maps.yandex.ru/1.x/?'+gp.toString());
+        if(!gr.ok)throw new Error('Геокодер: HTTP '+gr.status);
+        const gd=await gr.json();const point=gd.response?.GeoObjectCollection?.featureMember?.[0]?.GeoObject?.Point?.pos;
+        if(!point)throw new Error('Координаты не найдены');
+        const [lon,lat]=point.split(' ');
+        form.querySelector('#ad-lat').value=lat;form.querySelector('#ad-lon').value=lon;
+        status.textContent='Адрес выбран. Координаты получены: '+lat+', '+lon;
+       }catch(err){status.textContent='Адрес выбран, но координаты не получены. Проверьте ключ Геокодера и ограничения доступа.';console.error(err);}
+      });
+      list.appendChild(b);
+     });
+    }catch(err){if(id===requestId){status.textContent='Не удалось получить подсказки. Проверьте ключ Геосаджеста и доступ к API.';console.error(err);}}
+   },350);
+  });
+  form.addEventListener('submit',e=>{e.preventDefault();if(!form.querySelector('#ad-lat').value){status.textContent='Сначала выберите адрес из подсказок, чтобы получить координаты.';return;}alert('Адрес и координаты определены. Отправка объявления станет доступна после подключения базы.');});
+ } 
  function showMap(){
   shell('Карта города','<p class="form-hint">Яндекс.Карты · Подольск и Климовск. Метки объявлений подключим после привязки базы и координат.</p><div id="ryadom-yandex-map" style="width:100%;height:440px;border:1px solid #e6e9eb;border-radius:14px;overflow:hidden"></div><div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:7px 8px;font-size:12px"><span>© Яндекс</span><a href="https://yandex.ru/maps/" target="_blank" rel="noopener" aria-label="Яндекс Карты" style="color:#258fc9;text-decoration:none;font-weight:600">Яндекс Карты</a></div>');
   const mapEl=document.getElementById('ryadom-yandex-map');
