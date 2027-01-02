@@ -84,12 +84,12 @@
   nav.querySelector('.ad-form').addEventListener('submit',e=>{e.preventDefault();alert('Форма заполнена. Отправка будет доступна после подключения базы объявлений.');});
  }
  function showMap(){
-  shell('Карта города','<p class="form-hint">Яндекс.Карты · Подольск и Климовск. Метки объявлений подключим после привязки базы и координат.</p><div id="ryadom-yandex-map" style="width:100%;height:440px;border:1px solid #e6e9eb;border-radius:14px;overflow:hidden"></div><div style="display:flex;justify-content:flex-end;padding:7px 8px;font-size:12px"><a href="https://yandex.ru/maps/" target="_blank" rel="noopener" aria-label="Яндекс Карты"><img src="https://yastatic.net/s3/front-maps-static/maps-front-maps-static/map-logo.svg" alt="Яндекс Карты" style="width:90px;height:auto"></a></div>');
+  shell('Карта города','<p class="form-hint">Яндекс.Карты · Подольск и Климовск. Метки объявлений подключим после привязки базы и координат.</p><div id="ryadom-yandex-map" style="width:100%;height:440px;border:1px solid #e6e9eb;border-radius:14px;overflow:hidden"></div><div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:7px 8px;font-size:12px"><span>© Яндекс</span><a href="https://yandex.ru/maps/" target="_blank" rel="noopener" aria-label="Яндекс Карты" style="color:#258fc9;text-decoration:none;font-weight:600">Яндекс Карты</a></div>');
   const mapEl=document.getElementById('ryadom-yandex-map');
   if(!mapEl)return;
   function loadMap(){
    if(!window.L){mapEl.textContent='Не удалось загрузить библиотеку карты. Обновите страницу.';return;}
-   const map=L.map(mapEl,{scrollWheelZoom:false}).setView([55.431,37.545],12);
+   const map=L.map(mapEl,{scrollWheelZoom:false,attributionControl:false}).setView([55.431,37.545],12);
    L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&projection=web_mercator&apikey=86bd6be6-7ddf-4517-9e80-f184b725595b',{minZoom:0,maxZoom:20,tileSize:256,attribution:'© Яндекс'}).addTo(map);
    L.marker([55.431,37.545]).addTo(map).bindPopup('Подольск');
    L.marker([55.373,37.539]).addTo(map).bindPopup('Климовск');
