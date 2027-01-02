@@ -6760,3 +6760,33 @@ body.install-prompt-open{overflow:auto!important}
   #home #homeOrganizationsSection>.section-head .text-link{padding:8px 10px!important;font-size:12px!important}
 }
 </style>
+
+<style id="ryadom-home-category-uniform-mobile-2027-01-02">
+/* На телефонах все четыре раздела главной имеют одинаковую компактную высоту. */
+@media (max-width: 600px) {
+  #home .home-category-menu {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    grid-auto-rows: 88px !important;
+    gap: 10px !important;
+  }
+  #home .home-category-menu > .home-category-row {
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 88px !important;
+    min-height: 88px !important;
+    max-height: 88px !important;
+    margin: 0 !important;
+    padding: 12px 15px !important;
+    align-items: center !important;
+    overflow: hidden !important;
+  }
+  #home .home-category-menu > .home-category-row .home-category-copy {
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+}
+</style>
