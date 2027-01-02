@@ -1911,6 +1911,10 @@ body{background:#48a7cf!important}
       </span>
       <span class="cleaning-feature-symbol" aria-hidden="true">✦</span>
     </a>
+    <section id="homeEventsSection" class="home-events-section" aria-busy="true">
+      <div class="section-head"><div><span class="home-section-kicker">ГОРОДСКАЯ ЖИЗНЬ</span><h2>Афиша ближайших событий</h2></div><button class="text-link" type="button" onclick="openHomeEvents()">Вся афиша →</button></div>
+      <div id="homeEventsListings" class="home-events-list" aria-live="polite"><div class="home-events-loading">Загружаем ближайшие события…</div></div>
+    </section>
     <nav class="home-directory-links" aria-label="Городские разделы">
       <a href="/podolsk/obyavleniya/">Объявления Подольска</a>
       <a href="/podolsk/nedvizhimost/">Недвижимость Подольска</a>
@@ -3365,6 +3369,44 @@ async function loadAds(){
   }
 }
 
+
+async function loadHomeEvents(){
+  const section=document.getElementById('homeEventsSection');
+  const list=document.getElementById('homeEventsListings');
+  if(!section || !list) return;
+  try{
+    const response=await fetch('./events.json?home='+Date.now(),{cache:'no-store'});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const events=await response.json();
+    const today=new Date(); today.setHours(0,0,0,0);
+    const officialEventHosts=['pkmuseum.ru','dk1m.ru','dkmol.ru','dklepse.ru','dubrovici.ru','podolskofficial.ru','xn--d1agdgw.xn--p1ai','kapitoliy.ru'];
+    const valid=(Array.isArray(events)?events:[]).filter(e=>{
+      if(!e || e.approved!==true || e.cancelled===true || !e.title || !e.date || !e.time || !e.venue || !e.source) return false;
+      const date=new Date(e.date+'T00:00:00');
+      if(Number.isNaN(date.getTime()) || date<today) return false;
+      try{
+        const url=new URL(e.source);
+        const host=url.hostname.toLowerCase().replace(/^www\./,'');
+        return url.protocol==='https:' && officialEventHosts.some(domain=>host===domain || host.endsWith('.'+domain));
+      }catch(_){return false;}
+    }).sort((a,b)=>a.date.localeCompare(b.date)||String(a.time).localeCompare(String(b.time))).slice(0,3);
+    section.setAttribute('aria-busy','false');
+    if(!valid.length){section.hidden=true;return;}
+    list.innerHTML=valid.map(e=>{
+      const date=new Date(e.date+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+      const title=esc(e.title);
+      const venue=esc(e.venue);
+      const price=esc(e.price||'Условия уточняйте');
+      const source=esc(e.source);
+      return '<a class="home-event-card" href="'+source+'" target="_blank" rel="noopener noreferrer"><span class="home-event-date"><b>'+date+'</b><small>'+esc(e.time)+'</small></span><span class="home-event-copy"><strong>'+title+'</strong><small>'+venue+'</small><em>'+price+'</em></span><span class="home-event-arrow" aria-hidden="true">↗</span></a>';
+    }).join('');
+    section.hidden=false;
+  }catch(error){
+    section.hidden=true;
+    section.setAttribute('aria-busy','false');
+    console.error('Не удалось загрузить афишу на главной:',error);
+  }
+}
 async function loadHomeOrganizations(){
   const section=document.getElementById('homeOrganizationsSection');
   const list=document.getElementById('homeOrganizationsListings');
@@ -4339,6 +4381,7 @@ if (searchInput) {
   const loadHomeExtras = () => {
     loadHomeOrganizations();
     loadHomeMasters();
+    loadHomeEvents();
   };
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(loadHomeExtras, {timeout: 1800});
@@ -6859,6 +6902,26 @@ main{padding:26px clamp(16px,3vw,34px)}
 .bottom-nav{max-width:1180px;left:50%!important;transform:translateX(-50%);border:1px solid #dceaf0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -7px 28px rgba(10,74,110,.09)!important}
 @media(max-width:760px){.app{max-width:100%}header{padding:20px 17px 24px;border-radius:0 0 25px 25px}header h1{margin-top:23px;font-size:31px}header>p{font-size:13px}.home-category-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.home-category-row{min-height:137px!important;padding:14px!important}.cleaning-feature{min-height:155px;padding:19px}.cleaning-feature-symbol{width:56px;height:56px;flex-basis:56px;font-size:30px}main{padding:20px 15px 30px}}
 @media(min-width:761px){header .top,header h1,header>p,header .search,header .hero-actions{margin-left:auto;margin-right:auto}header h1,header>p,header .search,header .hero-actions{margin-left:0}#home{max-width:1080px;margin:0 auto}}
+</style>
+
+<style id="ryadom-home-events-v1">
+.home-events-section{margin:28px 0 24px!important;padding:20px;border:1px solid #dcebf1;border-radius:22px;background:linear-gradient(145deg,#fff,#f4fbfd);box-shadow:0 8px 24px rgba(8,75,110,.055)}
+.home-events-section .section-head{margin:0 0 14px!important}
+.home-section-kicker{display:block;margin-bottom:4px;color:#0795a7;font-size:10px;font-weight:900;letter-spacing:.1em}
+.home-events-section .section-head h2{margin:0;color:#153b55;font-size:21px}
+.home-events-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.home-event-card{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:13px;border:1px solid #e1edf1;border-radius:15px;background:#fff;color:#17394f;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+.home-event-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,75,110,.09)}
+.home-event-date{display:flex;flex:0 0 51px;flex-direction:column;align-items:center;justify-content:center;min-height:53px;border-radius:12px;background:linear-gradient(145deg,#e2f7fa,#e8f2ff);color:#087e9c}
+.home-event-date b{font-size:13px;line-height:1.2;text-transform:lowercase}
+.home-event-date small{margin-top:3px;color:#527b8d;font-size:10px}
+.home-event-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.home-event-copy strong{font-size:13px;line-height:1.35;color:#183c53}
+.home-event-copy small{font-size:11px;line-height:1.35;color:#718491}
+.home-event-copy em{font-size:11px;font-style:normal;font-weight:800;color:#07879b}
+.home-event-arrow{color:#0795a7;font-size:17px}
+.home-events-loading{padding:16px;border-radius:12px;background:#f4fafc;color:#718491;font-size:12px}
+@media(max-width:760px){.home-events-section{padding:15px;margin:22px 0!important}.home-events-list{grid-template-columns:1fr}.home-event-card{padding:11px}.home-events-section .section-head h2{font-size:18px}}
 </style>
 </body>
 </html>
