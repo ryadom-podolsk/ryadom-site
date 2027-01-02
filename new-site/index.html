@@ -14,12 +14,6 @@
 .section-title{font-size:19px;font-weight:650;margin:22px 2px 10px}.categories{display:grid;gap:6px}.category{display:flex;align-items:center;gap:18px;min-height:70px;padding:11px 16px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--blue-dark);font-size:20px;text-decoration:none}.ico{width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--blue);font-size:27px;font-weight:700}.more{margin:22px 0;padding:17px;border:1px solid var(--line);border-radius:6px;color:var(--blue-dark);text-align:center;background:var(--soft)}.footer{margin-top:24px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
 @media(max-width:480px){.brandline{gap:8px;padding:18px 0 16px}.brand-logo{width:min(42%,155px);max-height:48px}.post{font-size:13px;padding:10px 9px;white-space:normal;max-width:48%;line-height:1.2}.search select{width:34%;padding:12px 7px;font-size:14px}.search input{padding:12px 9px;font-size:14px}.category{font-size:18px;min-height:66px;gap:14px}.ico{width:38px;min-width:38px;display:flex;align-items:center;justify-content:center}.ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}}@media(min-width:620px){.wrap{padding:0 22px}.brandline{padding:28px 0 22px}.category{min-height:76px;font-size:22px}.search select,.search input{font-size:17px;padding:15px}.brand{font-size:31px}}
 
-/* Circular shimmer follows the people ring; wordmark stays still */
-.brand-mark{position:relative;display:block;width:min(44%,230px);flex:none;line-height:0}
-.brand-logo{display:block;width:100%;height:auto;max-height:72px;object-fit:contain;object-position:left center;animation:none;transform:none}
-.brand-mark:after{content:"";position:absolute;left:0;top:0;width:30.7%;height:100%;aspect-ratio:1;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0deg 322deg,rgba(255,255,255,.05) 330deg,rgba(255,255,255,.88) 342deg,rgba(255,255,255,.08) 351deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 0 48%,#000 51% 87%,transparent 90%);mask:radial-gradient(circle,transparent 0 48%,#000 51% 87%,transparent 90%);animation:ringOrbit 5.2s linear infinite}
-@keyframes ringOrbit{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.brand-mark:after{animation:none}}
 </style>
 </head>
 <body>
