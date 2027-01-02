@@ -1861,6 +1861,65 @@ body{background:#48a7cf!important}
 }
 </style>
 
+
+<style id="ryadom-editorial-redesign-v2">
+:root{--ry-ink:#142f3b;--ry-muted:#667d86;--ry-teal:#087f8c;--ry-blue:#176b87;--ry-line:#dce9ec;--ry-paper:#f5f8f8}
+html{background:var(--ry-paper)}
+body{background:var(--ry-paper);color:var(--ry-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{background:var(--ry-paper)}
+header{position:relative;isolation:isolate;overflow:hidden;min-height:360px;padding:26px clamp(22px,6vw,88px) 42px!important;border-radius:0 0 34px 34px!important;background:linear-gradient(112deg,rgba(8,38,53,.94) 0%,rgba(9,65,81,.83) 53%,rgba(8,103,116,.55) 100%),url("https://upload.wikimedia.org/wikipedia/commons/4/47/Podolsk_500.jpg") center 48%/cover!important;color:#fff!important;box-shadow:0 16px 38px rgba(14,49,60,.13)}
+header:after{content:"";position:absolute;z-index:-1;right:-110px;bottom:-260px;width:540px;height:540px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 48px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.025)}
+header .top{max-width:1220px;margin:0 auto 54px!important}
+header .logo{font-size:25px!important;font-weight:850;letter-spacing:.04em}
+header .logo img{width:42px!important;height:42px!important}
+header .city{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12)!important;padding:9px 14px!important;border-radius:999px!important;color:#fff}
+header h1{max-width:1220px;margin:0 auto 14px!important;font-size:clamp(38px,5.1vw,64px)!important;line-height:1.04!important;letter-spacing:-.045em!important;font-weight:850!important}
+header h1 br{display:block}
+header p{max-width:690px;margin:0 auto 26px 0!important;color:rgba(255,255,255,.82)!important;font-size:clamp(15px,1.5vw,18px)!important;line-height:1.55}
+header .search{max-width:760px;margin:0!important;padding:7px!important;gap:8px!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:17px!important;background:#fff!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important}
+header .search input{min-height:48px;padding:12px 16px!important;color:#193743!important;font-size:16px!important}
+header .search button{min-width:112px;border-radius:12px!important;background:#087f8c!important;color:white!important;font-weight:750}
+.hero-actions{max-width:760px;margin:14px 0 0!important;gap:10px!important}
+.hero-action-primary,.hero-action-secondary{min-height:43px!important;border-radius:12px!important;padding:10px 15px!important;font-weight:700!important}
+.hero-action-primary{background:#d7f2ef!important;color:#075b66!important}
+.hero-action-secondary{border:1px solid rgba(255,255,255,.3)!important;background:rgba(255,255,255,.11)!important;color:#fff!important}
+main{max-width:1220px!important;padding:38px clamp(18px,4vw,48px) 64px!important}
+#home .section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 18px!important}
+#home .section-head h2{color:var(--ry-ink)!important;font-size:clamp(22px,2.4vw,29px)!important;font-weight:850!important;letter-spacing:-.035em!important}
+#home .hint{color:#8a9ba0!important;font-size:13px!important}
+.home-category-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.home-category-row{position:relative!important;isolation:isolate;overflow:hidden;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important;min-height:190px!important;padding:18px!important;border:1px solid rgba(15,68,82,.08)!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(8,36,48,.03),rgba(8,36,48,.82)),#dcebed!important;box-shadow:0 8px 22px rgba(22,57,68,.07)!important;text-align:left!important;transition:transform .2s ease,box-shadow .2s ease!important}
+.home-category-row:active{transform:scale(.985)}
+.home-category-row:before{content:"";position:absolute;z-index:-2;inset:0;background-size:cover;background-position:center;transition:transform .35s ease}
+.home-category-row:hover:before{transform:scale(1.05)}
+.home-category-master:before{background-image:url("./assets/ryadom-photo-1.webp")}
+.home-category-ads:before{background-image:url("./assets/ryadom-photo-2.webp")}
+.home-category-realty:before{background-image:url("./assets/ryadom-photo-3.webp")}
+.home-category-events:before{background-image:url("./assets/ryadom-photo-4.webp")}
+.home-category-copy{position:relative;z-index:2;gap:6px!important}
+.home-category-copy b{color:#fff!important;font-size:18px!important;font-weight:800!important;letter-spacing:-.02em}
+.home-category-copy small{max-width:190px;color:rgba(255,255,255,.8)!important;font-size:12px!important;line-height:1.4}
+.home-category-art{display:none!important}
+.home-category-arrow{position:absolute!important;z-index:3;top:14px;right:14px;align-self:auto!important;display:grid;place-items:center;width:34px;height:34px;margin:0!important;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(10,45,57,.22);color:#fff!important;font-size:23px!important;backdrop-filter:blur(8px)}
+.cleaning-feature{min-height:148px!important;margin:24px 0 28px!important;padding:25px 28px!important;border:1px solid #d5e9e9!important;border-radius:22px!important;background:linear-gradient(110deg,#e1f3f0,#f2f8f7 58%,#dcefed)!important;box-shadow:0 10px 26px rgba(18,76,80,.055)!important}
+.cleaning-feature-copy strong{color:#123d47!important;font-size:25px!important}
+.cleaning-feature-copy>b{background:#087f8c!important;border-radius:10px!important}
+.cleaning-feature-symbol{background:#c9e8e4!important;color:#087f8c!important}
+.home-events-section,.home-news-sources{border:1px solid var(--ry-line)!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 24px rgba(18,56,66,.045)!important;padding:22px!important}
+.home-events-section .section-head h2,#home .home-news-sources .section-head h2{color:var(--ry-ink)!important;font-size:22px!important}
+.home-section-kicker{color:#0a8a91!important}
+.home-event-card,.home-news-source{border-color:#e4edef!important;border-radius:15px!important;box-shadow:none!important}
+.home-event-card:hover,.home-news-source:hover{border-color:#b9d8d8!important;box-shadow:0 8px 20px rgba(18,75,82,.08)!important}
+.text-link{color:#087f8c!important;font-weight:750}
+#homeLatestSection{margin-top:30px!important}
+#homeListings .premium-card,.place-card{overflow:hidden;border:1px solid #e3ebed!important;border-radius:18px!important;background:#fff!important;box-shadow:0 7px 22px rgba(17,52,62,.055)!important}
+#homeListings .premium-card h3,.place-card h3{color:var(--ry-ink)!important;letter-spacing:-.02em}
+@media(min-width:1000px){.home-category-row{min-height:210px!important}.home-category-copy b{font-size:19px!important}}
+@media(max-width:850px){.home-category-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}.home-category-row{min-height:170px!important}header .top{margin-bottom:40px!important}}
+@media(max-width:560px){header{min-height:0!important;padding:18px 17px 26px!important;border-radius:0 0 25px 25px!important;background-position:57% center!important}header .top{margin-bottom:35px!important}.logo{font-size:21px!important}header h1{font-size:37px!important;line-height:1.06!important}header h1 br{display:block}header p{font-size:14px!important;margin-bottom:19px!important}.hero-actions{display:grid!important;grid-template-columns:1fr 1fr!important}.hero-action-primary,.hero-action-secondary{justify-content:center!important;font-size:12px!important;padding:9px 8px!important}main{padding:27px 15px 48px!important}.home-category-menu{gap:10px!important}.home-category-row{min-height:155px!important;padding:13px!important;border-radius:16px!important}.home-category-copy b{font-size:15px!important}.home-category-copy small{font-size:10px!important}.home-category-arrow{top:9px;right:9px;width:28px;height:28px;font-size:19px!important}.cleaning-feature{padding:18px!important;min-height:130px!important}.cleaning-feature-copy strong{font-size:21px!important}.cleaning-feature-symbol{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:15px!important;font-size:28px!important}.home-events-section,.home-news-sources{padding:15px!important;border-radius:18px!important}.home-events-list,.home-news-source-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.home-category-row,.home-category-row:before{transition:none!important}}
+</style>
+
 </head>
 <body>
 <div class="app">
