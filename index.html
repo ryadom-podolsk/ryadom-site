@@ -6674,31 +6674,40 @@ body.install-prompt-open{overflow:auto!important}
 
 
 <style id="ryadom-home-cleanup-2027-01-02">
-/* Чистая главная: убираем дублирующие ссылки и уплотняем организации. */
-@media (max-width: 700px) {
-  #home .home-directory-links { display: none !important; }
-  #home #homeOrganizationsSection { margin-top: 16px !important; }
-  #home .home-organization-card {
-    min-height: 76px !important;
-    padding: 9px 11px !important;
-    gap: 10px !important;
-    border-radius: 15px !important;
-  }
-  #home .home-organization-card img,
-  #home .home-organization-icon {
-    width: 42px !important;
-    height: 42px !important;
-    border-radius: 11px !important;
-  }
-  #home .home-organization-copy strong {
-    font-size: 13px !important;
-    line-height: 1.25 !important;
-  }
-  #home .home-organization-copy small {
-    font-size: 11px !important;
-    line-height: 1.3 !important;
-  }
-  #home #homeMastersSection { margin-top: 20px !important; }
+/* Чистая главная: баннер клининга виден на всех экранах, повторные ссылки убраны. */
+#home a.cleaning-feature {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  position:relative !important;
+  margin:18px 0 22px !important;
+  padding:18px 20px !important;
+  min-height:118px !important;
+  border-radius:20px !important;
+  background:linear-gradient(115deg,#eee8fb 0%,#faf8ff 60%,#e7def8 100%) !important;
+  border:1px solid #ded2f4 !important;
+  color:#292238 !important;
+  text-decoration:none !important;
+}
+#home .cleaning-feature-copy strong {font-size:clamp(19px,3vw,25px)!important;line-height:1.2!important}
+#home .cleaning-feature-copy>b {background:#6d4bd1!important;color:#fff!important}
+#home .cleaning-feature-symbol {background:rgba(109,75,209,.13)!important;color:#6d4bd1!important}
+#home .home-directory-links {display:none!important}
+#home #homeOrganizationsSection {margin-top:16px!important}
+#home .home-organization-card {
+  min-height:76px!important;padding:9px 11px!important;gap:10px!important;
+  border-radius:15px!important;
+}
+#home .home-organization-card img,#home .home-organization-icon {
+  width:42px!important;height:42px!important;border-radius:11px!important;
+}
+#home .home-organization-copy strong {font-size:13px!important;line-height:1.25!important}
+#home .home-organization-copy small {font-size:11px!important;line-height:1.3!important}
+#home #homeMastersSection {margin-top:20px!important}
+@media(max-width:600px){
+  #home a.cleaning-feature {padding:15px!important;gap:12px!important;min-height:108px!important}
+  #home .cleaning-feature-copy>span:not(.cleaning-feature-kicker) {font-size:12px!important}
+  #home .cleaning-feature-symbol {width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:15px!important;font-size:27px!important}
 }
 </style>
 
