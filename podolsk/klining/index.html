@@ -138,7 +138,7 @@ ul{padding-left:22px;margin:8px 0 15px}li{margin:5px 0}.faq{padding:13px 0;borde
   const lines=['Заявка на уборку — «Квартира готова»','Имя: '+data.get('name'),'Город: '+data.get('city'),'Адрес: '+data.get('address'),'Тип уборки: '+data.get('kind'),'Количество комнат: '+data.get('rooms'),'Желаемая дата: '+data.get('date')];
   if(data.get('max'))lines.push('Контакт в MAX: '+data.get('max'));
   if(data.get('details'))lines.push('Пожелания: '+data.get('details'));
-  message.value=lines.join('\\n');
+  message.value=lines.join('\n');
   output.style.display='block';
   try{await navigator.clipboard.writeText(message.value);copy.textContent='Заявка скопирована';}
   catch(_){copy.textContent='Скопировать заявку';}
