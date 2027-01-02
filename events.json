@@ -1,18 +1,5 @@
 [
   {
-    "id": "dk1m-zimnie-zabavy-20270102",
-    "title": "«Зимние забавы». Игровая программа",
-    "date": "2027-01-02",
-    "time": "12:00",
-    "venue": "Детский парк культуры и отдыха",
-    "address": "Подольск, микрорайон Климовск, улица Заводская, 6а",
-    "price": "Бесплатно",
-    "description": "Игровая программа для детей, возраст 0+.",
-    "source": "https://dk1m.ru/zimnie-zabavy-igrovaya-programma-0.html",
-    "approved": true,
-    "cancelled": false
-  },
-  {
     "id": "museum-09a2330875c9",
     "title": "мастер-класс по плетению из бисера «Снежинка»",
     "date": "2027-01-03",
@@ -48,6 +35,19 @@
     "price": "600–1 200 ₽",
     "description": "Цирковая ёлка для детей, возраст 0+.",
     "source": "https://dk1m.ru/v-starom-zamke-tcirkovaya-lka-0.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "dk1m-zimnie-zabavy-metallurg-20270104",
+    "title": "«Зимние забавы». Детская игровая программа 0+",
+    "date": "2027-01-04",
+    "time": "12:00",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "Бесплатно",
+    "description": "Детская игровая программа для детей и родителей, 0+.",
+    "source": "https://dk1m.ru/zimnie-zabavy-detskaya-igrovaya-programma-0.html",
     "approved": true,
     "cancelled": false
   },
@@ -91,19 +91,6 @@
     "cancelled": false
   },
   {
-    "id": "museum-f741eab5da73",
-    "title": "экскурсия «Картины подольских художников в музее»",
-    "date": "2027-01-05",
-    "time": "14:00",
-    "venue": "Подольский краеведческий музей, Главный дом",
-    "address": "Подольск, Советская площадь, 7",
-    "price": "Бесплатно",
-    "description": "Экскурсия для детей 7–17 лет в рамках акции «Каникулы в музее». Дети до 15 лет посещают музей в сопровождении взрослых.",
-    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": true,
-    "cancelled": false
-  },
-  {
     "id": "dk1m-novogodniy-kavardak-20270105",
     "title": "«Новогодний кавардак». Игровая программа",
     "date": "2027-01-05",
@@ -117,6 +104,32 @@
     "cancelled": false
   },
   {
+    "id": "museum-f741eab5da73",
+    "title": "экскурсия «Картины подольских художников в музее»",
+    "date": "2027-01-05",
+    "time": "14:00",
+    "venue": "Подольский краеведческий музей, Главный дом",
+    "address": "Подольск, Советская площадь, 7",
+    "price": "Бесплатно",
+    "description": "Экскурсия для детей 7–17 лет в рамках акции «Каникулы в музее». Дети до 15 лет посещают музей в сопровождении взрослых.",
+    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "dk1m-aktivnoe-dolgoletie-khor-20270105",
+    "title": "Активное долголетие. Народное хоровое пение 55+",
+    "date": "2027-01-05",
+    "time": "18:15",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "По предварительной записи; цена на странице не указана.",
+    "description": "Занятие для участников 55+. Организатор также указывает повторную дату 19 января.",
+    "source": "https://dk1m.ru/aktivnoe-dolgoletie-narodnoe-khorovoe-penie-55.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
     "id": "museum-df537c53bb9a",
     "title": "экскурсия по выставке «Новогодняя сказка» (для детей 5-16 лет)",
     "date": "2027-01-06",
@@ -125,19 +138,6 @@
     "address": "Подольск, микрорайон Климовск, проспект 50 лет Октября, 24А",
     "price": "Бесплатно",
     "description": "Экскурсия по выставке «Новогодняя сказка» для детей 5–16 лет. Дети до 15 лет посещают музей в сопровождении взрослых.",
-    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": true,
-    "cancelled": false
-  },
-  {
-    "id": "museum-42849f7c03b0",
-    "title": "мастер-класс по вязанию шали крючком",
-    "date": "2027-01-06",
-    "time": "14:00",
-    "venue": "Подольский краеведческий музей, Главный дом",
-    "address": "Подольск, Советская площадь, 7",
-    "price": "Бесплатно",
-    "description": "Мастер-класс для детей 7–17 лет в рамках акции «Каникулы в музее». Дети до 15 лет посещают музей в сопровождении взрослых.",
     "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
     "approved": true,
     "cancelled": false
@@ -156,6 +156,19 @@
     "cancelled": false
   },
   {
+    "id": "museum-42849f7c03b0",
+    "title": "мастер-класс по вязанию шали крючком",
+    "date": "2027-01-06",
+    "time": "14:00",
+    "venue": "Подольский краеведческий музей, Главный дом",
+    "address": "Подольск, Советская площадь, 7",
+    "price": "Бесплатно",
+    "description": "Мастер-класс для детей 7–17 лет в рамках акции «Каникулы в музее». Дети до 15 лет посещают музей в сопровождении взрослых.",
+    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
+    "approved": true,
+    "cancelled": false
+  },
+  {
     "id": "dk1m-chudesa-20270106",
     "title": "«Чудеса на виражах». Цирковое шоу",
     "date": "2027-01-06",
@@ -169,19 +182,6 @@
     "cancelled": false
   },
   {
-    "id": "lepsa-snow-queen-20270107",
-    "title": "Снежная королева",
-    "date": "2027-01-07",
-    "time": "12:00",
-    "venue": "ДК им. Лепсе",
-    "address": "Подольск, Революционный проспект, 27",
-    "price": "1 000–2 000 ₽",
-    "description": "Спектакль артистов Московского театра Евгения Вахтангова. Возраст 0+, продолжительность 1 час 40 минут с антрактом.",
-    "source": "https://www.dklepse.ru/events/?event=9353",
-    "approved": true,
-    "cancelled": false
-  },
-  {
     "id": "dk1m-narodny-nalichnik-20270107",
     "title": "«Народный наличник». Мастер-класс по росписи",
     "date": "2027-01-07",
@@ -191,6 +191,19 @@
     "price": "Бесплатно",
     "description": "Мастер-класс по росписи гипсовых наличников акрилом, возраст 0+.",
     "source": "https://dk1m.ru/narodnyy-nalichnik-master-klass-po-rospisi-gipsovykh-nalichnikov-akrilom-0.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "lepsa-snow-queen-20270107",
+    "title": "Снежная королева",
+    "date": "2027-01-07",
+    "time": "12:00",
+    "venue": "ДК им. Лепсе",
+    "address": "Подольск, Революционный проспект, 27",
+    "price": "1 000–2 000 ₽",
+    "description": "Спектакль артистов Московского театра Евгения Вахтангова. Возраст 0+, продолжительность 1 час 40 минут с антрактом.",
+    "source": "https://www.dklepse.ru/events/?event=9353",
     "approved": true,
     "cancelled": false
   },
@@ -217,6 +230,19 @@
     "price": "2 500–4 500 ₽",
     "description": "Авантюрная комедия с Ириной Алфёровой и Игорем Бочкиным. Возраст 12+, продолжительность 1 час 40 минут.",
     "source": "https://www.dklepse.ru/events/?event=9318",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "dk1m-doko-master-class-20270108",
+    "title": "«Техника эффективной самопрезентации „Доко“». Интерактивный мастер-класс 12+",
+    "date": "2027-01-08",
+    "time": "13:00",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "По предварительной записи; цена на странице не указана.",
+    "description": "Интерактивный мастер-класс для участников 12+. Требуется предварительная запись.",
+    "source": "https://dk1m.ru/tekhnika-e-ffektivnoy-samoprezentatcii-doko-interaktivnyy-master-klass-12.html",
     "approved": true,
     "cancelled": false
   },
@@ -325,6 +351,19 @@
     "cancelled": false
   },
   {
+    "id": "dk1m-ogni-volshebnogo-tsiferblata-20270110",
+    "title": "«Огни волшебного циферблата». Новогодняя сказка 0+",
+    "date": "2027-01-10",
+    "time": "17:00",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "1 200 ₽",
+    "description": "Новогодняя сказка для детей и взрослых, 0+.",
+    "source": "https://dk1m.ru/ogni-volshebnogo-tciferblata-novogodnyaya-skazka-0.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
     "id": "lepsa-butyrka-20270110",
     "title": "Бутырка. Легенда шансона",
     "date": "2027-01-10",
@@ -338,15 +377,41 @@
     "cancelled": false
   },
   {
-    "id": "dk1m-teplye-businy-20270114",
-    "title": "«Тёплые бусины». Мастер-класс по мокрому валянию",
+    "id": "dk1m-milye-barashki-20270114",
+    "title": "«Милые барашки». Мастер-класс 55+",
     "date": "2027-01-14",
     "time": "15:00",
     "venue": "Дом культуры «Машиностроитель»",
     "address": "Подольск, микрорайон Климовск, улица Ленина, 20",
     "price": "Бесплатно",
-    "description": "Мастер-класс по мокрому валянию для аудитории 55+.",
-    "source": "https://dk1m.ru/t-plye-businy-master-klass-po-mokromu-valyaniyu-55.html",
+    "description": "Творческий мастер-класс для участников 55+.",
+    "source": "https://dk1m.ru/milye-barashki-master-klass-55.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "dk1m-novogodniy-tantsevalnyy-spektakl-20270116",
+    "title": "Новогодний танцевальный спектакль коллективов «Фристайл» и «ТерраДэнс» 6+",
+    "date": "2027-01-16",
+    "time": "16:00",
+    "venue": "Дом культуры «Машиностроитель»",
+    "address": "Подольск, микрорайон Климовск, улица Ленина, 20",
+    "price": "350 ₽",
+    "description": "Новогодний танцевальный спектакль коллективов «Фристайл» и «ТерраДэнс», 6+.",
+    "source": "https://dk1m.ru/novogodniy-tantceval-nyy-spektakl-kollektivov-fristayl-i-terrade-ns-6.html",
+    "approved": true,
+    "cancelled": false
+  },
+  {
+    "id": "dk1m-aktivnoe-dolgoletie-khor-20270119",
+    "title": "Активное долголетие. Народное хоровое пение 55+",
+    "date": "2027-01-19",
+    "time": "18:15",
+    "venue": "Дом культуры «Металлург»",
+    "address": "Подольск, микрорайон Львовский, улица Горького, 5",
+    "price": "По предварительной записи; цена на странице не указана.",
+    "description": "Занятие для участников 55+. Организатор указывает предварительную запись.",
+    "source": "https://dk1m.ru/aktivnoe-dolgoletie-narodnoe-khorovoe-penie-55.html",
     "approved": true,
     "cancelled": false
   },
@@ -374,32 +439,6 @@
     "description": "Мастер-класс по выжиганию для детей от 7 лет. Запись по телефону +7 903 567-28-61.",
     "source": "https://dk1m.ru/ognennye-uzory-zimy-master-klass-po-vyzhiganiyu-7.html",
     "approved": true,
-    "cancelled": false
-  },
-  {
-    "id": "museum-4efcd5ae5d2b",
-    "title": "интерактивное занятие «История игрушки. Бабенская игрушка» (для детей 5-8 лет)",
-    "date": "2027-12-24",
-    "time": "14:00",
-    "venue": "Подольский краеведческий музей, Главный дом",
-    "address": "Подольск, Советская площадь, 7",
-    "price": "Требует проверки у организатора",
-    "description": "Событие найдено на официальном сайте организатора. Проверьте детали перед публикацией.",
-    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": false,
-    "cancelled": false
-  },
-  {
-    "id": "museum-4ae495472c97",
-    "title": "интерактивное занятие «История игрушки. Ёлочная игрушка» (для детей 5-8 лет)",
-    "date": "2027-12-26",
-    "time": "14:00",
-    "venue": "Подольский краеведческий музей, Главный дом",
-    "address": "Подольск, Советская площадь, 7",
-    "price": "Требует проверки у организатора",
-    "description": "Событие найдено на официальном сайте организатора. Проверьте детали перед публикацией.",
-    "source": "https://pkmuseum.ru/prazdnichnye-meroprijatija-v-pkm/",
-    "approved": false,
     "cancelled": false
   }
 ]
