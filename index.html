@@ -1880,7 +1880,7 @@ body{background:#7048cf!important}
       </div>
     </section>
     <section id="homeMastersSection" class="home-organizations-section home-masters-section" aria-busy="true">
-      <div class="section-head"><h2>Мастера рядом</h2><div class="home-section-actions"><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button><a class="text-link" href="/podolsk/uslugi-masterov/">Каталог услуг Подольска</a></div></div>
+      <div class="section-head"><h2>Услуги рядом</h2><div class="home-section-actions"><button class="text-link" type="button" onclick="showCategory('Услуги и мастера')">Все мастера ›</button><a class="text-link" href="/podolsk/uslugi-masterov/">Каталог услуг Подольска</a></div></div>
       <div id="homeMastersListings" class="home-organizations-list home-masters-fade" aria-live="polite" aria-hidden="true">
         <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
       </div>
@@ -3397,7 +3397,7 @@ async function loadHomeMasters(){
   if(!section || !list) return;
   try{
     const response=await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,image_url,provider_type&provider_type=eq.private_master&is_active=eq.true&order=created_at.desc&limit=3`,
+      `${PLACES_URL}?select=id,name,description,category,city,image_url,provider_type&or=(provider_type.eq.private_master,provider_type.eq.cleaning_company)&is_active=eq.true&order=created_at.desc&limit=3`,
       {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Accept-Profile':'public'}}
     );
     if(!response.ok) throw new Error('Не удалось загрузить мастеров');
@@ -3424,11 +3424,11 @@ async function loadPlaces(providerType='private_master'){
   const list = document.getElementById('placesListings');
   if(!list) return;
 
-  list.innerHTML = `<div class="empty">Загрузка ${providerType === 'private_master' ? 'частных мастеров' : 'организаций'}...</div>`;
+  list.innerHTML = `<div class="empty">Загрузка ${providerType === 'private_master' ? 'услуг и мастеров' : 'организаций'}...</div>`;
 
   try{
     const response = await fetch(
-      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&provider_type=eq.${encodeURIComponent(providerType)}&is_active=eq.true&order=created_at.desc`,
+      `${PLACES_URL}?select=id,name,description,category,city,address,website,image_url,provider_type&${providerType === 'private_master' ? 'or=(provider_type.eq.private_master,provider_type.eq.cleaning_company)' : 'provider_type=eq.'+encodeURIComponent(providerType)}&is_active=eq.true&order=created_at.desc`,
       {
         headers:{
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -3444,8 +3444,8 @@ async function loadPlaces(providerType='private_master'){
     loadedPlaceType = providerType;
     const panelTitle=document.querySelector('#placesPanel>h2');
     const panelDescription=document.querySelector('#placesPanel>p');
-    if(panelTitle) panelTitle.textContent=providerType === 'private_master' ? 'Частные мастера' : 'Организации города';
-    if(panelDescription) panelDescription.textContent=providerType === 'private_master' ? 'Специалисты Подольска и Климовска для дома, ремонта и других задач.' : 'Компании и организации Подольска и Климовска. Выберите организацию, чтобы посмотреть информацию и контакты.';
+    if(panelTitle) panelTitle.textContent=providerType === 'private_master' ? 'Услуги и мастера' : 'Организации города';
+    if(panelDescription) panelDescription.textContent=providerType === 'private_master' ? 'Мастера и сервисы Подольска и Климовска для дома, уборки и других задач.' : 'Компании и организации Подольска и Климовска. Выберите организацию, чтобы посмотреть информацию и контакты.';
     const mastersBanner=document.getElementById('privateMastersBanner');
     if(mastersBanner) mastersBanner.hidden=providerType !== 'private_master';
     if(panelTitle) panelTitle.hidden=providerType === 'private_master';
@@ -3459,9 +3459,9 @@ async function loadPlaces(providerType='private_master'){
       if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
     }
     const placesCount=document.getElementById('placesCount');
-    if(placesCount) placesCount.textContent=providerType === 'private_master' ? `В каталоге: ${places.length} ${places.length === 1 ? 'частный мастер' : places.length > 1 && places.length < 5 ? 'частных мастера' : 'частных мастеров'}` : `В каталоге организаций: ${places.length}`;
+    if(placesCount) placesCount.textContent=providerType === 'private_master' ? `В каталоге услуг и мастеров: ${places.length}` : `В каталоге организаций: ${places.length}`;
     if(!places.length){
-      list.innerHTML = providerType === 'private_master' ? '<div class="empty">Пока нет частных мастеров. Они появятся здесь после проверки.</div>' : '<div class="empty">Пока нет опубликованных организаций. Они появятся здесь после проверки.</div>';
+      list.innerHTML = providerType === 'private_master' ? '<div class="empty">Пока нет опубликованных услуг и мастеров.</div>' : '<div class="empty">Пока нет опубликованных организаций. Они появятся здесь после проверки.</div>';
       return;
     }
 
