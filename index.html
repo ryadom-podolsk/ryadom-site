@@ -6790,3 +6790,74 @@ body.install-prompt-open{overflow:auto!important}
   }
 }
 </style>
+
+
+<style id="ryadom-home-category-final-layout-fix">
+/* Единая мобильная раскладка: не зависит от старых правил карточек выше. */
+@media (max-width: 600px) {
+  #home.view.active .home-category-menu {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: 88px !important;
+    gap: 9px !important;
+    align-items: stretch !important;
+  }
+  #home.view.active .home-category-menu > button.home-category-row,
+  #home.view.active .home-category-menu > button.home-category-row:hover,
+  #home.view.active .home-category-menu > button.home-category-row:active,
+  #home.view.active .home-category-menu > button.home-category-row:focus,
+  #home.view.active .home-category-menu > button.home-category-row:focus-visible {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: 88px !important;
+    min-height: 88px !important;
+    max-height: 88px !important;
+    margin: 0 !important;
+    padding: 11px 14px !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+  }
+  #home.view.active .home-category-menu > button.home-category-row > .home-category-art {
+    display: flex !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #home.view.active .home-category-menu > button.home-category-row > .home-category-copy {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+  #home.view.active .home-category-menu > button.home-category-row > .home-category-copy b {
+    display: block !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #home.view.active .home-category-menu > button.home-category-row > .home-category-copy small {
+    display: block !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #home.view.active .home-category-menu > button.home-category-row > .home-category-arrow {
+    display: none !important;
+  }
+}
+</style>
