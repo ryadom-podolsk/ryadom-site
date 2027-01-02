@@ -6923,5 +6923,43 @@ main{padding:26px clamp(16px,3vw,34px)}
 .home-events-loading{padding:16px;border-radius:12px;background:#f4fafc;color:#718491;font-size:12px}
 @media(max-width:760px){.home-events-section{padding:15px;margin:22px 0!important}.home-events-list{grid-template-columns:1fr}.home-event-card{padding:11px}.home-events-section .section-head h2{font-size:18px}}
 </style>
+
+<style id="ryadom-city-photo-layer-v1">
+/* Photo layer: Podolsk city panorama and real category images */
+header{
+ background-image:
+  linear-gradient(90deg,rgba(4,48,82,.94) 0%,rgba(5,91,125,.82) 48%,rgba(4,133,151,.48) 100%),
+  url("https://upload.wikimedia.org/wikipedia/commons/4/47/Podolsk_500.jpg");
+ background-size:cover;
+ background-position:center 46%;
+}
+header:before{background:radial-gradient(ellipse at center,rgba(99,224,226,.2),rgba(99,224,226,0) 68%)}
+.home-category-row{padding-top:112px!important;min-height:190px!important;overflow:hidden}
+.home-category-art{
+ display:block!important;position:absolute!important;top:0!important;left:0!important;right:0!important;
+ width:100%!important;height:94px!important;margin:0!important;border-radius:20px 20px 0 0!important;
+ background-repeat:no-repeat!important;background-size:cover!important;background-position:center!important;
+ opacity:1!important;filter:hue-rotate(42deg) saturate(.86)!important;
+}
+.home-category-row:before{display:none!important}
+.home-category-row:nth-child(1) .home-category-art{background-image:linear-gradient(0deg,rgba(5,78,113,.16),rgba(5,78,113,.02)),url("./assets/ryadom-photo-1.webp")!important}
+.home-category-row:nth-child(2) .home-category-art{background-image:linear-gradient(0deg,rgba(5,78,113,.12),rgba(5,78,113,.02)),url("./assets/ryadom-photo-2.webp")!important}
+.home-category-row:nth-child(3) .home-category-art{background-image:linear-gradient(0deg,rgba(5,78,113,.12),rgba(5,78,113,.02)),url("./assets/ryadom-photo-3.webp")!important}
+.home-category-row:nth-child(4) .home-category-art{background-image:linear-gradient(0deg,rgba(5,78,113,.12),rgba(5,78,113,.02)),url("./assets/ryadom-photo-4.webp")!important}
+.home-category-copy{position:relative;z-index:1}
+.home-category-arrow{z-index:2;background:rgba(255,255,255,.9);width:27px;height:27px;border-radius:50%;display:grid;place-items:center;top:10px!important;right:10px!important;line-height:1}
+.home-category-row{background:linear-gradient(180deg,#fff 0%,#f6fbfd 100%)!important}
+.home-city-photo-credit{max-width:1080px;margin:8px auto 0;color:#d6edf4;font-size:10px;text-align:right}
+.home-city-photo-credit a{color:#e6fbff;text-decoration:underline}
+@media(max-width:760px){
+ .home-category-row{padding-top:103px!important;min-height:174px!important}
+ .home-category-art{height:86px!important}
+ header{background-position:center 50%}
+}
+</style>
+
+<script id="ryadom-photo-credit-v1">
+(function(){const h=document.querySelector('header');if(h&&!document.querySelector('.home-city-photo-credit')){const p=document.createElement('div');p.className='home-city-photo-credit';p.innerHTML='Фото города: Сергей Денисов / Wikimedia Commons (общественное достояние)';h.appendChild(p);}})();
+</script>
 </body>
 </html>
