@@ -92,13 +92,31 @@
    rows.forEach(ad=>{
     const card=document.createElement('article');card.style.cssText='border:1px solid #e6e9eb;border-radius:12px;overflow:hidden;background:#fff';
     const photos=Array.isArray(ad.image_urls)&&ad.image_urls.length?ad.image_urls:(ad.image_url?[ad.image_url]:[]);
-    if(photos.length){const img=document.createElement('img');img.src=photos[0];img.alt=ad.title||'Фото объявления';img.loading='lazy';img.style.cssText='width:100%;height:190px;object-fit:cover;display:block';card.appendChild(img);}
+    if(photos.length){
+     let photoIndex=0;
+     const gallery=document.createElement('div');gallery.style.cssText='position:relative;background:#f2f3f4';
+     const img=document.createElement('img');img.src=photos[0];img.alt=ad.title||'Фото объявления';img.loading='lazy';img.style.cssText='width:100%;height:230px;object-fit:cover;display:block';
+     gallery.appendChild(img);
+     if(photos.length>1){
+      const counter=document.createElement('span');counter.textContent='1 / '+photos.length;counter.style.cssText='position:absolute;right:10px;bottom:10px;padding:5px 9px;border-radius:18px;background:#0009;color:#fff;font-size:13px';
+      const makeArrow=(symbol,step,side)=>{const b=document.createElement('button');b.type='button';b.textContent=symbol;b.setAttribute('aria-label',step<0?'Предыдущее фото':'Следующее фото');b.style.cssText='position:absolute;top:50%;'+side+':9px;transform:translateY(-50%);width:36px;height:42px;border:0;border-radius:20px;background:#0008;color:#fff;font-size:25px';b.addEventListener('click',()=>{photoIndex=(photoIndex+step+photos.length)%photos.length;img.src=photos[photoIndex];counter.textContent=(photoIndex+1)+' / '+photos.length;});return b;};
+      gallery.append(makeArrow('‹',-1,'left'),makeArrow('›',1,'right'),counter);
+     }
+     card.appendChild(gallery);
+    }
     const body=document.createElement('div');body.style.cssText='padding:13px';
     const title=document.createElement('div');title.textContent=ad.title||'Объявление';title.style.cssText='font-size:18px;font-weight:650;margin-bottom:6px';
     const price=document.createElement('div');price.textContent=ad.price?(Number(String(ad.price).replace(/[^0-9.]/g,''))||ad.price).toLocaleString('ru-RU')+' ₽':'Цена не указана';price.style.cssText='font-size:19px;font-weight:700;color:#258fc9;margin-bottom:7px';
     const address=document.createElement('div');address.textContent=ad.address||ad.city||'';address.style.cssText='font-size:14px;color:#7d8992;margin-bottom:8px';
-    const desc=document.createElement('div');desc.textContent=ad.description||'';desc.style.cssText='font-size:14px;color:#303943';
-    body.append(title,price,address,desc);card.appendChild(body);cards.appendChild(card);
+    const desc=document.createElement('div');desc.textContent=ad.description||'';desc.style.cssText='font-size:14px;color:#303943;margin-bottom:14px';
+    body.append(title,price,address,desc);
+    if(ad.contact){
+     const contact=document.createElement('a');const raw=String(ad.contact).trim();const digits=raw.replace(/[^+\\d]/g,'');
+     contact.href=/^\\+?[\\d\\s()-]{7,}$/.test(raw)?'tel:'+digits:(/^@/.test(raw)?'https://t.me/'+raw.slice(1):raw);
+     contact.target='_blank';contact.rel='noopener';contact.textContent='Связаться с продавцом';contact.style.cssText='display:block;text-align:center;padding:12px 14px;border-radius:10px;background:#258fc9;color:#fff;text-decoration:none;font-weight:650;font-size:16px';
+     body.appendChild(contact);
+    }
+    card.appendChild(body);cards.appendChild(card);
    });
   }catch(err){status.textContent='Не удалось загрузить объявления. Попробуйте обновить страницу.';console.error('ads load error',err);}
  }
