@@ -6961,5 +6961,62 @@ header:before{background:radial-gradient(ellipse at center,rgba(99,224,226,.2),r
 <script id="ryadom-photo-credit-v1">
 (function(){const h=document.querySelector('header');if(h&&!document.querySelector('.home-city-photo-credit')){const p=document.createElement('div');p.className='home-city-photo-credit';p.innerHTML='Фото города: Сергей Денисов / Wikimedia Commons (общественное достояние)';h.appendChild(p);}})();
 </script>
+
+<style id="ryadom-home-cards-polish-v1">
+/* Единое оформление карточек организаций, мастеров и свежих объявлений */
+#home .home-organizations-section{margin-top:25px}
+#home .home-organizations-section .section-head{align-items:center;gap:12px;margin-bottom:12px}
+#home .home-organizations-section .section-head h2,
+#home #homeLatestSection .section-head h2{font-size:clamp(17px,2.2vw,20px);font-weight:800;letter-spacing:-.025em;color:#173e50}
+#home .home-organizations-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#home .home-organization-card{
+ position:relative;display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:78px;
+ padding:12px;text-align:left;border:1px solid #dcecf1;border-radius:17px;
+ background:linear-gradient(145deg,#fff 0%,#f7fcfd 100%);color:#244451;
+ box-shadow:0 5px 16px rgba(22,83,105,.055);cursor:pointer;
+}
+#home .home-organization-card>img,
+#home .home-organization-card>.home-organization-icon{
+ display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;
+ border-radius:13px;object-fit:cover;overflow:hidden;
+}
+#home .home-organization-card>.home-organization-icon{background:linear-gradient(135deg,#e2f5f7,#e8f2fc);color:#278aa0;font-size:24px}
+#home .home-organization-copy{display:grid;gap:5px;min-width:0;flex:1}
+#home .home-organization-copy strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.28;font-weight:800;color:#1c4050}
+#home .home-organization-copy small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.35;color:#71858d}
+#home .home-organization-arrow{flex:0 0 auto;color:#2696a7;font-size:23px;font-weight:500}
+#home .home-masters-section .home-organization-card{border-color:#d5ebe4;background:linear-gradient(145deg,#fff 0%,#f5fcf8 100%)}
+#home .home-masters-section .home-organization-icon{background:linear-gradient(135deg,#e2f6ec,#e5f4f7);color:#258267}
+#home #homeLatestSection{margin-top:26px}
+#home #homeListings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch}
+#home #homeListings>.ad-card{height:100%;margin:0;min-width:0;border-color:#deebef;border-radius:19px;box-shadow:0 5px 18px rgba(22,83,105,.06)}
+#home #homeListings .ad-photo{width:100%;height:158px;min-height:158px;object-fit:cover;background:#edf6f8}
+#home #homeListings .ad-photo-placeholder{height:158px;min-height:158px}
+#home #homeListings .premium-content{padding:13px 14px 15px}
+#home #homeListings .premium-content h3{font-size:15px;line-height:1.32}
+#home #homeListings .ad-photo-price{font-size:14px;font-weight:850;color:#16869a;margin-bottom:5px}
+#home #homeListings .premium-more{display:inline-flex;margin-top:7px;color:#16899b}
+@media(hover:hover) and (pointer:fine){
+ #home .home-organization-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+ #home .home-organization-card:hover{transform:translateY(-2px);border-color:#b8dfe7;box-shadow:0 9px 22px rgba(22,83,105,.1)}
+ #home #homeListings>.ad-card:hover{border-color:#b8dfe7}
+}
+@media(max-width:760px){
+ #home .home-organizations-list{grid-template-columns:1fr;gap:9px}
+ #home .home-organization-card{min-height:72px;padding:10px 12px}
+ #home .home-organization-card>img,#home .home-organization-card>.home-organization-icon{flex-basis:48px;width:48px;height:48px}
+ #home #homeListings{grid-template-columns:1fr;gap:10px}
+ #home #homeListings .ad-photo,#home #homeListings .ad-photo-placeholder{height:190px;min-height:190px}
+}
+@media(max-width:390px){
+ #home .home-organizations-section .section-head{align-items:flex-start}
+ #home .home-organizations-section .section-head h2,#home #homeLatestSection .section-head h2{font-size:17px}
+ #home .home-organization-copy strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .home-organization-card,#home #homeListings>.ad-card{transition:none!important}
+}
+</style>
+
 </body>
 </html>
