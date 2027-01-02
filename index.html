@@ -154,7 +154,8 @@
    if(description.length<10||description.length>400){alert('Описание должно содержать от 10 до 400 символов.');return;}
    if(!contact){alert('Укажите телефон или имя пользователя с @.');return;}
    if(addressValue&&!form.querySelector('#ad-lat').value){alert('Выберите адрес из подсказок Яндекса, чтобы сохранить координаты.');return;}
-   if(cat==='Недвижимость'&&selectedPhotos.length===0){alert('Для недвижимости добавьте хотя бы одну фотографию объекта.');return;}\n   if(cat==='Недвижимость'&&!form.querySelector('#photo-owner-confirmed').checked){alert('Подтвердите, что имеете право размещать фотографии.');return;}
+   if(cat==='Недвижимость'&&selectedPhotos.length===0){alert('Для недвижимости добавьте хотя бы одну фотографию объекта.');return;}
+   if(cat==='Недвижимость'&&!form.querySelector('#photo-owner-confirmed').checked){alert('Подтвердите, что имеете право размещать фотографии.');return;}
    const allowedCategory=(cat==='Афиша и события')?'Афиша':(['Услуги и мастера','Объявления'].includes(cat)?cat:'Объявления');
    const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Подготавливаем фотографии…';
    const api='https://abwqkyvlcdnbpaslghma.supabase.co';
