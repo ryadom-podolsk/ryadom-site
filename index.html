@@ -4334,9 +4334,17 @@ if (searchInput) {
   closeButton.focus();
 }
   // Каталог мастеров загружается только при открытии раздела.
-  // Это убирает тяжёлый запрос к базе из первоначальной загрузки главной.
-  loadHomeOrganizations();
-  loadHomeMasters();
+  // Второстепенные блоки главной запрашиваем после первичной отрисовки,
+  // чтобы не конкурировать с основным содержимым и объявлениями.
+  const loadHomeExtras = () => {
+    loadHomeOrganizations();
+    loadHomeMasters();
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadHomeExtras, {timeout: 1800});
+  } else {
+    window.setTimeout(loadHomeExtras, 900);
+  }
 
   loadAds();
 </script>
