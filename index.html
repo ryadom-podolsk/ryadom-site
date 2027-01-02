@@ -80,8 +80,29 @@
  function showMain(){nav.className='categories';nav.innerHTML=original;bind();}
  function showGroup(name){const key=aliases[name]||name;shell(name,groups[key].map(x=>'<div class="subcategory-row"><span>'+x+'</span><button class="subcategory-add" type="button" data-sub="'+x.replace(/"/g,'&quot;')+'" data-cat="'+name+'">Подать объявление</button></div>').join(''));}
  function showForm(cat,sub){
-  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Форма пока демонстрационная: публикация и сохранение ещё не подключены.</p><button class="filter-button" type="submit">Проверить заполнение</button></form>');
+  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Фотографии объявления<input id="ad-photos" type="file" accept="image/*" multiple></label><p class="form-hint">Можно выбрать до 5 фотографий. Перед отправкой их можно просмотреть и удалить.</p><div id="ad-photo-preview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div><p id="ad-photo-status" class="form-hint">Фотографии ещё не выбраны.</p><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Форма пока демонстрационная: фотографии можно выбрать и просмотреть, но сохранение и отправка ещё не подключены.</p><button class="filter-button" type="submit">Проверить заполнение</button></form>');
   const form=nav.querySelector('.ad-form');
+  const photoInput=form.querySelector('#ad-photos'), photoPreview=form.querySelector('#ad-photo-preview'), photoStatus=form.querySelector('#ad-photo-status');
+  let selectedPhotos=[];
+  function renderPhotos(){
+   photoPreview.innerHTML='';
+   selectedPhotos.forEach((file,index)=>{
+    const cell=document.createElement('div');cell.style.cssText='position:relative;aspect-ratio:1;border:1px solid #e6e9eb;border-radius:10px;overflow:hidden;background:#f7f8f9';
+    const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Фото объявления '+(index+1);img.style.cssText='width:100%;height:100%;object-fit:cover';
+    img.onload=()=>URL.revokeObjectURL(img.src);
+    const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Удалить фото '+(index+1));remove.style.cssText='position:absolute;right:4px;top:4px;width:28px;height:28px;border:0;border-radius:50%;background:#fff;color:#303943;font-size:22px;line-height:1;box-shadow:0 1px 5px #0003';
+    remove.addEventListener('click',()=>{selectedPhotos.splice(index,1);renderPhotos();});
+    cell.append(img,remove);photoPreview.appendChild(cell);
+   });
+   photoStatus.textContent=selectedPhotos.length+' из 5 фотографий выбрано.';
+  }
+  photoInput.addEventListener('change',()=>{
+   const incoming=Array.from(photoInput.files||[]).filter(file=>file.type.startsWith('image/'));
+   const remaining=5-selectedPhotos.length;
+   selectedPhotos=selectedPhotos.concat(incoming.slice(0,remaining));
+   if(incoming.length>remaining)photoStatus.textContent='Можно добавить не более 5 фотографий. Лишние файлы не добавлены.';
+   renderPhotos();photoInput.value='';
+  });
   const address=form.querySelector('#ad-address'), list=form.querySelector('#address-suggestions'), city=form.querySelector('#ad-city'), status=form.querySelector('#address-status');
   let timer=null, requestId=0, selectedUri='';
   address.addEventListener('input',()=>{
