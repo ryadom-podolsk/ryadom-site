@@ -101,6 +101,23 @@ li{padding-left:3px;margin:7px 0!important}
 .bottom{padding:18px 0 8px!important}
 @media(max-width:520px){.wrap{width:calc(100% - 20px)!important;padding-top:14px!important}.top{margin-bottom:15px!important}main{border-radius:19px!important;padding:21px 17px!important}.price-list td{padding:11px 9px!important;font-size:14px!important}.price-list td:last-child{font-size:15px!important}.request-box{padding:16px!important}}
 
+
+.review-section{margin:30px 0 8px;padding:clamp(17px,3vw,25px);border:1px solid #e4dcf1;border-radius:21px;background:linear-gradient(145deg,#faf8ff,#fff)}
+.review-section h2{margin-top:0!important}
+.review-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.review-form label{display:grid;gap:5px;font-size:13px;font-weight:650;color:#50495e}
+.review-form input,.review-form select,.review-form textarea{width:100%;min-height:45px;padding:10px 12px;border:1px solid #e1d9ed;border-radius:11px;background:#fff;color:var(--ink);font:inherit}
+.review-form textarea{min-height:105px;resize:vertical}
+.review-form .wide{grid-column:1/-1}
+.review-stars{display:flex;gap:8px;align-items:center}
+.review-stars select{max-width:130px}
+.review-status{font-size:14px;color:#625b70;margin-top:10px}
+.review-card{padding:14px 0;border-top:1px solid #eee9f5}
+.review-card strong{font-size:15px}.review-card .stars{color:#6d4bd1;letter-spacing:2px}.review-card p{margin:5px 0 3px}
+.review-card small{color:#898194}
+.review-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:520px){.review-form{grid-template-columns:1fr}.review-form .wide{grid-column:auto}.review-section{padding:16px}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -194,6 +211,55 @@ li{padding-left:3px;margin:7px 0!important}
 <p>Поддерживающая уборка рассчитана на регулярное поддержание чистоты. Генеральная уборка подходит, когда требуется более тщательная уборка квартиры. Конкретный список работ и итоговая цена подтверждаются до начала заказа.</p>
 <h2>Заказать уборку квартиры в Подольске и Климовске</h2>
 <p>Сервис ориентирован на заказы в Подольске и Климовске. Возможность выезда по конкретному адресу и свободное время уточняются при оформлении заявки.</p>
+
+<section class="review-section" id="cleaningReviews">
+<h2>Отзывы о клининге «Квартира готова»</h2>
+<p>Расскажите, как прошла уборка. Отзыв появится на странице после проверки.</p>
+<form class="review-form" id="cleaningReviewForm">
+<label>Ваше имя<input name="name" maxlength="60" required placeholder="Как к вам обращаться"></label>
+<label>Город<select name="city" required><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option></select></label>
+<label class="wide">Ваша оценка<select name="rating" required><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option><option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Не понравилось</option><option value="1">★☆☆☆☆ — Плохо</option></select></label>
+<label class="wide">Отзыв<textarea name="body" minlength="10" maxlength="1200" required placeholder="Что понравилось? Как прошла уборка?"></textarea></label>
+<label class="review-hp" aria-hidden="true">Не заполняйте<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="wide"><button class="cta" type="submit">Отправить отзыв</button><p class="review-status" id="cleaningReviewStatus" role="status" aria-live="polite">Публикуем только отзывы, прошедшие проверку.</p></div>
+</form>
+<div id="cleaningReviewList" aria-live="polite"><p class="review-status">Загружаем опубликованные отзывы…</p></div>
+</section>
+<script>
+(function(){
+ const endpoint="https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/cleaning-reviews";
+ const form=document.getElementById("cleaningReviewForm");
+ const status=document.getElementById("cleaningReviewStatus");
+ const list=document.getElementById("cleaningReviewList");
+ if(!form||!status||!list)return;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function load(){
+  try{
+   const res=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+   if(!res.ok)throw new Error();
+   const data=await res.json();
+   const reviews=Array.isArray(data.reviews)?data.reviews:[];
+   list.innerHTML=reviews.length?reviews.map(r=>'<article class="review-card"><strong>'+esc(r.name)+'</strong> <span class="stars" aria-label="Оценка '+Number(r.rating)+' из 5">'+("★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0))))+("☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0))))+'</span><p>'+esc(r.body)+'</p><small>'+esc(r.city||"")+'</small></article>').join(""):'<p class="review-status">Пока нет опубликованных отзывов. Будем рады вашему отзыву после уборки.</p>';
+  }catch(_){list.innerHTML='<p class="review-status">Отзывы временно не загрузились. Попробуйте обновить страницу позже.</p>';}
+ }
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();if(!form.reportValidity())return;
+  const d=new FormData(form);
+  const payload={name:d.get("name"),city:d.get("city"),rating:Number(d.get("rating")),body:d.get("body"),website:d.get("website")};
+  const button=form.querySelector('button[type="submit"]');
+  button.disabled=true;status.textContent="Отправляем отзыв…";
+  try{
+   const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const data=await res.json().catch(()=>({}));
+   if(!res.ok)throw new Error(data.error||"Не удалось отправить отзыв.");
+   form.reset();status.textContent="Спасибо! Отзыв отправлен на проверку. После одобрения он появится на странице.";
+  }catch(err){status.textContent=err.message||"Ошибка отправки. Попробуйте ещё раз.";}
+  finally{button.disabled=false;}
+ });
+ load();
+})();
+</script>
+
 <h2>Частые вопросы</h2>
 <section class="faq"><h3>Что входит в поддерживающую уборку?</h3><p>Обычно это уборка доступных поверхностей, пылесос, мытьё полов, протирка пыли, уборка кухни и санузла. Точный перечень согласуется перед заказом.</p></section>
 <section class="faq"><h3>Сколько стоит генеральная уборка?</h3><p>Стоимость начинается от 5 000 ₽. Точную цену определяют после уточнения площади, состояния квартиры и объёма работ.</p></section>
