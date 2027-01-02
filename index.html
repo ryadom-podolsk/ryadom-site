@@ -80,7 +80,7 @@
  function showMain(){nav.className='categories';nav.innerHTML=original;bind();}
  function showGroup(name){const key=aliases[name]||name;shell(name,groups[key].map(x=>'<div class="subcategory-row"><span>'+x+'</span><button class="subcategory-add" type="button" data-sub="'+x.replace(/"/g,'&quot;')+'" data-cat="'+name+'">Подать объявление</button></div>').join(''));}
  function showForm(cat,sub){
-  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Фотографии объявления<input id="ad-photos" type="file" accept="image/*" multiple></label><p class="form-hint">Можно выбрать до 5 фотографий. Перед отправкой их можно просмотреть и удалить.</p><div id="ad-photo-preview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div><p id="ad-photo-status" class="form-hint">Фотографии ещё не выбраны.</p><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Форма пока демонстрационная: фотографии можно выбрать и просмотреть, но сохранение и отправка ещё не подключены.</p><button class="filter-button" type="submit">Проверить заполнение</button></form>');
+  shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select id="ad-city"><option>Подольск</option><option>Климовск</option></select></label><label>Адрес объекта<input id="ad-address" required autocomplete="off" placeholder="Начните вводить улицу и дом"></label><div id="address-suggestions" style="display:grid;gap:6px"></div><input type="hidden" id="ad-lat"><input type="hidden" id="ad-lon"><p id="address-status" class="form-hint">Выберите адрес из подсказок Яндекса — координаты определятся автоматически.</p><label>Фотографии объявления<input id="ad-photos" type="file" accept="image/*" multiple></label><p class="form-hint">Можно выбрать до 5 фотографий. Перед отправкой их можно просмотреть и удалить.</p><div id="ad-photo-preview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div><p id="ad-photo-status" class="form-hint">Фотографии ещё не выбраны.</p><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Объявление сохранится в базе со статусом «На модерации». Фотографии пока остаются только в предварительном просмотре и не загружаются.</p><button class="filter-button" type="submit">Отправить на модерацию</button></form>');
   const form=nav.querySelector('.ad-form');
   const photoInput=form.querySelector('#ad-photos'), photoPreview=form.querySelector('#ad-photo-preview'), photoStatus=form.querySelector('#ad-photo-status');
   let selectedPhotos=[];
@@ -141,7 +141,31 @@
     }catch(err){if(id===requestId){status.textContent='Не удалось получить подсказки. Проверьте ключ Геосаджеста и доступ к API.';console.error(err);}}
    },350);
   });
-  form.addEventListener('submit',e=>{e.preventDefault();if(!form.querySelector('#ad-lat').value){status.textContent='Сначала выберите адрес из подсказок, чтобы получить координаты.';return;}alert('Адрес и координаты определены. Отправка объявления станет доступна после подключения базы.');});
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   const labels=form.querySelectorAll('label');
+   const title=labels[0].querySelector('input').value.trim();
+   const description=labels[1].querySelector('textarea').value.trim();
+   const price=labels[2].querySelector('input').value.trim();
+   const cityValue=city.value;
+   const addressValue=address.value.trim();
+   const contact=labels[6].querySelector('input').value.trim();
+   if(title.length<4||title.length>65){alert('Заголовок должен содержать от 4 до 65 символов.');return;}
+   if(description.length<10||description.length>400){alert('Описание должно содержать от 10 до 400 символов.');return;}
+   if(!contact){alert('Укажите телефон или имя пользователя с @.');return;}
+   if(addressValue&&!form.querySelector('#ad-lat').value){alert('Выберите адрес из подсказок Яндекса, чтобы сохранить координаты.');return;}
+   if(cat==='Недвижимость'){alert('Для недвижимости сначала нужно подключить безопасную загрузку фотографий и подтверждение прав на фото. Сейчас отправка этого раздела временно недоступна.');return;}
+   const allowedCategory=(cat==='Афиша и события')?'Афиша':(['Услуги и мастера','Объявления'].includes(cat)?cat:'Объявления');
+   const payload={title,description,category:allowedCategory,subcategory:sub,city:cityValue,price:price||null,contact,address:addressValue||null,latitude:form.querySelector('#ad-lat').value?Number(form.querySelector('#ad-lat').value):null,longitude:form.querySelector('#ad-lon').value?Number(form.querySelector('#ad-lon').value):null,is_active:false,moderation_status:'pending'};
+   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Отправляем…';
+   try{
+    const response=await fetch('https://abwqkyvlcdnbpaslghma.supabase.co/rest/v1/ads?select=id,moderation_status',{method:'POST',headers:{'apikey':'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS','Authorization':'Bearer sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS','Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.message||result.details||result.hint||'Ошибка сохранения ('+response.status+')');
+    form.innerHTML='<div class="form-hint" style="padding:18px;border:1px solid #d8e9df;border-radius:12px;background:#f4fbf6;color:#276b43"><b>Объявление отправлено на модерацию.</b><br>Номер объявления: '+result[0].id+'<br>После проверки оно появится на сайте. Фотографии в этой версии пока не прикреплены.</div><button class="filter-button" type="button" id="back-categories">Вернуться к разделам</button>';
+    form.querySelector('#back-categories').addEventListener('click',showMain);
+   }catch(err){alert('Не удалось отправить объявление: '+err.message);submit.disabled=false;submit.textContent='Отправить на модерацию';}
+  });
  } 
  function showMap(){
   shell('Карта города','<p class="form-hint">Яндекс.Карты · Подольск и Климовск. Метки объявлений подключим после привязки базы и координат.</p><div id="ryadom-yandex-map" style="width:100%;height:440px;border:1px solid #e6e9eb;border-radius:14px;overflow:hidden"></div><div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:7px 8px;font-size:12px"><span>© Яндекс</span><a href="https://yandex.ru/maps/" target="_blank" rel="noopener" aria-label="Яндекс Карты" style="color:#258fc9;text-decoration:none;font-weight:600">Яндекс Карты</a></div>');
