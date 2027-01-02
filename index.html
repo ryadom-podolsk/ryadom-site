@@ -4333,7 +4333,8 @@ if (searchInput) {
   });
   closeButton.focus();
 }
-  loadPlaces();
+  // Каталог мастеров загружается только при открытии раздела.
+  // Это убирает тяжёлый запрос к базе из первоначальной загрузки главной.
   loadHomeOrganizations();
   loadHomeMasters();
 
