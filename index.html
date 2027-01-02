@@ -83,7 +83,22 @@
   shell('Новое объявление', '<form class="ad-form"><p class="form-hint">Раздел: <b>'+cat+'</b><br>Подкатегория: <b>'+sub+'</b></p><label>Заголовок<input required maxlength="90" placeholder="Например, 2-комнатная квартира"></label><label>Описание<textarea required rows="4" placeholder="Расскажите подробнее"></textarea></label><label>Цена, ₽<input inputmode="numeric" placeholder="Укажите цену"></label><label>Город<select><option>Подольск</option><option>Климовск</option></select></label><label>Контакт для связи<input required placeholder="Телефон или MAX"></label><p class="form-hint">Форма пока демонстрационная: публикация и сохранение ещё не подключены.</p><button class="filter-button" type="submit">Проверить заполнение</button></form>');
   nav.querySelector('.ad-form').addEventListener('submit',e=>{e.preventDefault();alert('Форма заполнена. Отправка будет доступна после подключения базы объявлений.');});
  }
- function showMap(){shell('Карта города','<p class="form-hint">Карта Подольска. На карте объявлений появятся метки после подключения базы и координат.</p><iframe title="Карта Подольска" src="https://www.openstreetmap.org/export/embed.html?bbox=37.45%2C55.38%2C37.62%2C55.48&layer=mapnik&marker=55.431%2C37.545" style="width:100%;height:440px;border:1px solid #e6e9eb;border-radius:14px"></iframe><p><a href="https://www.openstreetmap.org/?mlat=55.431&mlon=37.545#map=13/55.431/37.545" target="_blank" rel="noopener">Открыть карту крупнее</a></p>');}
+ function showMap(){
+  shell('Карта города','<p class="form-hint">Яндекс.Карты · Подольск и Климовск. Метки объявлений подключим после привязки базы и координат.</p><div id="ryadom-yandex-map" style="width:100%;height:440px;border:1px solid #e6e9eb;border-radius:14px;overflow:hidden"></div><div style="display:flex;justify-content:flex-end;padding:7px 8px;font-size:12px"><a href="https://yandex.ru/maps/" target="_blank" rel="noopener" aria-label="Яндекс Карты"><img src="https://yastatic.net/s3/front-maps-static/maps-front-maps-static/map-logo.svg" alt="Яндекс Карты" style="width:90px;height:auto"></a></div>');
+  const mapEl=document.getElementById('ryadom-yandex-map');
+  if(!mapEl)return;
+  function loadMap(){
+   if(!window.L){mapEl.textContent='Не удалось загрузить библиотеку карты. Обновите страницу.';return;}
+   const map=L.map(mapEl,{scrollWheelZoom:false}).setView([55.431,37.545],12);
+   L.tileLayer('https://tiles.api-maps.yandex.ru/v1/tiles/?x={x}&y={y}&z={z}&lang=ru_RU&l=map&projection=web_mercator&apikey=86bd6be6-7ddf-4517-9e80-f184b725595b',{minZoom:0,maxZoom:20,tileSize:256,attribution:'© Яндекс'}).addTo(map);
+   L.marker([55.431,37.545]).addTo(map).bindPopup('Подольск');
+   L.marker([55.373,37.539]).addTo(map).bindPopup('Климовск');
+   setTimeout(()=>map.invalidateSize(),100);
+  }
+  if(window.L){loadMap();return;}
+  if(!document.querySelector('link[data-leaflet]')){const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.dataset.leaflet='1';document.head.appendChild(css);}
+  const js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.onload=loadMap;js.onerror=()=>{mapEl.textContent='Не удалось загрузить библиотеку карты.';};document.head.appendChild(js);
+ }
  function bind(){nav.querySelectorAll('.category').forEach((a,index)=>a.addEventListener('click',e=>{e.preventDefault();const names=['Недвижимость','Транспорт','Работа','Услуги и мастера','Организации и бизнес','Объявления','Афиша и события'];if(index<7)showGroup(names[index]);else showMap();}));}
  nav.addEventListener('click',e=>{const b=e.target.closest('.subcategory-add');if(b)showForm(b.dataset.cat,b.dataset.sub);});
  const post=document.querySelector('.submit-wide');if(post)post.addEventListener('click',e=>{e.preventDefault();showGroup('Недвижимость');});
