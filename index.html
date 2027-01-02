@@ -1911,49 +1911,11 @@ body{background:#7048cf!important}
       </span>
       <span class="cleaning-feature-symbol" aria-hidden="true">✦</span>
     </a>
-    <section class="home-city-showcase" aria-label="Что полезного на РЯДОМ">
-      <div class="home-city-showcase-head">
-        <span class="home-city-eyebrow">РЯДОМ · ПОДОЛЬСК И КЛИМОВСК</span>
-        <h2>Что хотите сделать?</h2>
-        <p>Выберите нужный раздел — нажмите на карточку, и сразу перейдёте к делу.</p>
-      </div>
-      <div class="home-city-actions">
-        <button class="home-city-action home-city-action-main" type="button" onclick="openAdd('Объявления')">
-          <span class="home-city-action-icon" aria-hidden="true">＋</span>
-          <span><strong>Хотите разместить объявление?</strong><small>Нажмите сюда — продать, купить или отдать</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-        <button class="home-city-action" type="button" onclick="navigate('events')">
-          <span class="home-city-action-icon home-city-event-icon" aria-hidden="true">🎟</span>
-          <span><strong>Хотите посмотреть афишу?</strong><small>Нажмите сюда — выбрать, куда сходить</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-        <button class="home-city-action" type="button" onclick="openAdd('Продажа недвижимости')">
-          <span class="home-city-action-icon home-city-home-icon" aria-hidden="true">⌂</span>
-          <span><strong>Хотите разместить жильё?</strong><small>Нажмите сюда — добавить объект недвижимости</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-        <button class="home-city-action" type="button" onclick="openAdd('Услуги и мастера')">
-          <span class="home-city-action-icon home-city-tools-icon" aria-hidden="true">⚒</span>
-          <span><strong>Вы мастер или ищете мастера?</strong><small>Нажмите сюда — предложить услугу или найти специалиста</small></span>
-          <b aria-hidden="true">›</b>
-        </button>
-      </div>
-      <div class="home-city-tip"><span aria-hidden="true">💜</span><span><strong>РЯДОМ — для жителей города</strong><small>Объявления, мастера, недвижимость и события в одном месте.</small></span></div>
-    </section>
     <nav class="home-directory-links" aria-label="Городские разделы">
       <a href="/podolsk/obyavleniya/">Объявления Подольска</a>
       <a href="/podolsk/nedvizhimost/">Недвижимость Подольска</a>
       <a href="/podolsk/afisha/">Афиша Подольска</a>
     </nav>
-    <a class="max-profile-banner" href="/podolsk/klining/" aria-label="Заказать уборку квартиры в Подольске">
-      <span class="max-profile-banner-copy">
-        <small>КЛИНИНГ · ПОДОЛЬСК И КЛИМОВСК</small>
-        <strong>Квартира готова —<br><em>уборка без хлопот</em></strong>
-        <span class="max-profile-banner-action">Цены и заказ уборки <b aria-hidden="true">›</b></span>
-      </span>
-      <span class="max-profile-banner-art" aria-hidden="true"><span>ЧИСТО</span><b>✦</b></span>
-    </a>
     <section id="homeOrganizationsSection" class="home-organizations-section" aria-busy="true">
       <div class="section-head"><h2>Организации города</h2><button class="text-link" type="button" onclick="navigate('organizations')">Все организации ›</button></div>
       <div id="homeOrganizationsListings" class="home-organizations-list" aria-hidden="true">
@@ -1966,30 +1928,6 @@ body{background:#7048cf!important}
         <span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span><span class="home-loading-skeleton"></span>
       </div>
     </section>
-    <a class="featured-master-banner" href="#homeMastersSection" onclick="showCategory('Услуги и мастера');return false;" aria-label="Посмотреть четырёх сантехников в каталоге РЯДОМ">
-      <span class="featured-master-kicker">САНТЕХНИКИ В ПОДОЛЬСКЕ</span>
-      <span class="featured-master-grid">
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Василий</strong><small>Сантехника · Газовые работы</small></span></span>
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Игорь</strong><small>Сантехнические работы</small></span></span>
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Евгений</strong><small>Сантехнические работы</small></span></span>
-        <span class="featured-master-item"><span class="featured-master-avatar" aria-hidden="true">🔧</span><span class="featured-master-copy"><strong>Сергей</strong><small>Сантехнические работы</small></span></span>
-      </span>
-      <span class="featured-master-cta">Посмотреть мастеров в каталоге</span>
-    </a>
-    <div class="panel home-master-cta">
-      <div class="home-master-icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48" role="img" focusable="false">
-          <path d="M8 29a16 16 0 0 1 32 0v3H8z"/>
-          <path d="M5 31h38v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>
-          <path d="M24 13v16M15 18l-3 11M33 18l3 11"/>
-        </svg>
-      </div>
-      <div class="home-master-copy">
-        <h2>Нужен мастер?</h2>
-        <p>Оставьте заявку — поможем найти исполнителя.</p>
-      </div>
-      <button class="primary home-master-button" type="button" onclick="openAdd('Услуги и мастера')">Отправить заявку <span aria-hidden="true">›</span></button>
-    </div>
     <div id="homeLatestSection">
       <div class="section-head" style="margin-top:22px"><h2>Последние объявления</h2><span class="hint">От жителей города</span></div>
       <div id="homeListings"></div>
