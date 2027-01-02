@@ -3281,11 +3281,22 @@ async function loadEvents(){
     const response=await fetch('./events.json?updated='+Date.now(),{cache:'no-store'});
     if(!response.ok) throw new Error('HTTP '+response.status);
     const events=await response.json();
-    const today=new Date(); today.setHours(0,0,0,0);
+    const moscowNowParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(part=>part.type!=='literal').reduce((result,part)=>{result[part.type]=part.value;return result;},{});
+    const today=`${moscowNowParts.year}-${moscowNowParts.month}-${moscowNowParts.day}`;
+    const currentMoscowMinutes=Number(moscowNowParts.hour)*60+Number(moscowNowParts.minute);
+    const hasNotPassed=e=>{
+      if(e.date>today) return true;
+      if(e.date<today) return false;
+      const match=String(e.time).trim().match(/^(\d{1,2}):(\d{2})(?:\s*(?:и|-)\s*(\d{1,2}):(\d{2}))?$/);
+      if(!match) return false;
+      const endHour=Number(match[3]||match[1]);
+      const endMinute=Number(match[4]||match[2]);
+      return endHour*60+endMinute>currentMoscowMinutes;
+    };
     const officialEventHosts=['pkmuseum.ru','dk1m.ru','dkmol.ru','dklepse.ru','dubrovici.ru','podolskofficial.ru','xn--d1agdgw.xn--p1ai','kapitoliy.ru'];
     const isPublishableEvent=e=>{
       if(!e || e.approved!==true || e.cancelled===true || !e.title || !e.date || !e.time || !e.venue || !e.address || !e.price || !e.description || !e.source) return false;
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(new Date(e.date+'T00:00:00').getTime()) || new Date(e.date+'T00:00:00')<today) return false;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(new Date(e.date+'T00:00:00').getTime()) || !hasNotPassed(e)) return false;
       if(!/^\d{1,2}:\d{2}(\s*(и|-)\s*\d{1,2}:\d{2})?$/.test(String(e.time).trim())) return false;
       try{
         const url=new URL(e.source);
