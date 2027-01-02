@@ -83,10 +83,11 @@
   shell(sub,'<p class="form-hint" id="listing-status">Загружаем объявления…</p><div id="listing-cards" style="display:grid;gap:12px"></div>');
   const status=nav.querySelector('#listing-status'),cards=nav.querySelector('#listing-cards');
   try{
-   const params=new URLSearchParams({select:'id,title,description,city,price,address,image_url,image_urls,created_at,category,subcategory',is_active:'eq.true',moderation_status:'eq.approved',subcategory:'eq.'+sub,order:'created_at.desc'});
-   const response=await fetch('https://abwqkyvlcdnbpaslghma.supabase.co/rest/v1/ads?'+params.toString(),{headers:{apikey:'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS',Authorization:'Bearer sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS'}});
+   const params=new URLSearchParams({subcategory:sub});
+   const response=await fetch('https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/public-approved-ads?'+params.toString(),{headers:{apikey:'sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS'}});
    if(!response.ok)throw new Error('HTTP '+response.status);
-   const rows=await response.json();status.remove();
+   const payload=await response.json();
+   const rows=payload.ads||[];status.remove();
    if(!rows.length){cards.innerHTML='<p class="form-hint">Пока нет опубликованных объявлений в этом разделе.</p>';return;}
    rows.forEach(ad=>{
     const card=document.createElement('article');card.style.cssText='border:1px solid #e6e9eb;border-radius:12px;overflow:hidden;background:#fff';
